@@ -52,10 +52,10 @@ function ClockRing({ used, label }: { used: number | null; label?: string }) {
   return (
     <div className="hub-ring" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : `${Math.floor(h)} of 72 hours used`}>
       <svg viewBox="0 0 240 240" className="hub-ring-svg">
-        <circle cx="120" cy="120" r={R} fill="none" stroke="#ffffffa6" strokeWidth="12" />
+        <circle cx="120" cy="120" r={R} fill="none" stroke="var(--ring-track, #ffffffa6)" strokeWidth="12" />
         {used !== null && (
           <circle className="arc" cx="120" cy="120" r={R} fill="none" strokeWidth="12" strokeLinecap="round"
-            strokeDasharray={`${(h / 72) * C} ${C}`} transform="rotate(-90 120 120)" style={{ ["--c" as string]: C, stroke: hot ? "var(--coral)" : "var(--accent-light)" }} />
+            strokeDasharray={`${(h / 72) * C} ${C}`} transform="rotate(-90 120 120)" style={{ ["--c" as string]: C, stroke: hot ? "var(--coral)" : "var(--ring-arc, var(--accent-light))" }} />
         )}
         {Array.from({ length: 12 }, (_, i) => (
           <line key={i} x1="120" y1="8" x2="120" y2={i % 3 ? 14 : 18} stroke="#ffffffe6" strokeWidth="2" strokeLinecap="round" transform={`rotate(${i * 30} 120 120)`} />

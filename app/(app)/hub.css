@@ -767,20 +767,22 @@
   --line: #e1e6f5;
   --muted: #5f6578;                 /* 5.6:1 on the sheet */
 
-  background:
-    radial-gradient(900px 620px at 88% -8%, #97abff 0%, rgba(151, 171, 255, 0) 62%),
-    radial-gradient(800px 700px at -10% 110%, #123597 0%, rgba(18, 53, 151, 0) 60%),
-    linear-gradient(125deg, #3550c7 0%, #3f5bd8 48%, #2a45b5 100%);
-  background-attachment: fixed;
+  /* left to right only, so the menu bar and the page header join without a
+     seam; ends at #4c66dc, the lightest blue white text can sit on (4.95:1) */
+  --app-gradient: linear-gradient(90deg, #2f4bc4 0%, #3f5bd8 55%, #4c66dc 100%);
+  /* the page around the shell: the same blue, a little deeper */
+  background: radial-gradient(800px 700px at -10% 110%, #123597 0%, rgba(18, 53, 151, 0) 60%), linear-gradient(125deg, #2f4bc4 0%, #3a56d2 50%, #233fae 100%);
 }
-/* the frosted shell: see-through, a bright top edge and a soft shadow */
+/* the frosted shell: a bright edge and a soft shadow around the whole app.
+   Its inside is the light sheet; the header band carries the blue. */
 .hub-frame {
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 30px 80px rgba(6, 16, 70, .35);
+  border: 1px solid rgba(255, 255, 255, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 30px 80px rgba(6, 16, 70, .35);
 }
-.hub-band { background: transparent; }
-.hub-band-page::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); }
+/* the band: the blue gradient under a faint white layer (the "glass") */
+.hub-band { background: linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .07)), var(--app-gradient); }
+.hub-band-top + .hub-band-page, .hub-band-top ~ .hub-band-page { background: linear-gradient(rgba(255, 255, 255, .07), rgba(255, 255, 255, .07)), var(--app-gradient); }
+.hub-band-page::before { background: radial-gradient(closest-side, rgba(151, 171, 255, .75), rgba(151, 171, 255, 0)); } /* the periwinkle glow, only behind the shield */
 
 /* header bar */
 .hub-logo i { color: #fff; }
@@ -819,3 +821,6 @@
 
 /* list row hover and other faint tints that were violet */
 .inv-table tbody tr:hover > * { background: #f5f7ff; }
+/* the clock ring on the blue: a white arc on a faint track (coral in the last day) */
+.hub { --ring-arc: #ffffff; --ring-track: rgba(255, 255, 255, .22); }
+.hub-ring .arc { filter: drop-shadow(0 4px 12px rgba(6, 16, 70, .35)); }
