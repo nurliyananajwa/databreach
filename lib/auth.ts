@@ -62,6 +62,6 @@ export function titleFor(href: string, title: string) {
   return async () => {
     const me = await getCurrentUser();
     const ok = href === "/inventory/new" ? me.role === "dp_lead" : rolesFor(href).includes(me.role);
-    return { title: `${ok ? title : "Page not found"} | PDPA Breach Response Tracker` };
+    return { title: `${ok ? title : "Page not found"} | Data Breach System` };
   };
 }

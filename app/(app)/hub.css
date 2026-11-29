@@ -731,3 +731,91 @@
 /* A card that only says "nothing here" keeps its own height instead of
    stretching to its neighbour (no big empty white box). */
 .hub-grid > .hub-card:not(.hub-side):has(> .hub-empty) { align-self: start; }
+
+/* ===========================================================================
+   Blue glass theme (decided 30 Nov 2026: "Data Breach System", palette #15
+   from Digital Synopsis: periwinkle #97ABFF to deep blue #123597, at medium
+   depth). Layers: a blue gradient page, one frosted glass shell (the frame),
+   and calm, almost solid panels inside it so forms and deadlines stay easy
+   to read. Only the signed-in app; the landing and sign-in pages keep their
+   own look until they are restyled.
+
+   Contrast rules used here (measured):
+   - white text needs #4c66dc or darker behind it (4.95:1); the left side of
+     the gradient, where the headline sits, is #3550c7 to #3f5bd8 (5.7-6.7:1)
+   - the light periwinkle only glows behind the shield, never behind text
+   - buttons on the header are dark see-through glass, so white icons stay
+     readable even over the glow
+   - no backdrop blur: on a smooth gradient it looks the same and costs speed
+   =========================================================================== */
+.hub {
+  /* accent: links, buttons, the current item (white text on it: 6.7:1) */
+  --accent: #3550c7;
+  --accent-hover: #2a45b5;
+  --accent-light: #6a82ee;
+  --accent-line: #b5c3ff;
+  --accent-soft: #eef1ff;
+  --brand-1: #c9d3ff;               /* faint fills that used the old lilac */
+
+  --on-band: #ffffff;               /* text on the blue */
+  --on-band-2: #e4eaff;             /* secondary text on the blue (5.2:1 on #3f5bd8) */
+  --glass: rgba(10, 28, 105, .24);  /* dark glass buttons on the header */
+  --glass-line: rgba(255, 255, 255, .34);
+  --bg: #eef1fb;                    /* the sheet: almost solid, faintly blue */
+  --navy: #13206b;
+  --navy-2: #2a3a8a;
+  --line: #e1e6f5;
+  --muted: #5f6578;                 /* 5.6:1 on the sheet */
+
+  background:
+    radial-gradient(900px 620px at 88% -8%, #97abff 0%, rgba(151, 171, 255, 0) 62%),
+    radial-gradient(800px 700px at -10% 110%, #123597 0%, rgba(18, 53, 151, 0) 60%),
+    linear-gradient(125deg, #3550c7 0%, #3f5bd8 48%, #2a45b5 100%);
+  background-attachment: fixed;
+}
+/* the frosted shell: see-through, a bright top edge and a soft shadow */
+.hub-frame {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 30px 80px rgba(6, 16, 70, .35);
+}
+.hub-band { background: transparent; }
+.hub-band-page::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); }
+
+/* header bar */
+.hub-logo i { color: #fff; }
+.hub-nav { background: rgba(10, 28, 105, .22); border-color: rgba(255, 255, 255, .3); }
+.hub-nav a { color: var(--on-band-2); }
+.hub-nav a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.hub-nav a[aria-current="page"] { background: #fff; color: var(--navy); box-shadow: 0 6px 18px rgba(6, 16, 70, .3); }
+.hub-bell:hover, .hub-ai:hover, .hub-acct .hub-chip:hover { background: rgba(255, 255, 255, .2); }
+.hub-ai { color: #fff; }
+.hub-av { background: #fff; color: var(--accent); }
+.hub-badge { box-shadow: 0 0 0 2px #3f5bd8; }
+
+/* hero */
+.hub-meta span { color: #fff; }
+.hub-meta .warn { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral-text); }
+.hub-cta:not(.urgent) { color: var(--navy); }
+.hub-ring-label { color: var(--navy-2); }
+.hub-ring-label b { color: var(--navy); }
+
+/* folder tabs: frosted tabs on the blue, the current one joins the sheet */
+.hub-tab::before { background: var(--tab, rgba(255, 255, 255, .14)); border-color: rgba(255, 255, 255, .3); box-shadow: -3px 0 8px rgba(6, 16, 70, .12); }
+.hub-tab:nth-child(2) { --tab: rgba(255, 255, 255, .17); } .hub-tab:nth-child(3) { --tab: rgba(255, 255, 255, .14); }
+.hub-tab:nth-child(4) { --tab: rgba(255, 255, 255, .12); } .hub-tab:nth-child(n+5) { --tab: rgba(255, 255, 255, .1); }
+.hub-tab:hover::before { background: rgba(255, 255, 255, .26); }
+.hub-tab .ic { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); color: #fff; }
+.hub-tab small { color: var(--on-band-2); }
+.hub-tab.warn small { color: #ffe1a6; }
+.hub-tab[aria-current] { color: var(--ink); }
+.hub-tab[aria-current] small { color: var(--muted); }
+.hub-tab[aria-current] .ic { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hub-tab[aria-current].warn small { color: var(--warn-text); }
+
+/* loading placeholders on the blue */
+.hub-skel { background: rgba(255, 255, 255, .18); }
+.hub-skel::after, .hub-skel-card::after { background: linear-gradient(90deg, transparent, rgba(238, 241, 255, .7), transparent); }
+
+/* list row hover and other faint tints that were violet */
+.inv-table tbody tr:hover > * { background: #f5f7ff; }

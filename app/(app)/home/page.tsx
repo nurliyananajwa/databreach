@@ -5,7 +5,7 @@ import type { Deadline as ClockDeadline } from "@/components/app/hub/ClockExplor
 import { firstName } from "@/lib/names";
 import { groupEntries, isSystemRow } from "@/lib/activity";
 
-export const metadata = { title: "Home | PDPA Breach Response Tracker" };
+export const metadata = { title: "Home | Data Breach System" };
 
 type RawIncident = {
   id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; individuals_affected: number | null;
