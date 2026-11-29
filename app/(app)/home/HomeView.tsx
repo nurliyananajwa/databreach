@@ -16,6 +16,8 @@ import { alertLabel } from "@/lib/incidents";
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const STEP: Record<string, number> = { reported: 0, assessing: 1, decided: 2, notified: 3, follow_up: 3, closed: 4 };
 const STATUS_LABEL: Record<string, string> = { reported: "Reported", assessing: "Assessing", decided: "Decided", notified: "Notified", follow_up: "Follow-up", closed: "Closed" };
+// The same plain stages as the My reports page.
+const MY_STAGE = ["Reported", "Being checked", "Decided", "Notified"];
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeData; panel?: string }) {
@@ -52,6 +54,10 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   const waitH = d.oldestDraft ? Math.floor((now - new Date(d.oldestDraft).getTime()) / 3.6e6) : 0;
   const unassessed = open.filter((i) => i.status === "reported").length;
   const top = open[0];
+  // Which cards could not load their data (see load() in page.tsx).
+  const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
+  const broke = (...keys: string[]) => keys.some((k) => failed.has(k));
+  const Failed = () => <Empty icon="alert" title="Couldn't load this" body="Refresh the page to try again." />;
   // Nothing happening: one "Breach response" card replaces the empty clock card
   // and the empty incidents (or approvals) card, so "all clear" is said once.
   const calm = me.role !== "staff" && !d.deadline && (me.role === "manager" ? d.approvals === 0 : open.length === 0);
@@ -72,7 +78,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
           ? d.audit.slice(0, max).map((a) => (
               <div key={a.id} className="hub-row">
                 <time>{kl.format(new Date(a.created_at))}</time>
-                <p><b>{a.actor}</b> {lower(describeChange(a.table_name, a.action))}</p>
+                <p><b>{a.actor}</b> {lower(describeChange(a.table_name, a.action))}{a.times > 1 ? ` (×${a.times})` : ""}</p>
               </div>
             ))
           : <Empty icon="list" title="Quiet so far" body="Every change anyone makes is listed here, and can never be edited." />
@@ -96,6 +102,8 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         big
         tabs={tabs}
         ring={d.deadline ? hoursUsed : null}
+        // Staff never see the deadline itself, so their ring says what is happening to their reports.
+        ringLabel={me.role === "staff" && open.length ? `${open.length} being handled` : undefined}
         action={
           me.role === "staff"
             ? { href: "/report", label: "Report a breach", tour: "report" }
@@ -137,10 +145,22 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
           {me.role === "staff" ? (
             <>
               <Card icon="inbox" title="My reports" sub="What happened after you reported" href="/my-reports" className="wide" delay={0.12}>
-                {open.length ? <p className="hub-big"><CountUp value={open.length} /><small>open</small></p> : <Empty icon="inbox" title="Nothing reported" body="Reports you make will show their progress here." />}
+                {broke("incidents") ? <Failed /> : open.length ? (
+                  <ul className="hub-myrep">
+                    {open.slice(0, 3).map((i) => {
+                      const at = Math.min(3, STEP[i.status] ?? 0);
+                      return (
+                        <li key={i.id}>
+                          <p><span className="code">{i.code}</span> {i.title}</p>
+                          <ol aria-label={`Stage: ${MY_STAGE[at]}`}>{MY_STAGE.map((st, k) => <li key={st} className={k < at ? "done" : k === at ? "now" : undefined}>{st}</li>)}</ol>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : <Empty icon="inbox" title="Nothing reported" body="Reports you make will show their progress here." />}
               </Card>
               <Card icon="check" title="My tasks" sub="Given to you during a breach" href="/tasks" className="wide" delay={0.19}>
-                {d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No tasks" body="Nothing has been given to you. You're all clear." />}
+                {broke("tasks") ? <Failed /> : d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No tasks" body="Nothing has been given to you. You're all clear." />}
               </Card>
             </>
           ) : (
@@ -156,9 +176,9 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 </Card>
               ) : (<>
               <Card tour="clock" icon="clock" title="72-hour clock" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${kl.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline ? "/incidents" : undefined} delay={0.05}>
-                {d.deadline ? (
+                {broke("deadlines") ? <Failed /> : d.deadline ? (
                   <>
-                    <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small><span className="hub-dot warn">!</span></p>
+                    <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title="Less than a day left">!</span>}</p>
                     {d.deadline.incidents ? (
                       <ClockExplorer code={d.deadline.incidents.code} awareAt={d.deadline.incidents.aware_at} deadlines={d.deadline.incidents.deadlines ?? []} />
                     ) : (
@@ -174,7 +194,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 
               {me.role === "manager" ? (calm ? null :
                 <Card tour="approve" icon="stamp" title="Waiting for you" sub="Notice drafts to approve" href="/approvals" delay={0.12}>
-                  {d.approvals ? (
+                  {broke("approvals") ? <Failed /> : d.approvals ? (
                     <>
                       <p className="hub-big"><CountUp value={d.approvals} /><small>to approve</small><span className="hub-dot warn">!</span></p>
                       <div className="hub-legend"><span>Oldest waiting {waitH} h</span><span>72 h</span></div>
@@ -187,7 +207,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 </Card>
               ) : (
                 <Card tour="inventory" icon="db" title="Data inventory" sub="Where personal data is kept" href="/inventory" className={calm ? "wide" : ""} delay={0.12}>
-                  {d.sets ? (
+                  {broke("sets", "fields") ? <Failed /> : d.sets ? (
                     <>
                       <p className="hub-big"><CountUp value={d.sets} /><small>data set{d.sets === 1 ? "" : "s"}</small>{d.noOwner > 0 && <Link href="/inventory" className="inv-flag warn hub-owner-warn">{d.noOwner} without an owner</Link>}</p>
                       <div className="hub-legend"><span>Sensitive fields: {d.fieldSensitive}</span><span>All fields: {d.fieldTotal}</span></div>
@@ -207,11 +227,12 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 </Card>
               ) : calm ? null : (
                 <Card icon="alert" title="Open incidents" sub="Not closed yet" href="/incidents" delay={0.19}>
-                  {open.length ? (
+                  {broke("incidents") ? <Failed /> : open.length ? (
                     <>
                       <p className="hub-big"><CountUp value={open.length} /><small>open</small></p>
-                      <div className="hub-legend"><span>Not assessed yet: {unassessed}</span><span>Open: {open.length}</span></div>
-                      <Meter value={unassessed} max={open.length} label={`${unassessed} of ${open.length} not assessed yet`} />
+                      <div className="hub-legend"><span className={unassessed ? "warn" : undefined}>Not assessed yet: {unassessed}</span><span>Assessed: {open.length - unassessed} of {open.length}</span></div>
+                      {/* The bar shows progress (assessed), so a full bar means done. */}
+                      <Meter value={open.length - unassessed} max={open.length} label={`${open.length - unassessed} of ${open.length} assessed`} />
                     </>
                   ) : <Empty icon="alert" title="No open incidents" body="Nothing to respond to right now." href="/report" cta="Report a breach" />}
                 </Card>
@@ -227,7 +248,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 <p className="sub">{feedSub}</p>
               </div>
             </div>
-            {feed(me.role === "manager" ? 8 : 4)}
+            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(me.role === "manager" ? 8 : 4)}
             {me.role === "manager" && d.audit.length > 0 && <Link href="/audit" className="hub-back">See the full audit log</Link>}
             {me.role !== "staff" && (
               <div className="hub-attn">
@@ -245,7 +266,9 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 {top ? (
                   <>
                     <div className="hub-figs">
-                      <p className="hub-big">{top.people !== null ? <CountUp value={top.people} /> : "?"}<small>people affected</small></p>
+                      {top.people !== null
+                        ? <p className="hub-big"><CountUp value={top.people} /><small>people affected</small></p>
+                        : <p className="hub-unknown"><b>Not counted yet</b><small>People affected</small></p>}
                       <dl>
                         <div><dt>Data sets</dt><dd>{top.places}</dd></div>
                         <div><dt>Stage</dt><dd>{STATUS_LABEL[top.status] ?? top.status}</dd></div>
@@ -261,7 +284,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 )}
               </Card>
               <Card icon="check" title={me.role === "manager" ? "Open tasks" : "Tasks"} sub="Follow-up work during a breach" href="/tasks" className="wide" delay={0.4}>
-                {d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No open tasks" body="Tasks given during an incident appear here with their owner and due date." />}
+                {broke("tasks") ? <Failed /> : d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No open tasks" body="Tasks given during an incident appear here with their owner and due date." />}
               </Card>
             </>
           )}

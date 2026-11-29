@@ -5,12 +5,14 @@ import { TabStrip, type Tab } from "@/components/app/PageTabs";
 // then the folder tabs (the current page's tab is raised and joins the sheet).
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, meta, action, tabs, children }: {
+export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, children }: {
   title: string; intro?: string; eyebrow?: string; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
   /** Hours used on the 72-hour clock, or null for "all clear". Leave out for no ring. */
   ring?: number | null;
+  /** Replaces "All clear" when there is no clock but something is still open (Staff: "1 report being handled"). */
+  ringLabel?: string;
   /** Small status line under the intro (Home: role and status). */
   meta?: React.ReactNode;
   /** The one thing to do now: a white button under the intro. */
@@ -31,7 +33,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, m
           {meta && <div className="hub-meta">{meta}</div>}
           {action && <Link href={action.href} className={`hub-cta${action.urgent ? " urgent" : ""}`} data-tour={action.tour}>{action.label}</Link>}
         </div>
-        {ring !== undefined && <ClockRing used={ring} />}
+        {ring !== undefined && <ClockRing used={ring} label={ringLabel} />}
         {children && <div className="actions">{children}</div>}
       </div>
     </div>
@@ -43,12 +45,12 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, m
 // The glass shield inside a ring that is the live 72-hour clock: the ring
 // fills as the hours pass (coral in the last day); with no incident the ring
 // is calm and the label says all clear.
-function ClockRing({ used }: { used: number | null }) {
+function ClockRing({ used, label }: { used: number | null; label?: string }) {
   const R = 104, C = 2 * Math.PI * R;
   const h = used === null ? 0 : Math.max(0, Math.min(72, used));
   const hot = h >= 48;
   return (
-    <div className="hub-ring" role="img" aria-label={used === null ? "No deadline clock running" : `${Math.floor(h)} of 72 hours used`}>
+    <div className="hub-ring" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : `${Math.floor(h)} of 72 hours used`}>
       <svg viewBox="0 0 240 240" className="hub-ring-svg">
         <circle cx="120" cy="120" r={R} fill="none" stroke="#ffffffa6" strokeWidth="12" />
         {used !== null && (
@@ -60,7 +62,7 @@ function ClockRing({ used }: { used: number | null }) {
         ))}
       </svg>
       <GlassShield />
-      <span className="hub-ring-label">{used === null ? <b>All clear</b> : <><b>{Math.floor(h)}</b> of 72 h</>}</span>
+      <span className="hub-ring-label">{used === null ? <b>{label ?? "All clear"}</b> : <><b>{Math.floor(h)}</b> of 72 h</>}</span>
     </div>
   );
 }

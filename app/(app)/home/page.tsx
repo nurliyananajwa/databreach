@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import HomeView from "./HomeView";
 import type { Deadline as ClockDeadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
+import { groupEntries, isSystemRow } from "@/lib/activity";
 
 export const metadata = { title: "Home | PDPA Breach Response Tracker" };
 
@@ -33,15 +34,18 @@ async function load(me: CurrentUser) {
     db.from("alerts").select("id, message, level, deadline_id, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
   ]);
-  // A failed request would otherwise just look like "nothing here", so log it.
+  // A failed request would otherwise just look like "nothing here": log it, and
+  // tell the card, so it says "Couldn't load this" instead of "No alerts".
+  const failed: string[] = [];
   for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit })) {
     const err = (r as { error?: { message: string } | null }).error;
-    if (err) console.error(`[home] ${name} query failed: ${err.message}`);
+    if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
   const people_ = ((await names).data ?? []) as { id: string; full_name: string }[];
   const fieldRows = (fields.data ?? []) as { is_sensitive: boolean }[];
   const setRows = (sets.data ?? []) as unknown as { owner: { is_active: boolean } | null }[];
   return {
+    failed,
     deadline: ((deadlines.data ?? []) as unknown as Deadline[])[0] ?? null,
     incidents: ((incidents.data ?? []) as unknown as RawIncident[]).map((i) => ({
       id: i.id, code: i.code, title: i.title, status: i.status, reported_by: i.reported_by,
@@ -62,10 +66,10 @@ async function load(me: CurrentUser) {
     people: people.count ?? 0,
     invites: invites.count ?? 0,
     alerts: (alerts.data ?? []) as { id: string; message: string; level: string; deadline_id: string | null; created_at: string }[],
-    audit: ((audit.data ?? []) as { id: number; table_name: string; action: string; created_at: string; actor_id: string | null }[]).map((a) => ({
+    audit: groupEntries(((audit.data ?? []) as { id: number; table_name: string; action: string; created_at: string; actor_id: string | null }[]).map((a) => ({
       ...a,
-      actor: a.actor_id ? (firstName(people_.find((p) => p.id === a.actor_id)?.full_name) || "Someone") : "System",
-    })),
+      actor: !a.actor_id || isSystemRow(a.table_name) ? "System" : (firstName(people_.find((p) => p.id === a.actor_id)?.full_name) || "Someone"),
+    }))),
   };
 }
 

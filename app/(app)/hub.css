@@ -333,7 +333,7 @@
 .hub-big { font-family: var(--font-display); font-weight: 500; font-size: 52px; letter-spacing: -.01em; line-height: 1; margin: 24px 0 20px; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
 .hub-big small { font-family: var(--font-body); font-size: 15px; color: var(--muted); letter-spacing: 0; }
 .hub-dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; }
-.hub-dot.g { background: var(--accent); } .hub-dot.warn { background: var(--coral); }
+.hub-dot.g { background: var(--accent); } .hub-dot.warn { background: var(--coral-strong); } /* 4.7:1 with the white mark */
 .hub-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
 /* hour cells (the square style from the sign-in page), 24 per row */
 .hub-bars { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; }
@@ -714,3 +714,20 @@
 .mr-now { margin: 0; font-size: 13px; color: var(--ink-2); }
 .mr-now span { color: var(--muted); }
 @media (max-width: 640px) { .mr-steps li { font-size: 10px; } }
+
+/* Home fixes (audit 30 Nov) */
+.hub-unknown { margin: 6px 0 0; display: grid; gap: 2px; }
+.hub-unknown b { font-size: 18px; font-weight: 600; color: var(--ink-2); }
+.hub-unknown small { font-size: 12px; color: var(--muted); }
+.hub-back, .hub-owner-warn { display: inline-flex; align-items: center; min-height: 24px; } /* 24px click targets (WCAG 2.5.8) */
+.hub-tab small, .hub-legend { font-size: 12px; }
+.hub-myrep { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.hub-myrep > li > p { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.hub-myrep .code { color: var(--accent); font-size: 12px; margin-right: 4px; }
+.hub-myrep ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.hub-myrep ol li { font-size: 11px; color: var(--muted); padding-top: 6px; border-top: 4px solid #e7eaf3; border-radius: 2px; }
+.hub-myrep ol li.done { border-top-color: var(--accent-line); color: var(--ink-2); }
+.hub-myrep ol li.now { border-top-color: var(--accent); color: var(--accent-hover); font-weight: 600; }
+/* A card that only says "nothing here" keeps its own height instead of
+   stretching to its neighbour (no big empty white box). */
+.hub-grid > .hub-card:not(.hub-side):has(> .hub-empty) { align-self: start; }
