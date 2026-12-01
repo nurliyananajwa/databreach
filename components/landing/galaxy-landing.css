@@ -1,0 +1,182 @@
+.galaxy-landing {
+  --galaxy-text: #f0f1ff;
+  --galaxy-muted: #b1bddc;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--galaxy-text);
+  color-scheme: dark;
+  font-family: "Manrope Variable", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 18% 20%, #1948ab65, transparent 43%),
+    radial-gradient(ellipse at 80% 36%, #6432b867, transparent 44%),
+    radial-gradient(ellipse at 46% 64%, #273a9740, transparent 40%), #080d27;
+}
+.galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
+.galaxy-landing a { color: inherit; text-decoration: none; }
+.galaxy-landing a:focus-visible, .galaxy-landing button:focus-visible { outline: 3px solid #b8d5ff; outline-offset: 6px; }
+.galaxy-wrap { width: min(1440px, 100%); margin-inline: auto; padding-inline: clamp(24px, 6vw, 90px); }
+.galaxy-header { height: 108px; display: flex; align-items: center; justify-content: space-between; }
+.galaxy-brand { display: flex; align-items: center; gap: 15px; font-size: 19px; font-weight: 650; letter-spacing: -.6px; }
+.galaxy-mark { position: relative; display: block; width: 39px; height: 43px; }
+.galaxy-mark i { position: absolute; inset: 0; background: linear-gradient(135deg, #9ed7ff, #7c8aff); clip-path: polygon(50% 0, 66% 10%, 60% 33%, 0 63%, 0 25%); }
+.galaxy-mark i:nth-child(2) { background: linear-gradient(140deg, #7e8aff, #b06bfa); clip-path: polygon(70% 17%, 100% 32%, 100% 75%, 65% 54%); }
+.galaxy-mark i:nth-child(3) { background: linear-gradient(110deg, #6865ed, #b7a0ff); clip-path: polygon(0 65%, 35% 53%, 100% 77%, 50% 100%, 0 76%); }
+.galaxy-mark b { position: absolute; width: 3px; height: 3px; background: #b48cff; left: 30px; top: 1px; }
+.galaxy-mark b:nth-of-type(2) { left: 37px; top: -4px; width: 2px; height: 2px; }
+.galaxy-mark b:nth-of-type(3) { left: 39px; top: -10px; width: 2px; height: 2px; }
+.galaxy-mark b:nth-of-type(4) { left: 44px; top: -14px; width: 1px; height: 1px; }
+.galaxy-outline { padding: 10px 23px; border: 1px solid #b0b5dc6b; border-radius: 12px; font-size: 14px; display: flex; gap: 20px; background: #ffffff05; }
+.galaxy-outline:hover { background: #ffffff10; }
+.galaxy-hero { position: relative; padding-top: 53px; }
+.galaxy-intro { display: flex; justify-content: space-between; gap: 50px; align-items: end; position: relative; z-index: 2; }
+.galaxy-eyebrow { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #a6bced; margin: 0 0 23px; }
+.galaxy-intro h1 { font: 450 clamp(42px, 5.3vw, 76px)/1.07 "Fraunces Variable", Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.galaxy-intro h1 span { color: #b5baff; }
+.galaxy-intro-copy { max-width: 300px; padding-bottom: 3px; }
+.galaxy-intro-copy p { color: var(--galaxy-muted); font-size: 15px; line-height: 1.8; margin: 0 0 24px; }
+.galaxy-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; padding: 13px 19px; background: linear-gradient(110deg, #6e83ff, #8669eb); border: 1px solid #b6b9ff44; border-radius: 11px; font-size: 13px; font-weight: 650; box-shadow: 0 8px 30px #4948cb35; transition: transform .2s; }
+.galaxy-primary:hover { transform: translateY(-2px); }
+.galaxy-stage { position: relative; height: 510px; isolation: isolate; perspective: 1100px; }
+.galaxy-stage::before { content: ""; position: absolute; inset: 12% 7% 2%; z-index: -1; background: radial-gradient(ellipse, #6d57cc3b, transparent 65%); filter: blur(28px); }
+.galaxy-stage::after { content: ""; position: absolute; bottom: 28px; left: 27%; width: 46%; height: 40px; background: radial-gradient(ellipse, #6e8cfb69, transparent 65%); filter: blur(17px); }
+.galaxy-orbit { position: absolute; width: 570px; height: 380px; left: 50%; top: 43%; transform: translate(-50%, -50%) rotate(-20deg); border: 1px solid #999fff18; border-radius: 50%; pointer-events: none; }
+.galaxy-box-position { position: absolute; left: 50%; top: 53%; width: 150px; height: 150px; margin: -75px; perspective: 800px; opacity: 0; }
+.galaxy-box { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-19deg) rotateY(-32deg); }
+.galaxy-box-face { position: absolute; inset: 0; border: 1px solid #b5d8ffe0; background: linear-gradient(140deg, #8cb8ff54, #5662b93b 60%, #bb87ff44); box-shadow: inset 0 0 22px #99bfff35; backface-visibility: visible; }
+.galaxy-box-face.front { transform: translateZ(75px); }
+.galaxy-box-face.back { transform: rotateY(180deg) translateZ(75px); }
+.galaxy-box-face.left { transform: rotateY(-90deg) translateZ(75px); }
+.galaxy-box-face.right { transform: rotateY(90deg) translateZ(75px); }
+.galaxy-box-face.bottom { transform: rotateX(-90deg) translateZ(75px); }
+.galaxy-box-face.lid { transform: translateY(-75px) rotateX(90deg); transform-origin: center top; background: linear-gradient(140deg, #c4e5ff70, #b492ff50); }
+.galaxy-box-core { position: absolute; inset: 32px; transform: translateZ(8px); background: #b5cbff; box-shadow: 0 0 55px 22px #879bff80; opacity: .65; }
+.galaxy-particles { position: absolute; left: 50%; top: 56%; }
+.galaxy-particles i { position: absolute; width: var(--size); height: var(--size); background: #bba3ff; opacity: 0; box-shadow: 0 0 7px #a394ff99; }
+.galaxy-file { position: absolute; width: 60px; height: 78px; border: 1px solid #bdcfff88; border-radius: 9px; padding: 17px 12px; background: linear-gradient(130deg, #86adff40, #634f9a35); backdrop-filter: blur(6px); left: calc(50% - 30px); top: 54%; opacity: 0; }
+.galaxy-file span { display: block; height: 3px; background: #c4d6ff99; margin: 7px 0; border-radius: 4px; }
+.galaxy-file span:last-child { width: 65%; }
+.galaxy-record-position { position: absolute; width: min(360px, 80%); left: 50%; top: 47%; transform: translate(-50%, -50%); z-index: 2; }
+.galaxy-record { position: relative; padding: 25px; border: 1px solid #bbd3ff99; border-radius: 23px; background: linear-gradient(125deg, #729ee947, #28315b75 50%, #7355ac48); backdrop-filter: blur(16px); transform: rotateY(-10deg) rotateX(7deg) rotateZ(-5deg); box-shadow: inset 1px 1px 3px #e0eaff70, inset -2px -2px 5px #b09bff50, 6px 8px 0 -4px #7783c5aa, 0 30px 65px #02051e88, 15px 7px 40px #7653d922; }
+.galaxy-record-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 9px; letter-spacing: .07em; color: #bdccef; border-bottom: 1px solid #b3c4ff26; padding-bottom: 18px; }
+.galaxy-status { background: #c3963824; border: 1px solid #e9c37b44; color: #f3d694; padding: 5px 8px; border-radius: 20px; letter-spacing: 0; }
+.galaxy-record-heading { display: flex; gap: 14px; align-items: center; margin: 24px 0 20px; }
+.galaxy-document { display: grid; place-items: center; width: 40px; height: 46px; border: 1px solid #c5d6ff70; border-radius: 10px; background: #84a5ff22; font-size: 27px; }
+.galaxy-record-heading small { color: #bec9eb; font-size: 10px; }
+.galaxy-record-heading h2 { font-size: 20px; font-weight: 550; letter-spacing: -.6px; line-height: 1.4; margin: 3px 0 0; }
+.galaxy-record ul { list-style: none; padding: 0; margin: 0; }
+.galaxy-record li { display: flex; align-items: center; gap: 13px; border-top: 1px solid #b4c3f522; min-height: 46px; font-size: 12px; }
+.galaxy-record li span { color: #c0c9ff; }
+.galaxy-record li i { margin-left: auto; width: 28px; height: 4px; background: #99afff50; border-radius: 4px; }
+.galaxy-record p { color: #a1afd0; font-size: 9px; margin: 14px 0 0; }
+.galaxy-label { position: absolute; display: flex; gap: 13px; align-items: start; padding: 14px 18px; border: 1px solid #c5c8ff25; background: linear-gradient(110deg, #a1b6ff11, #9385ce08); border-radius: 13px; backdrop-filter: blur(10px); z-index: 3; }
+.galaxy-label-dot { width: 6px; height: 6px; border-radius: 50%; background: #b6a5ff; box-shadow: 0 0 12px #ab85ff66; margin-top: 6px; flex-shrink: 0; }
+.galaxy-label strong { display: block; font-size: 12px; font-weight: 550; }
+.galaxy-label div > span { display: block; font-size: 10px; color: #9daecc; margin-top: 5px; }
+.galaxy-label.reporting { left: 3%; top: 24%; }
+.galaxy-label.tasks { right: 1%; top: 34%; }
+.galaxy-label.deadlines { left: 13%; bottom: 12%; }
+.galaxy-hero-bottom { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; gap: 16px; font-size: 11px; color: #afbad6; }
+.galaxy-hero-bottom a { display: inline-flex; gap: 22px; align-items: center; min-height: 44px; }
+.galaxy-controls { display: flex; gap: 24px; }
+.galaxy-controls button { background: transparent; border: 0; color: #b9c4e3; font: inherit; cursor: pointer; min-height: 44px; padding: 8px 4px; }
+.galaxy-controls button:hover { color: white; }
+.galaxy-about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 90px; padding-block: 65px 80px; position: relative; }
+.galaxy-about::before { content: ""; position: absolute; top: 0; left: 6%; right: 6%; border-top: 1px solid #afbaff25; }
+.galaxy-about h2 { font: 450 clamp(30px, 3.5vw, 47px)/1.15 "Fraunces Variable", Georgia, serif; letter-spacing: -.04em; margin: 0; }
+.galaxy-about p { color: var(--galaxy-muted); font-size: 15px; line-height: 1.8; margin: 0 0 18px; max-width: 420px; }
+.galaxy-about a { display: inline-flex; align-items: center; min-height: 44px; gap: 30px; font-size: 13px; color: #c7c6ff; }
+.galaxy-footer { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-block: 20px 35px; }
+.galaxy-footer strong { font-size: 11px; font-weight: 500; color: #b4bed8; }
+.galaxy-footer p { max-width: 540px; font-size: 10px; line-height: 1.8; color: #8391b4; margin: 6px 0 0; }
+.galaxy-footer a { font-size: 11px; white-space: nowrap; padding-block: 14px; }
+.galaxy-skip { position: absolute; left: 20px; top: 10px; padding: 12px; background: #d7deff; color: #090e29 !important; transform: translateY(-180%); z-index: 10; }
+.galaxy-skip:focus { transform: none; }
+
+/* The same CSS timeline drives the box, its lid, the record and the labels. */
+.galaxy-stage[data-motion="on"] .galaxy-box-position { animation: galaxy-unbox 2.4s both; }
+.galaxy-stage[data-motion="on"] .galaxy-box-face.lid { animation: galaxy-lid 1.25s .6s both; }
+.galaxy-stage[data-motion="on"] .galaxy-record-position { animation: galaxy-record-emerge 2.2s 1.2s both; }
+.galaxy-stage[data-motion="on"] .galaxy-record { animation: galaxy-record-float 7s 3.4s ease-in-out infinite; }
+.galaxy-stage[data-motion="on"] .galaxy-particles i { animation: galaxy-escape 2.3s var(--delay) ease-out both; }
+.galaxy-stage[data-motion="on"] .galaxy-label { animation: galaxy-label-reveal 1.2s 2.5s both, galaxy-label-float 8s 3.7s ease-in-out infinite; }
+.galaxy-stage[data-motion="on"] .galaxy-label.tasks { animation-delay: 2.8s, 4s; }
+.galaxy-stage[data-motion="on"] .galaxy-label.deadlines { animation-delay: 3s, 4.2s; }
+.galaxy-stage[data-motion="on"] .galaxy-file.file-one { animation: galaxy-file-one 3s .85s both; }
+.galaxy-stage[data-motion="on"] .galaxy-file.file-two { animation: galaxy-file-two 3s 1s both; }
+@keyframes galaxy-unbox {
+  0% { opacity: 0; transform: translateY(35px) scale(.75); }
+  24%, 68% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(80px) scale(.7); }
+}
+@keyframes galaxy-lid {
+  0% { transform: translateY(-75px) rotateX(90deg); }
+  100% { transform: translateY(-75px) rotateX(220deg); }
+}
+@keyframes galaxy-record-emerge {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.15) rotate(12deg); }
+  28% { opacity: .8; }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+@keyframes galaxy-record-float {
+  0%, 100% { transform: translateY(0) rotateY(-10deg) rotateX(7deg) rotateZ(-5deg); }
+  50% { transform: translateY(-12px) rotateY(-5deg) rotateX(3deg) rotateZ(-3deg); }
+}
+@keyframes galaxy-escape {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: .9; }
+  75% { opacity: .55; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+@keyframes galaxy-label-reveal { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+@keyframes galaxy-label-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes galaxy-file-one {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.3); }
+  35%, 65% { opacity: .8; }
+  100% { opacity: 0; transform: translate(-190px, -190px) rotate(-24deg) scale(.8); }
+}
+@keyframes galaxy-file-two {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.3); }
+  35%, 65% { opacity: .8; }
+  100% { opacity: 0; transform: translate(190px, -160px) rotate(20deg) scale(.7); }
+}
+@media (min-width: 1500px) { .galaxy-stage { height: 580px; } }
+@media (max-width: 1000px) {
+  .galaxy-intro { gap: 30px; }
+  .galaxy-intro-copy { max-width: 255px; }
+  .galaxy-label.reporting { left: 0; top: 10%; }
+  .galaxy-label.tasks { right: 0; top: 17%; }
+  .galaxy-label.deadlines { left: 2%; bottom: 9%; }
+}
+@media (max-width: 700px) {
+  .galaxy-header { height: 90px; }
+  .galaxy-brand { font-size: 15px; gap: 10px; }
+  .galaxy-outline { font-size: 12px; padding: 9px 15px; gap: 12px; }
+  .galaxy-mark { width: 30px; height: 34px; }
+  .galaxy-mark b { transform: translateX(-6px); }
+  .galaxy-hero { padding-top: 36px; }
+  .galaxy-intro { display: block; text-align: center; }
+  .galaxy-intro h1 { font-size: clamp(40px, 8vw, 57px); }
+  .galaxy-eyebrow { font-size: 9px; letter-spacing: .15em; }
+  .galaxy-intro-copy { max-width: 360px; margin: 20px auto 0; }
+  .galaxy-intro-copy p { font-size: 13px; margin-bottom: 18px; }
+  .galaxy-stage { height: 560px; margin-inline: -10px; }
+  .galaxy-record-position { top: 44%; width: min(320px, 90%); }
+  .galaxy-record { padding: 22px; }
+  .galaxy-record-heading h2 { font-size: 18px; }
+  .galaxy-orbit { width: 400px; height: 320px; }
+  .galaxy-label { padding: 9px 11px; gap: 8px; }
+  .galaxy-label strong { font-size: 10px; }
+  .galaxy-label div > span { font-size: 9px; }
+  .galaxy-label.reporting { top: 5%; left: 0; }
+  .galaxy-label.tasks { top: auto; bottom: 12%; right: 0; }
+  .galaxy-label.deadlines { left: 0; bottom: 0; }
+  .galaxy-hero-bottom { padding-top: 30px; font-size: 10px; }
+  .galaxy-controls { gap: 14px; }
+  .galaxy-about { grid-template-columns: 1fr; gap: 25px; padding-block: 45px; }
+  .galaxy-about p { font-size: 14px; }
+  .galaxy-footer { align-items: start; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .galaxy-box-position, .galaxy-particles i, .galaxy-file { display: none; }
+}
