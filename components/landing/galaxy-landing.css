@@ -86,8 +86,20 @@
 .galaxy-signin-note { color: #cbd5ee; font-size: 12px; line-height: 1.6; margin: 14px 0 0; }
 .galaxy-stage { position: relative; perspective: 1100px; height: var(--scene-height); min-width: 0; margin-bottom: 36px; }
 .galaxy-stage::after { content: ""; position: absolute; top: 90%; left: 15%; width: 70%; height: 25px; background: radial-gradient(ellipse, #829bf94d, transparent 65%); filter: blur(14px); }
-.galaxy-orbit { position: absolute; width: 108%; height: 75%; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-24deg); border: 1px solid #cad4ff30; border-radius: 50%; pointer-events: none; }
-.galaxy-box-position { position: absolute; left: 50%; top: 51%; width: 150px; height: 150px; margin: -75px; perspective: 800px; opacity: 0; }
+.galaxy-orbit {
+  position: absolute;
+  width: 108%;
+  height: 75%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+  border: 1px solid #cad4ff36;
+  border-top-color: #d9d0ff85;
+  border-radius: 50%;
+  box-shadow: 0 -3px 18px -9px #d0bdff9c;
+  pointer-events: none;
+}
+.galaxy-box-position { position: absolute; left: 50%; top: 65%; width: 150px; height: 150px; margin: -75px; perspective: 800px; opacity: 0; }
 .galaxy-box { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-19deg) rotateY(-32deg); }
 .galaxy-box-face { position: absolute; inset: 0; border: 1px solid #edf5ffb3; background: linear-gradient(125deg, #e2f0ff2e, #759ce50d 48%, #c8baff29); box-shadow: inset 1px 1px 2px #f1f8ff99, inset -1px -1px 2px #c6caff66, 0 0 10px #acbaff14; backface-visibility: visible; }
 .galaxy-box-face.front { transform: translateZ(75px); }
@@ -98,14 +110,46 @@
 .galaxy-lid-hinge { position: absolute; width: 150px; height: 150px; left: 0; top: 0; transform-origin: 50% 0; transform: translateZ(-75px) rotateX(90deg); transform-style: preserve-3d; }
 .galaxy-box-face.lid { background: linear-gradient(140deg, #f1f7ff3d, #a5b8ed0f 55%, #dacaff29); }
 .galaxy-box-core { position: absolute; inset: 32px; transform: translateZ(8px); background: #b5cbff; box-shadow: 0 0 55px 22px #879bff80; opacity: .65; }
-.galaxy-particles { position: absolute; left: 50%; top: 51%; }
+.galaxy-particles { position: absolute; left: 50%; top: 60%; }
 .galaxy-particles i { position: absolute; width: var(--size); height: var(--size); background: #bba3ff; opacity: 0; box-shadow: 0 0 7px #a394ff99; }
-.galaxy-file { position: absolute; width: 60px; height: 78px; border: 1px solid #edf4ff80; border-top-color: #ffffffc7; border-radius: 9px; padding: 17px 12px; background: linear-gradient(130deg, #e8f1ff2b, #b0baff0d), rgb(12 25 65 / .12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); left: calc(50% - 30px); top: 51%; opacity: 0; }
+.galaxy-file { position: absolute; width: 60px; height: 78px; border: 1px solid #edf4ff80; border-top-color: #ffffffc7; border-radius: 9px; padding: 17px 12px; background: linear-gradient(130deg, #e8f1ff2b, #b0baff0d), rgb(12 25 65 / .12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); left: calc(50% - 30px); top: 60%; opacity: 0; }
 .galaxy-file span { display: block; height: 3px; background: #c4d6ff99; margin: 7px 0; border-radius: 4px; }
 .galaxy-file span:last-child { width: 65%; }
 .galaxy-record-position { position: absolute; width: min(340px, 92%); left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; }
-.galaxy-record { --glass-tint: rgb(12 25 65 / .32); --glass-backdrop: blur(20px) saturate(1.2); position: relative; padding: 26px; border-radius: 20px; transform: rotateZ(-3deg); text-shadow: 0 1px 7px rgb(3 9 31 / .55); border: 1px solid var(--glass-border); border-top-color: var(--glass-edge); background: var(--glass-surface); -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop); box-shadow: var(--glass-shadow); }
-.galaxy-record::after { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, transparent 8%, rgb(255 255 255 / .07) 21%, transparent 38%); }
+.galaxy-record {
+  --glass-tint: rgb(12 25 65 / .44);
+  --glass-backdrop: blur(20px) saturate(1.2);
+  position: relative;
+  padding: 26px;
+  border: 1px solid #dadfff82;
+  border-top-color: #f1e8ffd9;
+  border-left-color: #dbeaffb3;
+  border-radius: 20px;
+  transform: rotateZ(-4deg);
+  text-shadow: 0 1px 7px rgb(3 9 31 / .55);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+  /* Layer the bevel, glass edge and cast shadow outside the readable face. */
+  box-shadow:
+    inset 0 1px 1px #ffffff63,
+    inset 0 -1px 2px #b6bcff4d,
+    1px 1px 0 #b6c6ff87,
+    2px 2px 0 #8c9adbaa,
+    3px 3px 0 #717ebaac,
+    4px 4px 0 #596aa3c0,
+    5px 5px 0 #445587cc,
+    12px 22px 38px #0309208c,
+    0 0 30px #b5a2ff49;
+}
+.galaxy-record::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(122deg, #e4efff1f, transparent 35%, transparent 70%, #caabff17);
+  pointer-events: none;
+}
 
 .galaxy-record-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding-bottom: 17px; border-bottom: 1px solid rgb(224 235 255 / .25); color: #f1f4ff; font-size: 11px; letter-spacing: .06em; }
 .galaxy-status { border: 1px solid rgb(237 241 255 / .42); border-top-color: rgb(255 255 255 / .67); background: linear-gradient(135deg, #eff2ff24, #c5b6ff14); color: #fff; padding: 6px 9px; border-radius: 999px; font-size: 12px; letter-spacing: 0; white-space: nowrap; box-shadow: inset 0 1px 0 #ffffff1f; }
@@ -123,6 +167,16 @@
 .galaxy-skip:focus { transform: none; }
 /* The scene owns its animation timeline; toolbar feedback runs independently. */
 .galaxy-scene { position: absolute; inset: 0; }
+.galaxy-scene::before {
+  content: "";
+  position: absolute;
+  inset: 3% -4% 9%;
+  background:
+    radial-gradient(ellipse at 66% 32%, #c5b1ff78, #8570ff38 27%, transparent 61%),
+    radial-gradient(ellipse at 31% 57%, #729cff55, transparent 56%);
+  opacity: .78;
+  pointer-events: none;
+}
 .galaxy-controls {
   position: absolute;
   z-index: 3;
@@ -199,32 +253,40 @@
   .galaxy-feature-activity, .galaxy-feature-register { grid-column: 1 / -1; grid-row: auto; }
 }
 
-/* The same CSS timeline drives the box, its lid and the record. */
-.galaxy-hero[data-motion="on"] .galaxy-box-position { animation: galaxy-unbox 2.4s both; }
-.galaxy-hero[data-motion="on"] .galaxy-lid-hinge { animation: galaxy-lid 1.4s .6s cubic-bezier(.2,.7,.2,1) both; }
-.galaxy-hero[data-motion="on"] .galaxy-record-position { animation: galaxy-record-emerge 2.2s 1.2s both; }
-.galaxy-hero[data-motion="on"] .galaxy-record { animation: galaxy-record-appear .65s 1.2s both, galaxy-record-float 7s 3.4s ease-in-out infinite; }
+/* The lid opens first, then the card rises through the opening. */
+.galaxy-hero[data-motion="on"] .galaxy-scene::before { animation: galaxy-scene-light 2.8s both; }
+.galaxy-hero[data-motion="on"] .galaxy-box-position { animation: galaxy-unbox 2.7s both; }
+.galaxy-hero[data-motion="on"] .galaxy-lid-hinge { animation: galaxy-lid .82s .42s cubic-bezier(.2,.7,.2,1) both; }
+.galaxy-hero[data-motion="on"] .galaxy-record-position { animation: galaxy-record-emerge 1.85s .95s both; }
+.galaxy-hero[data-motion="on"] .galaxy-record { animation: galaxy-record-appear .32s .95s both, galaxy-record-float 7s 2.8s ease-in-out infinite; }
 .galaxy-hero[data-motion="on"] .galaxy-particles i { animation: galaxy-escape 2.3s var(--delay) ease-out both; }
-.galaxy-hero[data-motion="on"] .galaxy-file.file-one { animation: galaxy-file-one 3s .85s both; }
-.galaxy-hero[data-motion="on"] .galaxy-file.file-two { animation: galaxy-file-two 3s 1s both; }
+.galaxy-hero[data-motion="on"] .galaxy-file.file-one { animation: galaxy-file-one 3s .95s both; }
+.galaxy-hero[data-motion="on"] .galaxy-file.file-two { animation: galaxy-file-two 3s 1.05s both; }
+@keyframes galaxy-scene-light {
+  0% { opacity: .35; }
+  41% { opacity: 1; }
+  100% { opacity: .78; }
+}
 @keyframes galaxy-unbox {
-  0% { opacity: 0; transform: translateY(35px) scale(.75); }
-  24%, 68% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(80px) scale(.7); }
+  0% { opacity: 0; transform: translateY(27px) scale(.8); }
+  16%, 56% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(42px) scale(.76); }
 }
 @keyframes galaxy-lid {
-  0% { transform: translateZ(-75px) rotateX(90deg); }
-  100% { transform: translateZ(-75px) rotateX(190deg); }
+  from { transform: translateZ(-75px) rotateX(90deg); }
+  to { transform: translateZ(-75px) rotateX(190deg); }
 }
 @keyframes galaxy-record-emerge {
-  0% { transform: translate(-50%, 0) scale(.15) rotate(12deg); }
-  100% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+  0% { transform: translate(-50%, calc(-50% + 69px)) scale(.29) rotate(10deg); }
+  43% { transform: translate(-50%, calc(-50% - 13px)) scale(.76) rotate(-3deg); }
+  76% { transform: translate(-50%, calc(-50% - 9px)) scale(1.025); }
+  100% { transform: translate(-50%, -50%) scale(1); }
 }
 /* Fade the pane itself so the moving wrapper does not isolate its backdrop. */
 @keyframes galaxy-record-appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes galaxy-record-float {
-  0%, 100% { transform: translateY(0) rotateZ(-3deg); }
-  50% { transform: translateY(-5px) rotateZ(-2deg); }
+  0%, 100% { transform: translateY(0) rotateZ(-4deg); }
+  50% { transform: translateY(-6px) rotateZ(-2.5deg); }
 }
 @keyframes galaxy-escape {
   0% { opacity: 0; transform: translate(0, 0); }
