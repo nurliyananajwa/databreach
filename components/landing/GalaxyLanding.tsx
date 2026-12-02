@@ -166,15 +166,13 @@ function Footer() {
   return <footer className="galaxy-footer galaxy-wrap">
     <div className="galaxy-footer-top">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <nav aria-label="Footer">
-        <a href="#features">Features</a>
-        <a href="#roles">Who uses it</a>
-        <a href="#privacy">Your data</a>
-        <Link href="/sign-in">Sign in</Link>
-      </nav>
+      <a href="#top" className="galaxy-outline galaxy-to-top">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        Back to top
+      </a>
     </div>
     <div className="galaxy-footer-bottom">
-      <p>A final year project, Universiti Teknologi MARA, 2026.</p>
+      <p>A final year project.</p>
       <p>This is not legal advice. All incidents and figures shown are sample data.</p>
     </div>
   </footer>;

@@ -351,9 +351,7 @@
 .galaxy-data-mark.no { color: #ffc2b2; background: #d2401f26; border: 1px solid #ff9f8766; }
 .galaxy-footer { position: relative; z-index: 1; padding-top: 32px; padding-bottom: 40px; border-top: 1px solid rgb(224 235 255 / .14); }
 .galaxy-footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-.galaxy-footer-top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.galaxy-footer-top nav a { color: #d7deef; font-size: 14px; font-weight: 600; padding: 10px 0; }
-.galaxy-footer-top nav a:hover { color: #fff; }
+.galaxy-to-top { gap: 8px; }
 .galaxy-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 22px; }
 .galaxy-footer-bottom p { margin: 0; color: #9eabcf; font-size: 13px; }
 .galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-data-panel { opacity: 0; transform: translateY(18px); }
