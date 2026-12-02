@@ -247,7 +247,7 @@
 .galaxy-landing[data-intro="play"] .galaxy-particles i { animation: galaxy-escape 1.9s var(--delay) ease-out both; }
 .galaxy-landing[data-intro="play"] [data-fly] { animation: galaxy-fly-out 1.1s var(--fly-delay, 1.6s) cubic-bezier(.3,.85,.35,1) both; }
 .galaxy-landing[data-intro="play"] [data-late] { animation: galaxy-late-in .6s 2.8s ease-out both; }
-.galaxy-landing[data-intro="play"] .galaxy-scene::before { animation: galaxy-late-in .8s 1.6s ease-out both; }
+.galaxy-landing[data-intro="play"] .galaxy-scene::before, .galaxy-landing[data-intro="play"] .galaxy-stage::after { animation: galaxy-late-in .8s 1.6s ease-out both; }
 /* The card floats gently once it has landed. */
 .galaxy-landing[data-motion="on"] .galaxy-record { animation: galaxy-record-float 7s 3.4s ease-in-out infinite; }
 

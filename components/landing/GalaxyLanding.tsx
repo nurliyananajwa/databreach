@@ -152,15 +152,14 @@ function Unboxing() {
 const INTRO_KEY = "galaxy-intro-seen";
 const INTRO_MS = 3400;
 
-export default function GalaxyLanding() {
+export default function GalaxyLanding({ introSeen = false }: { introSeen?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
-  // The server always renders "play" so the page never flashes before the intro.
-  // Returning visitors are switched off by the inline script in app/page.tsx.
-  const [intro, setIntro] = useState<"play" | "done">("play");
-  const [replayed, setReplayed] = useState(false);
+  // The server decides from the session cookie, so a returning visitor never
+  // sees the content hidden first. Reduced motion is handled in CSS.
+  const [intro, setIntro] = useState<"play" | "done">(introSeen ? "done" : "play");
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -215,7 +214,6 @@ export default function GalaxyLanding() {
 
   function replay() {
     setPaused(false);
-    setReplayed(true);
     setIntro("done");
     requestAnimationFrame(() => requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -223,7 +221,7 @@ export default function GalaxyLanding() {
     }));
   }
 
-  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-replay={replayed ? "" : undefined} data-motion={reduced ? "off" : "on"}>
+  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-motion={reduced ? "off" : "on"}>
     <SpaceBackdrop />
     <Unboxing />
     <a className="galaxy-skip" href="#main">Skip to content</a>
