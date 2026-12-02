@@ -243,7 +243,7 @@ function DataSection() {
       <h2 id="data-title">We record the breach, not the data</h2>
       <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
       <div className="galaxy-data-cols">
-        <div>
+        <div className="galaxy-more-card galaxy-data-card" style={{ "--i": 0 } as CSSProperties}>
           <h3><span className="galaxy-data-mark yes" aria-hidden="true">✓</span>What it keeps</h3>
           <ul>
             <li>Field names, such as “IC number” or “home address”</li>
@@ -251,7 +251,7 @@ function DataSection() {
             <li>The timeline, the deadlines and who did what</li>
           </ul>
         </div>
-        <div>
+        <div className="galaxy-more-card galaxy-data-card" data-urgent="" style={{ "--i": 1 } as CSSProperties}>
           <h3><span className="galaxy-data-mark no" aria-hidden="true">✕</span>What it never keeps</h3>
           <ul>
             <li>Real IC numbers, addresses, emails or phone numbers</li>

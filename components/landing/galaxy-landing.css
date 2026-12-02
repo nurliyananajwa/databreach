@@ -478,7 +478,12 @@
 .galaxy-data-mark.yes { color: #bfe8d0; background: #3fae7a26; border: 1px solid #7fd3a866; }
 .galaxy-data-mark.no { color: #ffc2b2; background: #d2401f26; border: 1px solid #ff9f8766; }
 /* ---------- Your data ---------- */
-.galaxy-data .galaxy-data-cols { margin-top: 32px; max-width: 900px; }
+.galaxy-data .galaxy-data-cols { margin-top: 32px; gap: 14px; }
+.galaxy-data-card { padding: clamp(20px, 2.4vw, 30px); }
+.galaxy-data-card h3 { margin-top: 0; }
+.galaxy-data-card ul { gap: 0; }
+.galaxy-data-card li { padding: 12px 0; border-top: 1px solid rgb(224 235 255 / .12); }
+.galaxy-data-card[data-urgent] li { border-top-color: rgb(255 194 178 / .16); }
 
 .galaxy-footer { position: relative; z-index: 1; padding-top: 32px; padding-bottom: 40px; border-top: 1px solid rgb(224 235 255 / .14); }
 .galaxy-footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
