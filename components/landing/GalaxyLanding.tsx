@@ -235,16 +235,6 @@ function RolesSection() {
   </section>;
 }
 
-// The glass box from the opening returns: field names drop into it, while real
-// values bounce off and stay outside, crossed out. The values are masked samples.
-const KEPT = ["IC number", "Home address", "Timeline"] as const;
-const REFUSED = [
-  { text: "IC 900101-14-••••", x: "4%", y: "16%", hx: "46px", hy: "34px" },
-  { text: "ali@••••.com", x: "70%", y: "12%", hx: "-44px", hy: "38px" },
-  { text: "012-••• 6789", x: "2%", y: "80%", hx: "50px", hy: "-30px" },
-  { text: "leaked_payroll.csv", x: "64%", y: "84%", hx: "-46px", hy: "-32px" },
-] as const;
-
 function DataSection() {
   const [section, shown] = useReveal<HTMLElement>();
   return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
@@ -270,24 +260,6 @@ function DataSection() {
           </ul>
         </div>
       </div>
-    </div>
-    <div className="galaxy-vault-stage" aria-hidden="true">
-      <div className="galaxy-vault-shield" />
-      <div className="galaxy-vault">
-        <div className="galaxy-box">
-          {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
-          <div className="galaxy-vault-lid">
-            <div className="galaxy-box-face lid" />
-            <div className="galaxy-box-face lid lid-top" />
-            <i className="galaxy-lid-rim front" /><i className="galaxy-lid-rim left" /><i className="galaxy-lid-rim right" />
-          </div>
-        </div>
-      </div>
-      <div className="galaxy-vault-kept">
-        {KEPT.map((label, index) => <span key={label} style={{ "--i": index } as CSSProperties}>{label}</span>)}
-      </div>
-      {REFUSED.map((item, index) => <span key={item.text} className="galaxy-vault-refused"
-        style={{ "--i": index, left: item.x, top: item.y, "--hx": item.hx, "--hy": item.hy } as CSSProperties}>{item.text}</span>)}
     </div>
   </section>;
 }

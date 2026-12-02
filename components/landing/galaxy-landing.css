@@ -477,52 +477,8 @@
 .galaxy-data-mark { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; font-size: 13px; }
 .galaxy-data-mark.yes { color: #bfe8d0; background: #3fae7a26; border: 1px solid #7fd3a866; }
 .galaxy-data-mark.no { color: #ffc2b2; background: #d2401f26; border: 1px solid #ff9f8766; }
-/* ---------- Your data: the glass box returns ---------- */
-.galaxy-data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); align-items: center; }
-.galaxy-data .galaxy-data-cols { margin-top: 28px; }
-.galaxy-vault-stage { position: relative; height: 440px; }
-.galaxy-vault { position: absolute; left: 50%; top: 60%; width: 150px; height: 150px; margin: -75px; perspective: 800px; }
-.galaxy-vault-lid { position: absolute; width: 150px; height: 150px; left: 0; top: 0; transform-origin: 50% 0; transform-style: preserve-3d; transform: translateZ(-75px) rotateX(202deg); }
-.galaxy-vault-shield { position: absolute; left: 50%; top: 60%; width: 330px; height: 300px; margin: -150px 0 0 -165px; border-radius: 50%;
-  border: 1px solid #c6d3ff26; background: radial-gradient(closest-side, #3550c72e, transparent); }
-.galaxy-vault-kept { position: absolute; left: 50%; top: 60%; translate: -50% -38%; display: grid; justify-items: center; gap: 6px; }
-.galaxy-vault-kept span { padding: 4px 10px; border-radius: 999px; border: 1px solid #d6e0ff99; background: #3550c7a6; color: #fff; font-size: 12px; font-weight: 650; white-space: nowrap; box-shadow: 0 0 14px #6a82ee66; }
-.galaxy-vault-refused { position: absolute; padding: 5px 11px; border-radius: 8px; border: 1px dashed #ff9f8780; background: #2a0f1ab3; color: #ffc2b2; font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
-.galaxy-vault-refused::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 1px; background: #ff9f87cc; transform-origin: left; }
-/* On first view: field names drop into the box; real values fly at it, hit the
-   shield, bounce back and are struck through. */
-.galaxy-landing[data-motion="on"] .galaxy-data:not([data-shown]) :is(.galaxy-vault-kept span, .galaxy-vault-refused) { opacity: 0; }
-.galaxy-landing[data-motion="on"] .galaxy-data[data-shown] .galaxy-vault-kept span { animation: galaxy-vault-drop .9s cubic-bezier(.3,.7,.3,1) calc(.3s + var(--i) * .28s) both; }
-.galaxy-landing[data-motion="on"] .galaxy-data[data-shown] .galaxy-vault-refused { animation: galaxy-vault-bounce 1s cubic-bezier(.3,.7,.3,1) calc(1.3s + var(--i) * .18s) both; }
-.galaxy-landing[data-motion="on"] .galaxy-data[data-shown] .galaxy-vault-refused::after { animation: galaxy-vault-strike .35s ease-out calc(2.1s + var(--i) * .18s) both; }
-.galaxy-landing[data-motion="on"] .galaxy-data[data-shown] .galaxy-vault-shield { animation: galaxy-vault-shield 1.4s ease-out 1.45s both; }
-@keyframes galaxy-vault-drop {
-  0% { opacity: 0; transform: translateY(-190px) scale(.9); }
-  25% { opacity: 1; }
-  70% { transform: translateY(6px) scale(1); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes galaxy-vault-bounce {
-  0% { opacity: 0; transform: translate(calc(var(--hx) * -1.2), calc(var(--hy) * -1.2)); }
-  30% { opacity: 1; }
-  55% { transform: translate(var(--hx), var(--hy)); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes galaxy-vault-strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes galaxy-vault-shield {
-  0% { border-color: #c6d3ff26; box-shadow: none; }
-  25% { border-color: #ff9f87b3; box-shadow: 0 0 30px #ff8f7355, inset 0 0 30px #ff8f7333; }
-  100% { border-color: #c6d3ff26; box-shadow: none; }
-}
-@media (max-width: 1120px) {
-  .galaxy-data { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-  .galaxy-vault-stage { width: min(560px, 100%); margin-inline: auto; }
-}
-@media (max-width: 700px) {
-  .galaxy-vault-stage { height: 360px; }
-  .galaxy-vault, .galaxy-vault-shield, .galaxy-vault-kept { scale: .8; }
-  .galaxy-vault-refused { font-size: 11.5px; }
-}
+/* ---------- Your data ---------- */
+.galaxy-data .galaxy-data-cols { margin-top: 32px; max-width: 900px; }
 
 .galaxy-footer { position: relative; z-index: 1; padding-top: 32px; padding-bottom: 40px; border-top: 1px solid rgb(224 235 255 / .14); }
 .galaxy-footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
