@@ -13,6 +13,15 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before the page paints: a visitor who already saw it since the browser opened, a
+// reduced-motion user or a direct link to a section skips the opening, so the
+// content never flashes hidden first. GalaxyLanding makes the same check after
+// it loads; a replay (data-replay) is allowed to run again.
+const skipOpening = `try{if(document.cookie.split("; ").indexOf("galaxy-intro-seen=1")>-1||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash){var s=document.createElement("style");s.textContent=".galaxy-landing:not([data-replay]) .galaxy-unbox{display:none!important}.galaxy-landing:not([data-replay]) :is([data-fly],[data-late]),.galaxy-landing:not([data-replay]) .galaxy-scene::before{animation:none!important}";document.head.appendChild(s)}}catch(e){}`;
+
 export default function LandingPage() {
-  return <GalaxyLanding />;
+  return <>
+    <script dangerouslySetInnerHTML={{ __html: skipOpening }} />
+    <GalaxyLanding />
+  </>;
 }

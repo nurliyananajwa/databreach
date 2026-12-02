@@ -14,12 +14,12 @@ function ResponsePreview() {
   const maxReports = Math.max(...WEEKLY_REPORTS);
 
   return <aside className="galaxy-features" id="features" aria-labelledby="features-title">
-    <div className="galaxy-preview-heading">
+    <div className="galaxy-preview-heading" {...fly(2.1)}>
       <h2 id="features-title">Response overview</h2>
       <span>Sample data</span>
     </div>
     <div className="galaxy-feature-grid">
-      <article className="galaxy-feature galaxy-feature-activity">
+      <article className="galaxy-feature galaxy-feature-activity" {...fly(2.15)}>
         <h3><FeatureIcon name="report" /> Incident reports</h3>
         <div className="galaxy-metric"><strong>{reportTotal}</strong><span>this week</span></div>
         <div className="galaxy-chart-bars" role="img" aria-label={`Reports from Monday to Sunday: ${WEEKLY_REPORTS.join(", ")}`}>
@@ -27,19 +27,19 @@ function ResponsePreview() {
         </div>
         <div className="galaxy-chart-axis" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span></div>
       </article>
-      <article className="galaxy-feature galaxy-feature-tasks">
+      <article className="galaxy-feature galaxy-feature-tasks" {...fly(2.22)}>
         <h3><FeatureIcon name="tasks" /> Response tasks</h3>
         <div className="galaxy-metric"><strong>{COMPLETED_TASKS}/{TOTAL_TASKS}</strong><span>complete</span></div>
         <div className="galaxy-chart-segments" aria-hidden="true">
           {Array.from({ length: TOTAL_TASKS }, (_, index) => <span key={index} data-complete={index < COMPLETED_TASKS} />)}
         </div>
       </article>
-      <article className="galaxy-feature galaxy-feature-deadline">
+      <article className="galaxy-feature galaxy-feature-deadline" {...fly(2.29)}>
         <h3><FeatureIcon name="clock" /> Next deadline</h3>
         <div className="galaxy-metric"><strong>18h</strong><span>left</span></div>
         <p>Incident review</p>
       </article>
-      <article className="galaxy-feature galaxy-feature-register">
+      <article className="galaxy-feature galaxy-feature-register" {...fly(2.36)}>
         <h3><FeatureIcon name="register" /> Breach register</h3>
         <div className="galaxy-metric">
           <span className="galaxy-chart-ring" aria-hidden="true" style={{ "--ring-progress": `${OPEN_INCIDENTS / TRACKED_INCIDENTS * 100}%` } as CSSProperties} />
@@ -106,27 +106,14 @@ function Orbit() {
   </svg>;
 }
 
-function UnboxingScene() {
+function fly(delay: number) {
+  return { "data-fly": "", style: { "--fly-delay": `${delay}s` } as CSSProperties };
+}
+
+function Scene() {
   return <>
-    <Orbit />
-    <div className="galaxy-box-position" aria-hidden="true">
-      <div className="galaxy-box">
-        {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
-        <div className="galaxy-lid-hinge"><div className="galaxy-box-face lid" /></div>
-        <div className="galaxy-box-core" />
-      </div>
-    </div>
-    <div className="galaxy-particles">
-      {Array.from({ length: 32 }, (_, index) => <i key={index} style={{
-        "--x": `${Math.cos(index * 2.4) * (100 + index * 4)}px`,
-        "--y": `${-120 - (index % 8) * 28}px`,
-        "--delay": `${.7 + (index % 7) * .075}s`,
-        "--size": `${2 + index % 3}px`,
-      } as CSSProperties} />)}
-    </div>
-    <div className="galaxy-file file-one"><span /><span /><span /></div>
-    <div className="galaxy-file file-two"><span /><span /><span /></div>
-    <div className="galaxy-record-position">
+    <div data-late=""><Orbit /></div>
+    <div className="galaxy-record-position" {...fly(1.6)}>
       <article className="galaxy-record" aria-label="Example incident response">
         <div className="galaxy-record-top"><span>EXAMPLE INCIDENT</span><span className="galaxy-status">In response</span></div>
         <div className="galaxy-record-heading"><span className="galaxy-document"><FeatureIcon name="report" /></span><div><small>One shared record</small><h2>Incident response</h2></div></div>
@@ -137,71 +124,128 @@ function UnboxingScene() {
         </ul>
       </article>
     </div>
-
   </>;
 }
 
+// The opening: a glass box alone in the middle of the screen. Its lid lifts,
+// light spills out, and the page's content flies out of it to its place.
+function Unboxing() {
+  return <div className="galaxy-unbox" aria-hidden="true">
+    <div className="galaxy-box-position">
+      <div className="galaxy-box">
+        {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
+        <div className="galaxy-lid-hinge"><div className="galaxy-box-face lid" /></div>
+        <div className="galaxy-box-core" />
+      </div>
+      <div className="galaxy-particles">
+        {Array.from({ length: 28 }, (_, index) => <i key={index} style={{
+          "--x": `${Math.round(Math.cos(index * 2.4) * (90 + index * 5))}px`,
+          "--y": `${-110 - (index % 8) * 26}px`,
+          "--delay": `${(1.15 + (index % 7) * .07).toFixed(2)}s`,
+          "--size": `${2 + index % 3}px`,
+        } as CSSProperties} />)}
+      </div>
+    </div>
+  </div>;
+}
+
+const INTRO_KEY = "galaxy-intro-seen";
+const INTRO_MS = 3400;
+
 export default function GalaxyLanding() {
-  const hero = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
+  // The server always renders "play" so the page never flashes before the intro.
+  // Returning visitors are switched off by the inline script in app/page.tsx.
+  const [intro, setIntro] = useState<"play" | "done">("play");
+  const [replayed, setReplayed] = useState(false);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => { setReduced(preference.matches); setEnhanced(true); };
     update();
     preference.addEventListener("change", update);
+    // A cookie with no expiry lasts until the browser closes, across all tabs.
+    const seen = document.cookie.split("; ").includes(`${INTRO_KEY}=1`);
+    document.cookie = `${INTRO_KEY}=1; path=/; SameSite=Lax`;
+    if (seen || preference.matches || location.hash) setIntro("done");
     return () => preference.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
-    const root = hero.current;
-    if (!root) return;
-    // Pause the opening and idle motion on the same timeline, including offscreen.
+    const landing = root.current;
+    if (intro !== "play" || !landing) return;
+    // Start each item at the box so it looks like it comes out of it.
+    const box = landing.querySelector(".galaxy-box-position")?.getBoundingClientRect();
+    if (box) {
+      const bx = box.left + box.width / 2, by = box.top + box.height / 2;
+      landing.querySelectorAll<HTMLElement>("[data-fly]").forEach(item => {
+        const r = item.getBoundingClientRect();
+        item.style.setProperty("--fx", `${Math.round(bx - (r.left + r.width / 2))}px`);
+        item.style.setProperty("--fy", `${Math.round(by - (r.top + r.height / 2))}px`);
+      });
+    }
+    // Any click, key, scroll or touch skips straight to the finished page.
+    const skip = () => setIntro("done");
+    const events = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+    events.forEach(name => window.addEventListener(name, skip, { passive: true }));
+    const timer = window.setTimeout(skip, INTRO_MS);
+    return () => { window.clearTimeout(timer); events.forEach(name => window.removeEventListener(name, skip)); };
+  }, [intro]);
+
+  useEffect(() => {
+    const landing = root.current;
+    if (!landing) return;
+    // Pause every animation on the page together, including when it is offscreen.
     let inView = true;
-    const sync = () => root.getAnimations({ subtree: true }).forEach(animation => {
+    const sync = () => landing.getAnimations({ subtree: true }).forEach(animation => {
       if (!(animation instanceof CSSAnimation)) return;
       if (animation.playState === "finished") return;
       if (paused || document.hidden || !inView) animation.pause();
       else if (animation.playState === "paused") animation.play();
     });
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
-    observer.observe(root);
+    observer.observe(landing.querySelector(".galaxy-hero") ?? landing);
     document.addEventListener("visibilitychange", sync);
     sync();
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); };
-  }, [paused, enhanced, reduced]);
+  }, [paused, enhanced, reduced, intro]);
 
   function replay() {
-    hero.current?.getAnimations({ subtree: true }).forEach(animation => {
-      if (!(animation instanceof CSSAnimation)) return;
-      animation.currentTime = 0;
-      animation.play();
-    });
     setPaused(false);
+    setReplayed(true);
+    setIntro("done");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setIntro("play");
+    }));
   }
 
-  return <div className="galaxy-landing" id="top">
+  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-replay={replayed ? "" : undefined} data-motion={reduced ? "off" : "on"}>
     <SpaceBackdrop />
+    <Unboxing />
     <a className="galaxy-skip" href="#main">Skip to content</a>
-    <header className="galaxy-header galaxy-wrap">
+    <header className="galaxy-header galaxy-wrap" data-late="">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
       <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#features">Features</a></nav>
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
-      <section className="galaxy-hero galaxy-wrap" ref={hero} data-motion={reduced ? "off" : "on"} aria-labelledby="galaxy-title">
+      <section className="galaxy-hero galaxy-wrap" aria-labelledby="galaxy-title">
         <div className="galaxy-intro">
-          <p className="galaxy-eyebrow">Your breach response workspace</p>
-          <h1 id="galaxy-title"><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
-          <p className="galaxy-intro-copy">Record a data breach, coordinate your team and keep response deadlines in sight.</p>
-          <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
-          <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
+          <p className="galaxy-eyebrow" {...fly(1.8)}>Your breach response workspace</p>
+          <h1 id="galaxy-title" {...fly(1.85)}><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
+          <p className="galaxy-intro-copy" {...fly(1.95)}>Record a data breach, coordinate your team and keep response deadlines in sight.</p>
+          <div {...fly(2.05)}>
+            <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
+            <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
+          </div>
         </div>
         <div className="galaxy-stage">
-          <div className="galaxy-scene"><UnboxingScene /></div>
-          {enhanced && !reduced && <div className="galaxy-controls" role="group" aria-label="Incident animation">
+          <div className="galaxy-scene"><Scene /></div>
+          {enhanced && !reduced && <div className="galaxy-controls" role="group" aria-label="Page animation" data-late="">
             <button type="button" className="galaxy-replay" onClick={replay} aria-label="Replay the opening animation" title="Replay">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></svg>
             </button>
