@@ -44,7 +44,7 @@
     linear-gradient(180deg, #060b2026, transparent 24%, transparent 70%, #060b20cc);
 }
 
-.galaxy-header, .galaxy-landing main, .galaxy-footer { padding-block: 14px; background: #060b204d; }
+.galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
 .galaxy-landing a { color: inherit; text-decoration: none; }
 .galaxy-landing a:focus-visible, .galaxy-landing button:focus-visible { outline: 3px solid #c6d5ff; outline-offset: 5px; }
@@ -124,7 +124,7 @@
 .galaxy-controls { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px; color: #e0e6fa; font-size: 12px; }
 .galaxy-controls button { min-height: 44px; padding: 10px 8px; border: 0; background: transparent; color: #e0e6fa; font: inherit; cursor: pointer; }
 .galaxy-controls button:hover { color: white; text-decoration: underline; }
-.galaxy-footer { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding-block: 24px; border-top: 1px solid #c4d3ff33; background: #060b2073; }
+.galaxy-footer { padding-block: 14px; background: #060b204d; }
 .galaxy-photo-credit { display: block; color: #c7d1e9; font-size: 12px; line-height: 1.7; }
 .galaxy-photo-credit a { text-decoration: underline; text-underline-offset: 3px; }
 .galaxy-skip { position: absolute; left: 20px; top: 10px; padding: 12px; background: #d7deff; color: #090e29 !important; transform: translateY(-180%); z-index: 10; }
