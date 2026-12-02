@@ -14,7 +14,18 @@ function DataMark() {
 }
 
 function SpaceBackdrop() {
-  return <div className="galaxy-space" aria-hidden="true" />;
+  return <div className="galaxy-space" aria-hidden="true">
+    {Array.from({ length: 100 }, (_, index) => <i
+      key={index}
+      className={index % 19 === 0 ? "galaxy-star galaxy-star-glint" : "galaxy-star"}
+      style={{
+        left: `${(index * 61.8034 + 3) % 100}%`,
+        top: `${(index * 37.719 + 2) % 100}%`,
+        "--star-size": `${index % 11 === 0 ? 3 : 1.4 + index % 3 * .4}px`,
+        opacity: .65 + index % 4 * .1,
+      } as CSSProperties}
+    />)}
+  </div>;
 }
 
 function UnboxingScene() {

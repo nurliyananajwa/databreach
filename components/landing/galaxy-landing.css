@@ -15,14 +15,36 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-image:
-    linear-gradient(90deg, #050a2038, transparent 60%),
-    linear-gradient(0deg, #060b20, transparent 12%),
-    url("/images/galaxy-horizon.webp");
-  background-size: cover;
-  background-position: center bottom;
+  background:
+    radial-gradient(ellipse at 7% 34%, #6946a460, transparent 46%),
+    radial-gradient(ellipse at 84% 62%, #274c845c, transparent 48%),
+    radial-gradient(ellipse at 48% 95%, #4b368449, transparent 45%),
+    #070c20;
 }
+.galaxy-star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: #e4ebff;
+  box-shadow: 0 0 5px #a5bdff80;
+}
+.galaxy-star-glint {
+  background: #faf6ff;
+  box-shadow: 0 0 8px 1px #c9baff80;
+}
+.galaxy-star-glint::before, .galaxy-star-glint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(transparent, #e1d8ffb3, transparent);
+}
+.galaxy-star-glint::before { width: 1px; height: 12px; }
+.galaxy-star-glint::after { width: 12px; height: 1px; background: linear-gradient(90deg, transparent, #e1d8ffb3, transparent); }
 .galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
 .galaxy-landing a { color: inherit; text-decoration: none; }
