@@ -134,9 +134,15 @@ function Unboxing() {
     <div className="galaxy-box-position">
       <div className="galaxy-box">
         {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
-        <div className="galaxy-lid-hinge"><div className="galaxy-box-face lid" /></div>
+        {/* The lid has a top plate, an underside and a rim, hinged at the back edge. */}
+        <div className="galaxy-lid-hinge">
+          <div className="galaxy-box-face lid" />
+          <div className="galaxy-box-face lid lid-top" />
+          <i className="galaxy-lid-rim front" /><i className="galaxy-lid-rim left" /><i className="galaxy-lid-rim right" />
+        </div>
         <div className="galaxy-box-core" />
       </div>
+      <div className="galaxy-beam" />
       <div className="galaxy-particles">
         {Array.from({ length: 28 }, (_, index) => <i key={index} style={{
           "--x": `${Math.round(Math.cos(index * 2.4) * (90 + index * 5))}px`,
