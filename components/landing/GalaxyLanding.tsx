@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const WEEKLY_REPORTS = [1, 2, 1, 3, 2, 2, 1] as const;
+const WEEKLY_REPORTS: readonly number[] = [1, 0, 1, 2, 0, 1, 0];
 const OPEN_INCIDENTS = 3;
 const TRACKED_INCIDENTS = 12;
 const COMPLETED_TASKS = 7;
@@ -37,7 +37,7 @@ function ResponsePreview() {
       <article className="galaxy-feature galaxy-feature-deadline" {...fly(2.29)}>
         <h3><FeatureIcon name="clock" /> Next deadline</h3>
         <div className="galaxy-metric"><strong>18h</strong><span>left</span></div>
-        <p>Incident review</p>
+        <p>Notify the Commissioner</p>
       </article>
       <article className="galaxy-feature galaxy-feature-register" {...fly(2.36)}>
         <h3><FeatureIcon name="register" /> Breach register</h3>
