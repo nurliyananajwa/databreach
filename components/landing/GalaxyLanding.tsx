@@ -63,13 +63,53 @@ function DataMark() {
   return <span className="galaxy-mark" aria-hidden="true"><i /><i /><i /><b /><b /><b /><b /></span>;
 }
 
+// Stars are generated from a fixed seed so the server and browser draw the same sky.
+type Star = { x: number; y: number; r: number; o: number; fill: string; twinkle: number | null; delay: number };
+const STARS: Star[] = (() => {
+  let seed = 20261202;
+  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const round = (n: number) => Math.round(n * 100) / 100;
+  const fills = ["#e6edff", "#e6edff", "#e6edff", "#b9c8ff", "#b9c8ff", "#ffe0d2"];
+  const make = (count: number, rMin: number, rMax: number, oMin: number, oMax: number) => Array.from({ length: count }, (_, index) => ({
+    x: round(rnd() * 100), y: round(rnd() * 100),
+    r: round(rMin + rnd() * (rMax - rMin)),
+    o: round(oMin + rnd() * (oMax - oMin)),
+    fill: fills[Math.floor(rnd() * fills.length)],
+    twinkle: index % 6 === 0 ? round(3 + rnd() * 4) : null,
+    delay: round(rnd() * -6),
+  }));
+  return [...make(190, .5, .95, .35, .8), ...make(34, 1, 1.4, .6, .95), ...make(7, 1.7, 2.1, .85, 1)];
+})();
+
 function SpaceBackdrop() {
-  return <div className="galaxy-space" aria-hidden="true" />;
+  return <div className="galaxy-space" aria-hidden="true">
+    <svg className="galaxy-stars" width="100%" height="100%" focusable="false">
+      {STARS.map((star, index) => <g key={index}>
+        <circle className={star.twinkle ? "galaxy-twinkle" : undefined} cx={`${star.x}%`} cy={`${star.y}%`} r={star.r} fill={star.fill} opacity={star.o}
+          style={star.twinkle ? { animationDuration: `${star.twinkle}s`, animationDelay: `${star.delay}s` } : undefined} />
+      </g>)}
+    </svg>
+  </div>;
+}
+
+function PlanetAndOrbit() {
+  return <>
+    <div className="galaxy-planet" />
+    <svg className="galaxy-orbit" viewBox="0 0 400 400" focusable="false">
+      <g transform="translate(200 200) rotate(-24) scale(1 .66)">
+        <circle r="188" fill="none" stroke="#c6d3ff" strokeOpacity=".38" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <g className="galaxy-orbit-spin">
+          <circle cx="188" r="11" fill="#9db4ff" opacity=".28" />
+          <circle cx="188" r="3.6" fill="#fff" />
+        </g>
+      </g>
+    </svg>
+  </>;
 }
 
 function UnboxingScene() {
   return <>
-    <div className="galaxy-orbit" />
+    <PlanetAndOrbit />
     <div className="galaxy-box-position" aria-hidden="true">
       <div className="galaxy-box">
         {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
@@ -174,16 +214,5 @@ export default function GalaxyLanding() {
         <ResponsePreview />
       </section>
     </main>
-    <div className="galaxy-image-info">
-      <button type="button" className="galaxy-image-info-toggle" popoverTarget="galaxy-image-credit" aria-label="Background image information" title="Background image information">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10v.2" /></svg>
-      </button>
-      <aside id="galaxy-image-credit" className="galaxy-image-credit" popover="auto" aria-labelledby="galaxy-credit-title">
-        <button type="button" className="galaxy-credit-close" popoverTarget="galaxy-image-credit" popoverTargetAction="hide" aria-label="Close image information">×</button>
-        <h2 id="galaxy-credit-title">Background image</h2>
-        <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a>
-        <p>Used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Cropped and colour adjusted.</p>
-      </aside>
-    </div>
   </div>;
 }
