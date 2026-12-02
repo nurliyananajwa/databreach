@@ -65,11 +65,12 @@ const STEPS = [
   { title: "Closed", note: "Kept in the register" },
 ] as const;
 
-function FeaturesSection() {
-  const section = useRef<HTMLElement>(null);
+// Marks a section as shown the first time it scrolls into view, so its items can rise in.
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    const node = section.current;
+    const node = ref.current;
     if (!node) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
@@ -77,8 +78,13 @@ function FeaturesSection() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+  return [ref, shown ? "" : undefined] as const;
+}
 
-  return <section className="galaxy-wrap galaxy-more" id="features" ref={section} data-shown={shown ? "" : undefined} aria-labelledby="more-title">
+function FeaturesSection() {
+  const [section, shown] = useReveal<HTMLElement>();
+
+  return <section className="galaxy-wrap galaxy-more" id="features" ref={section} data-shown={shown} aria-labelledby="more-title">
     <p className="galaxy-more-kicker">Features</p>
     <h2 id="more-title">Built around the <span className="galaxy-nowrap">72-hour</span> rule</h2>
     <p className="galaxy-more-lead">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Everything here helps your team meet that deadline.</p>
@@ -101,12 +107,88 @@ function FeaturesSection() {
   </section>;
 }
 
+const ROLES = [
+  { icon: "user", name: "Staff", job: "Spots the problem", points: ["Reports a breach in four steps", "Follows their report until it is closed"] },
+  { icon: "shield", name: "Compliance Officer", job: "Runs the response", points: ["Assesses what data was affected", "Keeps the data inventory and the 72-hour clock"] },
+  { icon: "users", name: "Manager", job: "Oversees and approves", points: ["Approves the decision to notify", "Manages who has access and reads the audit log"] },
+] as const;
+
+function RolesSection() {
+  const [section, shown] = useReveal<HTMLElement>();
+  return <section className="galaxy-wrap galaxy-more galaxy-roles" id="roles" ref={section} data-shown={shown} aria-labelledby="roles-title">
+    <p className="galaxy-more-kicker">Who uses it</p>
+    <h2 id="roles-title">One record, three roles</h2>
+    <p className="galaxy-more-lead">Each person sees only what their job needs, and every action is recorded under their name.</p>
+    <ul className="galaxy-role-grid">
+      {ROLES.map((role, index) => <li key={role.name} className="galaxy-more-card galaxy-role" style={{ "--i": index } as CSSProperties}>
+        <div className="galaxy-role-head">
+          <span className="galaxy-more-icon"><FeatureIcon name={role.icon} /></span>
+          <div><h3>{role.name}</h3><p className="galaxy-role-job">{role.job}</p></div>
+        </div>
+        <ul>{role.points.map(point => <li key={point}>{point}</li>)}</ul>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function DataSection() {
+  const [section, shown] = useReveal<HTMLElement>();
+  return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
+    <div className="galaxy-data-panel galaxy-more-card" style={{ "--i": 0 } as CSSProperties}>
+      <div className="galaxy-data-intro">
+        <p className="galaxy-more-kicker">Your data stays out</p>
+        <h2 id="data-title">We record the breach, not the data</h2>
+        <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
+      </div>
+      <div className="galaxy-data-cols">
+        <div>
+          <h3><span className="galaxy-data-mark yes" aria-hidden="true">✓</span>What it keeps</h3>
+          <ul>
+            <li>Field names, such as “IC number” or “home address”</li>
+            <li>Which data sets were affected, and how many people</li>
+            <li>The timeline, the deadlines and who did what</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span className="galaxy-data-mark no" aria-hidden="true">✕</span>What it never keeps</h3>
+          <ul>
+            <li>Real IC numbers, addresses, emails or phone numbers</li>
+            <li>Copies of leaked files or screenshots</li>
+            <li>Anything that looks like real data in a field name is refused</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function Footer() {
+  return <footer className="galaxy-footer galaxy-wrap">
+    <div className="galaxy-footer-top">
+      <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#roles">Who uses it</a>
+        <a href="#privacy">Your data</a>
+        <Link href="/sign-in">Sign in</Link>
+      </nav>
+    </div>
+    <div className="galaxy-footer-bottom">
+      <p>A final year project, Universiti Teknologi MARA, 2026.</p>
+      <p>This is not legal advice. All incidents and figures shown are sample data.</p>
+    </div>
+  </footer>;
+}
+
 function FeatureIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === "report" && <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></>}
     {name === "tasks" && <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 3v3m8-3v3M7 13l3 3 7-7" /></>}
     {name === "clock" && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
     {name === "register" && <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 4v16m4-11h3m-3 6h3" /></>}
+    {name === "user" && <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>}
+    {name === "users" && <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5" /></>}
+    {name === "shield" && <><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></>}
     {name === "database" && <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>}
     {name === "alert" && <><path d="M12 4 2.8 19.5a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5z" /><path d="M12 10v4.5m0 3v.2" /></>}
   </svg>;
@@ -314,6 +396,9 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
         <ResponsePreview />
       </section>
       <FeaturesSection />
+      <RolesSection />
+      <DataSection />
     </main>
+    <Footer />
   </div>;
 }
