@@ -3,12 +3,52 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const FEATURES = [
-  ["report", "Incident reports", "Record what happened."],
-  ["tasks", "Response tasks", "Give every action an owner."],
-  ["clock", "Deadline tracking", "Keep response dates in sight."],
-  ["register", "Breach register", "Keep all incident records together."],
-] as const;
+const WEEKLY_REPORTS = [1, 2, 1, 3, 2, 2, 1] as const;
+const OPEN_INCIDENTS = 3;
+const TRACKED_INCIDENTS = 12;
+const COMPLETED_TASKS = 7;
+const TOTAL_TASKS = 10;
+
+function ResponsePreview() {
+  const reportTotal = WEEKLY_REPORTS.reduce((sum, value) => sum + value, 0);
+  const maxReports = Math.max(...WEEKLY_REPORTS);
+
+  return <aside className="galaxy-features" id="features" aria-labelledby="features-title">
+    <div className="galaxy-preview-heading">
+      <h2 id="features-title">Response overview</h2>
+      <span>Sample data</span>
+    </div>
+    <div className="galaxy-feature-grid">
+      <article className="galaxy-feature galaxy-feature-activity">
+        <h3><FeatureIcon name="report" /> Incident reports</h3>
+        <div className="galaxy-metric"><strong>{reportTotal}</strong><span>this week</span></div>
+        <div className="galaxy-chart-bars" role="img" aria-label={`Reports from Monday to Sunday: ${WEEKLY_REPORTS.join(", ")}`}>
+          {WEEKLY_REPORTS.map((value, index) => <span key={index} style={{ "--bar-height": `${value / maxReports * 100}%` } as CSSProperties} />)}
+        </div>
+        <div className="galaxy-chart-axis" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span></div>
+      </article>
+      <article className="galaxy-feature galaxy-feature-tasks">
+        <h3><FeatureIcon name="tasks" /> Response tasks</h3>
+        <div className="galaxy-metric"><strong>{COMPLETED_TASKS}/{TOTAL_TASKS}</strong><span>complete</span></div>
+        <div className="galaxy-chart-segments" aria-hidden="true">
+          {Array.from({ length: TOTAL_TASKS }, (_, index) => <span key={index} data-complete={index < COMPLETED_TASKS} />)}
+        </div>
+      </article>
+      <article className="galaxy-feature galaxy-feature-deadline">
+        <h3><FeatureIcon name="clock" /> Next deadline</h3>
+        <div className="galaxy-metric"><strong>18h</strong><span>left</span></div>
+        <p>Incident review</p>
+      </article>
+      <article className="galaxy-feature galaxy-feature-register">
+        <h3><FeatureIcon name="register" /> Breach register</h3>
+        <div className="galaxy-metric">
+          <span className="galaxy-chart-ring" aria-hidden="true" style={{ "--ring-progress": `${OPEN_INCIDENTS / TRACKED_INCIDENTS * 100}%` } as CSSProperties} />
+          <div><strong>{OPEN_INCIDENTS}</strong><span> open of {TRACKED_INCIDENTS} tracked</span></div>
+        </div>
+      </article>
+    </div>
+  </aside>;
+}
 
 function FeatureIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -63,7 +103,7 @@ function UnboxingScene() {
 }
 
 export default function GalaxyLanding() {
-  const stage = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -107,7 +147,7 @@ export default function GalaxyLanding() {
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
-      <section className="galaxy-hero galaxy-wrap" ref={stage} data-motion={enhanced && !reduced ? "on" : "off"} aria-labelledby="galaxy-title">
+      <section className="galaxy-hero galaxy-wrap" data-motion={enhanced && !reduced ? "on" : "off"} aria-labelledby="galaxy-title">
         <div className="galaxy-intro">
           <p className="galaxy-eyebrow">Your breach response workspace</p>
           <h1 id="galaxy-title"><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
@@ -116,19 +156,17 @@ export default function GalaxyLanding() {
           <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
         </div>
         <div className="galaxy-stage">
-          <UnboxingScene />
-          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
+          <div className="galaxy-scene" ref={stage}><UnboxingScene /></div>
+          {enhanced && !reduced && <div className="galaxy-controls" role="group" aria-label="Incident animation">
+            <button type="button" className="galaxy-replay" onClick={replay} aria-label="Replay the opening animation" title="Replay">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></svg>
+            </button>
+            <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume animation" : "Pause animation"} title={paused ? "Resume" : "Pause"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">{paused ? <path d="m9 5 11 7-11 7z" /> : <path d="M9 5v14m6-14v14" />}</svg>
+            </button>
+          </div>}
         </div>
-        <aside className="galaxy-features" id="features" aria-labelledby="features-title">
-          <h2 id="features-title">A clearer response, together.</h2>
-          <div className="galaxy-feature-grid">
-            {FEATURES.map(([icon, title, description]) => <article className="galaxy-feature" key={icon}>
-              <span className={`galaxy-feature-icon ${icon}`}><FeatureIcon name={icon} /></span>
-              <h3>{title}</h3><p>{description}</p>
-            </article>)}
-          </div>
-        </aside>
-
+        <ResponsePreview />
       </section>
     </main>
     <div className="galaxy-image-info">
