@@ -373,8 +373,17 @@
 .galaxy-landing[data-motion="on"] .galaxy-clock[data-shown] .galaxy-clock-runner-glow { animation: galaxy-clock-run 1.6s cubic-bezier(.45,0,.25,1) .5s both, galaxy-clock-pulse 2.4s ease-in-out 2.3s infinite; }
 @keyframes galaxy-clock-run { from { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
 @keyframes galaxy-clock-pulse { 0%, 100% { stroke-width: 22px; } 50% { stroke-width: 34px; } }
+/* Medium screens keep the cards beside the ring, so hovering a card still shows its step. */
 @media (max-width: 1120px) {
+  .galaxy-clock { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: 24px; }
+  .galaxy-clock-features { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .galaxy-clock-feature { padding: 14px; }
+  .galaxy-clock-steps li { max-width: 118px; }
+  .galaxy-clock-steps small { font-size: 12px; }
+}
+@media (max-width: 900px) {
   .galaxy-clock { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .galaxy-clock-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .galaxy-clock-figure { width: min(720px, 100%); margin-inline: auto; }
 }
 @media (max-width: 700px) {
