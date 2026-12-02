@@ -167,7 +167,7 @@ const ROLES = [
 function RoleView({ role }: { role: number }) {
   if (role === 0) return <>
     <div className="galaxy-view-top"><span>My reports</span><span className="galaxy-view-chip">Being handled</span></div>
-    <h4>Payroll file sent to the wrong person</h4>
+    <h3>Payroll file sent to the wrong person</h3>
     <p className="galaxy-view-sub">INC-005, reported by you today at 9:12</p>
     <div className="galaxy-view-stages" aria-hidden="true"><i data-done="" /><i data-done="" /><i /><i /></div>
     <div className="galaxy-view-stage-names"><span>Sent</span><span>Reviewed</span><span>Acted on</span><span>Closed</span></div>
@@ -175,7 +175,7 @@ function RoleView({ role }: { role: number }) {
   </>;
   if (role === 1) return <>
     <div className="galaxy-view-top"><span>Incident INC-005</span><span className="galaxy-view-chip urgent">52 h left</span></div>
-    <h4>Payroll file sent to the wrong person</h4>
+    <h3>Payroll file sent to the wrong person</h3>
     <p className="galaxy-view-sub">Fields affected</p>
     <div className="galaxy-view-tags"><span>Full name</span><span>IC number</span><span>Salary</span><span>Bank account</span></div>
     <div className="galaxy-view-row"><span>Likely to cause significant harm?</span><strong>Yes</strong></div>
@@ -184,7 +184,7 @@ function RoleView({ role }: { role: number }) {
   </>;
   return <>
     <div className="galaxy-view-top"><span>Approvals</span><span className="galaxy-view-chip urgent">Needs you</span></div>
-    <h4>Notify the Commissioner about INC-005</h4>
+    <h3>Notify the Commissioner about INC-005</h3>
     <p className="galaxy-view-sub">Prepared by Farid, Compliance Officer, 2 hours ago</p>
     <div className="galaxy-view-row"><span>Deadline</span><strong>Thu, 9:12</strong></div>
     <div className="galaxy-view-row"><span>Audit log</span><strong>14 entries</strong></div>
@@ -350,7 +350,7 @@ function Scene() {
     <div data-late=""><Orbit /></div>
     <div className="galaxy-record-position" {...fly(1.6)}>
       <article className="galaxy-record" aria-label="Example incident response">
-        <div className="galaxy-record-top"><span>EXAMPLE INCIDENT</span><span className="galaxy-status">In response</span></div>
+        <div className="galaxy-record-top"><span>Example incident</span><span className="galaxy-status">In response</span></div>
         <div className="galaxy-record-heading"><span className="galaxy-document"><FeatureIcon name="report" /></span><div><small>One shared record</small><h2>Incident response</h2></div></div>
         <ul>
           <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Incident reported</strong><small>The details are in one place</small></div></li>
@@ -479,17 +479,18 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
           <p className="galaxy-intro-copy" {...fly(1.95)}>Record a data breach, coordinate your team and keep response deadlines in sight.</p>
           <div {...fly(2.05)}>
             <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
-            <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
           </div>
         </div>
         <div className="galaxy-stage">
           <div className="galaxy-scene"><Scene /></div>
           {enhanced && !reduced && <div className="galaxy-controls" role="group" aria-label="Page animation" data-late="">
-            <button type="button" className="galaxy-replay" onClick={replay} aria-label="Replay the opening animation" title="Replay">
+            <button type="button" className="galaxy-replay" onClick={replay} aria-label="Replay the opening animation">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></svg>
+              <span aria-hidden="true">Replay</span>
             </button>
-            <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume animation" : "Pause animation"} title={paused ? "Resume" : "Pause"}>
+            <button type="button" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume animation" : "Pause animation"}>
               <svg viewBox="0 0 24 24" aria-hidden="true">{paused ? <path d="m9 5 11 7-11 7z" /> : <path d="M9 5v14m6-14v14" />}</svg>
+              <span aria-hidden="true">{paused ? "Resume" : "Pause"}</span>
             </button>
           </div>}
         </div>
