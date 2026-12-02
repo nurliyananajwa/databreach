@@ -3,11 +3,21 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const LABELS = [
-  ["reporting", "Incident reporting", "Capture what happened"],
-  ["tasks", "Response tasks", "Give every action an owner"],
-  ["deadlines", "Notification deadlines", "Keep the next step in sight"],
+const FEATURES = [
+  ["report", "Incident reports", "Record what happened."],
+  ["tasks", "Response tasks", "Give every action an owner."],
+  ["clock", "Deadline tracking", "Keep response dates in sight."],
+  ["register", "Breach register", "Keep all incident records together."],
 ] as const;
+
+function FeatureIcon({ name }: { name: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {name === "report" && <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></>}
+    {name === "tasks" && <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 3v3m8-3v3M7 13l3 3 7-7" /></>}
+    {name === "clock" && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
+    {name === "register" && <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 4v16m4-11h3m-3 6h3" /></>}
+  </svg>;
+}
 
 function DataMark() {
   return <span className="galaxy-mark" aria-hidden="true"><i /><i /><i /><b /><b /><b /><b /></span>;
@@ -38,19 +48,23 @@ function UnboxingScene() {
     <div className="galaxy-file file-one"><span /><span /><span /></div>
     <div className="galaxy-file file-two"><span /><span /><span /></div>
     <div className="galaxy-record-position">
-      <article className="galaxy-record" aria-label="Illustrative incident record">
-        <div className="galaxy-record-top"><span>INCIDENT / DEMO-001</span><span className="galaxy-status">In response</span></div>
-        <div className="galaxy-record-heading"><span className="galaxy-document" aria-hidden="true">≡</span><div><small>Incident record</small><h2>A response, in order.</h2></div></div>
-        <ul>{["Incident reported", "Officer assigned", "Deadline tracked"].map(label => <li key={label}><span aria-hidden="true">✓</span>{label}<i aria-hidden="true" /></li>)}</ul>
-        <p>Illustrative incident record</p>
+      <article className="galaxy-record" aria-label="Example incident response">
+        <div className="galaxy-record-top"><span>EXAMPLE INCIDENT</span><span className="galaxy-status">In response</span></div>
+        <div className="galaxy-record-heading"><span className="galaxy-document"><FeatureIcon name="report" /></span><div><small>One shared record</small><h2>Incident response</h2></div></div>
+        <ul>
+          <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Incident reported</strong><small>The details are in one place</small></div></li>
+          <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Officer assigned</strong><small>Every action has an owner</small></div></li>
+          <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Deadline tracked</strong><small>The next step stays visible</small></div></li>
+        </ul>
+        <p>Illustrative record · Demo data</p>
       </article>
     </div>
-    {LABELS.map(([position, title, description]) => <div key={position} className={`galaxy-label ${position}`}><span className="galaxy-label-dot" /><div><strong>{title}</strong><span>{description}</span></div></div>)}
+
   </>;
 }
 
 export default function GalaxyLanding() {
-  const stage = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -90,17 +104,39 @@ export default function GalaxyLanding() {
     <a className="galaxy-skip" href="#main">Skip to content</a>
     <header className="galaxy-header galaxy-wrap">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <Link href="/sign-in" className="galaxy-outline">Sign in <span aria-hidden="true">↗</span></Link>
+      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main">Overview</a><a href="#features">Features</a><a href="#response-flow">How it works</a></nav>
+      <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
-      <section className="galaxy-hero galaxy-wrap" aria-labelledby="galaxy-title">
-        <div className="galaxy-intro"><div><p className="galaxy-eyebrow">A workspace for breach response</p><h1 id="galaxy-title">A data breach.<br /><span>A clear next step.</span></h1></div><div className="galaxy-intro-copy"><p>Record incidents, coordinate your team and track notification deadlines.</p><Link className="galaxy-primary" href="/sign-in">Open your workspace <span aria-hidden="true">↗</span></Link></div></div>
-        <div className="galaxy-stage" ref={stage} data-motion={enhanced && !reduced ? "on" : "off"}>
+      <section className="galaxy-hero galaxy-wrap" ref={stage} data-motion={enhanced && !reduced ? "on" : "off"} aria-labelledby="galaxy-title">
+        <div className="galaxy-intro">
+          <p className="galaxy-eyebrow">Your breach response workspace</p>
+          <h1 id="galaxy-title">Report.<br /><span>Respond.</span><br /><span className="galaxy-title-end">Stay on track.</span></h1>
+          <p className="galaxy-intro-copy">Record a data breach, coordinate your team and keep response deadlines in sight.</p>
+          <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
+          <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
+        </div>
+        <div className="galaxy-stage">
           <UnboxingScene />
         </div>
-        <div className="galaxy-hero-bottom"><div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay}>↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "▷ Resume" : "Ⅱ Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div></div>
+        <aside className="galaxy-features" id="features" aria-labelledby="features-title">
+          <h2 id="features-title">A clearer response, together.</h2>
+          <div className="galaxy-feature-grid">
+            {FEATURES.map(([icon, title, description]) => <article className="galaxy-feature" key={icon}>
+              <span className={`galaxy-feature-icon ${icon}`}><FeatureIcon name={icon} /></span>
+              <h3>{title}</h3><p>{description}</p>
+            </article>)}
+          </div>
+        </aside>
+        <div className="galaxy-hero-bottom">
+          <div className="galaxy-response-flow" id="response-flow">
+            <div><strong>Know what comes next.</strong><span>A connected workflow from the first report.</span></div>
+            <ol><li>Report</li><li>Review</li><li>Assign</li><li>Track</li></ol>
+          </div>
+          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
+        </div>
       </section>
     </main>
-    <footer className="galaxy-footer galaxy-wrap"><div><strong>Data Breach System</strong><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p><small className="galaxy-photo-credit">Space photograph: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped, recoloured and darkened.</small></div><a href="#top">Back to top ↑</a></footer>
+    <footer className="galaxy-footer galaxy-wrap"><div><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p><small className="galaxy-photo-credit">Space photograph: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped, recoloured and darkened.</small></div><a href="#top">Back to top</a></footer>
   </div>;
 }
