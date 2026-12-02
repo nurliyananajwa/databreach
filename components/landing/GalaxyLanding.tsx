@@ -14,16 +14,7 @@ function DataMark() {
 }
 
 function SpaceBackdrop() {
-  return <div className="galaxy-space" aria-hidden="true">
-    <div className="galaxy-nebula" />
-    <div className="galaxy-planet" />
-    {Array.from({ length: 85 }, (_, index) => <i key={index} className="galaxy-star" style={{
-      left: `${(index * 61.8034) % 100}%`,
-      top: `${(index * 37.719) % 100}%`,
-      "--star-size": `${index % 13 === 0 ? 2.4 : 1}px`,
-      opacity: .15 + (index % 6) * .09,
-    } as CSSProperties} />)}
-  </div>;
+  return <div className="galaxy-space" aria-hidden="true" />;
 }
 
 function UnboxingScene() {
@@ -107,9 +98,8 @@ export default function GalaxyLanding() {
         <div className="galaxy-stage" ref={stage} data-motion={enhanced && !reduced ? "on" : "off"}>
           <UnboxingScene />
         </div>
-        <div className="galaxy-hero-bottom"><a href="#about">Explore the system <span aria-hidden="true">↓</span></a><div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay}>↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "▷ Resume" : "Ⅱ Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div></div>
+        <div className="galaxy-hero-bottom"><div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay}>↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "▷ Resume" : "Ⅱ Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div></div>
       </section>
-      <section id="about" className="galaxy-about galaxy-wrap" aria-labelledby="galaxy-about-title"><h2 id="galaxy-about-title">From the first report.<br />To the final record.</h2><div><p>Keep incident details, response tasks and decisions in one workspace. So your team can focus on what happens next.</p><Link href="/sign-in">Go to sign in <span aria-hidden="true">↗</span></Link></div></section>
     </main>
     <footer className="galaxy-footer galaxy-wrap"><div><strong>Data Breach System</strong><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p></div><a href="#top">Back to top ↑</a></footer>
   </div>;
