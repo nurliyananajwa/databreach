@@ -104,7 +104,7 @@ export default function GalaxyLanding() {
     <a className="galaxy-skip" href="#main">Skip to content</a>
     <header className="galaxy-header galaxy-wrap">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main">Overview</a><a href="#features">Features</a><a href="#response-flow">How it works</a></nav>
+      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main">Overview</a><a href="#features">Features</a></nav>
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
@@ -118,6 +118,7 @@ export default function GalaxyLanding() {
         </div>
         <div className="galaxy-stage">
           <UnboxingScene />
+          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
         </div>
         <aside className="galaxy-features" id="features" aria-labelledby="features-title">
           <h2 id="features-title">A clearer response, together.</h2>
@@ -128,15 +129,9 @@ export default function GalaxyLanding() {
             </article>)}
           </div>
         </aside>
-        <div className="galaxy-hero-bottom">
-          <div className="galaxy-response-flow" id="response-flow">
-            <div><strong>Know what comes next.</strong><span>A connected workflow from the first report.</span></div>
-            <ol><li>Report</li><li>Review</li><li>Assign</li><li>Track</li></ol>
-          </div>
-          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
-        </div>
+
       </section>
     </main>
-    <footer className="galaxy-footer galaxy-wrap"><div><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p><small className="galaxy-photo-credit">Space photograph: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped, recoloured and darkened.</small></div><a href="#top">Back to top</a></footer>
+    <footer className="galaxy-footer galaxy-wrap"><small className="galaxy-photo-credit">Space image: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped and colour adjusted.</small></footer>
   </div>;
 }

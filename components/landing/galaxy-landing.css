@@ -44,7 +44,7 @@
     linear-gradient(180deg, #060b2026, transparent 24%, transparent 70%, #060b20cc);
 }
 
-.galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
+.galaxy-header, .galaxy-landing main, .galaxy-footer { padding-block: 14px; background: #060b204d; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
 .galaxy-landing a { color: inherit; text-decoration: none; }
 .galaxy-landing a:focus-visible, .galaxy-landing button:focus-visible { outline: 3px solid #c6d5ff; outline-offset: 5px; }
@@ -66,7 +66,7 @@
 .galaxy-nav a:hover { color: white; text-decoration: underline; text-underline-offset: 7px; }
 .galaxy-outline { display: inline-flex; justify-content: center; padding: 11px 24px; min-height: 44px; border: 1px solid #c9d0ff70; border-radius: 999px; background: #182345a6; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .galaxy-outline:hover { background: #354371; }
-.galaxy-hero { display: grid; grid-template-columns: minmax(250px, .95fr) minmax(290px, 1.12fr) minmax(290px, 1fr); column-gap: clamp(18px, 2.3vw, 38px); row-gap: 36px; align-items: center; min-height: min(780px, calc(100svh - 100px)); padding-top: 38px; padding-bottom: 28px; }
+.galaxy-hero { display: grid; grid-template-columns: minmax(250px, .95fr) minmax(290px, 1.12fr) minmax(290px, 1fr); column-gap: clamp(18px, 2.3vw, 38px); row-gap: 36px; align-items: center; min-height: max(560px, calc(100svh - 150px)); padding-top: 38px; padding-bottom: 28px; }
 .galaxy-intro { position: relative; z-index: 2; min-width: 0; align-self: center; }
 .galaxy-eyebrow { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid #b8c6ff66; border-radius: 999px; background: #202d54c9; color: #edf0ff; font-size: 12px; font-weight: 600; line-height: 1.5; margin: 0 0 24px; }
 .galaxy-intro h1 { color: #fafaff; font: 800 clamp(3.25rem, 5vw, 4.75rem)/1.04 "Manrope Variable", system-ui, sans-serif; letter-spacing: -.055em; margin: 0 0 24px; text-shadow: 0 3px 25px #050b2299; }
@@ -76,7 +76,7 @@
 .galaxy-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 25px; border: 1px solid #d1ccff; border-radius: 999px; background: linear-gradient(110deg, #bec6ff, #b7a8ff); color: #121a38 !important; font-size: 15px; font-weight: 800; box-shadow: 0 8px 28px #090c3955; transition: transform .2s, box-shadow .2s; }
 .galaxy-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 34px #a39aff44; }
 .galaxy-signin-note { color: #c4cee9; font-size: 12px; line-height: 1.6; margin: 13px 0 0; }
-.galaxy-stage { position: relative; isolation: isolate; perspective: 1100px; height: 490px; min-width: 0; }
+.galaxy-stage { position: relative; isolation: isolate; perspective: 1100px; height: 490px; min-width: 0; margin-bottom: 44px; }
 .galaxy-stage::after { content: ""; position: absolute; top: 90%; left: 15%; width: 70%; height: 25px; background: radial-gradient(ellipse, #829bf94d, transparent 65%); filter: blur(14px); }
 .galaxy-orbit { position: absolute; width: 112%; height: 75%; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-24deg); border: 1px solid #cad4ff45; border-radius: 50%; pointer-events: none; }
 .galaxy-box-position { position: absolute; left: 50%; top: 51%; width: 150px; height: 150px; margin: -75px; perspective: 800px; opacity: 0; }
@@ -121,20 +121,12 @@
 .galaxy-feature-icon.tasks, .galaxy-feature-icon.register { background: #ac8cff29; color: #e2d8ff; }
 .galaxy-feature h3 { color: #fff; font-size: 16px; line-height: 1.35; letter-spacing: -.3px; font-weight: 750; margin: 0 0 9px; }
 .galaxy-feature p { color: #e1e6f9; font-size: 16px; line-height: 1.6; margin: 0; }
-.galaxy-hero-bottom { grid-column: 1 / -1; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-.galaxy-response-flow { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 23px 28px; background: #15213cde; border: 1px solid #becbff55; border-radius: 22px; backdrop-filter: blur(16px); scroll-margin-top: 24px; }
-.galaxy-response-flow strong { display: block; color: #f2f4ff; font-size: 18px; font-weight: 700; line-height: 1.5; }
-.galaxy-response-flow div > span { display: block; color: #c9d4ed; font-size: 14px; line-height: 1.6; margin-top: 4px; }
-.galaxy-response-flow ol { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; }
-.galaxy-response-flow li { padding: 10px 15px; border: 1px solid #b7c2ff55; border-radius: 999px; background: #8299e51a; color: #eff1ff; font-size: 14px; font-weight: 600; }
-.galaxy-controls { display: flex; align-self: flex-end; align-items: center; gap: 18px; color: #e0e6fa; font-size: 12px; }
+.galaxy-controls { position: absolute; top: 100%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px; color: #e0e6fa; font-size: 12px; }
 .galaxy-controls button { min-height: 44px; padding: 10px 8px; border: 0; background: transparent; color: #e0e6fa; font: inherit; cursor: pointer; }
 .galaxy-controls button:hover { color: white; text-decoration: underline; }
 .galaxy-footer { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding-block: 24px; border-top: 1px solid #c4d3ff33; background: #060b2073; }
-.galaxy-footer p { max-width: 760px; color: #c7d1e9; font-size: 12px; line-height: 1.7; margin: 0; }
-.galaxy-photo-credit { display: block; color: #c7d1e9; font-size: 11px; line-height: 1.7; margin-top: 8px; }
+.galaxy-photo-credit { display: block; color: #c7d1e9; font-size: 12px; line-height: 1.7; }
 .galaxy-photo-credit a { text-decoration: underline; text-underline-offset: 3px; }
-.galaxy-footer > a { color: #e5eaff; font-size: 12px; white-space: nowrap; padding-block: 12px; }
 .galaxy-skip { position: absolute; left: 20px; top: 10px; padding: 12px; background: #d7deff; color: #090e29 !important; transform: translateY(-180%); z-index: 10; }
 .galaxy-skip:focus { transform: none; }
 /* The same CSS timeline drives the box, its lid and the record. */
@@ -196,7 +188,6 @@
   .galaxy-stage { height: 480px; }
   .galaxy-features { grid-column: 1 / -1; }
   .galaxy-feature-grid { grid-template-columns: repeat(4, 1fr); }
-  .galaxy-response-flow { padding: 22px; }
   .galaxy-nav { gap: 22px; }
 }
 @media (max-width: 700px) {
@@ -215,13 +206,9 @@
   .galaxy-intro-copy { margin: 0 auto 24px; max-width: 360px; }
   .galaxy-stage { height: 480px; width: min(420px, 100%); margin-inline: auto; }
   .galaxy-record-position { width: min(340px, 90%); }
-  .galaxy-features, .galaxy-hero-bottom { grid-column: auto; }
+  .galaxy-features { grid-column: auto; }
   .galaxy-feature-grid { grid-template-columns: 1fr 1fr; }
   .galaxy-feature { padding: 18px 15px; }
-  .galaxy-response-flow { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .galaxy-response-flow ol { gap: 8px; }
-  .galaxy-response-flow li { padding: 9px 12px; font-size: 13px; }
-  .galaxy-footer { flex-direction: column; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
