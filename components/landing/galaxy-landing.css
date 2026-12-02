@@ -181,6 +181,11 @@
 .galaxy-image-credit p { color: #cdd7ef; font-size: 12px; line-height: 1.7; margin: 10px 0 0; }
 .galaxy-credit-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; color: #e7edff; background: transparent; font: inherit; font-size: 22px; cursor: pointer; }
 .galaxy-credit-close:hover { background: #b8c6ff1a; }
+/* Start the two side columns near the header instead of centring them
+   against the taller incident animation. Keep the stacked layouts unchanged. */
+@media (min-width: 1121px) {
+  .galaxy-intro, .galaxy-features { align-self: start; padding-top: 24px; }
+}
 @media (min-width: 1450px) {
   .galaxy-record-position { width: 370px; }
   .galaxy-record { padding: 28px; }
