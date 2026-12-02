@@ -8,8 +8,7 @@
   color: var(--galaxy-text);
   color-scheme: dark;
   font-family: "Manrope Variable", system-ui, sans-serif;
-  background:
-    radial-gradient(ellipse at 30% 10%, #122d5e, transparent 65%), #060b20;
+  background: #03050b;
 }
 .galaxy-space {
   position: absolute;
@@ -17,34 +16,25 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 7% 34%, #6946a460, transparent 46%),
-    radial-gradient(ellipse at 84% 62%, #274c845c, transparent 48%),
-    radial-gradient(ellipse at 48% 95%, #4b368449, transparent 45%),
-    #070c20;
+  background: #03050b;
 }
-.galaxy-star {
-  position: absolute;
-  width: var(--star-size);
-  height: var(--star-size);
-  border-radius: 50%;
-  background: #e4ebff;
-  box-shadow: 0 0 5px #a5bdff80;
-}
-.galaxy-star-glint {
-  background: #faf6ff;
-  box-shadow: 0 0 8px 1px #c9baff80;
-}
-.galaxy-star-glint::before, .galaxy-star-glint::after {
+/* Real telescope photograph, kept sharp so the small stars remain visible.
+   Credit: ESO/Igor Chekalin; crop and tonal treatment described in the footer. */
+.galaxy-space::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(transparent, #e1d8ffb3, transparent);
+  inset: 0;
+  background: url("https://cdn.eso.org/images/wallpaper4/eso1105a.jpg") 57% 48% / cover no-repeat;
+  filter: saturate(.72) brightness(.85);
 }
-.galaxy-star-glint::before { width: 1px; height: 12px; }
-.galaxy-star-glint::after { width: 12px; height: 1px; background: linear-gradient(90deg, transparent, #e1d8ffb3, transparent); }
+.galaxy-space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #03050bd9 0%, #03050b8c 30%, #03050b1a 58%, #03050b33 100%),
+    linear-gradient(180deg, #03050b26, transparent 24%, transparent 70%, #03050bcc);
+}
 .galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
 .galaxy-landing a { color: inherit; text-decoration: none; }
@@ -73,7 +63,7 @@
 .galaxy-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; padding: 13px 19px; background: linear-gradient(110deg, #6e83ff, #8669eb); border: 1px solid #b6b9ff44; border-radius: 11px; font-size: 13px; font-weight: 650; box-shadow: 0 8px 30px #4948cb35; transition: transform .2s; }
 .galaxy-primary:hover { transform: translateY(-2px); }
 .galaxy-stage { position: absolute; inset: 0 clamp(24px, 6vw, 90px) 70px; isolation: isolate; perspective: 1100px; }
-.galaxy-stage::before { content: ""; position: absolute; inset: 12% 7% 2%; z-index: -1; background: radial-gradient(ellipse, #6d57cc3b, transparent 65%); filter: blur(28px); }
+.galaxy-stage::before { content: ""; position: absolute; inset: 12% 7% 2%; z-index: -1; background: radial-gradient(ellipse, #6d57cc14, transparent 65%); filter: blur(28px); }
 .galaxy-stage::after { content: ""; position: absolute; top: 87%; left: 39%; width: 40%; height: 30px; background: radial-gradient(ellipse, #829bf95c, transparent 65%); filter: blur(17px); }
 .galaxy-orbit { position: absolute; width: 520px; height: 360px; left: 59%; top: 55%; transform: translate(-50%, -50%) rotate(-24deg); border: 1px solid #b3bbff1c; border-radius: 50%; pointer-events: none; }
 .galaxy-box-position { position: absolute; left: 59%; top: 58%; width: 150px; height: 150px; margin: -75px; perspective: 800px; opacity: 0; }
@@ -120,7 +110,9 @@
 .galaxy-footer { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding-block: 22px 25px; border-top: 1px solid #b4c7ff20; background: #060b2059; }
 .galaxy-footer strong { font-size: 11px; font-weight: 500; color: #b4bed8; }
 .galaxy-footer p { max-width: 540px; font-size: 10px; line-height: 1.8; color: #8391b4; margin: 6px 0 0; }
-.galaxy-footer a { font-size: 11px; white-space: nowrap; padding-block: 14px; }
+.galaxy-photo-credit { display: block; color: #b1bddc; font-size: 10px; line-height: 1.8; margin-top: 8px; }
+.galaxy-photo-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.galaxy-footer > a { font-size: 11px; white-space: nowrap; padding-block: 14px; }
 .galaxy-skip { position: absolute; left: 20px; top: 10px; padding: 12px; background: #d7deff; color: #090e29 !important; transform: translateY(-180%); z-index: 10; }
 .galaxy-skip:focus { transform: none; }
 

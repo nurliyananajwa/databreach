@@ -14,18 +14,7 @@ function DataMark() {
 }
 
 function SpaceBackdrop() {
-  return <div className="galaxy-space" aria-hidden="true">
-    {Array.from({ length: 100 }, (_, index) => <i
-      key={index}
-      className={index % 19 === 0 ? "galaxy-star galaxy-star-glint" : "galaxy-star"}
-      style={{
-        left: `${(index * 61.8034 + 3) % 100}%`,
-        top: `${(index * 37.719 + 2) % 100}%`,
-        "--star-size": `${index % 11 === 0 ? 3 : 1.4 + index % 3 * .4}px`,
-        opacity: .65 + index % 4 * .1,
-      } as CSSProperties}
-    />)}
-  </div>;
+  return <div className="galaxy-space" aria-hidden="true" />;
 }
 
 function UnboxingScene() {
@@ -112,6 +101,6 @@ export default function GalaxyLanding() {
         <div className="galaxy-hero-bottom"><div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay}>↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "▷ Resume" : "Ⅱ Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div></div>
       </section>
     </main>
-    <footer className="galaxy-footer galaxy-wrap"><div><strong>Data Breach System</strong><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p></div><a href="#top">Back to top ↑</a></footer>
+    <footer className="galaxy-footer galaxy-wrap"><div><strong>Data Breach System</strong><p>An IMS568 final-year assignment project. Illustrative data only. This system does not provide legal advice or send notifications.</p><small className="galaxy-photo-credit">Space photograph: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped and darkened.</small></div><a href="#top">Back to top ↑</a></footer>
   </div>;
 }
