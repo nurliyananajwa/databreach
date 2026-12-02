@@ -56,7 +56,6 @@ function UnboxingScene() {
           <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Officer assigned</strong><small>Every action has an owner</small></div></li>
           <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Deadline tracked</strong><small>The next step stays visible</small></div></li>
         </ul>
-        <p>Illustrative record · Demo data</p>
       </article>
     </div>
 

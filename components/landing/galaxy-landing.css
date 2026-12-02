@@ -67,7 +67,7 @@
 .galaxy-nav a[aria-current="page"] { color: #f7f8ff; background: #bcc8ff24; box-shadow: inset 0 0 0 1px #d8deff29; }
 .galaxy-outline { display: inline-flex; align-items: center; justify-content: center; justify-self: end; padding: 10px 23px; min-height: 44px; border: 1px solid #c9d0ff70; border-radius: 999px; background: #182345b3; font-size: 14px; font-weight: 650; white-space: nowrap; transition: background .2s, border-color .2s; }
 .galaxy-outline:hover { background: #354371; }
-.galaxy-hero { --scene-height: clamp(440px, calc(100svh - 236px), 560px); display: grid; grid-template-columns: minmax(250px, .95fr) minmax(290px, 1.12fr) minmax(290px, 1fr); column-gap: clamp(20px, 2.3vw, 38px); align-items: center; min-height: max(560px, calc(100svh - 88px)); padding-top: 18px; padding-bottom: 20px; }
+.galaxy-hero { --scene-height: clamp(440px, calc(100svh - 236px), 560px); display: grid; grid-template-columns: minmax(250px, .65fr) minmax(290px, .9fr) minmax(290px, 1fr); column-gap: clamp(16px, 1.5vw, 24px); align-items: center; min-height: max(560px, calc(100svh - 88px)); padding-top: 18px; padding-bottom: 20px; }
 .galaxy-intro { position: relative; z-index: 2; min-width: 0; align-self: center; }
 .galaxy-eyebrow { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid #b8c6ff59; border-radius: 999px; background: #202d54b3; color: #edf0ff; font-size: 12px; font-weight: 600; line-height: 1.5; margin: 0 0 26px; }
 .galaxy-intro h1 { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: #fafaff; font: 800 clamp(3.25rem, 5vw, 4.5rem)/1 "Manrope Variable", system-ui, sans-serif; letter-spacing: -.055em; margin: 0 0 26px; text-shadow: 0 3px 25px #050b2299; }
@@ -113,7 +113,6 @@
 .galaxy-check { display: grid; place-items: center; width: 25px; height: 25px; flex-shrink: 0; background: #9fa5ff26; border: 1px solid #c4caff66; border-radius: 50%; color: #dddfff; font-size: 14px; }
 .galaxy-record li strong { display: block; color: #fff; font-size: 16px; line-height: 1.5; font-weight: 650; }
 .galaxy-record li small { display: block; color: #d1daf2; font-size: 13px; line-height: 1.6; margin-top: 3px; }
-.galaxy-record p { color: #c1cce7; font-size: 12px; line-height: 1.6; margin: 8px 0 0; }
 .galaxy-features { position: relative; min-width: 0; scroll-margin-top: 24px; }
 .galaxy-features > h2 { color: #f3f5ff; font-size: 16px; line-height: 1.5; font-weight: 650; letter-spacing: -.3px; margin: 0 0 15px; }
 .galaxy-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
