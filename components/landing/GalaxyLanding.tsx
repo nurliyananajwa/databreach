@@ -13,7 +13,7 @@ function ResponsePreview() {
   const reportTotal = WEEKLY_REPORTS.reduce((sum, value) => sum + value, 0);
   const maxReports = Math.max(...WEEKLY_REPORTS);
 
-  return <aside className="galaxy-features" id="features" aria-labelledby="features-title">
+  return <aside className="galaxy-features" aria-labelledby="features-title">
     <div className="galaxy-preview-heading" {...fly(2.1)}>
       <h2 id="features-title">Response overview</h2>
       <span>Sample data</span>
@@ -50,12 +50,65 @@ function ResponsePreview() {
   </aside>;
 }
 
+const FEATURES = [
+  { icon: "database", title: "Data inventory", text: "Know what personal data you hold, where it is kept and who owns it." },
+  { icon: "alert", title: "Report in 4 steps", text: "Any staff member can report a breach in a few minutes, from any device." },
+  { icon: "clock", title: "72-hour clock", text: "Starts from the moment you become aware, with alerts before time runs out.", urgent: true },
+  { icon: "register", title: "Breach register", text: "Every incident and every change is recorded, so you can show what was done." },
+] as const;
+
+const STEPS = [
+  { title: "Reported", note: "The clock starts" },
+  { title: "Assessed", note: "Data and harm reviewed" },
+  { title: "Commissioner notified", note: "Within 72 hours", urgent: true },
+  { title: "Individuals notified", note: "Within 7 days, if harm is likely" },
+  { title: "Closed", note: "Kept in the register" },
+] as const;
+
+function FeaturesSection() {
+  const section = useRef<HTMLElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const node = section.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
+    }, { rootMargin: "0px 0px -15% 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return <section className="galaxy-wrap galaxy-more" id="features" ref={section} data-shown={shown ? "" : undefined} aria-labelledby="more-title">
+    <p className="galaxy-more-kicker">Features</p>
+    <h2 id="more-title">Built around the <span className="galaxy-nowrap">72-hour</span> rule</h2>
+    <p className="galaxy-more-lead">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Everything here helps your team meet that deadline.</p>
+    <ul className="galaxy-more-grid">
+      {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card" data-urgent={"urgent" in item ? "" : undefined} style={{ "--i": index } as CSSProperties}>
+        <span className="galaxy-more-icon"><FeatureIcon name={item.icon} /></span>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+      </li>)}
+    </ul>
+    <h3 className="galaxy-flow-title">How a breach moves through the system</h3>
+    <ol className="galaxy-flow">
+      {STEPS.map((step, index) => <li key={step.title} data-urgent={"urgent" in step ? "" : undefined} style={{ "--i": index } as CSSProperties}>
+        <span className="galaxy-flow-dot" aria-hidden="true" />
+        <strong>{step.title}</strong>
+        <small>{step.note}</small>
+      </li>)}
+    </ol>
+    <p className="galaxy-more-note">The system tracks deadlines and keeps the record. Decisions about notifying stay with your compliance officer.</p>
+  </section>;
+}
+
 function FeatureIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === "report" && <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></>}
     {name === "tasks" && <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M8 3v3m8-3v3M7 13l3 3 7-7" /></>}
     {name === "clock" && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
     {name === "register" && <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 4v16m4-11h3m-3 6h3" /></>}
+    {name === "database" && <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>}
+    {name === "alert" && <><path d="M12 4 2.8 19.5a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5z" /><path d="M12 10v4.5m0 3v.2" /></>}
   </svg>;
 }
 
@@ -260,6 +313,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
         </div>
         <ResponsePreview />
       </section>
+      <FeaturesSection />
     </main>
   </div>;
 }
