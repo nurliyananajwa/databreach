@@ -13,12 +13,26 @@ function DataMark() {
   return <span className="galaxy-mark" aria-hidden="true"><i /><i /><i /><b /><b /><b /><b /></span>;
 }
 
+function SpaceBackdrop() {
+  return <div className="galaxy-space" aria-hidden="true">
+    <div className="galaxy-nebula" />
+    <div className="galaxy-planet" />
+    {Array.from({ length: 85 }, (_, index) => <i key={index} className="galaxy-star" style={{
+      left: `${(index * 61.8034) % 100}%`,
+      top: `${(index * 37.719) % 100}%`,
+      "--star-size": `${index % 13 === 0 ? 2.4 : 1}px`,
+      opacity: .15 + (index % 6) * .09,
+    } as CSSProperties} />)}
+  </div>;
+}
+
 function UnboxingScene() {
   return <>
     <div className="galaxy-orbit" />
-    <div className="galaxy-box-position">
+    <div className="galaxy-box-position" aria-hidden="true">
       <div className="galaxy-box">
-        {["back", "left", "right", "bottom", "front", "lid"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
+        {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
+        <div className="galaxy-lid-hinge"><div className="galaxy-box-face lid" /></div>
         <div className="galaxy-box-core" />
       </div>
     </div>
@@ -81,6 +95,7 @@ export default function GalaxyLanding() {
   }
 
   return <div className="galaxy-landing" id="top">
+    <SpaceBackdrop />
     <a className="galaxy-skip" href="#main">Skip to content</a>
     <header className="galaxy-header galaxy-wrap">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
