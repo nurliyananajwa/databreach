@@ -103,7 +103,7 @@ function UnboxingScene() {
 }
 
 export default function GalaxyLanding() {
-  const stage = useRef<HTMLDivElement>(null);
+  const hero = useRef<HTMLElement>(null);
   const [enhanced, setEnhanced] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -117,11 +117,12 @@ export default function GalaxyLanding() {
   }, []);
 
   useEffect(() => {
-    const root = stage.current;
+    const root = hero.current;
     if (!root) return;
     // Pause the opening and idle motion on the same timeline, including offscreen.
     let inView = true;
     const sync = () => root.getAnimations({ subtree: true }).forEach(animation => {
+      if (!(animation instanceof CSSAnimation)) return;
       if (animation.playState === "finished") return;
       if (paused || document.hidden || !inView) animation.pause();
       else if (animation.playState === "paused") animation.play();
@@ -134,7 +135,11 @@ export default function GalaxyLanding() {
   }, [paused, enhanced, reduced]);
 
   function replay() {
-    stage.current?.getAnimations({ subtree: true }).forEach(animation => { animation.currentTime = 0; animation.play(); });
+    hero.current?.getAnimations({ subtree: true }).forEach(animation => {
+      if (!(animation instanceof CSSAnimation)) return;
+      animation.currentTime = 0;
+      animation.play();
+    });
     setPaused(false);
   }
 
@@ -147,7 +152,7 @@ export default function GalaxyLanding() {
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
-      <section className="galaxy-hero galaxy-wrap" data-motion={enhanced && !reduced ? "on" : "off"} aria-labelledby="galaxy-title">
+      <section className="galaxy-hero galaxy-wrap" ref={hero} data-motion={reduced ? "off" : "on"} aria-labelledby="galaxy-title">
         <div className="galaxy-intro">
           <p className="galaxy-eyebrow">Your breach response workspace</p>
           <h1 id="galaxy-title"><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
@@ -156,7 +161,7 @@ export default function GalaxyLanding() {
           <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
         </div>
         <div className="galaxy-stage">
-          <div className="galaxy-scene" ref={stage}><UnboxingScene /></div>
+          <div className="galaxy-scene"><UnboxingScene /></div>
           {enhanced && !reduced && <div className="galaxy-controls" role="group" aria-label="Incident animation">
             <button type="button" className="galaxy-replay" onClick={replay} aria-label="Replay the opening animation" title="Replay">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></svg>

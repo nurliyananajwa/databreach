@@ -253,6 +253,25 @@
   .galaxy-feature-activity, .galaxy-feature-register { grid-column: 1 / -1; grid-row: auto; }
 }
 
+/* Let the card emerge before bringing in the rest of the workspace. */
+.galaxy-hero[data-motion="on"] .galaxy-intro { animation: galaxy-content-reveal .46s 1.29s both; }
+.galaxy-hero[data-motion="on"] .galaxy-preview-heading { animation: galaxy-content-reveal .42s 1.38s both; }
+.galaxy-hero[data-motion="on"] .galaxy-feature { animation: galaxy-content-reveal .42s both; }
+.galaxy-hero[data-motion="on"] .galaxy-feature:nth-child(1) { animation-delay: 1.46s; }
+.galaxy-hero[data-motion="on"] .galaxy-feature:nth-child(2) { animation-delay: 1.54s; }
+.galaxy-hero[data-motion="on"] .galaxy-feature:nth-child(3) { animation-delay: 1.62s; }
+.galaxy-hero[data-motion="on"] .galaxy-feature:nth-child(4) { animation-delay: 1.70s; }
+
+/* A direct link or keyboard focus can skip the corresponding reveal. */
+.galaxy-hero[data-motion="on"] .galaxy-intro:focus-within,
+.galaxy-hero[data-motion="on"] .galaxy-features:target :is(.galaxy-preview-heading, .galaxy-feature) {
+  animation: none;
+}
+@keyframes galaxy-content-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* The lid opens first, then the card rises through the opening. */
 .galaxy-hero[data-motion="on"] .galaxy-scene::before { animation: galaxy-scene-light 2.8s both; }
 .galaxy-hero[data-motion="on"] .galaxy-box-position { animation: galaxy-unbox 2.7s both; }
@@ -268,7 +287,7 @@
   100% { opacity: .78; }
 }
 @keyframes galaxy-unbox {
-  0% { opacity: 0; transform: translateY(27px) scale(.8); }
+  0% { opacity: 1; transform: translateY(9px) scale(.94); }
   16%, 56% { opacity: 1; transform: translateY(0) scale(1); }
   100% { opacity: 0; transform: translateY(42px) scale(.76); }
 }
