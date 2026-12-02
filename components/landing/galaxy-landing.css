@@ -414,7 +414,7 @@
   .galaxy-mark b { transform: translateX(-6px); }
   .galaxy-outline { padding: 9px 17px; font-size: 13px; margin-left: auto; }
   .galaxy-nav { order: 3; justify-content: center; width: fit-content; margin: 6px auto 0; gap: 4px; }
-  .galaxy-nav a { font-size: 13px; }
+  .galaxy-nav a { font-size: 13px; padding: 8px 12px; }
   .galaxy-hero { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 30px; padding-bottom: 72px; row-gap: 24px; }
   .galaxy-intro { text-align: center; }
   .galaxy-eyebrow { font-size: 11px; margin-bottom: 20px; }
@@ -424,6 +424,7 @@
   .galaxy-record-position { width: min(340px, 90%); }
 }
 @media (max-width: 380px) {
+  .galaxy-nav a { padding: 8px 9px; font-size: 12.5px; }
   .galaxy-brand { font-size: 13px; gap: 8px; }
   .galaxy-outline { padding-inline: 14px; }
   .galaxy-record { padding: 19px; }

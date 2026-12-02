@@ -366,7 +366,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     <a className="galaxy-skip" href="#main">Skip to content</a>
     <header className="galaxy-header galaxy-wrap" data-late="">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#features">Features</a></nav>
+      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#features">Features</a><a href="#roles">Roles</a><a href="#privacy">Your data</a></nav>
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
