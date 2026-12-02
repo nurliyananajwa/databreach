@@ -17,11 +17,11 @@
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, #03091d99, #050a201f 48%, #050a2010),
-    linear-gradient(0deg, #060b20, transparent 22%),
-    url("/images/galaxy-nebula.png");
+    linear-gradient(90deg, #050a2038, transparent 60%),
+    linear-gradient(0deg, #060b20, transparent 12%),
+    url("/images/galaxy-horizon.webp");
   background-size: cover;
-  background-position: center;
+  background-position: center bottom;
 }
 .galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
@@ -71,7 +71,7 @@
 .galaxy-file span { display: block; height: 3px; background: #c4d6ff99; margin: 7px 0; border-radius: 4px; }
 .galaxy-file span:last-child { width: 65%; }
 .galaxy-record-position { position: absolute; width: clamp(300px, 28vw, 390px); left: 59%; top: 57%; transform: translate(-50%, -50%); z-index: 2; }
-.galaxy-record { position: relative; padding: 25px; border: 1px solid #c6deffb0; border-radius: 23px; background: linear-gradient(115deg, #b1d5ff47, #344f8157 35%, #42437c70 70%, #a38bda4d); backdrop-filter: blur(18px) saturate(1.2); transform: rotateY(-10deg) rotateX(7deg) rotateZ(-5deg); box-shadow: inset 2px 2px 4px #e0f2ffa0, inset -3px -3px 6px #b09bff80, 6px 8px 0 -4px #7783c5aa, 0 30px 65px #02051e88, 15px 7px 40px #7653d930; }
+.galaxy-record { position: relative; padding: 25px; border: 1px solid #c6deffb0; border-radius: 23px; background: linear-gradient(115deg, #718abf8c, #17243cc9 35%, #27274bbf 70%, #79629c80); backdrop-filter: blur(18px) saturate(1.2); transform: rotateY(-10deg) rotateX(7deg) rotateZ(-5deg); box-shadow: inset 2px 2px 4px #e0f2ffa0, inset -3px -3px 6px #b09bff80, 6px 8px 0 -4px #7783c5aa, 0 30px 65px #02051e88, 15px 7px 40px #7653d930; }
 .galaxy-record::after { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 10%, #e1ecff14 25%, transparent 42%); }
 .galaxy-record-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 9px; letter-spacing: .07em; color: #bdccef; border-bottom: 1px solid #b3c4ff26; padding-bottom: 18px; }
 .galaxy-status { background: #c3963824; border: 1px solid #e9c37b44; color: #f3d694; padding: 5px 8px; border-radius: 20px; letter-spacing: 0; }
