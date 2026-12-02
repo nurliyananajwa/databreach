@@ -8,7 +8,7 @@
   color: var(--galaxy-text);
   color-scheme: dark;
   font-family: "Manrope Variable", system-ui, sans-serif;
-  background: #03050b;
+  background: #060b20;
 }
 .galaxy-space {
   position: absolute;
@@ -16,7 +16,7 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #03050b;
+  background: #060b20;
 }
 /* Real telescope photograph, kept sharp so the small stars remain visible.
    Credit: ESO/Igor Chekalin; crop and tonal treatment described in the footer. */
@@ -24,16 +24,24 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("https://cdn.eso.org/images/wallpaper4/eso1105a.jpg") 57% 48% / cover no-repeat;
-  filter: saturate(.72) brightness(.85);
+  /* The colour layer replaces the photo's brown and orange hues while
+     retaining its luminance, fine stars and dust detail. */
+  background-image:
+    linear-gradient(125deg, #6e83ff 0%, #8669eb 48%, #4868a4 100%),
+    url("https://cdn.eso.org/images/wallpaper4/eso1105a.jpg");
+  background-position: center, 57% 48%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-blend-mode: color;
+  filter: brightness(.9);
 }
 .galaxy-space::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #03050bd9 0%, #03050b8c 30%, #03050b1a 58%, #03050b33 100%),
-    linear-gradient(180deg, #03050b26, transparent 24%, transparent 70%, #03050bcc);
+    linear-gradient(90deg, #060b20cc 0%, #0d143875 30%, #1419361a 58%, #060b2033 100%),
+    linear-gradient(180deg, #060b2026, transparent 24%, transparent 70%, #060b20cc);
 }
 .galaxy-header, .galaxy-landing main, .galaxy-footer { position: relative; z-index: 1; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
