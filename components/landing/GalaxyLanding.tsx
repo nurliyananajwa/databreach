@@ -104,21 +104,21 @@ export default function GalaxyLanding() {
     <a className="galaxy-skip" href="#main">Skip to content</a>
     <header className="galaxy-header galaxy-wrap">
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main">Overview</a><a href="#features">Features</a></nav>
+      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#features">Features</a></nav>
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
       <section className="galaxy-hero galaxy-wrap" ref={stage} data-motion={enhanced && !reduced ? "on" : "off"} aria-labelledby="galaxy-title">
         <div className="galaxy-intro">
           <p className="galaxy-eyebrow">Your breach response workspace</p>
-          <h1 id="galaxy-title">Report.<br /><span>Respond.</span><br /><span className="galaxy-title-end">Stay on track.</span></h1>
+          <h1 id="galaxy-title"><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
           <p className="galaxy-intro-copy">Record a data breach, coordinate your team and keep response deadlines in sight.</p>
           <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
           <p className="galaxy-signin-note">Sign in to access your team's workspace.</p>
         </div>
         <div className="galaxy-stage">
           <UnboxingScene />
-          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">↻ Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
+          <div className="galaxy-controls">{enhanced && !reduced && <><button type="button" onClick={replay} aria-label="Replay the opening animation">Replay</button><button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? "Resume" : "Pause"}</button></>}{reduced && <span>Reduced motion on</span>}</div>
         </div>
         <aside className="galaxy-features" id="features" aria-labelledby="features-title">
           <h2 id="features-title">A clearer response, together.</h2>
@@ -132,6 +132,16 @@ export default function GalaxyLanding() {
 
       </section>
     </main>
-    <footer className="galaxy-footer galaxy-wrap"><small className="galaxy-photo-credit">Space image: <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · Cropped and colour adjusted.</small></footer>
+    <div className="galaxy-image-info">
+      <button type="button" className="galaxy-image-info-toggle" popoverTarget="galaxy-image-credit" aria-label="Background image information" title="Background image information">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6m0-10v.2" /></svg>
+      </button>
+      <aside id="galaxy-image-credit" className="galaxy-image-credit" popover="auto" aria-labelledby="galaxy-credit-title">
+        <button type="button" className="galaxy-credit-close" popoverTarget="galaxy-image-credit" popoverTargetAction="hide" aria-label="Close image information">×</button>
+        <h2 id="galaxy-credit-title">Background image</h2>
+        <a href="https://eso.org/public/images/eso1105a/" target="_blank" rel="noreferrer">ESO/Igor Chekalin</a>
+        <p>Used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Cropped and colour adjusted.</p>
+      </aside>
+    </div>
   </div>;
 }
