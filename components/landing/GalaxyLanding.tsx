@@ -235,15 +235,23 @@ function RolesSection() {
   </section>;
 }
 
+// The glass box from the opening returns: field names drop into it, while real
+// values bounce off and stay outside, crossed out. The values are masked samples.
+const KEPT = ["IC number", "Home address", "Timeline"] as const;
+const REFUSED = [
+  { text: "IC 900101-14-••••", x: "4%", y: "16%", hx: "46px", hy: "34px" },
+  { text: "ali@••••.com", x: "70%", y: "12%", hx: "-44px", hy: "38px" },
+  { text: "012-••• 6789", x: "2%", y: "80%", hx: "50px", hy: "-30px" },
+  { text: "leaked_payroll.csv", x: "64%", y: "84%", hx: "-46px", hy: "-32px" },
+] as const;
+
 function DataSection() {
   const [section, shown] = useReveal<HTMLElement>();
   return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
-    <div className="galaxy-data-panel galaxy-more-card" style={{ "--i": 0 } as CSSProperties}>
-      <div className="galaxy-data-intro">
-        <p className="galaxy-more-kicker">Your data stays out</p>
-        <h2 id="data-title">We record the breach, not the data</h2>
-        <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
-      </div>
+    <div className="galaxy-data-intro">
+      <p className="galaxy-more-kicker">Your data stays out</p>
+      <h2 id="data-title">We record the breach, not the data</h2>
+      <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
       <div className="galaxy-data-cols">
         <div>
           <h3><span className="galaxy-data-mark yes" aria-hidden="true">✓</span>What it keeps</h3>
@@ -258,10 +266,28 @@ function DataSection() {
           <ul>
             <li>Real IC numbers, addresses, emails or phone numbers</li>
             <li>Copies of leaked files or screenshots</li>
-            <li>Anything that looks like real data in a field name is refused</li>
+            <li>A field name that looks like real data is refused</li>
           </ul>
         </div>
       </div>
+    </div>
+    <div className="galaxy-vault-stage" aria-hidden="true">
+      <div className="galaxy-vault-shield" />
+      <div className="galaxy-vault">
+        <div className="galaxy-box">
+          {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
+          <div className="galaxy-vault-lid">
+            <div className="galaxy-box-face lid" />
+            <div className="galaxy-box-face lid lid-top" />
+            <i className="galaxy-lid-rim front" /><i className="galaxy-lid-rim left" /><i className="galaxy-lid-rim right" />
+          </div>
+        </div>
+      </div>
+      <div className="galaxy-vault-kept">
+        {KEPT.map((label, index) => <span key={label} style={{ "--i": index } as CSSProperties}>{label}</span>)}
+      </div>
+      {REFUSED.map((item, index) => <span key={item.text} className="galaxy-vault-refused"
+        style={{ "--i": index, left: item.x, top: item.y, "--hx": item.hx, "--hy": item.hy } as CSSProperties}>{item.text}</span>)}
     </div>
   </section>;
 }
