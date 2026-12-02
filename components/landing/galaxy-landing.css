@@ -405,13 +405,68 @@
 
 /* ---------- Roles, data and footer ---------- */
 .galaxy-more + .galaxy-more { padding-top: 0; }
-.galaxy-role-grid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.galaxy-role-head { display: flex; align-items: center; gap: 14px; }
-.galaxy-role-head h3 { margin: 0; }
-.galaxy-role-job { margin: 2px 0 0 !important; color: #a9bfff !important; font-size: 13px !important; }
-.galaxy-role ul { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid rgb(224 235 255 / .16); display: grid; gap: 10px; }
-.galaxy-role ul li, .galaxy-data-cols li { position: relative; padding-left: 18px; color: #d7deef; font-size: 14px; line-height: 1.55; }
-.galaxy-role ul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #a9bfff; }
+.galaxy-role-points li, .galaxy-data-cols li { position: relative; padding-left: 18px; color: #d7deef; font-size: 14px; line-height: 1.55; }
+.galaxy-role-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #a9bfff; }
+/* ---------- Roles: three glass layers of the same record ---------- */
+.galaxy-roles { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(32px, 4vw, 64px); align-items: center; }
+.galaxy-role-tabs { display: grid; gap: 10px; margin-top: 28px; }
+.galaxy-role-tab { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 16px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  border: 1px solid var(--glass-border); border-radius: 14px; background: var(--glass-surface); -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop);
+  transition: border-color .2s, background-color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+.galaxy-role-tab .galaxy-more-icon { flex: none; width: 36px; height: 36px; }
+.galaxy-role-tab-text strong { display: block; color: #fff; font-size: 16px; font-weight: 700; }
+.galaxy-role-tab-text small { display: block; margin-top: 2px; color: #a9b6dc; font-size: 13px; }
+.galaxy-role-tab:hover { border-color: rgb(225 235 255 / .6); }
+.galaxy-role-tab[aria-selected="true"] { border-color: #dfe7ff; background: linear-gradient(135deg, #c9d6ff2b, #8fa6ff14), rgb(30 48 120 / .45); transform: translateX(6px); }
+.galaxy-role-tab[aria-selected="true"] .galaxy-role-tab-text small { color: #c9d6ff; }
+.galaxy-role-tab:focus-visible { outline: 3px solid #c6d5ff; outline-offset: 3px; }
+.galaxy-role-points { list-style: none; margin: 22px 0 0; padding: 0 0 0 4px; display: grid; gap: 10px; animation: galaxy-late-in .35s ease both; }
+.galaxy-layers { position: relative; height: 440px; perspective: 1400px; }
+.galaxy-layer { position: absolute; top: 40px; left: 6%; width: 78%; padding: 22px; border-radius: 18px; pointer-events: none;
+  border: 1px solid var(--glass-border); border-top-color: var(--glass-edge); background: linear-gradient(135deg, #e8f1ff1f, #a6b8f40a 48%, #cbbaff17), rgb(12 22 64 / .72);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 24px 50px #02061a99, inset 0 1px 0 #ffffff33;
+  z-index: calc(3 - var(--d)); opacity: calc(1 - var(--d) * .32);
+  transform: rotateY(-16deg) rotateX(6deg) translate3d(calc(var(--d) * 48px), calc(var(--d) * -34px), calc(var(--d) * -120px));
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+.galaxy-layer { height: 350px; }
+.galaxy-layer > * { transition: opacity .3s ease; }
+.galaxy-layer:not([data-depth="0"]) > * { opacity: 0; }
+.galaxy-layer[data-depth="0"] { border-color: #dfe7ff; box-shadow: 0 28px 60px #02061ab3, 0 0 40px #3550c74d, inset 0 1px 0 #ffffff47; }
+.galaxy-layer-label { margin-bottom: 12px; color: #a9bfff; font-size: 12px; font-weight: 700; }
+.galaxy-view-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgb(224 235 255 / .18); color: #c9d2ee; font-size: 12.5px; }
+.galaxy-view-chip { padding: 3px 10px; border-radius: 999px; border: 1px solid rgb(201 214 255 / .4); color: #dbe4ff; font-size: 12px; white-space: nowrap; }
+.galaxy-view-chip.urgent { border-color: #ffb4a280; color: #ffc2b2; background: #d2401f26; }
+.galaxy-layer h4 { margin: 14px 0 4px; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.galaxy-view-sub { margin: 0 0 12px; color: #b9c4e2; font-size: 12.5px; }
+.galaxy-view-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; }
+.galaxy-view-stages i { height: 6px; border-radius: 4px; background: #dde4ff26; }
+.galaxy-view-stages i[data-done] { background: #a9bfff; box-shadow: 0 0 10px #a9bfff66; }
+.galaxy-view-stage-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; color: #b9c4e2; font-size: 11.5px; }
+.galaxy-view-foot { margin: 16px 0 0; color: #b9c4e2; font-size: 12.5px; }
+.galaxy-view-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.galaxy-view-tags span { padding: 4px 10px; border-radius: 999px; background: #c9d6ff17; border: 1px solid rgb(201 214 255 / .25); color: #e3e9ff; font-size: 12px; }
+.galaxy-view-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgb(224 235 255 / .12); font-size: 13px; }
+.galaxy-view-row span { color: #c9d2ee; }
+.galaxy-view-row strong { color: #fff; }
+.galaxy-view-buttons { display: flex; gap: 8px; }
+.galaxy-view-button { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: linear-gradient(110deg, #c4d3ff, #93aaff); color: #0c1538; font-size: 13px; font-weight: 700; }
+.galaxy-view-button.ghost { background: transparent; border: 1px solid rgb(225 235 255 / .4); color: #e3e9ff; }
+/* On first view the layers start stacked and fan out. */
+.galaxy-landing[data-motion="on"] .galaxy-roles:not([data-shown]) .galaxy-layer { transform: rotateY(-16deg) rotateX(6deg); opacity: 0; }
+.galaxy-landing[data-motion="on"] .galaxy-roles .galaxy-layer { transition-delay: calc(var(--d) * 90ms); }
+@media (max-width: 900px) {
+  .galaxy-roles { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .galaxy-layers { height: 420px; width: min(560px, 100%); margin-inline: auto; }
+}
+@media (max-width: 700px) {
+  /* Phones get one flat card for the chosen role. */
+  .galaxy-layers { height: auto; perspective: none; }
+  .galaxy-layer { position: relative; top: 0; left: 0; width: 100%; height: auto; transform: none !important; opacity: 1 !important; }
+  .galaxy-layer:not([data-depth="0"]) { display: none; }
+  .galaxy-role-tab { padding: 11px 14px; }
+  .galaxy-role-tab[aria-selected="true"] { transform: none; }
+}
+
 .galaxy-data-panel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); padding: clamp(24px, 3.5vw, 44px); border-radius: 22px; }
 .galaxy-data-intro h2 { font-size: clamp(1.75rem, 2.6vw, 2.35rem); }
 .galaxy-data-intro .galaxy-more-lead { font-size: 15px; }
@@ -431,8 +486,7 @@
 .galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-data-panel { opacity: 0; transform: translateY(18px); }
 .galaxy-landing[data-motion="on"] .galaxy-more .galaxy-data-panel { transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
 @media (max-width: 1120px) {
-  .galaxy-role-grid { grid-template-columns: minmax(0, 1fr); }
-  .galaxy-data-panel { grid-template-columns: minmax(0, 1fr); }
+    .galaxy-data-panel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   .galaxy-data-cols { grid-template-columns: minmax(0, 1fr); }

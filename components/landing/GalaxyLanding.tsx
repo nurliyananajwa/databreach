@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 const WEEKLY_REPORTS: readonly number[] = [1, 0, 1, 2, 0, 1, 0];
 const OPEN_INCIDENTS = 3;
@@ -158,26 +158,80 @@ function FeaturesSection() {
 }
 
 const ROLES = [
-  { icon: "user", name: "Staff", job: "Spots the problem", points: ["Reports a breach in four steps", "Follows their report until it is closed"] },
-  { icon: "shield", name: "Compliance Officer", job: "Runs the response", points: ["Assesses what data was affected", "Keeps the data inventory and the 72-hour clock"] },
+  { icon: "user", name: "Staff", job: "Spots the problem", points: ["Reports a breach in four steps", "Follows their own report until it is closed"] },
+  { icon: "shield", name: "Compliance Officer", job: "Runs the response", points: ["Assesses what data was affected and how serious it is", "Keeps the data inventory and watches the 72-hour clock"] },
   { icon: "users", name: "Manager", job: "Oversees and approves", points: ["Approves the decision to notify", "Manages who has access and reads the audit log"] },
 ] as const;
 
+// What each role sees of the same sample incident. Purely illustrative.
+function RoleView({ role }: { role: number }) {
+  if (role === 0) return <>
+    <div className="galaxy-view-top"><span>My reports</span><span className="galaxy-view-chip">Being handled</span></div>
+    <h4>Payroll file sent to the wrong person</h4>
+    <p className="galaxy-view-sub">INC-005, reported by you today at 9:12</p>
+    <div className="galaxy-view-stages" aria-hidden="true"><i data-done="" /><i data-done="" /><i /><i /></div>
+    <div className="galaxy-view-stage-names"><span>Sent</span><span>Reviewed</span><span>Acted on</span><span>Closed</span></div>
+    <p className="galaxy-view-foot">You will see an update here when it moves on.</p>
+  </>;
+  if (role === 1) return <>
+    <div className="galaxy-view-top"><span>Incident INC-005</span><span className="galaxy-view-chip urgent">52 h left</span></div>
+    <h4>Payroll file sent to the wrong person</h4>
+    <p className="galaxy-view-sub">Fields affected</p>
+    <div className="galaxy-view-tags"><span>Full name</span><span>IC number</span><span>Salary</span><span>Bank account</span></div>
+    <div className="galaxy-view-row"><span>Likely to cause significant harm?</span><strong>Yes</strong></div>
+    <div className="galaxy-view-row"><span>People affected</span><strong>148</strong></div>
+    <span className="galaxy-view-button">Send for approval</span>
+  </>;
+  return <>
+    <div className="galaxy-view-top"><span>Approvals</span><span className="galaxy-view-chip urgent">Needs you</span></div>
+    <h4>Notify the Commissioner about INC-005</h4>
+    <p className="galaxy-view-sub">Prepared by Farid, Compliance Officer, 2 hours ago</p>
+    <div className="galaxy-view-row"><span>Deadline</span><strong>Thu, 9:12</strong></div>
+    <div className="galaxy-view-row"><span>Audit log</span><strong>14 entries</strong></div>
+    <div className="galaxy-view-buttons"><span className="galaxy-view-button">Approve</span><span className="galaxy-view-button ghost">Send back</span></div>
+  </>;
+}
+
 function RolesSection() {
   const [section, shown] = useReveal<HTMLElement>();
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function onKey(event: KeyboardEvent, index: number) {
+    const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (index + step + ROLES.length) % ROLES.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  }
+
   return <section className="galaxy-wrap galaxy-more galaxy-roles" id="roles" ref={section} data-shown={shown} aria-labelledby="roles-title">
-    <p className="galaxy-more-kicker">Who uses it</p>
-    <h2 id="roles-title">One record, three roles</h2>
-    <p className="galaxy-more-lead">Each person sees only what their job needs, and every action is recorded under their name.</p>
-    <ul className="galaxy-role-grid">
-      {ROLES.map((role, index) => <li key={role.name} className="galaxy-more-card galaxy-role" style={{ "--i": index } as CSSProperties}>
-        <div className="galaxy-role-head">
+    <div className="galaxy-roles-text">
+      <p className="galaxy-more-kicker">Who uses it</p>
+      <h2 id="roles-title">One record, three roles</h2>
+      <p className="galaxy-more-lead">Everyone works on the same incident, but each person only sees what their job needs. Pick a role to see its view.</p>
+      <div className="galaxy-role-tabs" role="tablist" aria-label="Roles" aria-orientation="vertical">
+        {ROLES.map((role, index) => <button key={role.name} type="button" role="tab" id={`role-tab-${index}`} aria-controls="role-panel"
+          aria-selected={active === index} tabIndex={active === index ? 0 : -1} ref={node => { tabs.current[index] = node; }}
+          className="galaxy-role-tab" onClick={() => setActive(index)} onKeyDown={event => onKey(event, index)}>
           <span className="galaxy-more-icon"><FeatureIcon name={role.icon} /></span>
-          <div><h3>{role.name}</h3><p className="galaxy-role-job">{role.job}</p></div>
-        </div>
-        <ul>{role.points.map(point => <li key={point}>{point}</li>)}</ul>
-      </li>)}
-    </ul>
+          <span className="galaxy-role-tab-text"><strong>{role.name}</strong><small>{role.job}</small></span>
+        </button>)}
+      </div>
+      <ul className="galaxy-role-points" key={active}>
+        {ROLES[active].points.map(point => <li key={point}>{point}</li>)}
+      </ul>
+    </div>
+    <div className="galaxy-layers" id="role-panel" role="tabpanel" aria-labelledby={`role-tab-${active}`}>
+      {ROLES.map((role, index) => {
+        const depth = (index - active + ROLES.length) % ROLES.length;
+        return <div key={role.name} className="galaxy-layer" data-depth={depth} aria-hidden={depth !== 0} style={{ "--d": depth } as CSSProperties}>
+          <div className="galaxy-layer-label">{role.name} view</div>
+          <RoleView role={index} />
+        </div>;
+      })}
+    </div>
   </section>;
 }
 
