@@ -92,24 +92,23 @@ function SpaceBackdrop() {
   </div>;
 }
 
-function PlanetAndOrbit() {
-  return <>
-    <div className="galaxy-planet" />
-    <svg className="galaxy-orbit" viewBox="0 0 400 400" focusable="false">
-      <g transform="translate(200 200) rotate(-24) scale(1 .66)">
-        <circle r="188" fill="none" stroke="#c6d3ff" strokeOpacity=".38" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <g className="galaxy-orbit-spin">
-          <circle cx="188" r="11" fill="#9db4ff" opacity=".28" />
-          <circle cx="188" r="3.6" fill="#fff" />
-        </g>
-      </g>
-    </svg>
-  </>;
+// The orbit is a tilted ellipse drawn as a path, so the moving dot can follow it
+// with CSS motion path and stay round (scaling a circle would flatten the dot).
+const ORBIT_PATH = "M371.7 123.5 L375.5 133.7 L377.9 144.4 L378.9 155.5 L378.6 166.9 L377.0 178.6 L374.0 190.4 L369.6 202.3 L364.0 214.2 L357.1 226.0 L349.0 237.6 L339.8 248.9 L329.6 259.9 L318.3 270.4 L306.1 280.3 L293.2 289.6 L279.5 298.3 L265.2 306.2 L250.4 313.3 L235.3 319.5 L219.8 324.8 L204.3 329.2 L188.7 332.6 L173.1 335.0 L157.8 336.3 L142.8 336.7 L128.2 335.9 L114.2 334.2 L100.9 331.4 L88.2 327.6 L76.5 322.9 L65.7 317.2 L55.9 310.6 L47.2 303.2 L39.6 295.0 L33.3 286.0 L28.3 276.5 L24.5 266.3 L22.1 255.6 L21.1 244.5 L21.4 233.1 L23.0 221.4 L26.0 209.6 L30.4 197.7 L36.0 185.8 L42.9 174.0 L51.0 162.4 L60.2 151.1 L70.4 140.1 L81.7 129.6 L93.9 119.7 L106.8 110.4 L120.5 101.7 L134.8 93.8 L149.6 86.7 L164.7 80.5 L180.2 75.2 L195.7 70.8 L211.3 67.4 L226.9 65.0 L242.2 63.7 L257.2 63.3 L271.8 64.1 L285.8 65.8 L299.1 68.6 L311.8 72.4 L323.5 77.1 L334.3 82.8 L344.1 89.4 L352.8 96.8 L360.4 105.0 L366.7 114.0 L371.7 123.5Z";
+
+function Orbit() {
+  return <svg className="galaxy-orbit" viewBox="0 0 400 400" focusable="false">
+    <path d={ORBIT_PATH} fill="none" stroke="#c6d3ff" strokeOpacity=".38" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+    <g className="galaxy-orbit-dot" style={{ offsetPath: `path("${ORBIT_PATH}")` }}>
+      <circle r="9" fill="#9db4ff" opacity=".28" />
+      <circle r="3.4" fill="#fff" />
+    </g>
+  </svg>;
 }
 
 function UnboxingScene() {
   return <>
-    <PlanetAndOrbit />
+    <Orbit />
     <div className="galaxy-box-position" aria-hidden="true">
       <div className="galaxy-box">
         {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
