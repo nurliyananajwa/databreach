@@ -39,7 +39,11 @@
 .galaxy-twinkle { animation: galaxy-twinkle 4s ease-in-out infinite; }
 @keyframes galaxy-twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
-.galaxy-header, .galaxy-landing main { position: relative; z-index: 1; }
+.galaxy-landing main { position: relative; z-index: 1; }
+/* The header sticks to the top; once the page has scrolled it becomes a slim glass bar. */
+.galaxy-header { position: sticky; top: 0; z-index: 20; transition: min-height .3s ease, background-color .3s ease, box-shadow .3s ease, border-color .3s ease; border-bottom: 1px solid transparent; }
+.galaxy-header[data-scrolled] { min-height: 68px !important; background: rgb(6 10 30 / .72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: rgb(198 211 255 / .14); box-shadow: 0 10px 30px #02061a66; }
+.galaxy-more, .galaxy-hero { scroll-margin-top: 0; }
 .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { box-sizing: border-box; }
 .galaxy-landing a { color: inherit; text-decoration: none; }
 .galaxy-landing a:focus-visible, .galaxy-landing button:focus-visible { outline: 3px solid #c6d5ff; outline-offset: 5px; }
@@ -52,7 +56,7 @@
 .galaxy-nav { display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid var(--glass-border); border-top-color: var(--glass-edge); background: var(--glass-surface); -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop); box-shadow: var(--glass-shadow); }
 .galaxy-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #dce3fa; font-size: 14px; font-weight: 600; padding: 0 19px; border-radius: 999px; transition: background .2s, color .2s; }
 .galaxy-nav a:hover { color: white; background: #c2c9ff1a; }
-.galaxy-nav a[aria-current="page"] { color: #fff; background: rgb(225 232 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(230 239 255 / .20); }
+.galaxy-nav a[aria-current] { color: #fff; background: rgb(225 232 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 0 0 1px rgb(230 239 255 / .20); }
 .galaxy-outline { display: inline-flex; align-items: center; justify-content: center; justify-self: end; padding: 10px 23px; min-height: 44px; border-radius: 999px; font-size: 14px; font-weight: 650; white-space: nowrap; color: #fff; text-shadow: 0 1px 5px #050d2880; transition: background .2s, border-color .2s; border: 1px solid var(--glass-border); border-top-color: var(--glass-edge); background: var(--glass-surface); -webkit-backdrop-filter: var(--glass-backdrop); backdrop-filter: var(--glass-backdrop); box-shadow: var(--glass-shadow); }
 .galaxy-outline:hover { background: linear-gradient(135deg, #edf4ff30, #c8c6ff1f), rgb(12 25 65 / .3); border-color: rgb(240 246 255 / .65); }
 .galaxy-hero { --scene-height: clamp(440px, calc(100svh - 236px), 560px); display: grid; grid-template-columns: minmax(250px, .65fr) minmax(290px, .9fr) minmax(290px, 1fr); column-gap: clamp(16px, 1.5vw, 24px); align-items: center; padding-top: 18px; padding-bottom: 0; }
@@ -410,13 +414,14 @@
    dot runs along it to the Commissioner step, and the steps appear in order. */
 .galaxy-landing[data-motion="on"] .galaxy-clock:not([data-shown]) :is(.galaxy-clock-arc, .galaxy-clock-arc-glow) { stroke-dashoffset: 1; }
 .galaxy-landing[data-motion="on"] .galaxy-clock:not([data-shown]) :is(.galaxy-clock-runner, .galaxy-clock-steps li, .galaxy-clock-centre) { opacity: 0; }
+.galaxy-clock-marker, .galaxy-clock-steps li { cursor: pointer; }
 .galaxy-landing[data-motion="on"] .galaxy-clock:not([data-shown]) .galaxy-clock-marker { opacity: 0; scale: .4; }
 .galaxy-landing[data-motion="on"] .galaxy-clock :is(.galaxy-clock-arc, .galaxy-clock-arc-glow) { transition: stroke-dashoffset 1.6s cubic-bezier(.45,0,.25,1) .5s; }
 .galaxy-landing[data-motion="on"] .galaxy-clock .galaxy-clock-marker { transition: opacity .4s ease, scale .5s cubic-bezier(.3,1.6,.5,1), fill .2s; transition-delay: calc(.4s + var(--i) * .42s); }
 .galaxy-landing[data-motion="on"] .galaxy-clock .galaxy-clock-steps li { transition: opacity .5s ease; transition-delay: calc(.5s + var(--i) * .42s); }
 .galaxy-landing[data-motion="on"] .galaxy-clock .galaxy-clock-centre { transition: opacity .6s ease .2s; }
-.galaxy-landing[data-motion="on"] .galaxy-clock[data-shown] .galaxy-clock-runner { animation: galaxy-clock-run 1.6s cubic-bezier(.45,0,.25,1) .5s both; }
-.galaxy-landing[data-motion="on"] .galaxy-clock[data-shown] .galaxy-clock-runner-glow { animation: galaxy-clock-run 1.6s cubic-bezier(.45,0,.25,1) .5s both, galaxy-clock-pulse 2.4s ease-in-out 2.3s infinite; }
+.galaxy-landing[data-motion="on"] .galaxy-clock .galaxy-clock-runner { animation: galaxy-clock-run 1.1s cubic-bezier(.45,0,.25,1) both; }
+.galaxy-landing[data-motion="on"] .galaxy-clock .galaxy-clock-runner-glow { animation: galaxy-clock-run 1.1s cubic-bezier(.45,0,.25,1) both, galaxy-clock-pulse 2.4s ease-in-out 1.2s infinite; }
 @keyframes galaxy-clock-run { from { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
 @keyframes galaxy-clock-pulse { 0%, 100% { stroke-width: 22px; } 50% { stroke-width: 34px; } }
 /* Medium screens keep the cards beside the ring, so hovering a card still shows its step. */
@@ -452,6 +457,27 @@
 /* ---------- Roles, data and footer ---------- */
 .galaxy-role-points li, .galaxy-data-cols li { position: relative; padding-left: 18px; color: #d7deef; font-size: 14px; line-height: 1.55; }
 .galaxy-role-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #a9bfff; }
+/* ---------- Features: step panel ---------- */
+.galaxy-step-wrap { margin-top: 30px; }
+.galaxy-step-panel { padding: 0; min-height: 250px; }
+.galaxy-step-tabs { display: flex; gap: 8px; padding: 14px 16px; border-bottom: 1px solid rgb(224 235 255 / .14); }
+.galaxy-step-tabs button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #a9bfff80; background: #0b1238; color: #dbe4ff; font: 700 15px "Manrope Variable", system-ui, sans-serif; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s; }
+.galaxy-step-tabs button[data-urgent] { border-color: #ff9f8799; }
+.galaxy-step-tabs button:hover { border-color: #dfe7ff; transform: translateY(-2px); }
+.galaxy-step-tabs button[aria-selected="true"] { background: #c9d6ff; border-color: #fff; color: #0b1238; }
+.galaxy-step-tabs button[data-urgent][aria-selected="true"] { background: #ffb4a2; }
+.galaxy-step-tabs button:focus-visible { outline: 3px solid #c6d5ff; outline-offset: 3px; }
+.galaxy-step-body { padding: 18px 20px 22px; animation: galaxy-step-in .4s ease both; }
+@keyframes galaxy-step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.galaxy-step-meta { display: flex; align-items: center; gap: 10px; margin: 0; color: #a9b6dc; font-size: 13px; font-weight: 600; }
+.galaxy-step-due { padding: 3px 10px; border-radius: 999px; border: 1px solid #ffb4a280; background: #d2401f26; color: #ffc2b2; font-size: 12px; }
+.galaxy-step-body h3 { margin: 8px 0 16px !important; color: #fff; font: 300 28px/1.15 var(--display) !important; letter-spacing: -.03em !important; }
+.galaxy-step-feature { display: flex; gap: 14px; align-items: flex-start; padding-top: 16px; border-top: 1px solid rgb(224 235 255 / .12); }
+.galaxy-step-feature .galaxy-more-icon { flex: none; }
+.galaxy-step-feature strong { display: block; color: #fff; font-size: 15px; }
+.galaxy-step-feature p { margin: 4px 0 0 !important; color: #d7deef; font-size: 14px !important; line-height: 1.6; }
+.galaxy-step-panel[data-urgent] .galaxy-step-feature .galaxy-more-icon { color: #ffc2b2; border-color: #ffc2b266; background: #ffb4a21a; }
+
 /* ---------- Roles: three glass layers of the same record ---------- */
 .galaxy-roles { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(32px, 4vw, 64px); align-items: center; }
 .galaxy-role-tabs { display: grid; gap: 10px; margin-top: 28px; }
@@ -588,6 +614,8 @@
   .galaxy-features { grid-column: auto; }
   .galaxy-wrap { padding-inline: 24px; }
   .galaxy-header { display: flex; min-height: 92px; gap: 12px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 12px; }
+  .galaxy-header[data-scrolled] { min-height: 60px !important; padding-top: 8px; padding-bottom: 8px; }
+  .galaxy-header[data-scrolled] .galaxy-nav { display: none; }
   .galaxy-brand { font-size: 15px; gap: 10px; }
   .galaxy-mark { width: 36px; height: 42px; }
     .galaxy-outline { padding: 9px 17px; font-size: 13px; margin-left: auto; }

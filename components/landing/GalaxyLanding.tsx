@@ -74,22 +74,17 @@ function useReveal<T extends HTMLElement>() {
   return [ref, shown ? "" : undefined] as const;
 }
 
-// The Features section is drawn as the 72-hour orbit: the response steps sit on
-// the ring, the coral arc is the time allowed to notify the Commissioner, and
-// each feature card lights up the step it helps with.
 const STEPS = [
-  { title: "Reported", note: "The clock starts", angle: 0, side: "top" },
-  { title: "Assessed", note: "Data and harm reviewed", angle: 55, side: "right" },
-  { title: "Commissioner notified", note: "Within 72 hours", angle: 125, side: "right", urgent: true },
-  { title: "Individuals notified", note: "Within 7 days, if harm is likely", angle: 215, side: "bottom" },
-  { title: "Closed", note: "Kept in the register", angle: 300, side: "left" },
-] as const;
-
-const FEATURES = [
-  { icon: "alert", title: "Report in 4 steps", text: "Any staff member can report a breach in a few minutes, from any device.", step: 0 },
-  { icon: "database", title: "Data inventory", text: "Know what personal data you hold, so you can see what was affected.", step: 1 },
-  { icon: "clock", title: "72-hour clock", text: "Counts down from the time on the report, with alerts before it runs out.", step: 2, urgent: true },
-  { icon: "register", title: "Breach register", text: "Every incident and every change is recorded, so you can show what was done.", step: 4 },
+  { title: "Reported", note: "The clock starts", angle: 0, side: "top", icon: "alert", feature: "Report in 4 steps",
+    text: "Any staff member reports a breach in a few minutes, from any device. The 72-hour clock starts from the time they became aware." },
+  { title: "Assessed", note: "Data and harm reviewed", angle: 55, side: "right", icon: "database", feature: "Data inventory and assessment",
+    text: "The Compliance Officer picks the affected data sets from the inventory, so the fields involved are known, and records whether significant harm is likely." },
+  { title: "Commissioner notified", note: "Within 72 hours", angle: 125, side: "right", urgent: true, icon: "clock", feature: "72-hour clock",
+    text: "Counts down from the time on the report, with alerts before it runs out. The officer records when the Commissioner was told." },
+  { title: "Individuals notified", note: "Within 7 days, if harm is likely", angle: 215, side: "bottom", icon: "users", feature: "7-day clock",
+    text: "If harm is likely, a second clock starts once the Commissioner is told: the people affected must hear within 7 days. The system tracks it the same way." },
+  { title: "Closed", note: "Kept in the register", angle: 300, side: "left", icon: "register", feature: "Breach register",
+    text: "The incident is closed but never deleted. Every step and every change stays in the register, so you can show what was done." },
 ] as const;
 
 const RING = { cx: 300, cy: 220, rx: 190, ry: 135 };
@@ -97,31 +92,62 @@ function ringPoint(angle: number) {
   const radians = angle * Math.PI / 180;
   return { x: Math.round((RING.cx + RING.rx * Math.sin(radians)) * 10) / 10, y: Math.round((RING.cy - RING.ry * Math.cos(radians)) * 10) / 10 };
 }
-const START = ringPoint(0);
-const DEADLINE = ringPoint(125);
-const ARC = `M ${START.x} ${START.y} A ${RING.rx} ${RING.ry} 0 0 1 ${DEADLINE.x} ${DEADLINE.y}`;
+function arcTo(angle: number) {
+  const start = ringPoint(0), end = ringPoint(angle);
+  return `M ${start.x} ${start.y} A ${RING.rx} ${RING.ry} 0 ${angle > 180 ? 1 : 0} 1 ${end.x} ${end.y}`;
+}
+const ARC = arcTo(125);
 
+// The Features section is drawn as the 72-hour orbit. The five steps on the ring are
+// the control: picking one sends the dot round the ring to it and explains, in the
+// panel, what the system does at that step. While nobody has picked a step, it walks
+// through them on its own whenever the section is on screen.
 function FeaturesSection() {
   const [section, shown] = useReveal<HTMLElement>();
-  const [active, setActive] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  useEffect(() => {
+    if (!shown || touched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActive(index => (index + 1) % STEPS.length), 4200);
+    return () => window.clearInterval(timer);
+  }, [shown, touched]);
+
+  function pick(index: number) { setTouched(true); setActive(index); }
+  function onKey(event: KeyboardEvent, index: number) {
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (index + step + STEPS.length) % STEPS.length;
+    pick(next);
+    tabs.current[next]?.focus();
+  }
+
+  const step = STEPS[active];
   return <section className="galaxy-wrap galaxy-more galaxy-clock" id="features" ref={section} data-shown={shown} aria-labelledby="more-title">
     <div className="galaxy-clock-text">
       <p className="galaxy-more-kicker" data-reveal="">Features</p>
       <h2 id="more-title" data-reveal=""><Words text="Built around the 72-hour rule" serif={[3]} /></h2>
-      <p className="galaxy-more-lead" data-reveal="">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Every part of the system helps your team meet that deadline.</p>
-      <ul className="galaxy-clock-features" data-reveal="">
-        {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card galaxy-clock-feature"
-          data-urgent={"urgent" in item ? "" : undefined} data-on={active === item.step ? "" : undefined} style={{ "--i": index } as CSSProperties}
-          onMouseEnter={() => setActive(item.step)} onMouseLeave={() => setActive(null)}>
-          <span className="galaxy-more-icon"><FeatureIcon name={item.icon} /></span>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <span className="galaxy-clock-tag">Step {item.step + 1}: {STEPS[item.step].title}</span>
+      <p className="galaxy-more-lead" data-reveal="">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Pick a step to see how the system helps.</p>
+      <div className="galaxy-step-wrap" data-reveal="">
+        <div className="galaxy-more-card galaxy-step-panel" style={{ "--i": 0 } as CSSProperties} data-urgent={"urgent" in step ? "" : undefined}>
+          <div className="galaxy-step-tabs" role="tablist" aria-label="Response steps">
+            {STEPS.map((item, index) => <button key={item.title} type="button" role="tab" id={`step-tab-${index}`} aria-controls="step-panel"
+              aria-selected={active === index} aria-label={`Step ${index + 1}: ${item.title}`} tabIndex={active === index ? 0 : -1}
+              ref={node => { tabs.current[index] = node; }} data-urgent={"urgent" in item ? "" : undefined}
+              onClick={() => pick(index)} onKeyDown={event => onKey(event, index)}>{index + 1}</button>)}
           </div>
-        </li>)}
-      </ul>
+          <div id="step-panel" role="tabpanel" aria-labelledby={`step-tab-${active}`} className="galaxy-step-body" key={active}>
+            <p className="galaxy-step-meta">Step {active + 1} of {STEPS.length}{"urgent" in step || active === 3 ? <span className="galaxy-step-due">{step.note}</span> : null}</p>
+            <h3>{step.title}</h3>
+            <div className="galaxy-step-feature">
+              <span className="galaxy-more-icon"><FeatureIcon name={step.icon} /></span>
+              <div><strong>{step.feature}</strong><p>{step.text}</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <figure className="galaxy-clock-figure" aria-labelledby="clock-caption">
@@ -132,13 +158,15 @@ function FeaturesSection() {
           <ellipse cx={RING.cx} cy={RING.cy} rx={RING.rx} ry={RING.ry} fill="none" stroke="#c6d3ff" strokeOpacity=".35" />
           <path className="galaxy-clock-arc-glow" d={ARC} pathLength={1} fill="none" stroke="#ff8f73" strokeOpacity=".35" strokeWidth="10" strokeLinecap="round" />
           <path className="galaxy-clock-arc" d={ARC} pathLength={1} fill="none" stroke="#ff9f87" strokeWidth="3" strokeLinecap="round" />
-          {/* The moving dot is a zero-length dash on the arc itself, so it can never leave the line. */}
-          <path className="galaxy-clock-runner galaxy-clock-runner-glow" d={ARC} pathLength={1} fill="none" stroke="#ff8f73" strokeOpacity=".35" strokeWidth="26" strokeLinecap="round" strokeDasharray="0 2" />
-          <path className="galaxy-clock-runner" d={ARC} pathLength={1} fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeDasharray="0 2" />
-          {STEPS.map((step, index) => {
-            const point = ringPoint(step.angle);
-            return <g key={step.title} className="galaxy-clock-marker" data-urgent={"urgent" in step ? "" : undefined} data-on={active === index ? "" : undefined}
-              style={{ "--i": index, transformOrigin: `${point.x}px ${point.y}px` } as CSSProperties}>
+          {/* The dot runs from step 1 to the chosen step. It is a zero-length dash on that path, so it never leaves the ring. */}
+          {active > 0 && <g key={active}>
+            <path className="galaxy-clock-runner galaxy-clock-runner-glow" d={arcTo(STEPS[active].angle)} pathLength={1} fill="none" stroke="#c9d6ff" strokeOpacity=".35" strokeWidth="26" strokeLinecap="round" strokeDasharray="0 2" />
+            <path className="galaxy-clock-runner" d={arcTo(STEPS[active].angle)} pathLength={1} fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeDasharray="0 2" />
+          </g>}
+          {STEPS.map((item, index) => {
+            const point = ringPoint(item.angle);
+            return <g key={item.title} className="galaxy-clock-marker" data-urgent={"urgent" in item ? "" : undefined} data-on={active === index ? "" : undefined}
+              style={{ "--i": index, transformOrigin: `${point.x}px ${point.y}px` } as CSSProperties} onClick={() => pick(index)}>
               <circle cx={point.x} cy={point.y} r="15" />
               <text x={point.x} y={point.y} dy=".36em" textAnchor="middle">{index + 1}</text>
             </g>;
@@ -149,12 +177,12 @@ function FeaturesSection() {
           <span>to notify the Commissioner</span>
         </div>
         <ol className="galaxy-clock-steps">
-          {STEPS.map((step, index) => {
-            const point = ringPoint(step.angle);
-            return <li key={step.title} data-side={step.side} data-urgent={"urgent" in step ? "" : undefined} data-on={active === index ? "" : undefined}
-              style={{ "--x": `${(point.x / 6).toFixed(2)}%`, "--y": `${(point.y / 4.4).toFixed(2)}%`, "--i": index } as CSSProperties}>
+          {STEPS.map((item, index) => {
+            const point = ringPoint(item.angle);
+            return <li key={item.title} data-side={item.side} data-urgent={"urgent" in item ? "" : undefined} data-on={active === index ? "" : undefined}
+              style={{ "--x": `${(point.x / 6).toFixed(2)}%`, "--y": `${(point.y / 4.4).toFixed(2)}%`, "--i": index } as CSSProperties} onClick={() => pick(index)}>
               <span className="galaxy-clock-num" aria-hidden="true">{index + 1}</span>
-              <div><strong>{step.title}</strong><small>{step.note}</small></div>
+              <div><strong>{item.title}</strong><small>{item.note}</small></div>
             </li>;
           })}
         </ol>
@@ -494,6 +522,22 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     return () => { show.disconnect(); reset.disconnect(); };
   }, [enhanced]);
 
+  // The header sticks to the top once the page scrolls, and its highlight follows the
+  // section in the middle of the screen.
+  const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState("main");
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const ids = ["main", "features", "roles", "privacy"];
+    const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) setCurrent(entry.target.id === "galaxy-hero" ? "main" : entry.target.id);
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(id => { const node = id === "main" ? document.getElementById("galaxy-hero") : document.getElementById(id); if (node) spy.observe(node); });
+    return () => { window.removeEventListener("scroll", onScroll); spy.disconnect(); };
+  }, []);
+
   function replay() {
     setPaused(false);
     setIntro("done");
@@ -507,13 +551,16 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     <SpaceBackdrop />
     <Unboxing />
     <a className="galaxy-skip" href="#main">Skip to content</a>
-    <header className="galaxy-header galaxy-wrap" data-late="">
+    <header className="galaxy-header galaxy-wrap" data-late="" data-scrolled={scrolled ? "" : undefined}>
       <Link href="/" className="galaxy-brand" aria-label="Data Breach System home"><DataMark /><span>Data Breach System</span></Link>
-      <nav className="galaxy-nav" aria-label="Main navigation"><a href="#main" aria-current="page">Overview</a><a href="#features">Features</a><a href="#roles">Roles</a><a href="#privacy">Your data</a></nav>
+      <nav className="galaxy-nav" aria-label="Main navigation">
+        {[["main", "Overview"], ["features", "Features"], ["roles", "Roles"], ["privacy", "Your data"]].map(([id, label]) =>
+          <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined}>{label}</a>)}
+      </nav>
       <Link href="/sign-in" className="galaxy-outline">Sign in</Link>
     </header>
     <main id="main">
-      <section className="galaxy-hero galaxy-wrap" aria-labelledby="galaxy-title">
+      <section className="galaxy-hero galaxy-wrap" id="galaxy-hero" aria-labelledby="galaxy-title">
         <div className="galaxy-intro">
           <p className="galaxy-eyebrow" {...fly(1.8)}>Your breach response workspace</p>
           <h1 id="galaxy-title" {...fly(1.85)}><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
