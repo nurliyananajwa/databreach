@@ -601,7 +601,9 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     }));
   }
 
-  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-motion={enhanced && !reduced ? "on" : "off"}>
+  // The page is one big glass frame floating over a nebula.
+  return <div className="galaxy-page">
+  <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-motion={enhanced && !reduced ? "on" : "off"}>
     <SpaceBackdrop />
     <Unboxing />
     <a className="galaxy-skip" href="#main">Skip to content</a>
@@ -644,5 +646,6 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
       <ClosingBand />
     </main>
     <Footer />
+  </div>
   </div>;
 }

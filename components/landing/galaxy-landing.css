@@ -670,3 +670,29 @@
   .galaxy-landing *, .galaxy-landing *::before, .galaxy-landing *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .galaxy-unbox { display: none; }
 }
+
+/* ---------- The glass frame over the nebula ---------- */
+/* The nebula stays still behind; the page scrolls over it as one big frosted glass
+   panel. The blur is a pre-blurred copy of the same image (public/nebula-blur.webp),
+   so scrolling stays smooth on slower laptops. */
+.galaxy-page { min-height: 100svh; padding: clamp(10px, 3.8vw, 58px); background: #03050f url(/nebula.webp) center / cover fixed; }
+.galaxy-page .galaxy-landing {
+  --section-gap: clamp(80px, 9vw, 130px);
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgb(10 16 46 / .36), rgb(6 10 30 / .5)), url(/nebula-blur.webp) center / cover fixed;
+  border: 1px solid rgb(255 255 255 / .2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 40px 120px rgb(0 0 0 / .6);
+}
+.galaxy-page .galaxy-space { background: none; opacity: .45; }
+.galaxy-page .galaxy-wrap { max-width: 1180px; }
+.galaxy-page .galaxy-header[data-scrolled] { background: rgb(8 12 36 / .55); }
+@media (min-width: 1121px) {
+  .galaxy-page .galaxy-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 40px; }
+  .galaxy-page .galaxy-features { grid-column: 1 / -1; }
+  .galaxy-page .galaxy-stage { translate: 0 0; }
+}
+/* Phones: no frame, the nebula sits right behind the content. */
+@media (max-width: 700px) {
+  .galaxy-page { padding: 0; background-attachment: scroll; }
+  .galaxy-page .galaxy-landing { border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, rgb(6 10 30 / .55), rgb(6 10 30 / .7)), url(/nebula-blur.webp) center / cover; }
+}
