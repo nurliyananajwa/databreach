@@ -50,6 +50,11 @@ function ResponsePreview() {
   </aside>;
 }
 
+// Splits a heading into words so each can rise in on its own when the section appears.
+function Words({ text }: { text: string }) {
+  return <>{text.split(" ").map((word, index, all) => <span key={index}><span className="galaxy-word" style={{ "--w": index } as CSSProperties}>{word}</span>{index < all.length - 1 ? " " : ""}</span>)}</>;
+}
+
 // Marks a section as shown the first time it scrolls into view, so its items can rise in.
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -100,7 +105,7 @@ function FeaturesSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-clock" id="features" ref={section} data-shown={shown} aria-labelledby="more-title">
     <div className="galaxy-clock-text">
       <p className="galaxy-more-kicker">Features</p>
-      <h2 id="more-title">Built around the <span className="galaxy-nowrap">72-hour</span> rule</h2>
+      <h2 id="more-title"><Words text="Built around the 72-hour rule" /></h2>
       <p className="galaxy-more-lead">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Every part of the system helps your team meet that deadline.</p>
       <ul className="galaxy-clock-features">
         {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card galaxy-clock-feature" tabIndex={0}
@@ -209,7 +214,7 @@ function RolesSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-roles" id="roles" ref={section} data-shown={shown} aria-labelledby="roles-title">
     <div className="galaxy-roles-text">
       <p className="galaxy-more-kicker">Who uses it</p>
-      <h2 id="roles-title">One record, three roles</h2>
+      <h2 id="roles-title"><Words text="One record, three roles" /></h2>
       <p className="galaxy-more-lead">Everyone works on the same incident, but each person only sees what their job needs. Pick a role to see its view.</p>
       <div className="galaxy-role-tabs" role="tablist" aria-label="Roles" aria-orientation="vertical">
         {ROLES.map((role, index) => <button key={role.name} type="button" role="tab" id={`role-tab-${index}`} aria-controls="role-panel"
@@ -240,7 +245,7 @@ function DataSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
     <div className="galaxy-data-intro">
       <p className="galaxy-more-kicker">Your data stays out</p>
-      <h2 id="data-title">We record the breach, not the data</h2>
+      <h2 id="data-title"><Words text="We record the breach, not the data" /></h2>
       <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
       <div className="galaxy-data-cols">
         <div className="galaxy-more-card galaxy-data-card" style={{ "--i": 0 } as CSSProperties}>
