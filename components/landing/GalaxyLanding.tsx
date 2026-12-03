@@ -11,19 +11,38 @@ const TRACKED_INCIDENTS = 12;
 const COMPLETED_TASKS = 7;
 const TOTAL_TASKS = 10;
 
-function ResponsePreview() {
+// Counts up from zero once, when the preview flies in during the opening.
+function CountUp({ to, delay, enabled }: { to: number; delay: number; enabled: boolean }) {
+  const [value, setValue] = useState(to);
+  useEffect(() => {
+    if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const begin = performance.now() + delay;
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - begin) / 1100));
+      setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    setValue(0);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to, delay, enabled]);
+  return <>{value}</>;
+}
+
+function ResponsePreview({ countUp }: { countUp: boolean }) {
   const reportTotal = WEEKLY_REPORTS.reduce((sum, value) => sum + value, 0);
   const maxReports = Math.max(...WEEKLY_REPORTS);
 
   return <aside className="galaxy-features" aria-labelledby="features-title">
     <div className="galaxy-preview-heading" {...fly(2.1)}>
-      <h2 id="features-title">Response overview</h2>
+      <h2 id="features-title">What your dashboard looks like</h2>
       <span>Sample data</span>
     </div>
     <div className="galaxy-feature-grid">
       <article className="galaxy-feature galaxy-feature-activity" {...fly(2.15)}>
         <h3><FeatureIcon name="report" /> Incident reports</h3>
-        <div className="galaxy-metric"><strong>{reportTotal}</strong><span>this week</span></div>
+        <div className="galaxy-metric"><strong><CountUp to={reportTotal} delay={2300} enabled={countUp} /></strong><span>this week</span></div>
         <div className="galaxy-chart-bars" role="img" aria-label={`Reports from Monday to Sunday: ${WEEKLY_REPORTS.join(", ")}`}>
           {WEEKLY_REPORTS.map((value, index) => <span key={index} style={{ "--bar-height": `${value / maxReports * 100}%` } as CSSProperties} />)}
         </div>
@@ -31,21 +50,21 @@ function ResponsePreview() {
       </article>
       <article className="galaxy-feature galaxy-feature-tasks" {...fly(2.22)}>
         <h3><FeatureIcon name="tasks" /> Response tasks</h3>
-        <div className="galaxy-metric"><strong>{COMPLETED_TASKS}/{TOTAL_TASKS}</strong><span>complete</span></div>
+        <div className="galaxy-metric"><strong><CountUp to={COMPLETED_TASKS} delay={2400} enabled={countUp} />/{TOTAL_TASKS}</strong><span>complete</span></div>
         <div className="galaxy-chart-segments" aria-hidden="true">
           {Array.from({ length: TOTAL_TASKS }, (_, index) => <span key={index} data-complete={index < COMPLETED_TASKS} />)}
         </div>
       </article>
       <article className="galaxy-feature galaxy-feature-deadline" {...fly(2.29)}>
         <h3><FeatureIcon name="clock" /> Next deadline</h3>
-        <div className="galaxy-metric"><strong>18h</strong><span>left</span></div>
+        <div className="galaxy-metric"><strong><CountUp to={18} delay={2450} enabled={countUp} />h</strong><span>left</span></div>
         <p>Notify the Commissioner</p>
       </article>
       <article className="galaxy-feature galaxy-feature-register" {...fly(2.36)}>
         <h3><FeatureIcon name="register" /> Breach register</h3>
         <div className="galaxy-metric">
           <span className="galaxy-chart-ring" aria-hidden="true" style={{ "--ring-progress": `${OPEN_INCIDENTS / TRACKED_INCIDENTS * 100}%` } as CSSProperties} />
-          <div><strong>{OPEN_INCIDENTS}</strong><span> open of {TRACKED_INCIDENTS} tracked</span></div>
+          <div><strong><CountUp to={OPEN_INCIDENTS} delay={2500} enabled={countUp} /></strong><span> open of {TRACKED_INCIDENTS} tracked</span></div>
         </div>
       </article>
     </div>
@@ -194,9 +213,9 @@ function FeaturesSection() {
 }
 
 const ROLES = [
-  { icon: "user", name: "Staff", job: "Spots the problem", points: ["Reports a breach in four steps", "Follows their own report until it is closed"] },
-  { icon: "shield", name: "Compliance Officer", job: "Runs the response", points: ["Assesses what data was affected and how serious it is", "Keeps the data inventory and watches the 72-hour clock"] },
-  { icon: "users", name: "Manager", job: "Oversees and approves", points: ["Approves the decision to notify", "Manages who has access and reads the audit log"] },
+  { icon: "user", name: "Staff", job: "Spots the problem", points: ["Sees only the reports they made", "Gets an update at each stage until it is closed"] },
+  { icon: "shield", name: "Compliance Officer", job: "Runs the response", points: ["Sees every incident and the full data inventory", "Gets alerts before a deadline is missed"] },
+  { icon: "users", name: "Manager", job: "Oversees and approves", points: ["Sees everything, including the audit log", "Invites people and decides what they can do"] },
 ] as const;
 
 // What each role sees of the same sample incident. Purely illustrative.
@@ -255,6 +274,7 @@ function RolesSection() {
           <span className="galaxy-role-tab-text"><strong>{role.name}</strong><small>{role.job}</small></span>
         </button>)}
       </div>
+      <p className="galaxy-role-points-title">What {ROLES[active].name === "Staff" ? "staff see" : `the ${ROLES[active].name.toLowerCase()} sees`}</p>
       <ul className="galaxy-role-points" key={active}>
         {ROLES[active].points.map(point => <li key={point}>{point}</li>)}
       </ul>
@@ -325,7 +345,6 @@ function Footer() {
       </a>
     </div>
     <div className="galaxy-footer-bottom">
-      <p>A final year project.</p>
       <p>This is not legal advice. All incidents and figures shown are sample data.</p>
     </div>
   </footer>;
@@ -398,6 +417,23 @@ function fly(delay: number) {
   return { "data-fly": "", style: { "--fly-delay": `${delay}s` } as CSSProperties };
 }
 
+// A sample deadline that ticks down every second, so the 72-hour idea is visible at a glance.
+const COUNTDOWN_START = 52 * 3600 + 14 * 60 + 9;
+function Countdown() {
+  const [left, setLeft] = useState(COUNTDOWN_START);
+  useEffect(() => {
+    const timer = window.setInterval(() => setLeft(value => (value > 0 ? value - 1 : COUNTDOWN_START)), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const hours = Math.floor(left / 3600), minutes = Math.floor(left / 60) % 60, seconds = left % 60;
+  return <div className="galaxy-countdown">
+    <span className="galaxy-countdown-label">Time left to notify the Commissioner</span>
+    <span className="galaxy-countdown-time" aria-hidden="true">{pad(hours)}<i>:</i>{pad(minutes)}<i>:</i>{pad(seconds)}</span>
+    <span className="sr-only">About 52 hours left</span>
+  </div>;
+}
+
 function Scene() {
   return <>
     <div data-late=""><Orbit /></div>
@@ -405,6 +441,7 @@ function Scene() {
       <article className="galaxy-record" aria-label="Example incident response">
         <div className="galaxy-record-top"><span>Example incident</span><span className="galaxy-status">In response</span></div>
         <div className="galaxy-record-heading"><span className="galaxy-document"><FeatureIcon name="report" /></span><div><small>One shared record</small><h2>Incident response</h2></div></div>
+        <Countdown />
         <ul>
           <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Incident reported</strong><small>The details are in one place</small></div></li>
           <li><span className="galaxy-check" aria-hidden="true">✓</span><div><strong>Officer assigned</strong><small>Every action has an owner</small></div></li>
@@ -419,6 +456,7 @@ function Scene() {
 // light spills out, and the page's content flies out of it to its place.
 function Unboxing() {
   return <div className="galaxy-unbox" aria-hidden="true">
+    <p className="galaxy-skip-hint">Click anywhere to skip</p>
     <div className="galaxy-box-position">
       <div className="galaxy-box">
         {["back", "left", "right", "bottom", "front"].map(face => <div key={face} className={`galaxy-box-face ${face}`} />)}
@@ -538,6 +576,22 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     return () => { window.removeEventListener("scroll", onScroll); spy.disconnect(); };
   }, []);
 
+  // Soft cursor spotlight on glass surfaces (mouse and pen only).
+  useEffect(() => {
+    const landing = root.current;
+    if (!landing || !window.matchMedia("(hover: hover)").matches) return;
+    const surfaces = ".galaxy-more-card, .galaxy-role-tab, .galaxy-feature, .galaxy-cta-panel";
+    const move = (event: PointerEvent) => {
+      const surface = (event.target as Element | null)?.closest?.(surfaces) as HTMLElement | null;
+      if (!surface) return;
+      const box = surface.getBoundingClientRect();
+      surface.style.setProperty("--mx", `${event.clientX - box.left}px`);
+      surface.style.setProperty("--my", `${event.clientY - box.top}px`);
+    };
+    landing.addEventListener("pointermove", move);
+    return () => landing.removeEventListener("pointermove", move);
+  }, []);
+
   function replay() {
     setPaused(false);
     setIntro("done");
@@ -564,7 +618,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
         <div className="galaxy-intro">
           <p className="galaxy-eyebrow" {...fly(1.8)}>Your breach response workspace</p>
           <h1 id="galaxy-title" {...fly(1.85)}><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
-          <p className="galaxy-intro-copy" {...fly(1.95)}>Record a data breach, coordinate your team and keep response deadlines in sight.</p>
+          <p className="galaxy-intro-copy" {...fly(1.95)}>Malaysia's PDPA gives you 72 hours to notify the Commissioner. Record the breach, assign the work and watch the clock, all in one place.</p>
           <div {...fly(2.05)}>
             <Link className="galaxy-primary" href="/sign-in">Sign in to your workspace</Link>
           </div>
@@ -582,7 +636,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
             </button>
           </div>}
         </div>
-        <ResponsePreview />
+        <ResponsePreview countUp={intro === "play"} />
       </section>
       <FeaturesSection />
       <RolesSection />
