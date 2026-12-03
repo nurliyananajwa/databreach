@@ -294,8 +294,10 @@ function FeatureIcon({ name }: { name: string }) {
   </svg>;
 }
 
+// The logo: the original three-shard hexagon with its upper-right part dissolving into dust.
+// Drawn once as public/logo-mark.svg so its gradients never clash between copies.
 function DataMark() {
-  return <span className="galaxy-mark" aria-hidden="true"><i /><i /><i /><b /><b /><b /><b /></span>;
+  return <img className="galaxy-mark" src="/logo-mark.svg" alt="" aria-hidden="true" width={44} height={51} />;
 }
 
 // Stars are generated from a fixed seed so the server and browser draw the same sky.
