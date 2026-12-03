@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/instrument-serif/400-italic.css";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 const WEEKLY_REPORTS: readonly number[] = [1, 0, 1, 2, 0, 1, 0];
@@ -51,8 +53,9 @@ function ResponsePreview() {
 }
 
 // Splits a heading into words so each can rise in on its own when the section appears.
-function Words({ text }: { text: string }) {
-  return <>{text.split(" ").map((word, index, all) => <span key={index}><span className="galaxy-word" style={{ "--w": index } as CSSProperties}>{word}</span>{index < all.length - 1 ? " " : ""}</span>)}</>;
+// Words listed in `serif` are set in the italic serif, the way the hero sets "Respond.".
+function Words({ text, serif = [] }: { text: string; serif?: readonly number[] }) {
+  return <>{text.split(" ").map((word, index, all) => <span key={index}><span className={serif.includes(index) ? "galaxy-word galaxy-serif" : "galaxy-word"} style={{ "--w": index } as CSSProperties}>{word}</span>{index < all.length - 1 ? " " : ""}</span>)}</>;
 }
 
 // Marks a section as shown when it reaches the lower third of the screen, and resets it
@@ -105,12 +108,12 @@ function FeaturesSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-clock" id="features" ref={section} data-shown={shown} aria-labelledby="more-title">
     <div className="galaxy-clock-text">
       <p className="galaxy-more-kicker" data-reveal="">Features</p>
-      <h2 id="more-title" data-reveal=""><Words text="Built around the 72-hour rule" /></h2>
+      <h2 id="more-title" data-reveal=""><Words text="Built around the 72-hour rule" serif={[3]} /></h2>
       <p className="galaxy-more-lead" data-reveal="">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Every part of the system helps your team meet that deadline.</p>
       <ul className="galaxy-clock-features" data-reveal="">
-        {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card galaxy-clock-feature" tabIndex={0}
+        {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card galaxy-clock-feature"
           data-urgent={"urgent" in item ? "" : undefined} data-on={active === item.step ? "" : undefined} style={{ "--i": index } as CSSProperties}
-          onMouseEnter={() => setActive(item.step)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item.step)} onBlur={() => setActive(null)}>
+          onMouseEnter={() => setActive(item.step)} onMouseLeave={() => setActive(null)}>
           <span className="galaxy-more-icon"><FeatureIcon name={item.icon} /></span>
           <div>
             <h3>{item.title}</h3>
@@ -214,7 +217,7 @@ function RolesSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-roles" id="roles" ref={section} data-shown={shown} aria-labelledby="roles-title">
     <div className="galaxy-roles-text">
       <p className="galaxy-more-kicker" data-reveal="">Who uses it</p>
-      <h2 id="roles-title" data-reveal=""><Words text="One record, three roles" /></h2>
+      <h2 id="roles-title" data-reveal=""><Words text="One record, three roles" serif={[2, 3]} /></h2>
       <p className="galaxy-more-lead" data-reveal="">Everyone works on the same incident, but each person only sees what their job needs. Pick a role to see its view.</p>
       <div className="galaxy-role-tabs" data-reveal="" role="tablist" aria-label="Roles" aria-orientation="vertical">
         {ROLES.map((role, index) => <button key={role.name} type="button" role="tab" id={`role-tab-${index}`} aria-controls="role-panel"
@@ -245,7 +248,7 @@ function DataSection() {
   return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
     <div className="galaxy-data-intro">
       <p className="galaxy-more-kicker" data-reveal="">Your data stays out</p>
-      <h2 id="data-title" data-reveal=""><Words text="We record the breach, not the data" /></h2>
+      <h2 id="data-title" data-reveal=""><Words text="We record the breach, not the data" serif={[4, 5, 6]} /></h2>
       <p className="galaxy-more-lead" data-reveal="">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
       <div className="galaxy-data-cols" data-reveal="">
         <div className="galaxy-more-card galaxy-data-card" style={{ "--i": 0 } as CSSProperties}>
@@ -264,6 +267,21 @@ function DataSection() {
             <li>A field name that looks like real data is refused</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function ClosingBand() {
+  return <section className="galaxy-wrap galaxy-more galaxy-cta" aria-labelledby="cta-title">
+    <div className="galaxy-cta-panel">
+      <span className="galaxy-cta-ring" aria-hidden="true" />
+      <p className="galaxy-more-kicker" data-reveal="">Get started</p>
+      <h2 id="cta-title" data-reveal=""><Words text="Be ready before the next breach" serif={[4, 5]} /></h2>
+      <p className="galaxy-more-lead" data-reveal="">Sign in to see your incidents, deadlines and data inventory in one place.</p>
+      <div className="galaxy-cta-actions">
+        <Link className="galaxy-primary" href="/sign-in">Sign in to your workspace</Link>
+        <a className="galaxy-outline" href="#features">See how it works</a>
       </div>
     </div>
   </section>;
@@ -501,7 +519,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
           <h1 id="galaxy-title" {...fly(1.85)}><span>Report.</span>{" "}<span className="galaxy-title-accent">Respond.</span>{" "}<span className="galaxy-title-end">Stay on track.</span></h1>
           <p className="galaxy-intro-copy" {...fly(1.95)}>Record a data breach, coordinate your team and keep response deadlines in sight.</p>
           <div {...fly(2.05)}>
-            <Link className="galaxy-primary" href="/sign-in">Open workspace</Link>
+            <Link className="galaxy-primary" href="/sign-in">Sign in to your workspace</Link>
           </div>
         </div>
         <div className="galaxy-stage">
@@ -522,6 +540,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
       <FeaturesSection />
       <RolesSection />
       <DataSection />
+      <ClosingBand />
     </main>
     <Footer />
   </div>;
