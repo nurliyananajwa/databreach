@@ -55,18 +55,18 @@ function Words({ text }: { text: string }) {
   return <>{text.split(" ").map((word, index, all) => <span key={index}><span className="galaxy-word" style={{ "--w": index } as CSSProperties}>{word}</span>{index < all.length - 1 ? " " : ""}</span>)}</>;
 }
 
-// Marks a section as shown the first time it scrolls into view, so its items can rise in.
+// Marks a section as shown when it reaches the lower third of the screen, and resets it
+// once it has gone off the bottom again (the reader scrolled back up), so it replays.
 function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setShown(true); observer.disconnect(); }
-    }, { rootMargin: "0px 0px -15% 0px" });
-    observer.observe(node);
-    return () => observer.disconnect();
+    const show = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setShown(true); }, { rootMargin: "0px 0px -28% 0px" });
+    const reset = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting && entry.boundingClientRect.top > 0) setShown(false); });
+    show.observe(node); reset.observe(node);
+    return () => { show.disconnect(); reset.disconnect(); };
   }, []);
   return [ref, shown ? "" : undefined] as const;
 }
@@ -104,10 +104,10 @@ function FeaturesSection() {
 
   return <section className="galaxy-wrap galaxy-more galaxy-clock" id="features" ref={section} data-shown={shown} aria-labelledby="more-title">
     <div className="galaxy-clock-text">
-      <p className="galaxy-more-kicker">Features</p>
-      <h2 id="more-title"><Words text="Built around the 72-hour rule" /></h2>
-      <p className="galaxy-more-lead">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Every part of the system helps your team meet that deadline.</p>
-      <ul className="galaxy-clock-features">
+      <p className="galaxy-more-kicker" data-reveal="">Features</p>
+      <h2 id="more-title" data-reveal=""><Words text="Built around the 72-hour rule" /></h2>
+      <p className="galaxy-more-lead" data-reveal="">Under Malaysia's PDPA, a breach that may cause significant harm must be reported to the Personal Data Protection Commissioner within 72 hours. Every part of the system helps your team meet that deadline.</p>
+      <ul className="galaxy-clock-features" data-reveal="">
         {FEATURES.map((item, index) => <li key={item.title} className="galaxy-more-card galaxy-clock-feature" tabIndex={0}
           data-urgent={"urgent" in item ? "" : undefined} data-on={active === item.step ? "" : undefined} style={{ "--i": index } as CSSProperties}
           onMouseEnter={() => setActive(item.step)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(item.step)} onBlur={() => setActive(null)}>
@@ -213,10 +213,10 @@ function RolesSection() {
 
   return <section className="galaxy-wrap galaxy-more galaxy-roles" id="roles" ref={section} data-shown={shown} aria-labelledby="roles-title">
     <div className="galaxy-roles-text">
-      <p className="galaxy-more-kicker">Who uses it</p>
-      <h2 id="roles-title"><Words text="One record, three roles" /></h2>
-      <p className="galaxy-more-lead">Everyone works on the same incident, but each person only sees what their job needs. Pick a role to see its view.</p>
-      <div className="galaxy-role-tabs" role="tablist" aria-label="Roles" aria-orientation="vertical">
+      <p className="galaxy-more-kicker" data-reveal="">Who uses it</p>
+      <h2 id="roles-title" data-reveal=""><Words text="One record, three roles" /></h2>
+      <p className="galaxy-more-lead" data-reveal="">Everyone works on the same incident, but each person only sees what their job needs. Pick a role to see its view.</p>
+      <div className="galaxy-role-tabs" data-reveal="" role="tablist" aria-label="Roles" aria-orientation="vertical">
         {ROLES.map((role, index) => <button key={role.name} type="button" role="tab" id={`role-tab-${index}`} aria-controls="role-panel"
           aria-selected={active === index} tabIndex={active === index ? 0 : -1} ref={node => { tabs.current[index] = node; }}
           className="galaxy-role-tab" onClick={() => setActive(index)} onKeyDown={event => onKey(event, index)}>
@@ -244,10 +244,10 @@ function DataSection() {
   const [section, shown] = useReveal<HTMLElement>();
   return <section className="galaxy-wrap galaxy-more galaxy-data" id="privacy" ref={section} data-shown={shown} aria-labelledby="data-title">
     <div className="galaxy-data-intro">
-      <p className="galaxy-more-kicker">Your data stays out</p>
-      <h2 id="data-title"><Words text="We record the breach, not the data" /></h2>
-      <p className="galaxy-more-lead">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
-      <div className="galaxy-data-cols">
+      <p className="galaxy-more-kicker" data-reveal="">Your data stays out</p>
+      <h2 id="data-title" data-reveal=""><Words text="We record the breach, not the data" /></h2>
+      <p className="galaxy-more-lead" data-reveal="">A breach tool should not become a second copy of the data that leaked. The system keeps the names of the fields involved and nothing more.</p>
+      <div className="galaxy-data-cols" data-reveal="">
         <div className="galaxy-more-card galaxy-data-card" style={{ "--i": 0 } as CSSProperties}>
           <h3><span className="galaxy-data-mark yes" aria-hidden="true">✓</span>What it keeps</h3>
           <ul>
@@ -460,6 +460,22 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [paused, enhanced, reduced, intro]);
 
+  useEffect(() => {
+    const landing = root.current;
+    if (!landing || !enhanced) return;
+    // Each heading, paragraph and card group animates on its own when it reaches the
+    // lower third of the screen, and resets once it is fully below the screen again,
+    // so scrolling back up and down replays it. Content above the reader stays put.
+    const show = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.setAttribute("data-shown", "");
+    }), { rootMargin: "0px 0px -28% 0px" });
+    const reset = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) entry.target.removeAttribute("data-shown");
+    }));
+    landing.querySelectorAll("[data-reveal]").forEach(node => { show.observe(node); reset.observe(node); });
+    return () => { show.disconnect(); reset.disconnect(); };
+  }, [enhanced]);
+
   function replay() {
     setPaused(false);
     setIntro("done");
@@ -469,7 +485,7 @@ export default function GalaxyLanding({ introSeen = false }: { introSeen?: boole
     }));
   }
 
-  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-motion={reduced ? "off" : "on"}>
+  return <div className="galaxy-landing" id="top" ref={root} data-intro={intro} data-motion={enhanced && !reduced ? "on" : "off"}>
     <SpaceBackdrop />
     <Unboxing />
     <a className="galaxy-skip" href="#main">Skip to content</a>

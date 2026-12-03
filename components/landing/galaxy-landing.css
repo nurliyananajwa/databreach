@@ -331,25 +331,26 @@
 /* When a section first scrolls into view: the kicker slides in, the heading rises
    word by word, the paragraph follows, then the cards rise with a light sweeping
    across the glass. */
-.galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) :is(.galaxy-more-kicker, .galaxy-word, .galaxy-more-lead) { opacity: 0; }
-.galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-more-kicker { transform: translateX(-16px); }
-.galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-word { transform: translateY(.55em) rotate(2deg); filter: blur(6px); }
-.galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-more-lead { transform: translateY(14px); }
+.galaxy-landing[data-motion="on"] :is(.galaxy-more-kicker, .galaxy-more-lead)[data-reveal]:not([data-shown]),
+.galaxy-landing[data-motion="on"] h2[data-reveal]:not([data-shown]) .galaxy-word { opacity: 0; }
+.galaxy-landing[data-motion="on"] .galaxy-more-kicker[data-reveal]:not([data-shown]) { transform: translateX(-16px); }
+.galaxy-landing[data-motion="on"] h2[data-reveal]:not([data-shown]) .galaxy-word { transform: translateY(.55em) rotate(2deg); filter: blur(6px); }
+.galaxy-landing[data-motion="on"] .galaxy-more-lead[data-reveal]:not([data-shown]) { transform: translateY(14px); }
 .galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown])::before { transform: scaleX(0); }
 .galaxy-landing[data-motion="on"] .galaxy-more::before { transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
 .galaxy-landing[data-motion="on"] .galaxy-more .galaxy-more-kicker { transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
 .galaxy-landing[data-motion="on"] .galaxy-more .galaxy-word { transition: opacity .5s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .6s ease; transition-delay: calc(.12s + var(--w) * 70ms); }
-.galaxy-landing[data-motion="on"] .galaxy-more .galaxy-more-lead { transition: opacity .6s ease .45s, transform .7s cubic-bezier(.2,.8,.2,1) .45s; }
-.galaxy-landing[data-motion="on"] .galaxy-more:not([data-shown]) .galaxy-more-card { opacity: 0; translate: 0 34px; scale: .97; }
+.galaxy-landing[data-motion="on"] .galaxy-more .galaxy-more-lead { transition: opacity .6s ease .25s, transform .7s cubic-bezier(.2,.8,.2,1) .25s; }
+.galaxy-landing[data-motion="on"] [data-reveal]:not([data-shown]) .galaxy-more-card { opacity: 0; translate: 0 34px; scale: .97; }
 /* Entrance uses translate/scale with a delay; hover uses transform with none, so hover stays instant. */
 .galaxy-landing[data-motion="on"] .galaxy-more .galaxy-more-card {
-  --enter: calc(.55s + var(--i) * 110ms);
+  --enter: calc(.1s + var(--i) * 120ms);
   transition: opacity .6s ease var(--enter), translate .8s cubic-bezier(.2,.8,.2,1) var(--enter), scale .8s cubic-bezier(.2,.8,.2,1) var(--enter), transform .25s ease, border-color .2s ease;
 }
 .galaxy-more-card { position: relative; overflow: hidden; }
 .galaxy-more-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: linear-gradient(105deg, transparent 35%, #ffffff2e 50%, transparent 65%); transform: translateX(-100%); }
-.galaxy-landing[data-motion="on"] .galaxy-more[data-shown] .galaxy-more-card::after { animation: galaxy-shine 1.3s ease-out both; animation-delay: calc(1s + var(--i) * 110ms); }
+.galaxy-landing[data-motion="on"] [data-reveal][data-shown] .galaxy-more-card::after { animation: galaxy-shine 1.3s ease-out both; animation-delay: calc(.55s + var(--i) * 120ms); }
 @keyframes galaxy-shine { 0% { opacity: 1; transform: translateX(-100%); } 100% { opacity: 1; transform: translateX(100%); } }
 
 /* The star field drifts a little slower than the page, so the sky has depth (browsers that support scroll timelines). */
