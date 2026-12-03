@@ -696,3 +696,26 @@
   .galaxy-page { padding: 0; background-attachment: scroll; }
   .galaxy-page .galaxy-landing { border: 0; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, rgb(6 10 30 / .55), rgb(6 10 30 / .7)), url(/nebula-blur.webp) center / cover; }
 }
+
+/* ---------- Two layers of glass only ----------
+   The frame stays glass; content panels are solid so the eye has somewhere to rest.
+   Glass is kept for the hero card and the 72h disc. (!important: these override the
+   shared glass rules set earlier in this file.) */
+/* Calmer glass inside the frame: darker and more even behind content. */
+.galaxy-page .galaxy-landing { background: radial-gradient(ellipse 70% 60% at 50% 40%, rgb(6 9 28 / .55), rgb(6 9 28 / .25) 80%), linear-gradient(180deg, rgb(8 12 34 / .55), rgb(6 10 28 / .68)), url(/nebula-blur.webp) center / cover fixed !important; }
+/* Content panels are solid, dark and nearly opaque with one light edge. */
+.galaxy-page :is(.galaxy-more-card, .galaxy-role-tab, .galaxy-feature, .galaxy-layer, .galaxy-cta-panel) {
+  background: linear-gradient(180deg, #141c4a, #0d1335) !important;
+  border: 1px solid rgb(255 255 255 / .08) !important; border-top-color: rgb(255 255 255 / .18) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: 0 18px 40px rgb(2 4 16 / .55), inset 0 1px 0 rgb(255 255 255 / .06) !important; }
+.galaxy-more-card[data-urgent], .galaxy-step-panel[data-urgent] { background: linear-gradient(180deg, #2a1534, #180c26) !important; border-top-color: rgb(255 180 162 / .35) !important; }
+.galaxy-role-tab[aria-selected="true"] { background: linear-gradient(180deg, #1f2a66, #141c4a) !important; border-color: rgb(169 191 255 / .55) !important; }
+.galaxy-layer:not([data-depth="0"]) { background: linear-gradient(180deg, #10173d, #0b1130) !important; }
+.galaxy-layer[data-depth="0"] { border-color: rgb(169 191 255 / .45) !important; }
+.galaxy-cta-panel { background: radial-gradient(ellipse 60% 70% at 50% 115%, #3550c759, transparent 70%), linear-gradient(180deg, #141c4a, #0d1335) !important; }
+.galaxy-nav { background: rgb(10 15 42 / .7) !important; }
+.galaxy-page .galaxy-role-tab:hover:not([aria-selected="true"]) { border-color: rgb(225 235 255 / .32) !important; }
+@media (max-width: 700px) { .galaxy-page .galaxy-landing { background: linear-gradient(180deg, rgb(6 10 30 / .6), rgb(6 10 30 / .74)), url(/nebula-blur.webp) center / cover !important; } }
+/* Phones: the single role card sits in the normal flow under the buttons (undoes the desktop centring). */
+@media (max-width: 700px) { .galaxy-roles .galaxy-layer { top: 0; margin-top: 0; } }
