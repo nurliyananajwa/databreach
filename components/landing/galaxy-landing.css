@@ -719,3 +719,13 @@
 @media (max-width: 700px) { .galaxy-page .galaxy-landing { background: linear-gradient(180deg, rgb(6 10 30 / .6), rgb(6 10 30 / .74)), url(/nebula-blur.webp) center / cover !important; } }
 /* Phones: the single role card sits in the normal flow under the buttons (undoes the desktop centring). */
 @media (max-width: 700px) { .galaxy-roles .galaxy-layer { top: 0; margin-top: 0; } }
+/* Performance: fixed background images force a full repaint on every scroll step
+   (measured ~12 fps). The nebula now sits on its own fixed layer, which the browser
+   moves without repainting, and the frame's blurred copy scrolls with the frame. */
+.galaxy-page { background: #03050f !important; position: relative; isolation: isolate; }
+.galaxy-page::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/nebula.webp) center / cover; pointer-events: none; }
+.galaxy-page .galaxy-landing { background-attachment: scroll !important; background-size: auto, auto, 100% auto !important; background-position: center top !important; }
+/* Performance: the star field covers the whole page, so twinkling or drifting it
+   repaints the whole page every frame. The stars stay still. */
+.galaxy-landing .galaxy-twinkle, .galaxy-landing .galaxy-stars { animation: none !important; }
+.galaxy-landing .galaxy-stars { height: 100% !important; }
