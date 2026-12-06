@@ -33,7 +33,7 @@ function Message({ state }: { state: ActionState }) {
 
 function Step({ n, id, title, tag, children }: { n: number; id: string; title: string; tag?: string; children: React.ReactNode }) {
   return (
-    <section className="hub-card inc-still inc-step" id={id} aria-labelledby={`${id}-h`}>
+    <section className="hub-card inc-step" id={id} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h2>
       {children}
     </section>

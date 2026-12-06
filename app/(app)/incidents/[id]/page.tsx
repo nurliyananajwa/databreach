@@ -166,7 +166,7 @@ export default async function Page({ params, searchParams }: {
       <main id="main" className="hub-main">
         {history ? (
           <div className="inc-history">
-            <section className="hub-card inc-still" aria-labelledby="h-dec">
+            <section className="hub-card" aria-labelledby="h-dec">
               <h2 id="h-dec" className="inv-h"><Icon name="stamp" />Decisions</h2>
               <p className="inv-sub">Every decision is kept and cannot be edited. The newest one counts.</p>
               {decisions.length === 0 ? <p className="inv-sub">No decision yet.</p> : (
@@ -182,7 +182,7 @@ export default async function Page({ params, searchParams }: {
                 </ol>
               )}
             </section>
-            <section className="hub-card inc-still" aria-labelledby="h-run">
+            <section className="hub-card" aria-labelledby="h-run">
               <h2 id="h-run" className="inv-h"><Icon name="list" />Assessments</h2>
               <p className="inv-sub">What each run found.</p>
               {runNumbers.length === 0 ? <p className="inv-sub">Not assessed yet.</p> : runNumbers.map((n) => {
@@ -224,7 +224,7 @@ export default async function Page({ params, searchParams }: {
                 } : null} />
             </div>
             <aside className="inv-side inc-side">
-              <section className="hub-card inc-still" aria-labelledby="dl-h">
+              <section className="hub-card" aria-labelledby="dl-h">
                 <h2 id="dl-h" className="inv-h"><Icon name="clock" />Deadlines</h2>
                 <dl className="inc-dl">
                   {deadlineRow("Commissioner, 72 hours", c72, "Not started")}
@@ -233,7 +233,7 @@ export default async function Page({ params, searchParams }: {
                 </dl>
                 {c72?.status === "open" && !closed && <p className="inv-note">Recording that a notice was sent is coming with approvals.</p>}
               </section>
-              <section className="hub-card inc-still" aria-labelledby="rep-h">
+              <section className="hub-card" aria-labelledby="rep-h">
                 <h2 id="rep-h" className="inv-h"><Icon name="inbox" />The report</h2>
                 <dl className="inc-dl">
                   <div><dt>Incident type</dt><dd>{canEdit

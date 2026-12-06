@@ -1,52 +1,71 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Theme: the ONE place for the brand colours and fonts.
-   The landing page, the sign-in page and the signed-in app all read these
-   variables, so a new colour scheme is a change to this block only.
-   Rule: coral is only for deadlines, breaches and errors.
+   Theme: the ONE place for colours and fonts ("galaxy glass", 6 Dec 2026).
+   The sign-in page and the signed-in app read these variables; nothing
+   redefines them elsewhere. Rule: coral is only for deadlines, breaches
+   and errors.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* page and header gradient, left to right */
-  --brand-1: #d9ccff;           /* lilac */
-  --brand-2: #e9c9f2;           /* orchid */
-  --brand-3: #f7cfe0;           /* soft pink */
+  /* light gradient behind the sign-in page, left to right */
+  --brand-1: #dfe5ff;
+  --brand-2: #e7e3ff;
+  --brand-3: #eef2ff;
   --brand-gradient: linear-gradient(90deg, var(--brand-1) 0%, var(--brand-2) 50%, var(--brand-3) 100%);
 
-  /* accent: links, buttons, the current item (white text on it: 6.5:1) */
-  --accent: #6d3fd8;
-  --accent-hover: #5a2fc0;
-  --accent-light: #8b6cf0;      /* rings, dots, bars */
-  --accent-line: #b9a3ff;       /* underlines, faint outlines */
-  --accent-soft: #f1ebff;       /* tinted backgrounds */
+  /* the night sky in the page headers */
+  --space: #02040f;
+  --nebula-1: #2a1d6b;          /* purple glow */
+  --nebula-2: #0d2a8a;          /* blue glow */
+  --on-space: #ffffff;          /* text on the sky */
+  --on-space-2: #c3cbe6;        /* secondary text on the sky (11:1) */
+
+  /* accent: links, buttons, the current item (white text on it: 5.1:1) */
+  --accent: #2e5bff;
+  --accent-hover: #1d44d6;
+  --accent-light: #6f8bff;      /* the radar's rings, dots */
+  --accent-line: #b7c6ff;       /* underlines, faint outlines */
+  --accent-soft: #eef2ff;       /* tinted backgrounds */
+
+  /* the light sheet under the header, and its cards */
+  --sheet: #f3f5fb;
+  --sheet-glow: #e9edfb;        /* top of the sheet, just under the header */
+  --card: #ffffff;
+  --line: #e6e9ef;
 
   /* text */
-  --ink: #1d1f2b;               /* main text on the gradient */
-  --ink-2: #4a4f63;             /* secondary text on the gradient (6.5:1) */
+  --ink: #0a0d12;               /* main text */
+  --ink-2: #414857;             /* secondary text (9:1) */
+  --muted: #5d6576;             /* labels and hints (5.5:1 on the sheet) */
 
   /* deadlines, breaches, errors */
-  --coral: #ff6b4d;
+  --coral: #ff7a5c;
   --coral-strong: #d2401f;      /* buttons with white text (4.7:1) */
-  --coral-text: #b3411f;        /* coral text on light backgrounds */
-  --coral-soft: #fff1ed;
+  --coral-text: #b42318;        /* coral text on light backgrounds */
+  --coral-soft: #fde8e4;
   --coral-line: #ffc9bb;
 
-  --font-body: "Manrope Variable", system-ui, sans-serif;
-  --font-display: "Fraunces Variable", Georgia, serif;
+  /* warnings that are not deadlines ("no owner") and sensitive data */
+  --warn-text: #7a4b00;
+  --warn-soft: #fff3d6;
+  --sens-text: #5a2fc0;
+
+  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-display: "Geist Variable", system-ui, sans-serif;
 }
 
 /* Tailwind colour names (bg-sheet, text-muted, text-met…) for the pages
    built with utility classes: Users and Not invited. */
 @theme {
-  --color-paper: #f4f5f9;
+  --color-paper: #f3f5fb;
   --color-sheet: #ffffff;
-  --color-ink: #191b20;
-  --color-muted: #6b6e74;
-  --color-rule: #e6e8ee;
-  --color-stamp: #d4432c; /* errors, deactivated */
-  --color-met: #6d3fd8;   /* success, active: same as --accent */
+  --color-ink: #0a0d12;
+  --color-muted: #5d6576;
+  --color-rule: #e6e9ef;
+  --color-stamp: #b42318; /* errors, deactivated */
+  --color-met: #2e5bff;   /* success, active: same as --accent */
 
   --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
 }

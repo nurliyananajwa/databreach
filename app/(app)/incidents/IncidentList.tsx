@@ -21,7 +21,7 @@ export default function IncidentList({ rows, closedView }: { rows: Row[]; closed
 
   return (
     <>
-      <section className="hub-card inv-side-card inc-still" style={{ animationDelay: ".2s" }} aria-labelledby="type-h">
+      <section className="hub-card inv-side-card" style={{ animationDelay: ".2s" }} aria-labelledby="type-h">
         <div className="hub-ch"><div>
           <h2 id="type-h"><Icon name="chart" />By type</h2>
           <p className="sub">{closedView ? "Closed incidents" : "Open incidents"}</p>
@@ -38,7 +38,7 @@ export default function IncidentList({ rows, closedView }: { rows: Row[]; closed
         </dl>
       </section>
 
-      <section className="hub-card inv-wide inc-still" style={{ animationDelay: ".25s" }} aria-labelledby="inc-h">
+      <section className="hub-card inv-wide" style={{ animationDelay: ".25s" }} aria-labelledby="inc-h">
         <div className="hub-ch"><div>
           <h2 id="inc-h"><Icon name="list" />{closedView ? "Closed incidents" : "Open incidents"} <span className="inv-count">{shown.length}</span></h2>
           <p className="sub">{closedView ? "Kept for at least two years" : "Most urgent first"}</p>

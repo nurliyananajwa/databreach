@@ -33,7 +33,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
     me.role === "staff"
       ? { t: `Hello, ${first}.`, p: "Something wrong with personal data? Report it straight away, even if you are not sure. The Compliance Officer takes it from there." }
       : d.deadline
-        ? { t: `${d.deadline.incidents?.code} needs attention.`, p: `${Math.floor(hoursLeft!)} hours left to notify the Commissioner. Open the incident to continue.` }
+        ? { t: `${d.deadline.incidents?.code} needs attention.`, p: hoursLeft! <= 0 ? "The time to notify the Commissioner has run out. Open the incident to continue." : `${Math.floor(hoursLeft!)} hours left to notify the Commissioner. Open the incident to continue.` }
         : { t: `Hello, ${first}.`, p: open.length ? `${open.length} open incident${open.length > 1 ? "s" : ""}, no deadline running right now.` : "No open incidents. A good time to keep your data inventory up to date." };
 
   const view = panel === "feed" ? "feed" : panel === "ai" ? "ai" : "overview";
@@ -62,11 +62,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   // and the empty incidents (or approvals) card, so "all clear" is said once.
   const calm = me.role !== "staff" && !d.deadline && (me.role === "manager" ? d.approvals === 0 : open.length === 0);
   // Small to-do list under the alerts, from real data only.
-  const attention: { href: string; text: string }[] = me.role === "staff" ? [] : [
-    ...(me.role === "dp_lead" && d.noOwner ? [{ href: "/inventory?view=no-owner", text: `${d.noOwner} data set${d.noOwner === 1 ? " has" : "s have"} no owner` }] : []),
-    ...(unassessed ? [{ href: "/incidents", text: `${unassessed} incident${unassessed === 1 ? "" : "s"} not assessed yet` }] : []),
-    ...(me.role === "dp_lead" && d.sets === 0 ? [{ href: "/inventory/new", text: "Your inventory is empty" }] : []),
-    ...(d.tasks.some((t) => t.due_at && new Date(t.due_at).getTime() < now) ? [{ href: "/tasks", text: "A task is overdue" }] : []),
+  const attention: { href: string; label: string; text: string }[] = me.role === "staff" ? [] : [
+    ...(me.role === "dp_lead" && d.noOwner ? [{ href: "/inventory?view=no-owner", label: "Inventory", text: `${d.noOwner} data set${d.noOwner === 1 ? " has" : "s have"} no owner` }] : []),
+    ...(unassessed ? [{ href: "/incidents", label: "Incidents", text: `${unassessed} incident${unassessed === 1 ? "" : "s"} not assessed yet` }] : []),
+    ...(me.role === "dp_lead" && d.sets === 0 ? [{ href: "/inventory/new", label: "Inventory", text: "Your inventory is empty" }] : []),
+    ...(d.tasks.some((t) => t.due_at && new Date(t.due_at).getTime() < now) ? [{ href: "/tasks", label: "Tasks", text: "A task is overdue" }] : []),
   ];
 
   const feedTitle = me.role === "manager" ? "Activity log" : "Alerts";
@@ -101,9 +101,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         eyebrow={me.orgName}
         big
         tabs={tabs}
-        ring={d.deadline ? hoursUsed : null}
-        // Staff never see the deadline itself, so their ring says what is happening to their reports.
-        ringLabel={me.role === "staff" && open.length ? `${open.length} being handled` : undefined}
+        // The radar's coral dot: the most urgent Commissioner deadline (Staff never see deadlines).
+        alert={me.role !== "staff" && d.deadline?.incidents
+          ? { label: `${d.deadline.incidents.code} · ${hoursLeft! <= 0 ? "time is up" : `${Math.ceil(hoursLeft!)} h left`}`, hot: hoursUsed >= 48 }
+          : null}
+        stack={attention}
         action={
           me.role === "staff"
             ? { href: "/report", label: "Report a breach", tour: "report" }
@@ -113,7 +115,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         }
         meta={<>
           <span>Signed in as <b>{me.role === "dp_lead" ? "Compliance Officer" : me.role === "manager" ? "Manager" : "Staff"}</b></span>
-          {d.deadline && <span className="warn">Clock running</span>}
+          {d.deadline && <span className="warn">{hoursLeft! <= 0 ? "Overdue" : "Clock running"}</span>}
         </>}
       />
 

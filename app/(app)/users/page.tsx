@@ -53,7 +53,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <section className="hub-card mt-4" aria-labelledby="pending-heading">
         <h2 id="pending-heading" className="hub-pending-h">Waiting to sign in ({invites?.length ?? 0})</h2>
         {invites && invites.length > 0 ? (
-          <ul className="mt-4 divide-y divide-rule rounded-md border border-rule bg-sheet">
+          <ul className="mt-4 divide-y divide-rule">
             {invites.map((inv) => (
               <li key={inv.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <span>
@@ -75,7 +75,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       <section className="hub-card" aria-labelledby="people-heading">
         <div className="hub-ch"><div><h2 id="people-heading"><Icon name="users" />People ({users?.length ?? 0})</h2><p className="sub">Change a role or turn someone&apos;s access off. Nobody is ever deleted.</p></div></div>
         {usersError && <p role="alert" className="mt-3 text-stamp">Could not load users: {usersError.message}</p>}
-        <div className="mt-4 overflow-x-auto rounded-md border border-rule bg-sheet">
+        <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[44rem] text-left text-[0.95rem]">
             <thead className="border-b border-rule text-sm text-muted">
               <tr>

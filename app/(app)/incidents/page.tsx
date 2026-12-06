@@ -86,7 +86,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
         ) : (
           <div className="hub-grid">
             <Card icon="clock" title="Overdue" sub="A deadline has passed" delay={0.05}>
-              <p className={`hub-big${n.overdue ? " inc-hot" : ""}`}><CountUp value={n.overdue} /><small>of {open.length} open</small></p>
+              <p className={`hub-big${n.overdue ? " hot" : ""}`}><CountUp value={n.overdue} /><small>of {open.length} open</small></p>
             </Card>
             <Card icon="alert" title="Not assessed" sub="Start these next" delay={0.1}>
               <p className="hub-big"><CountUp value={n.unassessed} /><small>waiting</small></p>
