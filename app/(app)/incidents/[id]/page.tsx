@@ -135,7 +135,7 @@ export default async function Page({ params, searchParams }: {
 
   const deadlineRow = (title: string, d: Deadline | undefined, waiting: string) => {
     let line: React.ReactNode = <span className="inv-muted">Not set</span>;
-    if (d?.status === "not_required") line = <span className="inv-muted">{outOfDate ? "Switched off by the old decision" : "Not required"}</span>;
+    if (d?.status === "not_required") line = <span className="inv-muted">Not required</span>;
     else if (d?.status === "met") line = <span className="inc-good">Done {kl(d.met_at!)}</span>;
     else if (d?.status === "missed") line = <span className="inc-hot">Done late, {kl(d.met_at!)}</span>;
     else if (d?.provisional) line = <span className="inv-muted">{waiting}</span>;
@@ -209,7 +209,7 @@ export default async function Page({ params, searchParams }: {
               {outOfDate && (
                 <p role="status" className="inc-warn">
                   <Icon name="alert" className="size-4" />
-                  <span>The facts or the assessment changed after the last decision. {canEdit ? "Record a new decision." : "A new decision is needed."} Until then the deadlines still follow the old one.</span>
+                  <span>The facts or the assessment changed after the last decision. {canEdit ? "Record a new decision." : "A new decision is needed."} Until then all deadlines are back on, counted from when the business became aware.</span>
                 </p>
               )}
               <ExposureCard incidentId={id} canEdit={canEdit} linked={linked} linkable={linkable} saved={savedIds}

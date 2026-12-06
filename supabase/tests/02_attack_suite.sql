@@ -538,6 +538,50 @@ select tests.must_fail('No decision after the data set was unlinked',
   format($q$select public.record_decision(%L, true, false, 'old run, data set removed')$q$, :'inc_re'));
 commit;
 
+-- ============================================================ 14. an out-of-date decision does not switch deadlines off
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('Payslips posted to the wrong address', 'Local test only.', now() - interval '80 hours',
+  '{}') as inc_ro \gset
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+insert into public.incident_data_sets (incident_id, data_set_id) values (:'inc_ro', :'ds1');
+select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid], 10);
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+select public.record_decision(:'inc_ro', false, false, 'Ten names only; register only.');
+commit;
+select tests.check('A current "register only" decision switches all three deadlines off',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=not_required,followup_30d=not_required,subjects_7d=not_required');
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid, :'f_phone'::uuid], 5000);
+commit;
+select tests.check('After the exposed data changes, the deadlines are open again',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=open,followup_30d=open,subjects_7d=open');
+select tests.check('The 72 hours still count from when the business became aware, so it is overdue',
+  (select is_overdue from public.deadline_status where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+commit;
+select tests.check('Assessing again does not bring the old decision back',
+  (select status = 'open' from public.deadlines where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.record_decision(:'inc_ro', true, false, 'Over 1,000 people now; notify the Commissioner.');
+commit;
+select tests.check('A new decision counts: Commissioner open, individuals not required',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=open,followup_30d=open,subjects_7d=not_required');
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.record_decision(:'inc_ro', false, false, 'Register only again, decided on the current run.');
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+commit;
+select tests.check('A newer assessment run alone also reopens the deadlines',
+  (select status = 'open' from public.deadlines where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
 -- ============================================================ summary
 \o
 \pset footer off
