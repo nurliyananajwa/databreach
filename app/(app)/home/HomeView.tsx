@@ -46,7 +46,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
       : { href: "/home?panel=feed", icon: "bell", title: "Alerts", sub: d.alerts.length ? `${d.alerts.length} unread` : "None unread", current: view === "feed", warn: d.alerts.some((a) => a.level !== "info") },
     { href: "/home?panel=ai", icon: "sparkle", title: "AI helper", sub: "Coming soon", current: view === "ai" },
     ...open.slice(0, 2).map((i) => ({
-      href: me.role === "staff" ? "/my-reports" : "/incidents",
+      href: me.role === "staff" ? "/my-reports" : `/incidents/${i.id}`,
       icon: "alert" as IconName, title: i.code, sub: STATUS_LABEL[i.status] ?? i.status,
     })),
   ];
@@ -108,7 +108,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
           me.role === "staff"
             ? { href: "/report", label: "Report a breach", tour: "report" }
             : d.deadline?.incidents
-              ? { href: "/incidents", label: `Open ${d.deadline.incidents.code}`, urgent: true }
+              ? { href: `/incidents/${d.deadline.incidents.id}`, label: `Open ${d.deadline.incidents.code}`, urgent: true }
               : undefined
         }
         meta={<>
@@ -175,7 +175,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                   </div>
                 </Card>
               ) : (<>
-              <Card tour="clock" icon="clock" title="72-hour clock" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${kl.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline ? "/incidents" : undefined} delay={0.05}>
+              <Card tour="clock" icon="clock" title="72-hour clock" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${kl.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline?.incidents ? `/incidents/${d.deadline.incidents.id}` : undefined} delay={0.05}>
                 {broke("deadlines") ? <Failed /> : d.deadline ? (
                   <>
                     <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title="Less than a day left">!</span>}</p>
@@ -262,7 +262,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 
           {me.role !== "staff" && (
             <>
-              <Card tour="progress" className="wide" icon="alert" title="Incident progress" sub={top ? `${top.code} · ${top.title}` : "The four steps of every breach"} href={top ? "/incidents" : undefined} delay={0.33}>
+              <Card tour="progress" className="wide" icon="alert" title="Incident progress" sub={top ? `${top.code} · ${top.title}` : "The four steps of every breach"} href={top ? `/incidents/${top.id}` : undefined} delay={0.33}>
                 {top ? (
                   <>
                     <div className="hub-figs">

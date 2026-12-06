@@ -810,7 +810,7 @@
 .hub-tab .ic { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); color: #fff; }
 .hub-tab small { color: var(--on-band-2); }
 .hub-tab.warn small { color: #ffe1a6; }
-.hub-tab[aria-current] { color: var(--ink); }
+.hub-tab[aria-current] { color: var(--ink); --tab: var(--bg); } /* --tab again: the 2nd, 3rd... tab colours above would win */
 .hub-tab[aria-current] small { color: var(--muted); }
 .hub-tab[aria-current] .ic { background: var(--accent); border-color: var(--accent); color: #fff; }
 .hub-tab[aria-current].warn small { color: var(--warn-text); }
@@ -824,3 +824,102 @@
 /* the clock ring on the blue: a white arc on a faint track (coral in the last day) */
 .hub { --ring-arc: #ffffff; --ring-track: rgba(255, 255, 255, .22); }
 .hub-ring .arc { filter: drop-shadow(0 4px 12px rgba(6, 16, 70, .35)); }
+
+/* ---------- Incidents (Sprint 3) ---------- */
+.inc-still:hover { transform: none; } /* forms and long lists stay still */
+.hub-big.inc-hot, .inc-hot { color: var(--coral-text); }
+.inc-hot { font-weight: 600; }
+.inc-good { color: #1c6b3a; font-weight: 600; }
+.inc-chip { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.5; border-radius: 20px; padding: 3px 11px; white-space: nowrap; background: var(--bg); color: var(--ink-2); }
+.inc-chip.hot { background: var(--coral-soft); color: var(--coral-text); }
+
+/* list */
+.inc-filter { margin-top: 14px; }
+.inc-types { margin: 8px 0 0; }
+.inc-types div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.inc-types div:first-child { border-top: 0; }
+.inc-types dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.inc-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.inc-list li + li { border-top: 1px solid var(--line); }
+.inc-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 14px; align-items: center; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.inc-list .what { display: grid; gap: 2px; }
+.inc-list b { font-weight: 600; transition: color .2s; }
+.inc-list small { font-size: 12px; color: var(--muted); }
+.inc-list a:hover b { color: var(--accent); text-decoration: underline; }
+
+/* incident page */
+.inc-crumb { color: inherit; font-weight: 600; display: inline-block; min-height: 24px; }
+.inc-side { position: static; align-self: stretch; grid-template-rows: auto 1fr; align-content: stretch; } /* as tall as the steps beside it */
+.inc-step { scroll-margin-top: 16px; }
+.inc-step .inv-sub { margin: 8px 0 0; }
+.inc-step .inv-sub a { color: var(--accent); text-decoration: underline; }
+.inc-main { display: flex; flex-direction: column; align-self: stretch; } /* both columns end on the same line */
+.inc-main > :last-child { flex: 1; }
+.inc-step > .hub-btn { align-self: start; }
+.inc-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+.inc-step .inv-h .inc-chip { margin-left: auto; }
+.inc-warn { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--warn-soft); color: var(--warn-text); font-size: 13px; line-height: 1.5; }
+.inc-warn svg { flex: none; margin-top: 2px; }
+.inv-main > .inc-warn { margin: 0; }
+.inc-sets { list-style: none; margin: 12px 0 0; padding: 0; }
+.inc-sets li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.inc-sets small { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.inc-unlink { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.inc-link { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; min-height: 28px; cursor: pointer; text-decoration: underline; }
+.inc-linker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.inc-linker select, .inc-type select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; max-width: 100%; }
+.inc-linker .hub-btn, .inc-row .hub-btn, .inc-type .hub-btn { margin-top: 0; }
+.inc-step button.hub-btn:not(:disabled), .inc-side button.hub-btn:not(:disabled) { cursor: pointer; }
+.inc-step button.hub-btn:disabled { cursor: default; }
+.inc-fields { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.inc-fields legend, .inc-ask legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.inc-fields label, .inc-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; cursor: pointer; }
+.inc-fields label:has(input:checked), .inc-tick:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.inc-fields input, .inc-tick input, .inc-yesno input { width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
+.inc-fields label span { flex: 1; min-width: 0; }
+.inc-fields small { font-size: 12px; color: var(--muted); text-align: right; }
+.inc-fields small.sens { color: var(--sens-text); font-weight: 600; }
+.inc-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.inc-count { max-width: 240px; }
+.inc-people { font-size: 14px; margin: 12px 0 0; }
+.inc-rules { list-style: none; margin: 10px 0 0; padding: 0; }
+.inc-rules li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); }
+.inc-rules li > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.inc-rules b { font-weight: 600; font-size: 14px; }
+.inc-rules small { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.inc-rules.old { opacity: .65; }
+.inc-ask { margin-top: 14px; display: grid; gap: 14px; }
+.inc-ask .inv-sub, .inc-ask .inc-row { margin: 0; }
+.inc-ask fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 14px 0 0; min-width: 0; }
+.inc-ask legend { float: left; width: 100%; } /* otherwise the browser draws it on top of the border line */
+.inc-yesno { display: flex; gap: 18px; margin: 0 0 10px; clear: both; }
+.inc-yesno label { display: flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; cursor: pointer; }
+.inc-suggest { background: var(--accent-soft); border-radius: 14px; padding: 14px; font-size: 14px; }
+.inc-suggest p, .inc-record p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.5; font-size: 13px; overflow-wrap: anywhere; }
+.inc-record { margin-top: 14px; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
+.inc-record.old { border-left-color: var(--coral); opacity: .75; }
+.inc-record small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.inc-dl { margin: 12px 0 0; }
+.inc-dl > div { padding: 11px 0; border-top: 1px solid var(--line); }
+.inc-dl > div:first-child { border-top: 0; padding-top: 0; }
+.inc-dl dt { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.inc-dl dd { margin: 0; font-size: 14px; line-height: 1.5; }
+.inc-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.inc-type { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.inc-type select { width: 100%; }
+.inc-history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: stretch; }
+.inc-log { list-style: none; margin: 0; padding: 0; }
+.inc-log li { border-top: 1px solid var(--line); padding: 12px 0; }
+.inc-log b { font-weight: 600; font-size: 14px; margin-right: 8px; }
+.inc-log p { margin: 6px 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.inc-log small, .inc-run summary small { font-size: 12px; color: var(--muted); }
+.inc-run { border-top: 1px solid var(--line); padding: 10px 0; }
+.inc-run summary { cursor: pointer; font-size: 14px; }
+@media (max-width: 1000px) {
+  .inc-side { grid-template-rows: none; }
+  .inc-history { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .inc-list a { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .inc-fields { grid-template-columns: minmax(0, 1fr); }
+}

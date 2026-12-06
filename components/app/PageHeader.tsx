@@ -6,12 +6,13 @@ import { TabStrip, type Tab } from "@/components/app/PageTabs";
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
 export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, children }: {
-  title: string; intro?: string; eyebrow?: string; big?: boolean;
+  title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
   /** Hours used on the 72-hour clock, or null for "all clear". Leave out for no ring. */
   ring?: number | null;
-  /** Replaces "All clear" when there is no clock but something is still open (Staff: "1 report being handled"). */
+  /** Replaces "All clear" when there is no clock but something is still open (Staff: "1 report being handled").
+   *  With a full clock it replaces "72 of 72 h" (incident page: "time is up"). */
   ringLabel?: string;
   /** Small status line under the intro (Home: role and status). */
   meta?: React.ReactNode;
@@ -50,7 +51,7 @@ function ClockRing({ used, label }: { used: number | null; label?: string }) {
   const h = used === null ? 0 : Math.max(0, Math.min(72, used));
   const hot = h >= 48;
   return (
-    <div className="hub-ring" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : `${Math.floor(h)} of 72 hours used`}>
+    <div className="hub-ring" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : h >= 72 && label ? `72 hours used, ${label}` : `${Math.floor(h)} of 72 hours used`}>
       <svg viewBox="0 0 240 240" className="hub-ring-svg">
         <circle cx="120" cy="120" r={R} fill="none" stroke="var(--ring-track, #ffffffa6)" strokeWidth="12" />
         {used !== null && (
@@ -62,7 +63,7 @@ function ClockRing({ used, label }: { used: number | null; label?: string }) {
         ))}
       </svg>
       <GlassShield />
-      <span className="hub-ring-label">{used === null ? <b>{label ?? "All clear"}</b> : <><b>{Math.floor(h)}</b> of 72 h</>}</span>
+      <span className="hub-ring-label">{used === null ? <b>{label ?? "All clear"}</b> : h >= 72 && label ? <b>{label}</b> : <><b>{Math.floor(h)}</b> of 72 h</>}</span>
     </div>
   );
 }
