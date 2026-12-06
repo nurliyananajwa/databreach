@@ -159,7 +159,7 @@ select tests.must_fail('Awareness time locked after the decision',
 select public.save_notification_draft(:'inc1', 'commissioner', public.prefill_notification(:'inc1')) as n1 \gset
 select tests.check('Draft is pre-filled from the record',
   (select (draft ->> 'individuals_affected')::int = 1240 and draft -> 'personal_data_types' ? 'Phone number'
-   from public.notifications where id = :'n1'));
+   from public.list_notices(:'inc1') where id = :'n1'));
 select tests.must_fail('Notice to individuals is refused when the decision says no',
   format($q$select public.save_notification_draft(%L, 'data_subjects', '{}')$q$, :'inc1'));
 select public.submit_notification(:'n1');
@@ -183,11 +183,10 @@ select public.record_notification_sent(:'n1', now() - interval '10 minutes', 'Em
 select tests.check('Commissioner deadline met; incident moves to follow-up',
   (select status = 'met' from public.deadlines where incident_id = :'inc1' and type = 'commissioner_72h')
   and (select status = 'follow_up' from public.incidents where id = :'inc1'));
-insert into public.tasks (incident_id, title, assignee_id, due_at)
-  values (:'inc1', 'Ask supplier to confirm deletion in writing', '00000000-0000-0000-0000-000000000003', now() + interval '1 day')
-  returning id as task1 \gset
+select public.add_task(:'inc1', 'Ask supplier to confirm deletion in writing', '00000000-0000-0000-0000-000000000003', now() + interval '1 day')
+  as task1 \gset
 select tests.must_fail('Task cannot be given to someone in another organisation',
-  format($q$insert into public.tasks (incident_id, title, assignee_id) values (%L, 'x', '00000000-0000-0000-0000-000000000005')$q$, :'inc1'));
+  format($q$select public.add_task(%L, 'Check the backups', '00000000-0000-0000-0000-000000000005', null)$q$, :'inc1'));
 select tests.must_fail('Cannot close with an open task and open follow-up', format($q$select public.close_incident(%L)$q$, :'inc1'));
 commit;
 
@@ -581,6 +580,117 @@ select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
 commit;
 select tests.check('A newer assessment run alone also reopens the deadlines',
   (select status = 'open' from public.deadlines where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
+-- ============================================================ 15. Sprint 4: notices, tasks, alerts, register
+-- inc_ro (section 14) now has a current "Commissioner only" decision? No: its last
+-- decision is out of date (assessed again after "register only"). Decide again.
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('No notice draft from an out-of-date decision',
+  format($q$select public.save_notification_draft(%L, 'commissioner', '{}')$q$, :'inc_ro'));
+select public.record_decision(:'inc_ro', true, false, 'Over 1,000 people; notify the Commissioner.');
+select public.save_notification_draft(:'inc_ro', 'commissioner', public.prefill_notification(:'inc_ro')) as n4 \gset
+select tests.must_fail('Only one open draft of each notice',
+  format($q$select public.save_notification_draft(%L, 'commissioner', '{}')$q$, :'inc_ro'));
+commit;
+select tests.check('Drafts are stored encrypted',
+  (select draft_enc is not null and position('Phone number' in encode(draft_enc, 'escape')) = 0
+   from public.notifications where id = :'n4'));
+select tests.check('The audit log never holds draft text or any *_enc column',
+  (select count(*) = 0 from public.audit_log where table_name = 'notifications'
+     and (details::text like '%personal_data_types%' or details::text like '%draft_enc%')));
+
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.must_fail('Staff cannot list notices', $q$select * from public.list_notices()$q$);
+select tests.must_fail('Staff cannot read the breach register', $q$select * from public.breach_register()$q$);
+commit;
+
+-- approval alerts
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.submit_notification(:'n4');
+commit;
+select tests.check('The manager is told a draft is waiting',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000001'
+            and kind = 'approval' and incident_id = :'inc_ro'));
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select public.return_notification(:'n4', 'Add the containment steps.');
+commit;
+select tests.check('The writer is told the draft was sent back, with the note',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002'
+            and kind = 'returned' and message like '%Add the containment steps.'));
+
+-- a decision that changes while a draft waits blocks the approval
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.submit_notification(:'n4');
+select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid], 5000);
+commit;
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.must_fail('No approval while the decision is out of date',
+  format($q$select public.approve_notification(%L)$q$, :'n4'));
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+select public.record_decision(:'inc_ro', true, false, 'Still over 1,000 people; notify the Commissioner.');
+commit;
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select public.approve_notification(:'n4');
+commit;
+select tests.check('The writer is told the draft was approved',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002'
+            and kind = 'approved' and incident_id = :'inc_ro'));
+
+-- tasks
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('Tasks cannot be written directly',
+  format($q$insert into public.tasks (incident_id, title) values (%L, 'Direct write')$q$, :'inc_ro'));
+select tests.must_fail('A task cannot be due in the past',
+  format($q$select public.add_task(%L, 'Call the bank', null, now() - interval '1 day')$q$, :'inc_ro'));
+select tests.must_fail('A task needs a real title',
+  format($q$select public.add_task(%L, ' x ', null, null)$q$, :'inc_ro'));
+select public.add_task(:'inc_ro', 'Collect the wrongly posted payslips', '00000000-0000-0000-0000-000000000004', now() + interval '2 days') as task2 \gset
+select public.add_task(:'inc_ro', 'Write to the post office', '00000000-0000-0000-0000-000000000002', null) as task3 \gset
+commit;
+select tests.check('The person given a task is told',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000004' and kind = 'task'
+            and message like '%Collect the wrongly posted payslips'));
+select tests.check('Giving yourself a task sends no alert',
+  not exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002' and kind = 'task'));
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.must_fail('Staff cannot add tasks',
+  format($q$select public.add_task(%L, 'Sneaky task', null, null)$q$, :'inc_ro'));
+commit;
+begin; select tests.login('ahmad.staff@example.test'); set local role authenticated;
+select tests.check('Staff list only their own tasks, with the incident code',
+  (select count(*) = 1 and bool_and(incident_code like 'INC-%') from public.list_tasks()));
+select tests.must_fail('Staff cannot change a task',
+  format($q$select public.update_task(%L, 'Changed', null, null)$q$, :'task2'));
+select public.complete_task(:'task2');
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('A finished task cannot be changed',
+  format($q$select public.update_task(%L, 'Changed after', null, null)$q$, :'task2'));
+select public.update_task(:'task3', 'Write to the post office and the client', '00000000-0000-0000-0000-000000000003', null);
+commit;
+select tests.check('Giving a task to someone else tells them',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000003' and kind = 'task'
+            and message like '%Write to the post office and the client'));
+
+-- register
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.check('The register lists every incident of the organisation, notified or not',
+  (select count(*) from public.breach_register()) = (select count(*) from public.incidents where org_id = '00000000-0000-0000-0000-0000000000a1'));
+select tests.check('The register shows the current decision and its reason',
+  (select decision = 'Notify the Commissioner only' and decision_current and decision_reason like 'Still over%'
+     and 'Phone number' <> all(data_types) and individuals_affected = 5000
+   from public.breach_register() where incident_id = :'inc_ro'));
+select tests.check('The register shows when the Commissioner was notified',
+  (select commissioner_sent_at is not null and retain_until is not null from public.breach_register() where incident_id = :'inc1'));
+commit;
+begin; select tests.login('other.manager@example.test'); set local role authenticated;
+select tests.check('Another organisation sees none of these in its register',
+  not exists (select 1 from public.breach_register() where incident_id in (:'inc_ro', :'inc1')));
+commit;
+select tests.check('Old new-report alerts keep their kind',
+  not exists (select 1 from public.alerts where deadline_id is null and kind = 'deadline'));
 
 -- ============================================================ summary
 \o
