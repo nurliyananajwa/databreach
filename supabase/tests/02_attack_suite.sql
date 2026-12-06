@@ -506,6 +506,38 @@ select tests.check('A new report does not alert staff or the manager',
 select tests.check('Incident codes are unique and run in order',
   (select count(*) = count(distinct code) from public.incidents where code like 'INC-%'));
 
+-- ============================================================ 13. a decision needs a current assessment
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('Wrong file emailed', 'Local test only.', now() - interval '1 hour',
+  '{}') as inc_re \gset
+commit;
+select id as ds1 from public.data_sets where code = 'DS-001' \gset
+select id as f_name from public.data_fields where data_set_id = :'ds1' and field_name = 'Full name' \gset
+select id as f_phone from public.data_fields where data_set_id = :'ds1' and field_name = 'Phone number' \gset
+\set no_harm '{"PHYSICAL_PROPERTY":{"answer":false,"reason":"No physical risk in this test."},"ILLEGAL_MISUSE":{"answer":false,"reason":"No misuse risk in this test."}}'
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+insert into public.incident_data_sets (incident_id, data_set_id) values (:'inc_re', :'ds1');
+select public.confirm_exposure(:'inc_re', array[:'f_name'::uuid], 10);
+select count(*) from public.run_assessment(:'inc_re', :'no_harm') \gset ignore_
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.confirm_exposure(:'inc_re', array[:'f_name'::uuid, :'f_phone'::uuid], 5000);
+select tests.must_fail('No decision from an old assessment after the exposed data changed',
+  format($q$select public.record_decision(%L, false, false, 'register only, from the old run')$q$, :'inc_re'));
+select count(*) from public.run_assessment(:'inc_re', :'no_harm') \gset ignore_
+select public.record_decision(:'inc_re', true, false, 'Over 1,000 people; assessed again.');
+select tests.check('Assessing again allows the decision',
+  (select count(*) = 1 from public.decisions where incident_id = :'inc_re'));
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+delete from public.incident_data_sets where incident_id = :'inc_re' and data_set_id = :'ds1';
+select tests.check('Unlinking a data set removes its confirmed fields',
+  not exists (select 1 from public.exposed_fields where incident_id = :'inc_re'));
+select tests.must_fail('No decision after the data set was unlinked',
+  format($q$select public.record_decision(%L, true, false, 'old run, data set removed')$q$, :'inc_re'));
+commit;
+
 -- ============================================================ summary
 \o
 \pset footer off
