@@ -105,21 +105,40 @@
 .hub-cta:active { transform: scale(.94); }
 .hub-cta.urgent { background: var(--coral-strong); box-shadow: 0 10px 24px #d2401f4d; }
 .hub-cta::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
-/* the radar (Home): a tilted disc, a turning beam, and dots that pulse when it passes */
-.hub-radar { --radar-x: 44%; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hub-radar .disc { position: absolute; left: var(--radar-x); top: 18px; width: 560px; height: 560px; transform: perspective(1100px) rotateX(60deg) rotateZ(-14deg); }
-.hub-radar .disc i { position: absolute; border-radius: 50%; }
-.hub-radar .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #1b3bbd 0%, #0b1a6b 45%, #050c3a 70%); box-shadow: 0 0 0 2px #3d5cff66, 0 0 90px #2b4dff66; }
-.hub-radar .rings { inset: 0; background: repeating-radial-gradient(circle, transparent 0 62px, #8aa2ff40 63px 64px); }
-.hub-radar .spokes { inset: 0; background: conic-gradient(from 0deg, transparent 0 89deg, #8aa2ff26 89deg 91deg, transparent 91deg 179deg, #8aa2ff26 179deg 181deg, transparent 181deg 269deg, #8aa2ff26 269deg 271deg, transparent 271deg 359deg, #8aa2ff26 359deg); }
-.hub-radar .sweep { inset: 0; background: conic-gradient(from 0deg, transparent 0 290deg, #6f8bff40 340deg, #ffffffd9 359deg, transparent 360deg); animation: hub-spin 6s linear infinite; }
+/* the radar (Home): a tilted dish with two rims under it for thickness, a
+   column of light standing on its centre and a pin standing on the deadline.
+   All flat layers (no 3D layering, which is slow): the dish layers share one
+   tilt, the column and pin are drawn upright at the points where the tilt puts
+   the centre and the deadline. Only the beam (rotate) and dots (scale,
+   opacity) move. */
+.hub-radar { --radar-x: 44%; --radar-top: 18px; --radar-size: 560px; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hub-radar i { position: absolute; }
+.hub-radar .glow { left: calc(var(--radar-x) - 60px); top: calc(var(--radar-top) + var(--radar-size) * .23); width: calc(var(--radar-size) + 120px); height: calc(var(--radar-size) * .46); border-radius: 50%; background: radial-gradient(closest-side, #2b4dff59, transparent); }
+.hub-radar .dish { position: absolute; left: var(--radar-x); top: var(--radar-top); width: var(--radar-size); height: var(--radar-size); border-radius: 50%; transform: perspective(1100px) rotateX(60deg) rotateZ(-14deg); }
+.hub-radar .edge { background: #0a1658; border: 1px solid #2e4dd966; }
+.hub-radar .e1 { translate: 0 7px; }
+.hub-radar .e2 { translate: 0 14px; background: #050c3a; }
+.hub-radar .disc { background: radial-gradient(circle, #2244d6 0%, #12298f 30%, #0a1a6b 55%, #050c3a 75%), #050c3a; box-shadow: inset 0 0 0 2px #6f8bff99; }
+.hub-radar .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(200deg, #ffffff26, transparent 45%, #00000059); } /* light from the far side, shade on the near side */
+.hub-radar .disc i { border-radius: 50%; }
+.hub-radar .rings, .hub-radar .spokes, .hub-radar .ticks, .hub-radar .sweep { inset: 0; }
+.hub-radar .rings { background: repeating-radial-gradient(circle, transparent 0 62px, #8aa2ff40 63px 64px); }
+.hub-radar .spokes { background: conic-gradient(from 0deg, transparent 0 89deg, #8aa2ff26 89deg 91deg, transparent 91deg 179deg, #8aa2ff26 179deg 181deg, transparent 181deg 269deg, #8aa2ff26 269deg 271deg, transparent 271deg 359deg, #8aa2ff26 359deg); }
+.hub-radar .ticks { background: repeating-conic-gradient(#b7c6ff80 0deg .6deg, transparent .6deg 6deg); -webkit-mask: radial-gradient(circle, transparent 47%, #000 47.5% 50%, transparent 50.5%); mask: radial-gradient(circle, transparent 47%, #000 47.5% 50%, transparent 50.5%); }
+.hub-radar .sweep { background: conic-gradient(from 0deg, transparent 0 290deg, #6f8bff40 340deg, #ffffffd9 359deg, transparent 360deg); animation: hub-spin 6s linear infinite; }
 .hub-radar .core { left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; background: #fff; box-shadow: 0 0 30px 8px #ffffffb3; }
 .hub-radar .blip { width: 9px; height: 9px; margin: -4px; background: #c9d4ff; box-shadow: 0 0 14px var(--accent-light); animation: hub-ping 6s ease-out infinite; }
-.hub-radar .blip.main { left: 34%; top: 66%; width: 14px; height: 14px; margin: -7px; }
-.hub-radar .blip.hot { background: var(--coral); box-shadow: 0 0 0 7px #ff7a5c40, 0 0 24px var(--coral); }
 .hub-radar .b2 { left: 30%; top: 30%; animation-delay: -2s; }
 .hub-radar .b3 { left: 62%; top: 78%; animation-delay: -4s; }
-.hub-radar .label { position: absolute; left: calc(var(--radar-x) + 238px); top: 346px; padding: 4px 10px; border-radius: 12px; font-size: 11px; color: #ffd2c7; white-space: nowrap; }
+.hub-radar .ring { left: 34%; top: 66%; width: 30px; height: 30px; margin: -15px; border: 2px solid #c9d4ff99; animation: hub-ping 6s ease-out infinite; }
+.hub-radar .ring.hot { border-color: #ff7a5ccc; box-shadow: 0 0 24px #ff7a5c99; }
+/* upright pieces: the column on the centre, the pin on the deadline ring */
+.hub-radar .pillar { left: calc(var(--radar-x) + var(--radar-size) * .5 - 1.5px); top: calc(var(--radar-top) + var(--radar-size) * .16); width: 3px; height: calc(var(--radar-size) * .34); background: linear-gradient(#ffffff00, #ffffffcc); }
+.hub-radar .pin { left: calc(var(--radar-x) + var(--radar-size) * .3725 - 1px); top: calc(var(--radar-top) + var(--radar-size) * .606 - 46px); width: 2px; height: 46px; background: linear-gradient(#c9d4ff, #c9d4ff33); }
+.hub-radar .pin::before { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #c9d4ff; box-shadow: 0 0 18px #c9d4ff; animation: hub-ping 6s ease-out infinite; }
+.hub-radar .pin.hot { background: linear-gradient(var(--coral), #ff7a5c33); }
+.hub-radar .pin.hot::before { background: var(--coral); box-shadow: 0 0 0 6px #ff7a5c40, 0 0 24px var(--coral); }
+.hub-radar .label { position: absolute; left: calc(var(--radar-x) + var(--radar-size) * .3725 - 16px); translate: -100% 0; top: calc(var(--radar-top) + var(--radar-size) * .606 - 58px); padding: 4px 10px; border-radius: 12px; font-size: 11px; color: #ffd2c7; white-space: nowrap; }
 /* the card stack (Home): the front card moves to the back every few seconds */
 .hub-stack { position: relative; flex: none; width: 270px; height: 150px; margin-bottom: 40px; }
 .hub-stack .card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: 18px; color: #fff; text-decoration: none; transition: transform .9s var(--ease), opacity .9s var(--ease); }
@@ -677,9 +696,7 @@
 @media (max-width: 1000px) {
   .hub-hero { flex-direction: column; align-items: flex-start; }
   .hub-logo { font-size: 0; gap: 0; } /* just the shield, so the top line fits */
-  .hub-radar { --radar-x: 30%; }
-  .hub-radar .disc { width: 480px; height: 480px; }
-  .hub-radar .label { left: calc(var(--radar-x) + 205px); top: 297px; }
+  .hub-radar { --radar-x: 30%; --radar-size: 480px; }
   .hub-stack { margin: 8px 0 30px; }
   .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-grid > .hub-card { grid-column: span 1; }
@@ -703,8 +720,7 @@
   .hub-nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
   .hub-hero { padding: 24px 18px 30px; }
   .hub-band.big .hub-hero { padding-top: 150px; }
-  .hub-radar { --radar-x: 25%; }
-  .hub-radar .disc { top: 30px; width: 300px; height: 300px; }
+  .hub-radar { --radar-x: 25%; --radar-top: 30px; --radar-size: 300px; }
   .hub-radar .label { display: none; } /* the header text already says it */
   .hub-stack { width: 100%; height: 120px; }
   .hub-clock { width: 100%; box-sizing: border-box; }
