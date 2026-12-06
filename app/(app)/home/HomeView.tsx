@@ -102,9 +102,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         big
         tabs={tabs}
         // The radar's coral dot: the most urgent Commissioner deadline (Staff never see deadlines).
-        alert={me.role !== "staff" && d.deadline?.incidents
-          ? { label: `${d.deadline.incidents.code} · ${hoursLeft! <= 0 ? "time is up" : `${Math.ceil(hoursLeft!)} h left`}`, hot: hoursUsed >= 48 }
-          : null}
+        deadline={me.role !== "staff" && d.deadline ? (hoursUsed >= 48 ? "hot" : "calm") : null}
         stack={attention}
         action={
           me.role === "staff"

@@ -88,7 +88,7 @@
 .hub-sky .stars { background: radial-gradient(0.9px 1.0px at 60% 58%, #ffffffb3 99%, transparent), radial-gradient(1.0px 1.0px at 24% 66%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.0px at 24% 13%, #ffffffb3 99%, transparent), radial-gradient(0.9px 0.7px at 69% 89%, #ffffffb3 99%, transparent), radial-gradient(1.0px 1.0px at 51% 58%, #ffffffb3 99%, transparent), radial-gradient(1.1px 1.0px at 21% 80%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.0px at 8% 5%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.8px at 4% 60%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.0px at 26% 67%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 1% 85%, #ffffffb3 99%, transparent), radial-gradient(0.7px 1.1px at 53% 71%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.2px at 91% 33%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 37% 4%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.1px at 52% 14%, #ffffffb3 99%, transparent), radial-gradient(1.2px 0.9px at 3% 88%, #ffffffb3 99%, transparent), radial-gradient(0.6px 0.7px at 7% 61%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.1px at 54% 10%, #ffffffb3 99%, transparent), radial-gradient(1.0px 0.7px at 87% 35%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 2% 53%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 32% 91%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.6px at 63% 23%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 66% 25%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.1px at 54% 83%, #ffffffb3 99%, transparent), radial-gradient(0.9px 0.9px at 28% 1%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.3px at 76% 39%, #ffffffb3 99%, transparent), radial-gradient(1.3px 0.6px at 24% 51%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.0px at 74% 13%, #ffffffb3 99%, transparent), radial-gradient(0.6px 0.7px at 57% 34%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.0px at 38% 50%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.7px at 75% 82%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.0px at 48% 80%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.3px at 62% 74%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.9px at 81% 20%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 79% 32%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 81% 71%, #ffffffb3 99%, transparent), radial-gradient(0.7px 1.3px at 62% 78%, #ffffffb3 99%, transparent); }
 .hub-sky .twinkle { background: radial-gradient(1.1px 1.1px at 14% 5%, #ffffff 99%, transparent), radial-gradient(1.4px 1.3px at 95% 91%, #ffffff 99%, transparent), radial-gradient(1.3px 1.4px at 77% 63%, #ffffff 99%, transparent), radial-gradient(1.3px 1.2px at 93% 9%, #ffffff 99%, transparent), radial-gradient(1.2px 1.4px at 84% 79%, #ffffff 99%, transparent), radial-gradient(1.5px 1.3px at 27% 96%, #ffffff 99%, transparent), radial-gradient(1.1px 1.3px at 58% 32%, #ffffff 99%, transparent), radial-gradient(1.1px 1.2px at 48% 68%, #ffffff 99%, transparent), radial-gradient(1.4px 1.2px at 47% 18%, #ffffff 99%, transparent), radial-gradient(1.6px 1.7px at 85% 94%, #ffffff 99%, transparent), radial-gradient(1.5px 1.5px at 18% 76%, #ffffff 99%, transparent), radial-gradient(1.1px 1.1px at 46% 90%, #ffffff 99%, transparent); animation: hub-twinkle 4s ease-in-out infinite alternate; }
 .hub-sky .shooting { inset: 70px auto auto 26%; width: 140px; height: 1px; background: linear-gradient(90deg, transparent, #fff); opacity: 0; transform: rotate(18deg); animation: hub-shoot 9s ease-in 3s infinite; }
-.hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 36px 34px; }
+.hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 40px 34px 88px; }
 .hub-hero-text { max-width: 760px; min-width: 0; }
 .hub-hero small { font-size: 13px; color: var(--on-space-2); }
 .hub-hero h1 { margin-top: 6px; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
@@ -105,21 +105,32 @@
 .hub-cta:active { transform: scale(.94); }
 .hub-cta.urgent { background: var(--coral-strong); box-shadow: 0 10px 24px #d2401f4d; }
 .hub-cta::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
-/* the radar (Home): a tilted disc, a turning beam, and dots that pulse when it passes */
-.hub-radar { --radar-x: 44%; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hub-radar .disc { position: absolute; left: var(--radar-x); top: 18px; width: 560px; height: 560px; transform: perspective(1100px) rotateX(60deg) rotateZ(-14deg); }
-.hub-radar .disc i { position: absolute; border-radius: 50%; }
-.hub-radar .disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #1b3bbd 0%, #0b1a6b 45%, #050c3a 70%); box-shadow: 0 0 0 2px #3d5cff66, 0 0 90px #2b4dff66; }
-.hub-radar .rings { inset: 0; background: repeating-radial-gradient(circle, transparent 0 62px, #8aa2ff40 63px 64px); }
-.hub-radar .spokes { inset: 0; background: conic-gradient(from 0deg, transparent 0 89deg, #8aa2ff26 89deg 91deg, transparent 91deg 179deg, #8aa2ff26 179deg 181deg, transparent 181deg 269deg, #8aa2ff26 269deg 271deg, transparent 271deg 359deg, #8aa2ff26 359deg); }
-.hub-radar .sweep { inset: 0; background: conic-gradient(from 0deg, transparent 0 290deg, #6f8bff40 340deg, #ffffffd9 359deg, transparent 360deg); animation: hub-spin 6s linear infinite; }
-.hub-radar .core { left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; background: #fff; box-shadow: 0 0 30px 8px #ffffffb3; }
-.hub-radar .blip { width: 9px; height: 9px; margin: -4px; background: #c9d4ff; box-shadow: 0 0 14px var(--accent-light); animation: hub-ping 6s ease-out infinite; }
-.hub-radar .blip.main { left: 34%; top: 66%; width: 14px; height: 14px; margin: -7px; }
-.hub-radar .blip.hot { background: var(--coral); box-shadow: 0 0 0 7px #ff7a5c40, 0 0 24px var(--coral); }
-.hub-radar .b2 { left: 30%; top: 30%; animation-delay: -2s; }
-.hub-radar .b3 { left: 62%; top: 78%; animation-delay: -4s; }
-.hub-radar .label { position: absolute; left: calc(var(--radar-x) + 238px); top: 346px; padding: 4px 10px; border-radius: 12px; font-size: 11px; color: #ffd2c7; white-space: nowrap; }
+/* the radar (Home), drawn from option R3: a big dish seen at an angle, its far
+   side fading into the sky, a bright rim on the near edge. Flat layers with
+   one shared tilt (no 3D layering, which is slow). Only the beam (rotate) and
+   the dots (scale, opacity) move. --radar-cx/--radar-cy place the dish's centre. */
+.hub-radar { --radar-cx: 69%; --radar-cy: 250px; --radar-size: 760px; position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.hub-radar i { position: absolute; }
+.hub-radar .rays { inset: 0; background: repeating-conic-gradient(from 100deg at 0% 0%, #3b5bff2e 0deg 1.5deg, transparent 1.5deg 6deg); -webkit-mask: radial-gradient(circle at 0% 0%, #000, transparent 65%); mask: radial-gradient(circle at 0% 0%, #000, transparent 65%); }
+.hub-radar .under { left: calc(var(--radar-cx) - var(--radar-size) * .6); top: calc(var(--radar-cy) + var(--radar-size) * .08); width: calc(var(--radar-size) * 1.2); height: calc(var(--radar-size) * .3); border-radius: 50%; background: radial-gradient(closest-side, #2b4dff66, transparent); }
+.hub-radar .dish { position: absolute; left: calc(var(--radar-cx) - var(--radar-size) / 2); top: calc(var(--radar-cy) - var(--radar-size) / 2); width: var(--radar-size); height: var(--radar-size); transform: perspective(1400px) rotateX(58deg) rotateZ(-20deg); }
+.hub-radar .dish i { border-radius: 50%; }
+.hub-radar .face, .hub-radar .rings, .hub-radar .spokes, .hub-radar .ticks, .hub-radar .sweep { inset: 0; }
+.hub-radar .face { background: radial-gradient(circle, #2a4be0 0%, #142f9e 22%, #0b1d72 45%, #06104a 70%, #040a30 100%); box-shadow: inset 0 0 0 2px #5b78ff, 0 0 0 1px #5b78ff, 0 0 60px #2b4dff99; }
+.hub-radar .rings { background: repeating-radial-gradient(circle, transparent 0 54px, #8aa2ff38 55px 56px); }
+.hub-radar .spokes { background: repeating-conic-gradient(from 0deg, #8aa2ff1f 0deg .5deg, transparent .5deg 30deg); }
+.hub-radar .ticks { background: repeating-conic-gradient(#b7c6ff66 0deg .4deg, transparent .4deg 3deg); -webkit-mask: radial-gradient(circle, transparent 48%, #000 48.5% 50%, transparent 50.5%); mask: radial-gradient(circle, transparent 48%, #000 48.5% 50%, transparent 50.5%); }
+.hub-radar .sweep { background: conic-gradient(from 0deg, transparent 0 230deg, #6f8bff0d 260deg, #6f8bff40 330deg, #c9d4ffb3 356deg, #fff 359.6deg, transparent 360deg); animation: hub-spin 6s linear infinite; }
+.hub-radar .dot { width: 10px; height: 10px; margin: -5px; background: #c9d4ff; color: #c9d4ff; box-shadow: 0 0 18px currentColor, 0 0 4px #fff; animation: hub-ping 6s ease-out infinite; }
+.hub-radar .dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; animation: hub-ripple 6s ease-out infinite; animation-delay: inherit; }
+.hub-radar .d1 { left: 64%; top: 40%; animation-delay: -3s; }
+.hub-radar .d2 { left: 42%; top: 78%; animation-delay: -4.6s; }
+.hub-radar .d3 { left: 70%; top: 70%; animation-delay: -2.2s; }
+.hub-radar .deadline { left: 30%; top: 58%; width: 16px; height: 16px; margin: -8px; animation-delay: -1.2s; }
+.hub-radar .deadline.hot { background: var(--coral); color: var(--coral); }
+.hub-radar .fade { inset: -2px; background: linear-gradient(170deg, var(--space) 0%, #02040fcc 18%, #02040f00 45%); } /* the far side fades into the sky */
+.hub-radar .core { left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px; background: #fff; box-shadow: 0 0 30px 10px #ffffffa6, 0 0 80px 20px #6f8bff80; }
+.hub-radar .beam { left: var(--radar-cx); top: 0; width: 1px; height: var(--radar-cy); background: linear-gradient(#ffffff00, #ffffffcc); } /* a thin line of light onto the centre */
 /* the card stack (Home): the front card moves to the back every few seconds */
 .hub-stack { position: relative; flex: none; width: 270px; height: 150px; margin-bottom: 40px; }
 .hub-stack .card { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: 18px; color: #fff; text-decoration: none; transition: transform .9s var(--ease), opacity .9s var(--ease); }
@@ -159,7 +170,7 @@
 :is(.hub-bell, .hub-ai, .hub-chip, .hub-tab:not([aria-current]), a.hub-glass):hover { transform: translateY(-2px); background: linear-gradient(135deg, #ffffff40, #ffffff12 55%, #ffffff1f); }
 
 /* ---------- 6  Folder tabs: glass tabs on the sky; the current one joins the sheet ---------- */
-.hub-tabs { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 12px; height: 78px; margin: calc(-78px - var(--sheet-top)) 0 var(--sheet-top); padding: 0 64px; scrollbar-width: none; }
+.hub-tabs { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 12px; height: 78px; margin: calc(-78px - var(--sheet-top)) 0 var(--sheet-top); padding: 0 76px; scrollbar-width: none; }
 .hub-tabs::-webkit-scrollbar { display: none; }
 .hub-tab { flex: 0 1 230px; min-width: 0; height: 58px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; border-radius: 16px; color: #fff; text-decoration: none; }
 .hub-tab .ic { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid #ffffff33; display: grid; place-items: center; }
@@ -661,7 +672,8 @@
 @keyframes hub-pending { from { background-position: -50% 0; } to { background-position: 150% 0; } }
 @keyframes hub-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes hub-spin { to { transform: rotate(360deg); } }
-@keyframes hub-ping { 0%, 100% { opacity: .45; transform: scale(1); } 8% { opacity: 1; transform: scale(1.6); } 30% { opacity: .7; transform: scale(1); } }
+@keyframes hub-ping { 0%, 100% { opacity: .5; transform: scale(1); } 6% { opacity: 1; transform: scale(1.5); } 25% { opacity: .8; transform: scale(1); } }
+@keyframes hub-ripple { 0% { opacity: .9; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(4); } }
 @keyframes hub-twinkle { from { opacity: .25; } to { opacity: 1; } }
 @keyframes hub-shoot { 0% { opacity: 0; transform: rotate(18deg) translateX(0); } 2% { opacity: 1; } 8% { opacity: 0; transform: rotate(18deg) translateX(420px); } 100% { opacity: 0; } }
 .hub-band .hub-hero-text, .hub-stack, .hub-clock { animation: hub-up .8s var(--ease) backwards; }
@@ -669,7 +681,7 @@
 
 /* ---------- 17  Smaller screens ---------- */
 @media (max-width: 1240px) {
-  .hub-radar { --radar-x: 40%; }
+  .hub-radar { --radar-cx: 72%; }
   .hub-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .hub-grid > .hub-side, .hub-grid > .inv-side-card { grid-column: 1 / -1; grid-row: auto; order: 1; }
   .hub-attn { margin-top: 12px; }
@@ -677,9 +689,7 @@
 @media (max-width: 1000px) {
   .hub-hero { flex-direction: column; align-items: flex-start; }
   .hub-logo { font-size: 0; gap: 0; } /* just the shield, so the top line fits */
-  .hub-radar { --radar-x: 30%; }
-  .hub-radar .disc { width: 480px; height: 480px; }
-  .hub-radar .label { left: calc(var(--radar-x) + 205px); top: 297px; }
+  .hub-radar { --radar-cx: 62%; --radar-cy: 230px; --radar-size: 560px; }
   .hub-stack { margin: 8px 0 30px; }
   .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-grid > .hub-card { grid-column: span 1; }
@@ -703,9 +713,8 @@
   .hub-nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
   .hub-hero { padding: 24px 18px 30px; }
   .hub-band.big .hub-hero { padding-top: 150px; }
-  .hub-radar { --radar-x: 25%; }
-  .hub-radar .disc { top: 30px; width: 300px; height: 300px; }
-  .hub-radar .label { display: none; } /* the header text already says it */
+  .hub-radar { --radar-cx: 60%; --radar-cy: 200px; --radar-size: 380px; }
+  .hub-radar .rays, .hub-radar .beam { display: none; } /* too busy on a small screen; the line would cross the bell */
   .hub-stack { width: 100%; height: 120px; }
   .hub-clock { width: 100%; box-sizing: border-box; }
   .hub-tabs { padding: 0 18px; overflow-x: auto; }

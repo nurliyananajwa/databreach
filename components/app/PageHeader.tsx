@@ -10,7 +10,7 @@ import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 // running deadline show the 72-hour clock as a glass card.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, alert, stack, children }: {
+export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, deadline = null, stack, children }: {
   title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
@@ -22,8 +22,8 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   meta?: React.ReactNode;
   /** The one thing to do now: a button under the intro. */
   action?: { href: string; label: string; urgent?: boolean; tour?: string };
-  /** Home only: the dot on the radar for the most urgent deadline. */
-  alert?: { label: string; hot: boolean } | null;
+  /** Home only: the radar's deadline dot. "hot" (coral) in the last 24 hours and after. */
+  deadline?: "hot" | "calm" | null;
   /** Home only: the glass cards that take turns in front. */
   stack?: StackItem[];
   children?: React.ReactNode;
@@ -35,7 +35,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
     <>
     <div className={`hub-band${big ? " big" : ""}${tabbed ? " tabbed" : ""}`}>
       <Sky />
-      {big && <Radar alert={alert} />}
+      {big && <Radar deadline={deadline} />}
       <div className="hub-hero">
         <div className="hub-hero-text">
           <small>{eyebrow ?? today.format(new Date())}</small>
