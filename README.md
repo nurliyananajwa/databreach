@@ -17,13 +17,14 @@ IMS568 Capstone, Faculty of Information Science, UiTM Puncak Perdana.
 | Sprint | Work | Status |
 |---|---|---|
 | 1 | Database, sign-in, roles, security rules (RLS), users, audit log | Done |
-| – | Landing page (breach story animation), sign-in page and app design in one lilac theme, Next.js 16 | Done |
+| – | Landing page (breach story animation), sign-in page and app design in one lilac theme (later replaced), Next.js 16 | Done |
 | – | Interactive dashboard: search (Ctrl + K), live updates, How it works tour, deadline timeline | Done |
 | – | Account menu and Settings (change your own name) | Done |
 | 2 | Data inventory: list with views (All, Sensitive, No owner, Archived), add and edit data sets and their fields, version history, archive and restore; Manager read-only | Done |
 | – | Folder tabs show views inside each page; Home says all clear once and lists what needs attention; transitions (slide between tabs, fade between pages, small pops); phone layout | Done |
-| 3 | Incidents, assessment, deadlines | Next |
-| 4 | Tasks, notification drafts and approval, breach register | Planned |
+| 3 | Incidents: report a breach (with type), incident list and page, exposure, assessment, decision, deadlines, history; an out-of-date decision switches deadlines back on | Done |
+| – | Galaxy glass look: night-sky header with a radar on Home, liquid-glass menu and folder tabs, Geist font; the landing page is switched off (`/` goes to sign-in) | Done |
+| 4 | Tasks, notification drafts and approval, breach register | Next |
 | 5 | Reports, testing, deployment | Planned |
 
 Pages for later sprints show a "Coming in Sprint N" card.

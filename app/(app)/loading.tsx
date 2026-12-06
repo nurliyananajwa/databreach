@@ -3,9 +3,9 @@
 export default function Loading() {
   return (
     <div aria-busy="true" aria-label="Loading">
-      <div className="hub-band hub-band-page" style={{ marginTop: -1 }}>
+      <div className="hub-band">
         <div className="hub-hero">
-          <div>
+          <div className="hub-hero-text">
             <span className="hub-skel" style={{ width: 140, height: 12 }} />
             <span className="hub-skel" style={{ width: 360, height: 52, marginTop: 14 }} />
             <span className="hub-skel" style={{ width: 300, height: 14, marginTop: 16 }} />

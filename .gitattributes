@@ -1,3 +1,8 @@
-# Design mockups and prototypes are kept for the record, not part of the app.
-# Hide them from GitHub's language bar.
-mockups/** linguist-documentation
+# Keep line endings the same on every computer (LF in the repository).
+# Without this, Windows can turn whole files into CRLF, so a 2-line edit
+# looks like a 150-line rewrite and branches conflict when merged.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

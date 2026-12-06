@@ -475,8 +475,112 @@ begin; select tests.login('other.manager@example.test'); set local role authenti
 select tests.must_fail('Another organisation cannot archive it', format($q$select public.set_data_set_status(%L, true)$q$, :'ds_new'));
 commit;
 
+-- ============================================================ 13. incident type (Sprint 3)
+select tests.check('Older reports default to type other', (select bool_and(incident_type = 'other') from public.incidents));
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('Laptop left in a taxi', 'Work laptop with the HR folder left in a taxi.',
+  now() - interval '30 minutes', '{}', 'lost_stolen') as inc_type \gset
+select tests.check('Staff can report with a type', (select incident_type = 'lost_stolen' from public.incidents where id = :'inc_type'));
+select tests.must_fail('An unknown type is refused',
+  $q$select public.report_incident('x', 'y', now() - interval '1 minute', '{}', 'aliens')$q$);
+select tests.must_fail('Staff cannot change the type', format($q$select public.set_incident_type(%L, 'other')$q$, :'inc_type'));
+commit;
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.must_fail('The manager cannot change the type', format($q$select public.set_incident_type(%L, 'other')$q$, :'inc_type'));
+commit;
+begin; select tests.login('other.manager@example.test'); set local role authenticated;
+select tests.must_fail('Another organisation cannot change the type', format($q$select public.set_incident_type(%L, 'other')$q$, :'inc_type'));
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.set_incident_type(:'inc_type', 'unauthorised_access');
+select tests.must_fail('The lead cannot set an unknown type', format($q$select public.set_incident_type(%L, 'aliens')$q$, :'inc_type'));
+commit;
+select tests.check('The lead can correct the type', (select incident_type = 'unauthorised_access' from public.incidents where id = :'inc_type'));
+select tests.check('A new report alerts the Compliance Officer',
+  exists (select 1 from public.alerts a join public.profiles p on p.id = a.user_id
+          where a.incident_id = :'inc_type' and p.role = 'dp_lead' and a.message like '%reported: Laptop left in a taxi'));
+select tests.check('A new report does not alert staff or the manager',
+  not exists (select 1 from public.alerts a join public.profiles p on p.id = a.user_id
+              where a.incident_id = :'inc_type' and p.role <> 'dp_lead'));
+
 select tests.check('Incident codes are unique and run in order',
   (select count(*) = count(distinct code) from public.incidents where code like 'INC-%'));
+
+-- ============================================================ 13. a decision needs a current assessment
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('Wrong file emailed', 'Local test only.', now() - interval '1 hour',
+  '{}') as inc_re \gset
+commit;
+select id as ds1 from public.data_sets where code = 'DS-001' \gset
+select id as f_name from public.data_fields where data_set_id = :'ds1' and field_name = 'Full name' \gset
+select id as f_phone from public.data_fields where data_set_id = :'ds1' and field_name = 'Phone number' \gset
+\set no_harm '{"PHYSICAL_PROPERTY":{"answer":false,"reason":"No physical risk in this test."},"ILLEGAL_MISUSE":{"answer":false,"reason":"No misuse risk in this test."}}'
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+insert into public.incident_data_sets (incident_id, data_set_id) values (:'inc_re', :'ds1');
+select public.confirm_exposure(:'inc_re', array[:'f_name'::uuid], 10);
+select count(*) from public.run_assessment(:'inc_re', :'no_harm') \gset ignore_
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.confirm_exposure(:'inc_re', array[:'f_name'::uuid, :'f_phone'::uuid], 5000);
+select tests.must_fail('No decision from an old assessment after the exposed data changed',
+  format($q$select public.record_decision(%L, false, false, 'register only, from the old run')$q$, :'inc_re'));
+select count(*) from public.run_assessment(:'inc_re', :'no_harm') \gset ignore_
+select public.record_decision(:'inc_re', true, false, 'Over 1,000 people; assessed again.');
+select tests.check('Assessing again allows the decision',
+  (select count(*) = 1 from public.decisions where incident_id = :'inc_re'));
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+delete from public.incident_data_sets where incident_id = :'inc_re' and data_set_id = :'ds1';
+select tests.check('Unlinking a data set removes its confirmed fields',
+  not exists (select 1 from public.exposed_fields where incident_id = :'inc_re'));
+select tests.must_fail('No decision after the data set was unlinked',
+  format($q$select public.record_decision(%L, true, false, 'old run, data set removed')$q$, :'inc_re'));
+commit;
+
+-- ============================================================ 14. an out-of-date decision does not switch deadlines off
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('Payslips posted to the wrong address', 'Local test only.', now() - interval '80 hours',
+  '{}') as inc_ro \gset
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+insert into public.incident_data_sets (incident_id, data_set_id) values (:'inc_ro', :'ds1');
+select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid], 10);
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+select public.record_decision(:'inc_ro', false, false, 'Ten names only; register only.');
+commit;
+select tests.check('A current "register only" decision switches all three deadlines off',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=not_required,followup_30d=not_required,subjects_7d=not_required');
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid, :'f_phone'::uuid], 5000);
+commit;
+select tests.check('After the exposed data changes, the deadlines are open again',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=open,followup_30d=open,subjects_7d=open');
+select tests.check('The 72 hours still count from when the business became aware, so it is overdue',
+  (select is_overdue from public.deadline_status where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+commit;
+select tests.check('Assessing again does not bring the old decision back',
+  (select status = 'open' from public.deadlines where incident_id = :'inc_ro' and type = 'commissioner_72h'));
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.record_decision(:'inc_ro', true, false, 'Over 1,000 people now; notify the Commissioner.');
+commit;
+select tests.check('A new decision counts: Commissioner open, individuals not required',
+  (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
+  = 'commissioner_72h=open,followup_30d=open,subjects_7d=not_required');
+
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.record_decision(:'inc_ro', false, false, 'Register only again, decided on the current run.');
+select count(*) from public.run_assessment(:'inc_ro', :'no_harm') \gset ignore_
+commit;
+select tests.check('A newer assessment run alone also reopens the deadlines',
+  (select status = 'open' from public.deadlines where incident_id = :'inc_ro' and type = 'commissioner_72h'));
 
 -- ============================================================ summary
 \o

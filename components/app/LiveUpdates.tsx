@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/client";
-import { describeChange } from "@/lib/activity";
+import { describeChange, isSystemRow } from "@/lib/activity";
 import type { Role } from "@/lib/roles";
 import type { RealtimePostgresInsertPayload } from "@supabase/supabase-js";
 import { firstName as greetName } from "@/lib/names";
@@ -66,6 +66,7 @@ export default function LiveUpdates({ userId, role }: { userId: string; role: Ro
           const e = p.new as unknown as { actor_id: string | null; table_name: string; action: string };
           refresh();
           if (e.actor_id === userId) return; // no pop-up for your own changes
+          if (isSystemRow(e.table_name)) return; // the deadline engine and alerts are not news
           show({ title: await firstName(e.actor_id), body: describeChange(e.table_name, e.action), href: "/audit", urgent: false });
         });
       }

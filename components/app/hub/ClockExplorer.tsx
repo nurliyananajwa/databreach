@@ -20,6 +20,9 @@ export default function ClockExplorer({ code, awareAt, deadlines }: { code: stri
   const start = new Date(awareAt).getTime();
   const now = Date.now();
   const used = Math.max(0, Math.min(72, Math.floor((now - start) / H)));
+  // Hours left, rounded down like the header ("71 hours left"), from the real due time.
+  const due72 = deadlines.find((d) => d.type === "commissioner_72h")?.due_at;
+  const left = Math.max(0, Math.floor(((due72 ? new Date(due72).getTime() : start + 72 * H) - now) / H));
   const [hover, setHover] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -39,7 +42,7 @@ export default function ClockExplorer({ code, awareAt, deadlines }: { code: stri
         onPointerLeave={() => setHover(null)}
         aria-label={`${code}: ${used} of 72 hours used. Open all deadlines`}
       >
-        <span className="hub-legend"><span>{72 - used} h left</span><span>See all deadlines →</span></span>
+        <span className="hub-legend"><span>{left} h left</span><span>See all deadlines</span></span>
         <span className="hub-bars">
           {Array.from({ length: 72 }, (_, i) => (
             <i key={i} data-i={i} className={i < used ? (i >= 48 ? "hot" : "on") : ""} data-hover={hover === i || undefined} style={{ animationDelay: `${0.15 + i * 0.012}s` }} />

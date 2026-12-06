@@ -1,6 +1,5 @@
 import { BellLink } from "@/components/app/BellLink";
-import "@fontsource-variable/manrope/wght.css";
-import "@fontsource-variable/fraunces/wght.css"; // titles and big numbers
+import "@fontsource-variable/geist/wght.css";
 import "./hub.css";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
@@ -36,12 +35,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="hub">
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-      {/* The gradient band starts here; each page's header continues it. */}
       <div className="hub-frame">
-      <div className="hub-band hub-band-top">
+      {/* The menu bar floats over the top of each page's night-sky header. */}
+      <div className="hub-top">
         <header className="hub-bar">
           <Link href="/home" className="hub-logo">
-            <i><Icon name="shield" className="size-5" /></i>PDPA Tracker
+            <i><Icon name="shield" className="size-5" /></i>Data Breach System
           </Link>
           <HubNav items={items} />
           <div className="hub-me">

@@ -14,6 +14,7 @@
 | `..._09_realtime.sql` | Publishes `alerts` and `audit_log` to Supabase Realtime for live updates; RLS still decides who receives each event |
 | `..._10_update_my_name.sql` | `update_my_name`: a signed-in person changes only their own display name (2 to 100 characters). Profiles still have no UPDATE policy |
 | `..._11_inventory_save.sql` | `save_data_set` saves a data set and its field list in one step, so one save makes one version (none if nothing changed); refuses field names that look like real data (IC, phone, email). `set_data_set_status` archives or restores. Both run as the caller, so RLS still decides who can write |
+| `..._14_reassess_after_change.sql` | A decision is refused if the exposed fields or number of people changed after the last assessment; unlinking a data set removes its confirmed fields |
 
 ## Changes from the proposal's data dictionary
 1. **New `invitations` table.** A manager invites an email, and the role comes from the invitation. A Google account that wasn't invited sees nothing.
@@ -33,7 +34,7 @@ Also: `exposed_fields.sensitive_snapshot`, `criteria.method` and `criteria.sourc
 ## Testing locally
 `tests/run_local.sh` (also `npm run db:test`) rebuilds a throwaway local database, applies every migration and runs `tests/02_attack_suite.sql`: 142 checks covering the RLS attack tests for each role, the full incident lifecycle, the 10 assessment scenarios, the 20 deadline times and the inventory saves. It needs PostgreSQL 16 listening on `/tmp`, port 54329 (change with `PGHOST` / `PGPORT`). The `tests/` files are for local testing only and must never be run on Supabase.
 
-Last full run: 24 Nov 2026, migrations 01 to 11, **142 passed, 0 failed**.
+Last full run: 6 Dec 2026, migrations 01 to 14, **156 passed, 0 failed**.
 
 ## Live project
 - Supabase project `pdpa-tracker` (ref `tfflrmmmtgikhakqcgiy`), region ap-southeast-1 (Singapore), created 17 Nov 2026.
