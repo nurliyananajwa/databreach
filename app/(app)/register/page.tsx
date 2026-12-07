@@ -43,7 +43,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <div className="hub-ch"><div>
             <h2 id="reg-h"><Icon name="book" />{f.view === "notified" ? "Notified breaches" : f.view === "register" ? "Recorded, not notified" : "Every breach"}</h2>
             <p className="sub">Newest first · times in Malaysian time</p>
-          </div></div>
+          </div>
+            <a href={`/register/csv${query(f)}`} className="hub-btn" download title="Includes the reasons for each decision. Keep the file safe.">Download CSV</a>
+          </div>
 
           <form className="reg-filters" method="get" role="search" aria-label="Filter the register">
             {f.view !== "all" && <input type="hidden" name="view" value={f.view} />}
@@ -54,49 +56,55 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <select id="year" name="year" defaultValue={f.year}><option value="">Any year</option>{years(all).map((y) => <option key={y}>{y}</option>)}</select></div>
             <button type="submit" className="hub-btn soft">Show</button>
             {filtered && <Link href={`/register${query({ view: f.view })}`} className="inc-link">Clear</Link>}
-            <span className="reg-dl">
-              <a href={`/register/csv${query(f)}`} className="hub-btn" download>Download CSV</a>
-              <small>Includes the reasons for each decision. Keep the file safe.</small>
-            </span>
           </form>
+          <p className="reg-note">The CSV includes the reason for each decision. Keep the file safe.</p>
 
           {regQ.error ? <p role="alert" className="hub-msg-err">The register could not be loaded. Please refresh the page.</p>
             : rows.length === 0 ? (
               <Empty icon="book" title={filtered || f.view !== "all" ? "Nothing matches" : "No breaches yet"}
                 body={filtered ? "Try another search or clear the filters." : "Every reported breach appears here, whether it was notified or not."} />
             ) : (
-              <div className="reg-scroll" tabIndex={0} aria-label="Breach register table">
-                <table className="reg-table">
-                  <thead><tr>
-                    <th scope="col">Incident</th><th scope="col">Type</th><th scope="col">Became aware</th><th scope="col">People</th>
-                    <th scope="col">Personal data</th><th scope="col">Decision</th><th scope="col">Commissioner told</th>
-                    <th scope="col">People told</th><th scope="col">Stage</th><th scope="col">Kept until</th>
-                  </tr></thead>
-                  <tbody>
-                    {rows.map((r) => {
-                      // Without a current decision nobody knows yet whether a notice is needed.
-                      const open = !r.decision_current ? "Waiting for a decision" : null;
-                      const needC = r.decision !== "Register only";
-                      const needS = Boolean(r.decision?.startsWith("Notify the Commissioner and"));
-                      return (
-                        <tr key={r.incident_id}>
-                          <th scope="row"><Link href={`/incidents/${r.incident_id}`}>{r.code}</Link><small>{r.title}</small></th>
-                          <td>{TYPE_LABEL[r.incident_type] ?? r.incident_type}</td>
-                          <td>{kl.format(new Date(r.aware_at))}</td>
-                          <td>{r.individuals_affected?.toLocaleString("en-MY") ?? "—"}</td>
-                          <td>{r.data_types.length ? r.data_types.join(", ") : "Not confirmed"}{r.sensitive && <> <span className="inc-chip hot">sensitive</span></>}</td>
-                          <td><span className={`inc-chip${r.decision && r.decision !== "Register only" ? " blue" : ""}`}>{decisionShort(r)}</span>
-                            {r.decision && !r.decision_current && <small className="inc-hot">Out of date</small>}</td>
-                          <td>{r.commissioner_sent_at ? <>{kl.format(new Date(r.commissioner_sent_at))}{toldLate(r) && <> <span className="inc-chip hot">late</span></>}</> : open ?? (needC ? "Not yet" : "Not needed")}</td>
-                          <td>{r.subjects_sent_at ? kl.format(new Date(r.subjects_sent_at)) : open ?? (needS ? "Not yet" : "Not needed")}</td>
-                          <td>{STATUS_LABEL[r.status] ?? r.status}</td>
-                          <td>{r.retain_until ? klDay.format(new Date(r.retain_until)) : <span className="inv-muted">2 years after closing</span>}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <table className="reg-table">
+                <thead><tr>
+                  <th scope="col">Breach</th><th scope="col">What was exposed</th><th scope="col">Decision</th>
+                  <th scope="col">Notices</th><th scope="col">Stage</th>
+                </tr></thead>
+                <tbody>
+                  {rows.map((r) => {
+                    // Without a current decision nobody knows yet whether a notice is needed.
+                    const wait = !r.decision_current;
+                    const needC = r.decision !== "Register only";
+                    const needS = Boolean(r.decision?.startsWith("Notify the Commissioner and"));
+                    const told = (sent: string | null, need: boolean) =>
+                      sent ? kl.format(new Date(sent)) : wait ? "after the decision" : need ? <b className="inc-hot">not yet</b> : "not needed";
+                    return (
+                      <tr key={r.incident_id}>
+                        <th scope="row">
+                          <Link href={`/incidents/${r.incident_id}`}>{r.code}</Link>
+                          <span className="reg-title">{r.title}</span>
+                          <small>{TYPE_LABEL[r.incident_type] ?? r.incident_type} · aware {kl.format(new Date(r.aware_at))}</small>
+                        </th>
+                        <td data-label="Exposed">
+                          {r.data_types.length ? <span className="reg-clamp">{r.data_types.join(", ")}</span> : <span className="inv-muted">Not confirmed yet</span>}
+                          <small>{r.individuals_affected !== null ? `${r.individuals_affected.toLocaleString("en-MY")} people` : "Number not known"}{r.sensitive && <> · <span className="inc-hot">sensitive</span></>}</small>
+                        </td>
+                        <td data-label="Decision">
+                          <span className={`inc-chip${r.decision && r.decision !== "Register only" ? " blue" : ""}`}>{decisionShort(r)}</span>
+                          {r.decision && !r.decision_current && <small className="inc-hot">Out of date</small>}
+                        </td>
+                        <td data-label="Notices" className="reg-notices">
+                          <span>Commissioner: {told(r.commissioner_sent_at, needC)}{toldLate(r) && <> <span className="inc-chip hot">late</span></>}</span>
+                          <span>People affected: {told(r.subjects_sent_at, needS)}</span>
+                        </td>
+                        <td data-label="Stage">
+                          {STATUS_LABEL[r.status] ?? r.status}
+                          <small>{r.retain_until ? `Keep until ${klDay.format(new Date(r.retain_until))}` : "Kept 2 years after closing"}</small>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             )}
         </section>
       </main>

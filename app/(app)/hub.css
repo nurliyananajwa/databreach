@@ -666,18 +666,24 @@
 .inc-chip.blue { background: var(--accent-soft); color: var(--accent-hover); }
 
 /* Breach register (Sprint 4) */
-.reg-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 14px; }
-.reg-filters .inv-field input { width: 220px; }
+.reg-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 16px; }
+.reg-filters .inv-field { width: 200px; }
+.reg-filters .inv-field:first-child { flex: 1 1 220px; max-width: 320px; }
 .reg-filters .hub-btn, .reg-filters .inc-link { margin-top: 0; }
-.reg-dl { margin-left: auto; display: grid; justify-items: end; gap: 4px; }
-.reg-dl small { font-size: 12px; color: var(--muted); }
-.reg-scroll { overflow-x: auto; margin-top: 14px; }
-.reg-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.reg-table { width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 13px; }
-.reg-table thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.reg-table td, .reg-table tbody th { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; font-weight: 400; }
+.reg-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.reg-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; table-layout: fixed; }
+.reg-table thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.reg-table thead th:nth-child(1) { width: 28%; }
+.reg-table thead th:nth-child(3) { width: 18%; }
+.reg-table thead th:nth-child(5) { width: 15%; }
+.reg-table td, .reg-table tbody th { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; font-weight: 400; line-height: 1.45; }
 .reg-table tbody th a { color: var(--accent); font-weight: 600; }
-.reg-table tbody th small, .reg-table td small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.reg-title { display: block; color: var(--ink); overflow-wrap: anywhere; }
+.reg-table small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.reg-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reg-notices > span { display: block; }
+.reg-notices > span + span { margin-top: 3px; }
+.reg-notices b { font-weight: 600; }
 .reg-table tbody tr:hover { background: var(--sheet); }
 .inc-log b + small { display: block; }
 
@@ -807,7 +813,12 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
 @media (max-width: 640px) {
   .inv-grid, .inv-dl, .inv-empty { grid-template-columns: 1fr; }
   .ntc-grid, .ntc-grid.three, .ntc-dl, .tsk-add { grid-template-columns: minmax(0, 1fr); }
-  .reg-dl { margin-left: 0; justify-items: start; }
+  .reg-filters .inv-field, .reg-filters .inv-field:first-child { width: 100%; max-width: none; flex: 1 1 100%; }
+  .reg-table, .reg-table tbody, .reg-table tr, .reg-table td, .reg-table tbody th { display: block; width: auto; }
+  .reg-table thead { display: none; }
+  .reg-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .reg-table td, .reg-table tbody th { border: 0; padding: 4px 0; }
+  .reg-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); }
   .ntc-steps li { font-size: 11px; }
   .tsk-list li { flex-wrap: wrap; }
   .tsk-list li .inc-chip { margin-left: 36px; }
