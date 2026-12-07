@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
+import { useState } from "react";
 import Icon from "@/components/app/hub/icons";
+import { Message, useAction } from "@/components/app/FormAction";
 import { CATEGORY, type Category } from "@/lib/inventory";
 import { CRITERIA, INCIDENT_TYPES, JUDGEMENTS, RESULT_LABEL, TYPE_LABEL, decisionText, lowerFirst, type CriterionCode, type IncidentType } from "@/lib/incidents";
-import { linkDataSet, recordDecision, runAssessment, saveExposure, setType, unlinkDataSet, type ActionState } from "../actions";
+import { linkDataSet, recordDecision, runAssessment, saveExposure, setType, unlinkDataSet } from "../actions";
 
 type Field = { id: string; name: string; category: string; sensitive: boolean };
 export type LinkedSet = { id: string; code: string; name: string; fields: Field[] };
@@ -13,25 +14,7 @@ export type Rule = { code: CriterionCode; result: string; reason: string; answer
 
 const label = (category: string) => CATEGORY[category as Category]?.label ?? category;
 
-// Submit without React's automatic form reset, which would wipe what was typed
-// when the database refuses a save.
-function useAction(fn: (prev: ActionState, form: FormData) => Promise<ActionState>) {
-  const [state, action, pending] = useActionState<ActionState, FormData>(fn, {});
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    startTransition(() => action(data));
-  };
-  return { state, pending, onSubmit };
-}
-
-function Message({ state }: { state: ActionState }) {
-  if (state.error) return <p role="alert" className="hub-msg-err">{state.error}</p>;
-  if (state.ok) return <p role="status" className="hub-msg-ok"><Icon name="check" className="size-4" />{state.ok}</p>;
-  return null;
-}
-
-function Step({ n, id, title, tag, children }: { n: number; id: string; title: string; tag?: string; children: React.ReactNode }) {
+export function Step({ n, id, title, tag, children }: { n: number; id: string; title: string; tag?: string; children: React.ReactNode }) {
   return (
     <section className="hub-card inc-step" id={id} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h2>

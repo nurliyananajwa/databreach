@@ -1,0 +1,69 @@
+// Notices (Sprint 4): what each one holds, and the steps it goes through.
+// The system never sends a notice. It drafts one, a Manager approves it, the
+// business sends it itself, and the Compliance Officer records that it was sent.
+
+export type Recipient = "commissioner" | "data_subjects" | "commissioner_update";
+export type NoticeStatus = "draft" | "pending_approval" | "approved" | "returned" | "sent";
+
+export type Notice = {
+  id: string; incident_id: string; incident_code: string; incident_title: string;
+  recipient: Recipient; status: NoticeStatus; draft: Record<string, unknown>; review_note: string | null;
+  created_by: string | null; created_at: string; approved_by: string | null; approved_at: string | null;
+  sent_at: string | null; sent_by: string | null; method: string | null; reference_no: string | null;
+};
+
+export const NOTICE_NAME: Record<Recipient, string> = {
+  commissioner: "Notice to the Commissioner",
+  data_subjects: "Notice to the people affected",
+  commissioner_update: "Extra information for the Commissioner",
+};
+
+// The parts a person writes. Facts (dates, data types, people) come from the
+// incident each time the draft is saved, so they never go stale in a draft.
+export type TextField = { key: string; label: string; hint?: string; rows: number };
+export const WRITTEN: Record<Recipient, TextField[]> = {
+  commissioner: [
+    { key: "description", label: "What happened", hint: "how it happened and how it was found", rows: 4 },
+    { key: "likely_consequences", label: "What it could mean for the people affected", rows: 3 },
+    { key: "containment_measures", label: "What has been done to contain it", rows: 3 },
+    { key: "contact", label: "Who the Commissioner can contact", hint: "name, role, email or phone", rows: 1 },
+  ],
+  // DBN Guideline: a notice to individuals covers these five things.
+  data_subjects: [
+    { key: "what_happened", label: "What happened", rows: 3 },
+    { key: "likely_consequences", label: "What it could mean for you", rows: 3 },
+    { key: "measures_taken", label: "What we have done", rows: 3 },
+    { key: "steps_for_you", label: "What you can do", rows: 3 },
+    { key: "contact", label: "Who to contact", rows: 1 },
+  ],
+  commissioner_update: [
+    { key: "new_information", label: "What is new since the first notice", rows: 5 },
+    { key: "contact", label: "Who the Commissioner can contact", rows: 1 },
+  ],
+};
+
+// Facts shown read-only on a Commissioner notice, from prefill_notification().
+export const FACTS: { key: string; label: string }[] = [
+  { key: "organisation", label: "Organisation" },
+  { key: "aware_at", label: "Business became aware" },
+  { key: "personal_data_types", label: "Personal data involved" },
+  { key: "individuals_affected", label: "People affected" },
+  { key: "systems_affected", label: "Where the data was kept" },
+  { key: "contains_sensitive_data", label: "Sensitive data" },
+];
+
+export const STEPS = ["Draft", "Waiting for approval", "Approved", "Sent"] as const;
+export const STEP_OF: Record<NoticeStatus, number> = { draft: 0, returned: 0, pending_approval: 1, approved: 2, sent: 3 };
+
+export const METHODS = ["Email to the Commissioner", "Official online form", "Letter", "Email to each person", "Letter to each person", "Phone call", "Other"] as const;
+
+/** "2026-12-07T10:40" typed in Malaysian time, as a real moment. */
+export function fromKlInput(value: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const d = new Date(`${value}:00+08:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+/** A moment as the value of a datetime-local box, in Malaysian time. */
+export function toKlInput(d: Date): string {
+  return new Date(d.getTime() + 8 * 3.6e6).toISOString().slice(0, 16);
+}

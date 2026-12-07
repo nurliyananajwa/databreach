@@ -4,17 +4,13 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { INCIDENT_TYPES, JUDGEMENTS, type IncidentType } from "@/lib/incidents";
+import { UUID, failWith, type ActionState } from "@/lib/action-state";
 
-// Everything the Compliance Officer does on the incident page. The database
+// Everything the Compliance Officer does on the Response tab. The database
 // checks the role, the organisation and the rules again for every call.
 
-export type ActionState = { error?: string; ok?: string };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Messages the database writes for people; anything else is a generic error.
-const PLAIN = /^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Incident is closed)/;
-const fail = (message: string | undefined, fallback: string): ActionState =>
-  ({ error: message && PLAIN.test(message) ? message : fallback });
+const fail = failWith(/^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Incident is closed)/);
 
 async function start(form: FormData) {
   await requireRole("dp_lead");
