@@ -1,15 +1,105 @@
+import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
-import ComingSoon from "@/components/app/ComingSoon";
+import type { Tab } from "@/components/app/PageTabs";
+import Icon from "@/components/app/hub/icons";
+import { Empty } from "@/components/app/hub/ui";
+import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
+import { applyFilters, decisionShort, isNotified, isRegisterOnly, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
 
 export const generateMetadata = titleFor("/register", "Breach register");
 
-export default async function Page() {
-  await requirePage("/register");
+const kl = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const klDay = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
+const query = (f: Partial<Filters>) => {
+  const p = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === "view" && v === "all")) as [string, string][]);
+  return p.size ? `?${p}` : "";
+};
+
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const db = await createClient();
+  const [, sp, regQ] = await Promise.all([requirePage("/register"), searchParams, db.rpc("breach_register")]);
+  const all = (regQ.data ?? []) as RegisterRow[];
+  const f = readFilters(sp);
+  const rows = applyFilters(all, f);
+  const notified = all.filter(isNotified);
+  const late = all.filter(toldLate).length;
+  const regOnly = all.filter(isRegisterOnly).length;
+
+  const tabs: Tab[] = [
+    { href: `/register${query({ ...f, view: "all" })}`, icon: "list", title: "All", sub: `${all.length} breach${all.length === 1 ? "" : "es"}`, current: f.view === "all" },
+    { href: `/register${query({ ...f, view: "notified" })}`, icon: "mail", title: "Notified", sub: `${notified.length} notified`, current: f.view === "notified" },
+    { href: `/register${query({ ...f, view: "register" })}`, icon: "book", title: "Register only", sub: `${regOnly} not notified`, current: f.view === "register" },
+  ];
+  const filtered = Boolean(f.q || f.type || f.year);
+
   return (
     <>
-      <PageHeader title="Breach register" intro="Every breach, including those not notified, kept for at least two years." />
-      <ComingSoon sprint={4} what="The full register with filters and export, protected from deletion until its keep-until date." />
+      <PageHeader tabs={tabs} title="Breach register" intro="Every breach, notified or not. The law asks you to keep this for at least 2 years."
+        meta={<span>{all.length} in the register · {late} notified late · {regOnly} register only</span>} />
+      <main id="main" className="hub-main">
+        <section className="hub-card hub-view" aria-labelledby="reg-h">
+          <div className="hub-ch"><div>
+            <h2 id="reg-h"><Icon name="book" />{f.view === "notified" ? "Notified breaches" : f.view === "register" ? "Recorded, not notified" : "Every breach"}</h2>
+            <p className="sub">Newest first · times in Malaysian time</p>
+          </div></div>
+
+          <form className="reg-filters" method="get" role="search" aria-label="Filter the register">
+            {f.view !== "all" && <input type="hidden" name="view" value={f.view} />}
+            <div className="inv-field"><label htmlFor="q">Search</label><input id="q" name="q" defaultValue={f.q} placeholder="Code or title" maxLength={80} /></div>
+            <div className="inv-field"><label htmlFor="type">Type</label>
+              <select id="type" name="type" defaultValue={f.type}><option value="">Any type</option>{INCIDENT_TYPES.map((t) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}</select></div>
+            <div className="inv-field"><label htmlFor="year">Year</label>
+              <select id="year" name="year" defaultValue={f.year}><option value="">Any year</option>{years(all).map((y) => <option key={y}>{y}</option>)}</select></div>
+            <button type="submit" className="hub-btn soft">Show</button>
+            {filtered && <Link href={`/register${query({ view: f.view })}`} className="inc-link">Clear</Link>}
+            <span className="reg-dl">
+              <a href={`/register/csv${query(f)}`} className="hub-btn" download>Download CSV</a>
+              <small>Includes the reasons for each decision. Keep the file safe.</small>
+            </span>
+          </form>
+
+          {regQ.error ? <p role="alert" className="hub-msg-err">The register could not be loaded. Please refresh the page.</p>
+            : rows.length === 0 ? (
+              <Empty icon="book" title={filtered || f.view !== "all" ? "Nothing matches" : "No breaches yet"}
+                body={filtered ? "Try another search or clear the filters." : "Every reported breach appears here, whether it was notified or not."} />
+            ) : (
+              <div className="reg-scroll" tabIndex={0} aria-label="Breach register table">
+                <table className="reg-table">
+                  <thead><tr>
+                    <th scope="col">Incident</th><th scope="col">Type</th><th scope="col">Became aware</th><th scope="col">People</th>
+                    <th scope="col">Personal data</th><th scope="col">Decision</th><th scope="col">Commissioner told</th>
+                    <th scope="col">People told</th><th scope="col">Stage</th><th scope="col">Kept until</th>
+                  </tr></thead>
+                  <tbody>
+                    {rows.map((r) => {
+                      // Without a current decision nobody knows yet whether a notice is needed.
+                      const open = !r.decision_current ? "Waiting for a decision" : null;
+                      const needC = r.decision !== "Register only";
+                      const needS = Boolean(r.decision?.startsWith("Notify the Commissioner and"));
+                      return (
+                        <tr key={r.incident_id}>
+                          <th scope="row"><Link href={`/incidents/${r.incident_id}`}>{r.code}</Link><small>{r.title}</small></th>
+                          <td>{TYPE_LABEL[r.incident_type] ?? r.incident_type}</td>
+                          <td>{kl.format(new Date(r.aware_at))}</td>
+                          <td>{r.individuals_affected?.toLocaleString("en-MY") ?? "—"}</td>
+                          <td>{r.data_types.length ? r.data_types.join(", ") : "Not confirmed"}{r.sensitive && <> <span className="inc-chip hot">sensitive</span></>}</td>
+                          <td><span className={`inc-chip${r.decision && r.decision !== "Register only" ? " blue" : ""}`}>{decisionShort(r)}</span>
+                            {r.decision && !r.decision_current && <small className="inc-hot">Out of date</small>}</td>
+                          <td>{r.commissioner_sent_at ? <>{kl.format(new Date(r.commissioner_sent_at))}{toldLate(r) && <> <span className="inc-chip hot">late</span></>}</> : open ?? (needC ? "Not yet" : "Not needed")}</td>
+                          <td>{r.subjects_sent_at ? kl.format(new Date(r.subjects_sent_at)) : open ?? (needS ? "Not yet" : "Not needed")}</td>
+                          <td>{STATUS_LABEL[r.status] ?? r.status}</td>
+                          <td>{r.retain_until ? klDay.format(new Date(r.retain_until)) : <span className="inv-muted">2 years after closing</span>}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+        </section>
+      </main>
     </>
   );
 }

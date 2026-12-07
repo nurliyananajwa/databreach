@@ -663,6 +663,22 @@
 .inc-run { border-top: 1px solid var(--line); padding: 10px 0; }
 .inc-run summary { cursor: pointer; font-size: 14px; }
 .inc-chip.good { background: #e7f6ec; color: #1c6b3a; }
+.inc-chip.blue { background: var(--accent-soft); color: var(--accent-hover); }
+
+/* Breach register (Sprint 4) */
+.reg-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 14px; }
+.reg-filters .inv-field input { width: 220px; }
+.reg-filters .hub-btn, .reg-filters .inc-link { margin-top: 0; }
+.reg-dl { margin-left: auto; display: grid; justify-items: end; gap: 4px; }
+.reg-dl small { font-size: 12px; color: var(--muted); }
+.reg-scroll { overflow-x: auto; margin-top: 14px; }
+.reg-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.reg-table { width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 13px; }
+.reg-table thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.reg-table td, .reg-table tbody th { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; font-weight: 400; }
+.reg-table tbody th a { color: var(--accent); font-weight: 600; }
+.reg-table tbody th small, .reg-table td small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.reg-table tbody tr:hover { background: var(--sheet); }
 .inc-log b + small { display: block; }
 
 /* Notices tab and Approvals (Sprint 4) */
@@ -791,6 +807,7 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
 @media (max-width: 640px) {
   .inv-grid, .inv-dl, .inv-empty { grid-template-columns: 1fr; }
   .ntc-grid, .ntc-grid.three, .ntc-dl, .tsk-add { grid-template-columns: minmax(0, 1fr); }
+  .reg-dl { margin-left: 0; justify-items: start; }
   .ntc-steps li { font-size: 11px; }
   .tsk-list li { flex-wrap: wrap; }
   .tsk-list li .inc-chip { margin-left: 36px; }
