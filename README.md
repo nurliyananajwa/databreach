@@ -24,8 +24,8 @@ IMS568 Capstone, Faculty of Information Science, UiTM Puncak Perdana.
 | – | Folder tabs show views inside each page; Home says all clear once and lists what needs attention; transitions (slide between tabs, fade between pages, small pops); phone layout | Done |
 | 3 | Incidents: report a breach (with type), incident list and page, exposure, assessment, decision, deadlines, history; an out-of-date decision switches deadlines back on | Done |
 | – | Galaxy glass look: night-sky header with a radar on Home, liquid-glass menu and folder tabs, Geist font; the landing page is switched off (`/` goes to sign-in) | Done |
-| 4 | Tasks, notification drafts and approval, breach register | Next |
-| 5 | Reports, testing, deployment | Planned |
+| 4 | Tasks, notices with Manager approval (drafted, approved, recorded as sent), closing an incident, Approvals and Tasks pages, breach register with CSV | Done |
+| 5 | Reports, testing, deployment | Next |
 
 Pages for later sprints show a "Coming in Sprint N" card.
 
