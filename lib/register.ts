@@ -74,13 +74,13 @@ export const CSV_COLUMNS: [string, (r: RegisterRow) => string][] = [
 ];
 
 /** One CSV cell. A leading = + - @ is neutralised so a spreadsheet never runs it as a formula. */
-function cell(v: string) {
+export function csvCell(v: string) {
   const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 export function toCsv(rows: RegisterRow[]) {
-  const lines = [CSV_COLUMNS.map(([h]) => cell(h)).join(",")];
-  for (const r of rows) lines.push(CSV_COLUMNS.map(([, get]) => cell(get(r))).join(","));
+  const lines = [CSV_COLUMNS.map(([h]) => csvCell(h)).join(",")];
+  for (const r of rows) lines.push(CSV_COLUMNS.map(([, get]) => csvCell(get(r))).join(","));
   return "﻿" + lines.join("\r\n") + "\r\n";  // BOM so Excel reads it as UTF-8
 }

@@ -1,0 +1,84 @@
+// Reports (Sprint 5): incidents by type, stage and month for a chosen period.
+// Built from breach_register(), so the numbers always match the register.
+import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
+import { toldLate, type RegisterRow } from "@/lib/register";
+
+export const STAGES = ["reported", "assessing", "decided", "notified", "follow_up", "closed"] as const;
+export type Stage = (typeof STAGES)[number];
+
+export type ReportFilters = { from: string; to: string; type: IncidentType | ""; stage: Stage | "" };
+
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+const klMonth = (iso: string) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(new Date(iso)).slice(0, 7);
+
+/** Default: January to this month, this year (Malaysian time). */
+export function readReportFilters(sp: Record<string, string | undefined>, now = new Date()): ReportFilters {
+  const thisMonth = klMonth(now.toISOString());
+  let from = MONTH.test(sp.from ?? "") ? sp.from! : `${thisMonth.slice(0, 4)}-01`;
+  let to = MONTH.test(sp.to ?? "") ? sp.to! : thisMonth;
+  if (from > to) [from, to] = [to, from];
+  const type = sp.type && sp.type in TYPE_LABEL ? (sp.type as IncidentType) : "";
+  const stage = STAGES.includes(sp.stage as Stage) ? (sp.stage as Stage) : "";
+  return { from, to, type, stage };
+}
+
+export function inReport(rows: RegisterRow[], f: ReportFilters) {
+  return rows.filter((r) => {
+    const m = klMonth(r.aware_at);
+    return m >= f.from && m <= f.to && (!f.type || r.incident_type === f.type) && (!f.stage || r.status === f.stage);
+  });
+}
+
+/** Every month from `from` to `to`, e.g. ["2026-01", …]. At most 36. */
+export function months(from: string, to: string) {
+  const out: string[] = [];
+  let [y, m] = from.split("-").map(Number);
+  while (out.length < 36) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    out.push(key);
+    if (key >= to) break;
+    if (++m > 12) { m = 1; y++; }
+  }
+  return out;
+}
+export const monthLabel = (key: string, withYear = false) =>
+  new Intl.DateTimeFormat("en-MY", { month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" }).format(new Date(`${key}-01T00:00:00Z`));
+
+export function summarise(rows: RegisterRow[], f: ReportFilters) {
+  const ms = months(f.from, f.to);
+  const byMonth = ms.map((k) => rows.filter((r) => klMonth(r.aware_at) === k).length);
+  const byType = INCIDENT_TYPES.map((t) => ({ type: t, label: TYPE_LABEL[t], n: rows.filter((r) => r.incident_type === t).length }));
+  const byStage = STAGES.map((s) => ({ stage: s, label: STATUS_LABEL[s], n: rows.filter((r) => r.status === s).length }));
+  // the "type and status" table the supervisor asked for
+  // every type is listed (zeros too), so the table lines up with the type chart
+  const matrix = INCIDENT_TYPES.map((t) => ({ type: t, label: TYPE_LABEL[t], cells: STAGES.map((s) => rows.filter((r) => r.incident_type === t && r.status === s).length) }));
+  const needed = rows.filter((r) => r.decision_current && r.decision !== "Register only");
+  const told = rows.filter((r) => r.commissioner_sent_at);
+  return {
+    months: ms, byMonth, byType, byStage, matrix,
+    total: rows.length,
+    open: rows.filter((r) => r.status !== "closed").length,
+    people: rows.reduce((n, r) => n + (r.individuals_affected ?? 0), 0),
+    sensitive: rows.filter((r) => r.sensitive).length,
+    needed: needed.length,
+    onTime: told.filter((r) => !toldLate(r)).length,
+    late: told.filter(toldLate).length,
+    notYet: needed.filter((r) => !r.commissioner_sent_at).length,
+    registerOnly: rows.filter((r) => r.decision_current && r.decision === "Register only").length,
+  };
+}
+export type Summary = ReturnType<typeof summarise>;
+
+export function periodText(f: ReportFilters) {
+  const a = monthLabel(f.from, true), b = monthLabel(f.to, true);
+  return a === b ? a : `${a} to ${b}`;
+}
+export function filterText(f: ReportFilters) {
+  return [periodText(f), f.type && TYPE_LABEL[f.type], f.stage && STATUS_LABEL[f.stage]].filter(Boolean).join(" · ");
+}
+export function reportQuery(f: ReportFilters) {
+  const p = new URLSearchParams({ from: f.from, to: f.to });
+  if (f.type) p.set("type", f.type);
+  if (f.stage) p.set("stage", f.stage);
+  return `?${p}`;
+}
