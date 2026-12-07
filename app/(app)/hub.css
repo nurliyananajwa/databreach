@@ -791,6 +791,7 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-radar { --radar-cx: 72%; }
   .hub-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .hub-grid > .hub-side, .hub-grid > .inv-side-card, .hub-grid > .reg-side { grid-column: 1 / -1; grid-row: auto; order: 1; }
+  .hub-grid > .hub-card.reg-wide { order: 2; }   /* the register table stays below its side card */
   .hub-attn { margin-top: 12px; }
 }
 @media (max-width: 1000px) {
