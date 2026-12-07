@@ -1,11 +1,12 @@
-import { alertLabel } from "@/lib/incidents";
+import Link from "next/link";
+import { alertHref, alertLabel, type AlertKind } from "@/lib/incidents";
 import PageHeader from "@/components/app/PageHeader";
 import { Empty } from "@/components/app/hub/ui";
 import { markAllRead } from "./actions";
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 
-export type Alert = { id: string; message: string; level: string; deadline_id: string | null; read_at: string | null; created_at: string };
+export type Alert = { id: string; message: string; level: string; kind: AlertKind; incident_id: string | null; read_at: string | null; created_at: string };
 
 // Draws the Notifications page. Kept apart from page.tsx (which loads the
 // data) so it can also be checked with sample alerts.
@@ -29,7 +30,7 @@ export default function NotificationsView({ alerts }: { alerts: Alert[] }) {
                   <span className="hub-av" aria-hidden="true">!</span>
                   <div>
                     <span className="meta"><b>{alertLabel(a)}{!a.read_at && <span className="sr-only"> (unread)</span>}</b><time>{kl.format(new Date(a.created_at))}</time></span>
-                    <p>{a.message}</p>
+                    <p>{a.message}{alertHref(a) && <> <Link href={alertHref(a)!} className="hub-alert-go">Open</Link></>}</p>
                   </div>
                 </div>
               ))}

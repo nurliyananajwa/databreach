@@ -1,0 +1,129 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { requireRole } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { UUID, failWith, type ActionState } from "@/lib/action-state";
+import { METHODS, WRITTEN, fromKlInput, type Recipient } from "@/lib/notices";
+
+// Notices: the Compliance Officer drafts and records them as sent, the Manager
+// approves or sends back. The database checks every rule again (migration 16).
+
+const fail = failWith(/^(Record a decision first|The decision is out of date|The current decision does not|Extra information needs|This notice already has|Only drafts|You cannot approve|Say what needs to change|Sent time must|Say how it was sent|Sent after 72 hours|Incident is closed)/);
+const RECIPIENTS: Recipient[] = ["commissioner", "data_subjects", "commissioner_update"];
+const GONE: ActionState = { error: "That notice was not found. Please reload the page." };
+const MOVED: ActionState = { error: "Someone changed this notice since you opened the page. Please reload it." };
+
+function refresh(incident: string | null) {
+  if (incident) revalidatePath(`/incidents/${incident}`);
+  for (const p of ["/incidents", "/approvals", "/register", "/home"]) revalidatePath(p);
+}
+const read = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
+
+/** The written parts from the form, plus (for the Commissioner) today's facts. */
+async function buildDraft(db: Awaited<ReturnType<typeof createClient>>, incident: string, recipient: Recipient, form: FormData | null) {
+  const facts = recipient === "commissioner" ? await db.rpc("prefill_notification", { p_incident: incident }) : null;
+  if (facts?.error) return null;
+  const base = (facts?.data ?? {}) as Record<string, unknown>;
+  const written = Object.fromEntries(WRITTEN[recipient].map((f) => {
+    // A new draft starts from what the incident already says.
+    const start = !form && f.key === "description" ? base.description
+      : !form && f.key === "containment_measures" ? base.containment_measures : "";
+    return [f.key, (form ? read(form, f.key) : String(start ?? "")).slice(0, 2000)];
+  }));
+  return { ...base, ...written };
+}
+
+export async function startNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("dp_lead");
+  const incident = read(form, "incident");
+  const recipient = read(form, "recipient") as Recipient;
+  if (!UUID.test(incident) || !RECIPIENTS.includes(recipient)) return GONE;
+  const db = await createClient();
+  // The notice to the people affected starts from the Commissioner notice, if there is one.
+  let draft = await buildDraft(db, incident, recipient, null);
+  if (!draft) return { error: "The draft could not be started. Please try again." };
+  if (recipient === "data_subjects") {
+    const { data } = await db.rpc("list_notices", { p_incident: incident });
+    const c = (data as { recipient: string; draft: Record<string, string> }[] | null)?.find((n) => n.recipient === "commissioner")?.draft;
+    if (c) draft = { what_happened: c.description ?? "", likely_consequences: c.likely_consequences ?? "", measures_taken: c.containment_measures ?? "", steps_for_you: "", contact: c.contact ?? "" };
+  }
+  const { error } = await db.rpc("save_notification_draft", { p_incident: incident, p_recipient: recipient, p_draft: draft });
+  if (error) return fail(error.message, "The draft could not be started. Please try again.");
+  refresh(incident);
+  return { ok: "Draft started. Check every part, then send it for approval." };
+}
+
+export async function saveNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("dp_lead");
+  const incident = read(form, "incident");
+  const notice = read(form, "notice");
+  const recipient = read(form, "recipient") as Recipient;
+  if (!UUID.test(incident) || !UUID.test(notice) || !RECIPIENTS.includes(recipient)) return GONE;
+  const send = form.get("intent") === "submit";
+  if (send) {
+    const empty = WRITTEN[recipient].find((f) => read(form, f.key).length < 5);
+    if (empty) return { error: `Fill in "${empty.label}" before sending it for approval.` };
+  }
+  const db = await createClient();
+  const draft = await buildDraft(db, incident, recipient, form);
+  if (!draft) return { error: "The draft could not be saved. Please try again." };
+  const saved = await db.rpc("save_notification_draft", { p_incident: incident, p_recipient: recipient, p_draft: draft, p_notification: notice });
+  if (saved.error) return fail(saved.error.message, "The draft could not be saved. Please try again.");
+  if (send) {
+    const { error } = await db.rpc("submit_notification", { p_notification: notice });
+    if (error) return fail(error.message, "Saved, but it could not be sent for approval. Please try again.");
+  }
+  refresh(incident);
+  return { ok: send ? "Sent for approval. The Manager has been told." : "Draft saved." };
+}
+
+export async function approveNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("manager");
+  const notice = read(form, "notice");
+  const incident = read(form, "incident");
+  if (!UUID.test(notice)) return GONE;
+  const db = await createClient();
+  if (form.get("intent") === "return") {
+    const note = read(form, "note");
+    if (note.length < 5) return { error: "Write a short note saying what needs to change." };
+    const { error } = await db.rpc("return_notification", { p_notification: notice, p_note: note.slice(0, 500) });
+    if (error) return error.message.startsWith("Notification is") ? MOVED : fail(error.message, "It could not be sent back. Please try again.");
+    refresh(UUID.test(incident) ? incident : null);
+    return { ok: "Sent back with your note." };
+  }
+  const { error } = await db.rpc("approve_notification", { p_notification: notice });
+  if (error) return error.message.startsWith("Notification is") ? MOVED : fail(error.message, "It could not be approved. Please try again.");
+  refresh(UUID.test(incident) ? incident : null);
+  return { ok: "Approved. The Compliance Officer has been told to send it." };
+}
+
+export async function recordSent(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("dp_lead");
+  const incident = read(form, "incident");
+  const notice = read(form, "notice");
+  if (!UUID.test(incident) || !UUID.test(notice)) return GONE;
+  const at = fromKlInput(read(form, "sent_at"));
+  const method = read(form, "method");
+  if (!at) return { error: "Enter the date and time it was sent." };
+  if (!(METHODS as readonly string[]).includes(method)) return { error: "Choose how it was sent." };
+  const db = await createClient();
+  const { error } = await db.rpc("record_notification_sent", {
+    p_notification: notice, p_sent_at: at.toISOString(), p_method: method,
+    p_reference: read(form, "reference").slice(0, 40) || null, p_delay_reason: read(form, "delay_reason").slice(0, 1000) || null,
+  });
+  if (error) return error.message.startsWith("Notification is") ? MOVED : fail(error.message, "It could not be recorded. Please try again.");
+  refresh(incident);
+  return { ok: "Recorded as sent. The deadlines are updated." };
+}
+
+export async function markFollowupDone(_prev: ActionState, form: FormData): Promise<ActionState> {
+  await requireRole("dp_lead");
+  const incident = read(form, "incident");
+  if (!UUID.test(incident)) return GONE;
+  const db = await createClient();
+  const { error } = await db.rpc("mark_followup_done", { p_incident: incident });
+  if (error) return fail(error.message, "That could not be saved. Please try again.");
+  refresh(incident);
+  return { ok: "Saved: nothing more to send." };
+}

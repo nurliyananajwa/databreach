@@ -4,6 +4,7 @@ import HomeView from "./HomeView";
 import type { Deadline as ClockDeadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
 import { groupEntries, isSystemRow } from "@/lib/activity";
+import type { AlertKind } from "@/lib/incidents";
 
 export const metadata = { title: "Home | Data Breach System" };
 
@@ -27,11 +28,11 @@ async function load(me: CurrentUser) {
     db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count)").neq("status", "closed").order("reported_at", { ascending: false }).limit(10),
     lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
-    db.from("tasks").select("id, title, due_at, completed_at, assignee_id, incidents(code)").is("completed_at", null).order("due_at", { ascending: true, nullsFirst: false }).limit(5),
+    db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
     me.role === "manager" ? db.from("notifications").select("created_at", { count: "exact" }).eq("status", "pending_approval").order("created_at").limit(1) : Promise.resolve({ count: 0, data: [] }),
     me.role === "manager" ? db.from("profiles").select("id", { count: "exact", head: true }).eq("is_active", true) : Promise.resolve({ count: 0 }),
     me.role === "manager" ? db.from("invitations").select("id", { count: "exact", head: true }).is("accepted_at", null).is("revoked_at", null) : Promise.resolve({ count: 0 }),
-    db.from("alerts").select("id, message, level, deadline_id, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
+    db.from("alerts").select("id, message, level, kind, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
   ]);
   // A failed request would otherwise just look like "nothing here": log it, and
@@ -60,12 +61,14 @@ async function load(me: CurrentUser) {
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
     fieldTotal: fieldRows.length,
     fieldSensitive: fieldRows.filter((f) => f.is_sensitive).length,
-    tasks: (tasks.data ?? []) as unknown as { id: string; title: string; due_at: string | null; assignee_id: string | null; incidents: { code: string } | null }[],
+    tasks: ((tasks.data ?? []) as { id: string; title: string; due_at: string | null; assignee_id: string | null; incident_code: string; completed_at: string | null }[])
+      .filter((t) => !t.completed_at).slice(0, 5)
+      .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, incidents: { code: t.incident_code } })),
     approvals: approvals.count ?? 0,
     oldestDraft: ((approvals as { data?: { created_at: string }[] }).data ?? [])[0]?.created_at ?? null,
     people: people.count ?? 0,
     invites: invites.count ?? 0,
-    alerts: (alerts.data ?? []) as { id: string; message: string; level: string; deadline_id: string | null; created_at: string }[],
+    alerts: (alerts.data ?? []) as { id: string; message: string; level: string; kind: AlertKind; created_at: string }[],
     audit: groupEntries(((audit.data ?? []) as { id: number; table_name: string; action: string; created_at: string; actor_id: string | null }[]).map((a) => ({
       ...a,
       actor: !a.actor_id || isSystemRow(a.table_name) ? "System" : (firstName(people_.find((p) => p.id === a.actor_id)?.full_name) || "Someone"),

@@ -10,7 +10,11 @@ import {
   decisionText, isOutOfDate, klDateTime, lowerFirst, timeLeft,
   type CriterionCode, type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
+import { ROLE_LABEL, type Role } from "@/lib/roles";
+import { NOTICE_NAME, type Notice, type Recipient } from "@/lib/notices";
 import { AssessmentCard, DecisionCard, ExposureCard, TypeForm, type LinkedSet, type Rule } from "./forms";
+import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
+import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
 
 export const generateMetadata = titleFor("/incidents", "Incident");
 
@@ -30,7 +34,7 @@ export default async function Page({ params, searchParams }: {
   // Everything is fetched together with the sign-in check.
   const db = await createClient();
   const [me, results] = await Promise.all([requirePage("/incidents"), Promise.all([
-    db.from("incidents").select("id, code, title, status, incident_type, individuals_affected, reported_by, reported_at, aware_at, needs_reassessment").eq("id", id).maybeSingle(),
+    db.from("incidents").select("id, code, title, status, incident_type, individuals_affected, reported_by, reported_at, aware_at, needs_reassessment, followup_done_at").eq("id", id).maybeSingle(),
     db.from("incident_data_sets").select("data_set_id").eq("incident_id", id),
     db.from("data_sets").select("id, code, name, status").order("code"),
     db.from("data_fields").select("id, data_set_id, field_name, category, is_sensitive").order("field_name"),
@@ -41,9 +45,11 @@ export default async function Page({ params, searchParams }: {
     db.from("deadlines").select("type, due_at, provisional, met_at, status").eq("incident_id", id),
     db.rpc("suggested_decision", { p_incident: id }),
     db.rpc("get_incident_text", { p_incident: id }),
-    db.from("profiles").select("id, full_name"),
+    db.from("profiles").select("id, full_name, role, is_active").order("full_name"),
+    db.rpc("list_notices", { p_incident: id }),
+    db.rpc("list_tasks"),
   ])]);
-  const [incidentQ, linksQ, setsQ, fieldsQ, exposedQ, criteriaQ, runsQ, decisionsQ, deadlinesQ, suggestionQ, textQ, peopleQ] = results;
+  const [incidentQ, linksQ, setsQ, fieldsQ, exposedQ, criteriaQ, runsQ, decisionsQ, deadlinesQ, suggestionQ, textQ, peopleQ, noticesQ, tasksQ] = results;
   const incident = incidentQ.data;
   if (!incident && !incidentQ.error) notFound(); // also what RLS gives another organisation
   // Half a page would be worse than none: "no exposed fields" must never mean "the request failed".
@@ -120,11 +126,43 @@ export default async function Page({ params, searchParams }: {
     : !latestRun || stale || (s?.pending_judgements ?? 0) > 0 ? { anchor: "assessment", label: stale && latestRun ? "Assess again" : "Run the assessment" }
     : !decision || outOfDate ? { anchor: "decision", label: decision ? "Record a new decision" : "Record the decision" }
     : null;
+  // (the Notices tab is pointed to below, once the notices are known)
 
-  const history = sp.tab === "history";
+  // ---- notices and tasks (Sprint 4)
+  const notices = (noticesQ.data ?? []) as Notice[];
+  const tasks = ((tasksQ.data ?? []) as Task[]).filter((t) => t.incident_id === id);
+  const openTasks = tasks.filter((t) => !t.completed_at);
+  const lateTasks = openTasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now);
+  const current = decision && !outOfDate ? decision : null;
+  const sentC = notices.some((n) => n.recipient === "commissioner" && n.status === "sent");
+  const people = (peopleQ.data ?? []).filter((p) => p.is_active).map((p) => ({ id: p.id as string, name: p.full_name as string, role: ROLE_LABEL[p.role as Role] }));
+  const names = Object.fromEntries(who);
+  const view = (recipient: Recipient, notice: Notice | null, needed: boolean): NoticeView => ({
+    recipient, notice, incidentId: id, role: me.role === "manager" ? "manager" : "dp_lead", canEdit,
+    canStart: needed && !notice, awareAt: incident.aware_at, names,
+    note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
+  });
+  const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
+  const noticeSub = (() => {
+    const active = notices.filter((n) => n.status !== "sent");
+    if (!current) return outOfDate ? "Decision out of date" : "After the decision";
+    if (!current.notify_commissioner) return "Not needed";
+    if (active.some((n) => n.status === "approved")) return "Approved: record as sent";
+    if (active.some((n) => n.status === "pending_approval")) return "Waiting for approval";
+    if (active.some((n) => n.status === "returned")) return "Sent back";
+    if (active.length) return active.length === 1 ? "1 draft" : `${active.length} drafts`;
+    if (!sentC || (current.notify_subjects && !notices.some((n) => n.recipient === "data_subjects"))) return "Not started";
+    return `${notices.filter((n) => n.status === "sent").length} sent`;
+  })();
+
+  const tab = sp.tab === "history" || sp.tab === "notices" || sp.tab === "tasks" ? sp.tab : "response";
+  const history = tab === "history";
   const runNumbers = [...new Set(runs.map((r) => r.run_no))];
   const tabs: Tab[] = [
-    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: STATUS_LABEL[incident.status] ?? incident.status, current: !history },
+    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: STATUS_LABEL[incident.status] ?? incident.status, current: tab === "response" },
+    { href: `/incidents/${id}?tab=notices`, icon: "mail", title: "Notices", sub: noticeSub, current: tab === "notices",
+      warn: Boolean(current?.notify_commissioner && !sentC && c72Left?.overdue) },
+    { href: `/incidents/${id}?tab=tasks`, icon: "check", title: "Tasks", sub: tasks.length ? `${openTasks.length} open${lateTasks.length ? ` · ${lateTasks.length} overdue` : ""}` : "None yet", current: tab === "tasks", warn: lateTasks.length > 0 },
     { href: `/incidents/${id}?tab=history`, icon: "clock", title: "History", sub: `${decisions.length} decision${decisions.length === 1 ? "" : "s"}`, current: history },
   ];
 
@@ -147,6 +185,83 @@ export default async function Page({ params, searchParams }: {
     return <div><dt>{title}</dt><dd>{line}</dd></div>;
   };
 
+  const deadlinesCard = (
+    <section className="hub-card" aria-labelledby="dl-h">
+      <h2 id="dl-h" className="inv-h"><Icon name="clock" />Deadlines</h2>
+      <dl className="inc-dl">
+        {deadlineRow("Commissioner, 72 hours", c72, "Not started")}
+        {deadlineRow("People affected, 7 days", find("subjects_7d"), "Starts after the Commissioner notice is recorded as sent.")}
+        {deadlineRow("Extra information, 30 days", find("followup_30d"), "Starts after the Commissioner notice is recorded as sent.")}
+      </dl>
+    </section>
+  );
+
+  const updates = notices.filter((n) => n.recipient === "commissioner_update");
+  const openUpdate = updates.find((n) => n.status !== "sent") ?? null;
+  const f30 = find("followup_30d");
+  const noticesTab = (
+    <div className="inv-detail">
+      <div className="inv-main">
+        {!current && (
+          <p role="status" className="inc-warn"><Icon name="alert" className="size-4" />
+            <span>{outOfDate ? "The decision is out of date." : "No decision yet."} {canEdit ? <>Record {decision ? "a new" : "the"} decision on the <Link href={`/incidents/${id}#decision`}>Response tab</Link> first.</> : "A current decision is needed before notices can be drafted."}</span>
+          </p>
+        )}
+        {current && !current.notify_commissioner && !notices.length && (
+          <section className="hub-card"><h2 className="inv-h"><Icon name="mail" />No notices needed</h2>
+            <p className="inv-sub">The decision is to record this breach in the register only. Nothing is sent.</p></section>
+        )}
+        {(current?.notify_commissioner || latest("commissioner")) && <NoticeCard {...view("commissioner", latest("commissioner"), Boolean(current?.notify_commissioner))} />}
+        {(current?.notify_subjects || latest("data_subjects")) && <NoticeCard {...view("data_subjects", latest("data_subjects"), Boolean(current?.notify_subjects))} />}
+        {updates.filter((n) => n.status === "sent").map((n) => <NoticeCard key={n.id} {...view("commissioner_update", n, true)} />)}
+        {sentC && current?.notify_commissioner && (openUpdate || (!incident.followup_done_at && f30?.status === "open")) && (
+          <NoticeCard {...view("commissioner_update", openUpdate, true)} />
+        )}
+        {canEdit && sentC && current?.notify_commissioner && !openUpdate && f30?.status === "open" && <NothingMore incidentId={id} />}
+      </div>
+      <aside className="inv-side inc-side">
+        {deadlinesCard}
+        <section className="hub-card" aria-labelledby="who-h">
+          <h2 id="who-h" className="inv-h"><Icon name="stamp" />Who approves</h2>
+          <p className="inv-sub">A Manager approves every notice before it is sent. Nobody can approve a draft they wrote. The system never sends a notice itself.</p>
+          {notices.length > 0 && (
+            <ol className="inc-log">
+              {notices.flatMap((n) => [
+                { at: n.created_at, text: `${NOTICE_NAME[n.recipient]} drafted`, by: n.created_by },
+                ...(n.approved_at ? [{ at: n.approved_at, text: "Approved", by: n.approved_by }] : []),
+                ...(n.sent_at ? [{ at: n.sent_at, text: `${NOTICE_NAME[n.recipient]} sent`, by: n.sent_by }] : []),
+              ]).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6).map((e, i) => (
+                <li key={i}><b>{e.text}</b><small>{name(e.by)} · {kl(e.at)}</small></li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </aside>
+    </div>
+  );
+
+  const decisionOk = Boolean(current);
+  const tasksTab = (
+    <div className="inv-detail">
+      <div className="inv-main">
+        <section className="hub-card" aria-labelledby="tsk-h">
+          <h2 id="tsk-h" className="inv-h"><Icon name="check" />Tasks for this incident{tasks.length > 0 && <span className="inc-chip">{openTasks.length} open · {tasks.length - openTasks.length} done</span>}</h2>
+          {canEdit && <AddTask incidentId={id} people={people} />}
+          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
+          {canEdit && <p className="inv-note">The person given a task is told in their bell. Staff see only the tasks given to them, never the rest of the incident.</p>}
+        </section>
+      </div>
+      <aside className="inv-side inc-side">
+        <CloseCard incidentId={id} closed={closed} canClose={canEdit} checks={[
+          { ok: decisionOk, text: decisionOk ? "A current decision is recorded" : "Record a current decision" },
+          { ok: openTasks.length === 0, text: openTasks.length ? `${openTasks.length} task${openTasks.length === 1 ? " is" : "s are"} still open` : "Every task is done" },
+          { ok: !deadlines.some((d) => d.status === "open"), text: deadlines.some((d) => d.status === "open") ? "Some deadlines are still open" : "Every deadline is met or not needed" },
+        ]} />
+        {deadlinesCard}
+      </aside>
+    </div>
+  );
+
   return (
     <>
       <PageHeader
@@ -159,12 +274,14 @@ export default async function Page({ params, searchParams }: {
           {outOfDate && <span className="warn">Decision out of date</span>}
           {decision && !outOfDate && <span>{decisionText(decision)}</span>}
         </>}
-        action={next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label } : undefined}
+        action={next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
+          : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
+          : undefined}
         ring={ring}
         ringLabel={ringLabel}
       />
       <main id="main" className="hub-main">
-        {history ? (
+        {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? (
           <div className="inc-history">
             <section className="hub-card" aria-labelledby="h-dec">
               <h2 id="h-dec" className="inv-h"><Icon name="stamp" />Decisions</h2>
@@ -224,15 +341,7 @@ export default async function Page({ params, searchParams }: {
                 } : null} />
             </div>
             <aside className="inv-side inc-side">
-              <section className="hub-card" aria-labelledby="dl-h">
-                <h2 id="dl-h" className="inv-h"><Icon name="clock" />Deadlines</h2>
-                <dl className="inc-dl">
-                  {deadlineRow("Commissioner, 72 hours", c72, "Not started")}
-                  {deadlineRow("People affected, 7 days", find("subjects_7d"), "7-day clock starts after the Commissioner is notified.")}
-                  {deadlineRow("Extra information, 30 days", find("followup_30d"), "Starts after the Commissioner is notified.")}
-                </dl>
-                {c72?.status === "open" && !closed && <p className="inv-note">Recording that a notice was sent is coming with approvals.</p>}
-              </section>
+              {deadlinesCard}
               <section className="hub-card" aria-labelledby="rep-h">
                 <h2 id="rep-h" className="inv-h"><Icon name="inbox" />The report</h2>
                 <dl className="inc-dl">

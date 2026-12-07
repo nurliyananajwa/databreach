@@ -20,10 +20,21 @@ export const STATUS_LABEL: Record<string, string> = {
   notified: "Notified", follow_up: "Follow-up", closed: "Closed",
 };
 
-// An alert's small label: deadline alerts carry a deadline, new-report alerts do not.
-export function alertLabel(a: { level: string; deadline_id?: string | null }) {
-  if (!a.deadline_id) return "New report";
+// An alert's small label, from its kind (set by the database, migration 16).
+export type AlertKind = "deadline" | "new_report" | "task" | "approval" | "returned" | "approved";
+const ALERT_LABEL: Record<Exclude<AlertKind, "deadline">, string> = {
+  new_report: "New report", task: "Task", approval: "Approval", returned: "Sent back", approved: "Approved",
+};
+export function alertLabel(a: { level: string; kind: AlertKind }) {
+  if (a.kind !== "deadline") return ALERT_LABEL[a.kind];
   return a.level === "info" ? "Reminder" : "Deadline";
+}
+/** Where an alert leads. Staff only get task alerts, which open the Tasks page. */
+export function alertHref(a: { kind: AlertKind; incident_id: string | null }) {
+  if (a.kind === "task") return "/tasks";
+  if (a.kind === "approval") return "/approvals";
+  if (!a.incident_id) return null;
+  return a.kind === "approved" || a.kind === "returned" ? `/incidents/${a.incident_id}?tab=notices` : `/incidents/${a.incident_id}`;
 }
 
 // ---- the incident list and incident page ----
