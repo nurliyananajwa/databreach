@@ -1,5 +1,5 @@
 /* The printed report: an A4 document. Times for the text, Arial for headings. */
-html:has(.prt), body:has(.prt) { background: #fff; }
+html:has(.prt-page), body:has(.prt-page) { background: #fff; }
 .prt { max-width: 794px; margin: 0 auto; padding: 40px 48px 60px; font-family: "Times New Roman", Georgia, serif; font-size: 11pt; color: #111; line-height: 1.5; background: #fff; }
 .prt-btn { display: block; margin: 0 0 24px auto; font: 600 13px Arial, sans-serif; padding: 9px 16px; border: 1px solid #111; border-radius: 4px; background: #fff; color: #111; cursor: pointer; }
 

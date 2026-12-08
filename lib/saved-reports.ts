@@ -48,6 +48,10 @@ export const scopeText = (r: Pick<SavedReport, "incident_type" | "stage">) =>
   `${r.incident_type ? TYPE_LABEL[r.incident_type] : "All incident types"}, ${r.stage ? `stage: ${STATUS_LABEL[r.stage] ?? r.stage}` : "all stages"}`;
 
 const H72 = 72 * 3.6e6;
+const shortSpan = (ms: number) => {
+  const h = Math.max(1, Math.floor(ms / 3.6e6)), d = Math.round(h / 24);
+  return h < 24 ? `${h} hour${h === 1 ? "" : "s"}` : `${d} day${d === 1 ? "" : "s"}`;
+};
 const longSpan = (ms: number) => {
   const h = Math.floor(ms / 3.6e6), d = Math.floor(h / 24), r = h % 24;
   const days = d ? `${d} day${d === 1 ? "" : "s"}` : "", hours = r ? `${r} hour${r === 1 ? "" : "s"}` : "";
@@ -61,6 +65,7 @@ const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eig
 const count = (n: number, one: string, many = `${one}s`) => `${n <= 10 ? words[n] : n.toLocaleString("en-MY")} ${n === 1 ? one : many}`;
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const num = (n: number) => (n <= 10 ? words[n].toLowerCase() : n.toLocaleString("en-MY"));
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const joinAnd = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 const needsPeople = (r: RegisterRow) => r.decision_current && !!r.decision?.startsWith("Notify the Commissioner and");
@@ -82,55 +87,47 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
   const undecided = rows.filter((r) => !r.decision_current).length;
   const outstanding = s.tasks.filter((t) => !t.completed_at).length;
 
-  // ---- executive summary: plain sentences from the numbers ----
+  // ---- executive summary: two or three plain sentences ----
+  const dueDay = (iso: string, days: number) => whenLong(new Date(new Date(iso).getTime() + days * 864e5).toISOString());
+  const lateBy = (r: RegisterRow) => shortSpan(new Date(r.commissioner_sent_at!).getTime() - new Date(r.aware_at).getTime() - H72);
+  const notToldC = commNeeded.filter((r) => !r.commissioner_sent_at);
+  const owedPeople = peopleNeeded.filter((r) => !r.subjects_sent_at);
   const sum: string[] = [];
   sum.push(total === 0
     ? `No personal data breaches were recorded between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}.`
-    : `${count(total, "personal data breach", "personal data breaches")} ${total === 1 ? "was" : "were"} recorded between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}${people ? `, affecting an estimated ${people.toLocaleString("en-MY")} ${people === 1 ? "person" : "people"}` : ""}.`);
-  if (commNeeded.length) {
-    const onTime = told.length - late.length;
-    const notYet = commNeeded.length - told.length;
-    const parts = [
-      onTime && `${num(onTime)} ${onTime === 1 ? "was" : "were"} notified within 72 hours`,
-      late.length && `${num(late.length)} ${late.length === 1 ? "was" : "were"} notified late`,
-      notYet && `${num(notYet)} ${notYet === 1 ? "has" : "have"} not yet been notified`,
-    ].filter(Boolean) as string[];
-    sum.push(`${count(commNeeded.length, "breach", "breaches")} required notification to the Personal Data Protection Commissioner: ${joinAnd(parts)}.`);
-  }
-  if (sensitive) sum.push(`${count(sensitive, "breach", "breaches")} involved sensitive personal data.`);
-  if (peopleNeeded.length > peopleTold.length) sum.push(`The people affected by ${lower(count(peopleNeeded.length - peopleTold.length, "breach", "breaches"))} have not yet been notified.`);
-  if (registerOnly) sum.push(`${count(registerOnly, "breach", "breaches")} did not meet the notification criteria and ${registerOnly === 1 ? "was" : "were"} recorded in the register only.`);
-  if (undecided) sum.push(`${count(undecided, "breach", "breaches")} ${undecided === 1 ? "is" : "are"} still being assessed.`);
-  if (total) sum.push(open ? `${count(open, "breach", "breaches")} ${open === 1 ? "remains" : "remain"} open${outstanding ? `, with ${lower(count(outstanding, "task"))} outstanding` : ""}.` : "All breaches are closed.");
+    : `We recorded ${total} personal data breach${total === 1 ? "" : "es"} between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}${people ? `, affecting about ${people.toLocaleString("en-MY")} ${people === 1 ? "person" : "people"}` : ""}.`);
+  const issues: string[] = [];
+  if (late.length === 1) issues.push(`${late[0].code} was reported to the Commissioner ${lateBy(late[0])} late`);
+  else if (late.length > 1) issues.push(`${late.length} breaches were reported to the Commissioner late`);
+  if (notToldC.length) issues.push(`${notToldC.map((r) => r.code).join(", ")} ${notToldC.length === 1 ? "has" : "have"} not been reported to the Commissioner yet`);
+  if (owedPeople.length === 1 && owedPeople[0].commissioner_sent_at) issues.push(`the people affected by ${owedPeople[0].code} still need to be told, by ${dueDay(owedPeople[0].commissioner_sent_at, 7)}`);
+  else if (owedPeople.length) issues.push(`the people affected by ${owedPeople.map((r) => r.code).join(", ")} still need to be told`);
+  if (issues.length) sum.push(`${issues.join(", and ").replace(/^./, (c) => c.toUpperCase())}.`);
+  else if (commNeeded.length) sum.push("Every required notification was made on time.");
+  if (total) sum.push(open ? `${open === total ? (open === 1 ? "It is" : `All ${num(open)} are`) : `${cap(num(open))} ${open === 1 ? "is" : "are"}`} still open.` : "All of them are closed.");
 
   // ---- findings: only what needs attention ----
   const findings: string[] = [];
-  for (const r of late) {
-    const took = new Date(r.commissioner_sent_at!).getTime() - new Date(r.aware_at).getTime();
-    findings.push(`${r.code} was notified to the Commissioner ${longSpan(took)} after awareness, ${longSpan(took - H72)} after the 72-hour deadline.${r.delay_reason ? ` Reason recorded: “${r.delay_reason}”` : " No reason was recorded."}`);
-  }
-  for (const r of commNeeded.filter((x) => !x.commissioner_sent_at)) {
-    findings.push(`${r.code} has not yet been notified to the Commissioner. This was due by ${at(new Date(new Date(r.aware_at).getTime() + H72).toISOString())}.`);
-  }
-  for (const r of peopleNeeded.filter((x) => !x.subjects_sent_at)) {
-    const due = r.commissioner_sent_at ? ` This is due by ${whenLong(new Date(new Date(r.commissioner_sent_at).getTime() + 7 * 864e5).toISOString())}.` : "";
+  for (const r of late) findings.push(`${r.code} was reported to the Commissioner ${lateBy(r)} late.${r.delay_reason ? ` Reason given: “${r.delay_reason}”` : " No reason was recorded."}`);
+  for (const r of notToldC) findings.push(`${r.code} has not been reported to the Commissioner. It was due on ${at(new Date(new Date(r.aware_at).getTime() + H72).toISOString())}.`);
+  for (const r of owedPeople) {
     const sens = s.fields.filter((f) => f.incident_id === r.incident_id && f.sensitive).map((f) => lower(f.name));
-    findings.push(`The people affected by ${r.code}${sens.length ? ` (sensitive data: ${sens.join(", ")})` : ""} have not yet been notified.${due}`);
+    findings.push(`The people affected by ${r.code} have not been told yet${sens.length ? ` (sensitive data: ${sens.join(", ")})` : ""}.${r.commissioner_sent_at ? ` They must be told by ${dueDay(r.commissioner_sent_at, 7)}.` : ""}`);
   }
 
   // ---- timeline ----
   const timeline = rows.map((r) => {
     const aware = new Date(r.aware_at).getTime();
     if (!r.decision_current) return { r, note: "Not decided yet: still being assessed" };
-    if (r.decision === "Register only") return { r, note: "Not required: recorded in the register only" };
+    if (r.decision === "Register only") return { r, note: "Not needed: recorded in the register only" };
     return {
-      r, deadline: at(new Date(aware + H72).toISOString()),
-      sent: r.commissioner_sent_at ? at(r.commissioner_sent_at) : null,
-      took: r.commissioner_sent_at ? span(new Date(r.commissioner_sent_at).getTime() - aware) : null,
-      result: r.commissioner_sent_at ? (toldLate(r) ? "Late" : "On time") : (new Date(s.taken_at).getTime() > aware + H72 ? "Overdue" : "Not yet"),
-      people: !needsPeople(r) ? "Not required"
+      r, sent: r.commissioner_sent_at ? at(r.commissioner_sent_at) : null,
+      late: r.commissioner_sent_at ? toldLate(r) : new Date(s.taken_at).getTime() > aware + H72,
+      result: r.commissioner_sent_at ? (toldLate(r) ? `${lateBy(r)} late` : "On time")
+        : `Not yet, due ${at(new Date(aware + H72).toISOString())}`,
+      people: !needsPeople(r) ? "Not needed"
         : r.subjects_sent_at ? day(r.subjects_sent_at)
-        : r.commissioner_sent_at ? `Due ${day(new Date(new Date(r.commissioner_sent_at).getTime() + 7 * 864e5).toISOString())}` : "After the Commissioner",
+        : r.commissioner_sent_at ? `Not yet, due ${day(new Date(new Date(r.commissioner_sent_at).getTime() + 7 * 864e5).toISOString())}` : "Not yet",
     };
   });
 

@@ -736,19 +736,15 @@
 .rpt-save-btns { display: flex; gap: 8px; }
 .rpt-save-btns .hub-btn { margin-top: 10px; }
 /* one saved report */
-.rpt-facts { display: grid; grid-template-columns: 120px 1fr; gap: 8px 14px; margin: 14px 0 0; font-size: 14px; }
+.rpt-facts { display: grid; grid-template-columns: 82px 1fr; gap: 6px 10px; margin: 12px 0 0; font-size: 13px; }
+/* the report itself, shown as a sheet of paper */
+.hub-card.rpt-paper { padding: 44px 52px; border-radius: 10px; }
+.prt.prt-embed { max-width: none; padding: 0; font-size: 10.5pt; }
+.prt-embed .prt-cover { min-height: 0; break-after: auto; margin-bottom: 34px; }
+.prt-embed .prt-cover .mid { margin-top: 34px; }
+.prt-embed .prt-cover table { margin-top: 30px; }
 .rpt-facts dt { color: var(--ink-2); }
 .rpt-facts dd { margin: 0; }
-.rpt-figs { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 0; padding: 0; }
-.rpt-figs li { background: var(--sheet); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--ink-2); line-height: 1.3; }
-.rpt-figs b { display: block; font-size: 22px; font-weight: 600; color: var(--ink); }
-.rpt-figs li.warn b { color: var(--coral-text); }
-.rpt-exec { margin: 14px 0 0; font-size: 14px; line-height: 1.6; }
-.rpt-h3 { margin: 16px 0 6px; font-size: 13px; font-weight: 600; }
-.rpt-find { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
-.rpt-find li + li { margin-top: 6px; }
-.rpt-recs { margin-top: 10px; font-size: 14px; line-height: 1.55; }
-.rpt-recs p { margin: 0 0 6px; }
 .rpt-hint { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
 .rpt-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--coral-soft); color: var(--coral-text); font-size: 13px; }
 .inv-h .rpt-chip { margin-left: auto; }
@@ -896,9 +892,7 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-skel-card:nth-child(n+2) { display: none; }
 }
 @media (max-width: 640px) {
-  .rpt-figs { grid-template-columns: repeat(2, 1fr); }
-  .rpt-facts { grid-template-columns: 1fr; gap: 2px; }
-  .rpt-facts dd { margin-bottom: 8px; }
+  .hub-card.rpt-paper { padding: 22px 16px; overflow-x: auto; }
   .inv-grid, .inv-dl, .inv-empty { grid-template-columns: 1fr; }
   .ntc-grid, .ntc-grid.three, .ntc-dl, .tsk-add { grid-template-columns: minmax(0, 1fr); }
   .reg-filters .inv-field, .reg-filters .inv-field:first-child { width: 100%; max-width: none; flex: 1 1 100%; }
