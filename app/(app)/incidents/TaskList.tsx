@@ -94,13 +94,13 @@ function Edit({ t, people, onClose }: { t: Task; people: Person[]; onClose: () =
 
 /** One list of tasks. canManage: the Compliance Officer may edit and finish any
  *  open task; everyone else may finish only the tasks given to them. */
-export function TaskList({ tasks, people, meId, canManage, showIncident, empty }: {
+export function TaskList({ tasks, people, meId, canManage, showIncident, empty, now }: {
   tasks: Task[]; people: Person[]; meId: string; canManage: boolean;
+  now: number;                      // the server's clock, so server and browser draw the same text
   showIncident?: "link" | "code";   // Staff see the incident code but cannot open the incident
   empty: string;
 }) {
   const [editing, setEditing] = useState<string | null>(null);
-  const [now] = useState(() => Date.now());
   if (tasks.length === 0) return <p className="inv-sub">{empty}</p>;
   return (
     <ul className="tsk-list">

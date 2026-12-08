@@ -17,6 +17,7 @@ export type NoticeView = {
   canEdit: boolean;            // Compliance Officer, incident open
   canStart: boolean;           // the current decision needs this notice and none exists yet
   awareAt: string;             // for "sent after 72 hours"
+  now: number;                 // the server's clock, so server and browser draw the same
   names: Record<string, string>;
   showIncident?: boolean;      // on the Approvals page
   note?: string;               // e.g. "Not needed by the current decision"
@@ -115,7 +116,7 @@ function Review({ v }: { v: NoticeView & { notice: Notice } }) {
 function RecordSent({ v }: { v: NoticeView & { notice: Notice } }) {
   const { state, pending, onSubmit } = useAction(recordSent);
   const n = v.notice;
-  const [at, setAt] = useState(() => toKlInput(new Date()));
+  const [at, setAt] = useState(() => toKlInput(new Date(v.now)));
   const late = n.recipient === "commissioner" && new Date(`${at}:00+08:00`).getTime() > new Date(v.awareAt).getTime() + 72 * 3.6e6;
   const methods = n.recipient === "data_subjects" ? METHODS.filter((m) => !m.includes("Commissioner") && m !== "Official online form") : METHODS.filter((m) => !m.includes("each person"));
   return (
@@ -129,7 +130,7 @@ function RecordSent({ v }: { v: NoticeView & { notice: Notice } }) {
       <div className="ntc-grid three">
         <div className="inv-field">
           <label htmlFor={`${n.id}-at`}>Sent on <span>(Malaysian time)</span></label>
-          <input id={`${n.id}-at`} type="datetime-local" name="sent_at" value={at} max={toKlInput(new Date())} onChange={(e) => setAt(e.target.value)} required />
+          <input id={`${n.id}-at`} type="datetime-local" name="sent_at" value={at} onChange={(e) => setAt(e.target.value)} required />
         </div>
         <div className="inv-field">
           <label htmlFor={`${n.id}-how`}>How it was sent</label>

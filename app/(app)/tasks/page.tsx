@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
               <Empty icon="check" title={view === "done" ? "Nothing finished yet" : view === "overdue" ? "Nothing overdue" : "Nothing to do"}
                 body={view === "open" && me.role === "staff" ? "When the Compliance Officer gives you a task, it appears here and in your bell." : "Tasks appear here as they are added on each incident."} />
             ) : (
-              <TaskList tasks={shown} people={people} meId={me.id} canManage={lead} showIncident={me.role === "staff" ? "code" : "link"} empty="" />
+              <TaskList tasks={shown} people={people} meId={me.id} canManage={lead} now={now} showIncident={me.role === "staff" ? "code" : "link"} empty="" />
             )}
         </section>
       </main>

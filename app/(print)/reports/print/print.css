@@ -1,31 +1,39 @@
-/* The printable report: white paper, ink only, nothing that moves. */
+/* The printable report: a plain A4 document, black ink and thin rules. */
 html:has(.prt), body:has(.prt) { background: #fff; }
-.prt { max-width: 960px; margin: 0 auto; padding: 40px 32px 48px; font-family: "Geist Variable", system-ui, sans-serif; color: #0a0d12; background: #fff; font-size: 13px; line-height: 1.45; }
-.prt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 18px; border-bottom: 2px solid #0a0d12; }
-.prt-org { margin: 0; font-size: 12px; color: #5d6576; }
-.prt h1 { margin: 6px 0 0; font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
-.prt-sub { margin: 4px 0 0; font-size: 14px; color: #414857; }
-.prt-btn { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 20px; background: #2e5bff; color: #fff; cursor: pointer; }
-.prt section { margin-top: 26px; break-inside: avoid; }
-.prt h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
-.prt-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.prt-nums div { border: 1px solid #e6e9ef; border-radius: 12px; padding: 12px 14px; }
-.prt-nums b { display: block; font-size: 22px; font-weight: 500; }
-.prt-nums span { font-size: 12px; color: #5d6576; }
-.prt-bars { display: flex; align-items: flex-end; gap: 8px; height: 170px; padding-top: 18px; border-bottom: 1px solid #c4cad6; }
-.prt-bars > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 11px; color: #5d6576; }
-.prt-bars i { width: 70%; max-width: 34px; background: #2e5bff; border-radius: 4px 4px 0 0; min-height: 1px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.prt-bars .prt-n { color: #0a0d12; font-weight: 600; }
+.prt { max-width: 900px; margin: 0 auto; padding: 36px 32px 48px; font-family: "Geist Variable", Arial, sans-serif; color: #111; background: #fff; font-size: 12px; line-height: 1.4; }
+.prt-btn { display: block; margin: 0 0 20px auto; font: inherit; font-weight: 600; padding: 9px 16px; border: 1px solid #111; border-radius: 4px; background: #fff; color: #111; cursor: pointer; }
+
+.prt-head { text-align: center; padding-bottom: 10px; border-bottom: 2px solid #111; }
+.prt-org { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.prt h1 { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
+
 .prt table { width: 100%; border-collapse: collapse; }
-.prt th, .prt td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6e9ef; vertical-align: top; font-weight: 400; }
-.prt thead th { font-size: 11px; font-weight: 600; color: #5d6576; border-bottom: 1px solid #0a0d12; }
-.prt tfoot th, .prt tfoot td { border-top: 1px solid #0a0d12; border-bottom: 0; }
+.prt th, .prt td { border: 1px solid #999; padding: 5px 7px; text-align: left; vertical-align: top; font-weight: 400; }
+.prt thead th, .prt tfoot th, .prt tfoot td { font-weight: 700; background: #eee; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+.prt-info { margin-top: 14px; }
+.prt-info th { width: 18%; font-weight: 700; background: #f4f4f4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+.prt section { margin-top: 22px; }
+.prt h2 { margin: 0 0 8px; font-size: 13px; font-weight: 700; }
+
+.prt-sum th { width: 30%; }
+.prt-sum td { width: 20%; text-align: right; }
+
+.prt-bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding: 14px 4px 0; border: 1px solid #999; }
+.prt-bars > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; font-size: 10px; padding-bottom: 4px; }
+.prt-n { font-weight: 700; }
+.prt-bars i { width: 60%; max-width: 28px; background: #555; min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+.prt-grid td { text-align: center; }
+.prt-grid th:first-child { text-align: left; }
+.prt-list .prt-grid td, .prt-list .prt-grid th { text-align: left; }
+.prt-list tbody th span { color: #444; }
 .prt tr { break-inside: avoid; }
-.prt-muted { color: #5d6576; }
-.prt-foot { margin-top: 32px; padding-top: 12px; border-top: 1px solid #e6e9ef; font-size: 11px; color: #5d6576; }
+.prt thead { display: table-header-group; }
+
 @media print {
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4; margin: 15mm 14mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9px Arial, sans-serif; } }
   .prt { padding: 0; max-width: none; }
   .prt-btn { display: none; }
 }
-@media (max-width: 640px) { .prt-nums { grid-template-columns: 1fr 1fr; } }

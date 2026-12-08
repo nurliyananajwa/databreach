@@ -28,6 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const names = Object.fromEntries((peopleQ.data ?? []).map((p) => [p.id as string, p.full_name as string]));
   const awareAt = new Map((incidentsQ.data ?? []).map((i) => [i.id as string, i.aware_at as string]));
   const kl = (iso: string) => klDateTime.format(new Date(iso));
+  const now = Date.now();
 
   const tabs: Tab[] = [
     { href: "/approvals", icon: "stamp", title: "Waiting", sub: waiting.length ? `${waiting.length} for you` : "Nothing waiting", current: !doneView, warn: waiting.length > 0 },
@@ -47,7 +48,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                 <div className="inv-main">
                   {waiting.map((n) => (
                     <NoticeCard key={n.id} recipient={n.recipient} notice={n} incidentId={n.incident_id} role="manager" canEdit={false} canStart={false}
-                      awareAt={awareAt.get(n.incident_id) ?? n.created_at} names={names} showIncident />
+                      awareAt={awareAt.get(n.incident_id) ?? n.created_at} names={names} now={now} showIncident />
                   ))}
                 </div>
                 <aside className="inv-side">

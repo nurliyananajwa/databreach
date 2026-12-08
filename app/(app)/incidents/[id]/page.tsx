@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: {
   const names = Object.fromEntries(who);
   const view = (recipient: Recipient, notice: Notice | null, needed: boolean): NoticeView => ({
     recipient, notice, incidentId: id, role: me.role === "manager" ? "manager" : "dp_lead", canEdit,
-    canStart: needed && !notice, awareAt: incident.aware_at, names,
+    canStart: needed && !notice, awareAt: incident.aware_at, names, now,
     note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
   });
   const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
@@ -247,7 +247,7 @@ export default async function Page({ params, searchParams }: {
         <section className="hub-card" aria-labelledby="tsk-h">
           <h2 id="tsk-h" className="inv-h"><Icon name="check" />Tasks for this incident{tasks.length > 0 && <span className="inc-chip">{openTasks.length} open · {tasks.length - openTasks.length} done</span>}</h2>
           {canEdit && <AddTask incidentId={id} people={people} />}
-          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
+          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} now={now} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
           {canEdit && <p className="inv-note">The person given a task is told in their bell. Staff see only the tasks given to them, never the rest of the incident.</p>}
         </section>
       </div>
