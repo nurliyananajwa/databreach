@@ -21,16 +21,18 @@ export const STATUS_LABEL: Record<string, string> = {
 };
 
 // An alert's small label, from its kind (set by the database, migration 16).
-export type AlertKind = "deadline" | "new_report" | "task" | "approval" | "returned" | "approved";
+export type AlertKind = "deadline" | "new_report" | "task" | "approval" | "returned" | "approved" | "report_approval" | "report_approved" | "report_returned";
 const ALERT_LABEL: Record<Exclude<AlertKind, "deadline">, string> = {
   new_report: "New report", task: "Task", approval: "Approval", returned: "Sent back", approved: "Approved",
+  report_approval: "Report", report_approved: "Report approved", report_returned: "Report sent back",
 };
 export function alertLabel(a: { level: string; kind: AlertKind }) {
   if (a.kind !== "deadline") return ALERT_LABEL[a.kind];
   return a.level === "info" ? "Reminder" : "Deadline";
 }
 /** Where an alert leads. Staff only get task alerts, which open the Tasks page. */
-export function alertHref(a: { kind: AlertKind; incident_id: string | null }) {
+export function alertHref(a: { kind: AlertKind; incident_id: string | null; report_id?: string | null }) {
+  if (a.kind.startsWith("report_")) return a.report_id ? `/reports/${a.report_id}` : "/reports";
   if (a.kind === "task") return "/tasks";
   if (a.kind === "approval") return "/approvals";
   if (!a.incident_id) return null;

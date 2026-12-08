@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
+import SaveReport from "./SaveReport";
+import { REPORT_STATUS, periodLong, type SavedReport } from "@/lib/saved-reports";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
 import Icon from "@/components/app/hub/icons";
@@ -16,7 +18,11 @@ const kl = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", ye
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const db = await createClient();
-  const [, sp, regQ] = await Promise.all([requirePage("/reports"), searchParams, db.rpc("breach_register")]);
+  const [me, sp, regQ, savedQ, peopleQ] = await Promise.all([requirePage("/reports"), searchParams, db.rpc("breach_register"),
+    db.from("reports").select("id, ref_no, period_from, period_to, status, prepared_by, prepared_at, approved_at").order("prepared_at", { ascending: false }).limit(12),
+    db.from("profiles").select("id, full_name")]);
+  const saved = (savedQ.data ?? []) as Pick<SavedReport, "id" | "ref_no" | "period_from" | "period_to" | "status" | "prepared_by" | "prepared_at" | "approved_at">[];
+  const names = Object.fromEntries((peopleQ.data ?? []).map((p) => [p.id as string, p.full_name as string]));
   const f = readReportFilters(sp);
   const rows = inReport((regQ.data ?? []) as RegisterRow[], f);
   const s = summarise(rows, f);
@@ -25,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <PageHeader title="Reports" intro="Incidents by type and stage for any period. Download them as a CSV, or print or save them as a PDF." />
+      <PageHeader title="Reports" intro="Incidents by type and stage for any period. Save one as a report for the Manager to approve, then print it as a PDF." />
       <main id="main" className="hub-main">
         <div className="hub-grid">
           <section className="hub-card rpt-wide rpt-bar" aria-labelledby="f-h">
@@ -40,10 +46,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <button type="submit" className="hub-btn soft">Show</button>
               <span className="rpt-dl">
                 <a href={`/reports/csv${q}`} className="hub-btn soft" download>Download CSV</a>
-                <a href={`/reports/print${q}`} className="hub-btn" target="_blank" rel="noopener">Print or save as PDF</a>
               </span>
             </form>
             <p className="reg-note">Showing {filterText(f)}. Incidents count in the month the business became aware of them. Times are Malaysian time.</p>
+          </section>
+
+          <section className="hub-card rpt-wide rpt-saved" aria-labelledby="sv-h">
+            <div className="hub-ch">
+              <div><h2 id="sv-h"><Icon name="book" />Saved reports</h2><p className="sub">{me.role === "dp_lead" ? "Save this view as a report. The Manager approves it, then it prints with the sign-off filled in." : "Reports from the Compliance Officer. Open one to approve it or send it back."}</p></div>
+              {me.role === "dp_lead" && !regQ.error && <SaveReport filters={f} showing={filterText(f)} />}
+            </div>
+            {saved.length === 0 ? <p className="rpt-none">No saved reports yet.</p> : (
+              <ul className="rpt-list">
+                {saved.map((r) => (
+                  <li key={r.id}>
+                    <Link href={`/reports/${r.id}`}><b>{r.ref_no}</b><span>{periodLong(r)}</span></Link>
+                    <small>Prepared by {names[r.prepared_by ?? ""] ?? "someone"} on {kl.format(new Date(r.prepared_at))}{r.approved_at && ` · approved ${kl.format(new Date(r.approved_at))}`}</small>
+                    <span className={`inc-chip ${REPORT_STATUS[r.status].tone}`}>{REPORT_STATUS[r.status].label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           {regQ.error ? <p role="alert" className="hub-card rpt-wide hub-msg-err">The report could not be loaded. Please refresh the page.</p> : <>

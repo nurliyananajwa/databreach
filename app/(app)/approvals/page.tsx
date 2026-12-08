@@ -8,17 +8,20 @@ import { Empty } from "@/components/app/hub/ui";
 import { klDateTime } from "@/lib/incidents";
 import { NOTICE_NAME, type Notice } from "@/lib/notices";
 import NoticeCard from "../incidents/NoticeCard";
+import { periodLong } from "@/lib/saved-reports";
 
 export const generateMetadata = titleFor("/approvals", "Approvals");
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const db = await createClient();
-  const [, sp, noticesQ, peopleQ, incidentsQ] = await Promise.all([
+  const [me, sp, noticesQ, peopleQ, incidentsQ, reportsQ] = await Promise.all([
     requirePage("/approvals"), searchParams,
     db.rpc("list_notices"),
     db.from("profiles").select("id, full_name"),
     db.from("incidents").select("id, aware_at"),
+    db.from("reports").select("id, ref_no, period_from, period_to, prepared_by").eq("status", "prepared").order("prepared_at"),
   ]);
+  const reports = (reportsQ.data ?? []).filter((r) => r.prepared_by !== me.id);
   const all = (noticesQ.data ?? []) as Notice[];
   const waiting = all.filter((n) => n.status === "pending_approval");
   // Done: everything a Manager has already handled, newest first.
@@ -31,7 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const now = Date.now();
 
   const tabs: Tab[] = [
-    { href: "/approvals", icon: "stamp", title: "Waiting", sub: waiting.length ? `${waiting.length} for you` : "Nothing waiting", current: !doneView, warn: waiting.length > 0 },
+    { href: "/approvals", icon: "stamp", title: "Waiting", sub: waiting.length + reports.length ? `${waiting.length + reports.length} for you` : "Nothing waiting", current: !doneView, warn: waiting.length + reports.length > 0 },
     { href: "/approvals?view=done", icon: "check", title: "Done", sub: `${done.filter((n) => n.status !== "returned").length} approved · ${done.filter((n) => n.status === "returned").length} sent back`, current: doneView },
   ];
 
@@ -39,10 +42,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     <>
       <PageHeader tabs={tabs} title="Approvals" intro="Notices waiting for you. Read each one, then approve it or send it back with a note. Approving does not send it." />
       <main id="main" className="hub-main">
+        {!doneView && reports.length > 0 && (
+          <section className="hub-card rpt-wait" aria-labelledby="rw-h">
+            <h2 id="rw-h" className="inv-h"><Icon name="chart" />Reports waiting for you</h2>
+            <ul className="rpt-list">
+              {reports.map((r) => (
+                <li key={r.id}><Link href={`/reports/${r.id}`}><b>{r.ref_no}</b><span>{periodLong(r)}</span></Link>
+                  <small>Prepared by {names[r.prepared_by ?? ""] ?? "someone"}</small><span className="inc-chip blue">Open to approve</span></li>
+              ))}
+            </ul>
+          </section>
+        )}
         {noticesQ.error ? <p role="alert" className="hub-card">The notices could not be loaded. Please refresh the page.</p>
           : !doneView ? (
             waiting.length === 0 ? (
-              <section className="hub-card hub-view"><Empty icon="stamp" title="Nothing waiting for you" body="When the Compliance Officer sends a notice for approval, it appears here and in your bell." /></section>
+              <section className="hub-card hub-view"><Empty icon="stamp" title={reports.length ? "No notices waiting" : "Nothing waiting for you"} body="When the Compliance Officer sends a notice for approval, it appears here and in your bell." /></section>
             ) : (
               <div className="inv-detail">
                 <div className="inv-main">

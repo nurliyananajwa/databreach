@@ -6,7 +6,7 @@ import { markAllRead } from "./actions";
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 
-export type Alert = { id: string; message: string; level: string; kind: AlertKind; incident_id: string | null; read_at: string | null; created_at: string };
+export type Alert = { id: string; message: string; level: string; kind: AlertKind; incident_id: string | null; report_id: string | null; read_at: string | null; created_at: string };
 
 // Draws the Notifications page. Kept apart from page.tsx (which loads the
 // data) so it can also be checked with sample alerts.

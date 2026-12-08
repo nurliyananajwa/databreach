@@ -692,6 +692,77 @@ commit;
 select tests.check('Old new-report alerts keep their kind',
   not exists (select 1 from public.alerts where deadline_id is null and kind = 'deadline'));
 
+-- ============================================================ 16. saved reports with approval
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.prepare_report('2026-01-01', '2026-12-31', null, null, 'Check recipients before sending payroll files.') as rep1 \gset
+select tests.must_fail('A report period must run forwards', $q$select public.prepare_report('2026-12-31', '2026-01-01', null, null, '')$q$);
+select tests.must_fail('Unknown types are refused', $q$select public.prepare_report('2026-01-01', '2026-12-31', 'fire', null, '')$q$);
+select tests.must_fail('Reports cannot be written directly', $q$insert into public.reports (org_id, ref_no, period_from, period_to, snapshot) values (private.my_org(), 'X', '2026-01-01', '2026-01-31', '{}')$q$);
+commit;
+select tests.check('Report gets the first reference number of the year',
+  (select ref_no from public.reports where id = :'rep1') = 'DBR-' || to_char(now() at time zone 'Asia/Kuala_Lumpur', 'YYYY') || '-01');
+select tests.check('The snapshot holds the register rows of the period',
+  (select jsonb_array_length(snapshot -> 'rows') from public.reports where id = :'rep1')
+  = (select count(*) from public.incidents where org_id = '00000000-0000-0000-0000-0000000000a1'
+       and (aware_at at time zone 'Asia/Kuala_Lumpur')::date between '2026-01-01' and '2026-12-31'));
+select tests.check('The manager is told a report is waiting',
+  exists (select 1 from public.alerts where kind = 'report_approval' and report_id = :'rep1' and user_id = '00000000-0000-0000-0000-000000000001'));
+
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.check('Staff cannot see reports', (select count(*) from public.reports) = 0);
+select tests.must_fail('Staff cannot prepare reports', $q$select public.prepare_report('2026-01-01', '2026-12-31', null, null, '')$q$);
+commit;
+begin; select tests.login('other.manager@example.test'); set local role authenticated;
+select tests.check('Another organisation cannot see the report', (select count(*) from public.reports where id = :'rep1') = 0);
+select tests.must_fail('Another organisation cannot approve it', format($q$select public.approve_report(%L)$q$, :'rep1'));
+commit;
+
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.must_fail('Send back needs a note', format($q$select public.return_report(%L, 'no')$q$, :'rep1'));
+select public.return_report(:'rep1', 'Add the containment steps to the recommendations.');
+select tests.must_fail('A returned report cannot be approved', format($q$select public.approve_report(%L)$q$, :'rep1'));
+commit;
+select tests.check('The preparer is told it was sent back',
+  exists (select 1 from public.alerts where kind = 'report_returned' and report_id = :'rep1' and user_id = '00000000-0000-0000-0000-000000000002'));
+
+-- the data changes; updating takes a fresh copy
+update public.incidents set individuals_affected = 4321 where id = :'inc1';
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.update_report(:'rep1', 'Check recipients. Encrypt laptops.');
+commit;
+select tests.check('Updating takes a fresh copy of the data and is waiting again',
+  (select status = 'prepared' and snapshot::text like '%4321%' from public.reports where id = :'rep1'));
+
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select public.approve_report(:'rep1');
+commit;
+select tests.check('Approved with who and when, and the preparer is told',
+  (select status = 'approved' and approved_by = '00000000-0000-0000-0000-000000000001' and approved_at is not null from public.reports where id = :'rep1')
+  and exists (select 1 from public.alerts where kind = 'report_approved' and report_id = :'rep1'));
+
+-- frozen after approval
+update public.incidents set individuals_affected = 99 where id = :'inc1';
+select tests.check('An approved report keeps the numbers it was approved with',
+  (select snapshot::text like '%4321%' and snapshot::text not like '%"individuals_affected": 99%' from public.reports where id = :'rep1'));
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('An approved report cannot be updated', format($q$select public.update_report(%L, 'changed')$q$, :'rep1'));
+commit;
+select tests.must_fail('Even the database owner cannot change an approved report', format($q$update public.reports set recommendations = 'x' where id = %L$q$, :'rep1'));
+select tests.must_fail('Reports cannot be deleted', format($q$delete from public.reports where id = %L$q$, :'rep1'));
+select tests.check('Report steps are in the activity log',
+  (select count(*) >= 4 from public.audit_log where table_name = 'reports' and record_id = :'rep1'));
+
+-- the manager cannot approve a report they prepared (only leads prepare, so give the manager the lead's report id)
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.prepare_report('2026-12-01', '2026-12-31', null, null, '') as rep2 \gset
+commit;
+select tests.check('Second report of the year is numbered 02',
+  (select ref_no like '%-02' from public.reports where id = :'rep2'));
+update public.reports set prepared_by = '00000000-0000-0000-0000-000000000001' where id = :'rep2';
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.must_fail('Nobody approves a report they prepared', format($q$select public.approve_report(%L)$q$, :'rep2'));
+commit;
+
 -- ============================================================ summary
 \o
 \pset footer off

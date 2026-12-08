@@ -1,0 +1,50 @@
+/* The printed report: an A4 document. Times for the text, Arial for headings. */
+html:has(.prt), body:has(.prt) { background: #fff; }
+.prt { max-width: 794px; margin: 0 auto; padding: 40px 48px 60px; font-family: "Times New Roman", Georgia, serif; font-size: 11pt; color: #111; line-height: 1.5; background: #fff; }
+.prt-btn { display: block; margin: 0 0 24px auto; font: 600 13px Arial, sans-serif; padding: 9px 16px; border: 1px solid #111; border-radius: 4px; background: #fff; color: #111; cursor: pointer; }
+
+.prt-cover { min-height: 257mm; display: flex; flex-direction: column; break-after: page; }
+.prt-cover .top { display: flex; align-items: center; gap: 14px; }
+.prt-cover svg { width: 56px; height: 56px; }
+.prt-cover .org { font: bold 13pt Arial, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+.prt-cover .sys { font: 9.5pt Arial, sans-serif; color: #444; }
+.prt-cover .mid { margin-top: 70mm; border-top: 3px solid #17213a; border-bottom: 1px solid #17213a; padding: 18px 0; }
+.prt-cover h1 { font-size: 26pt; margin: 0; letter-spacing: .02em; line-height: 1.15; }
+.prt-cover .period { font-size: 13pt; margin-top: 8px; font-style: italic; }
+.prt-cover .draft { margin-top: 10px; font: bold 10pt Arial, sans-serif; color: #b3261e; letter-spacing: .06em; }
+.prt-cover table { margin-top: auto; width: 100%; border-collapse: collapse; font: 10pt Arial, sans-serif; }
+.prt-cover td { padding: 6px 0; border-bottom: 1px solid #ccc; }
+.prt-cover td:first-child { width: 35%; color: #444; }
+.prt-cover .conf { margin-top: 14px; font: bold 9pt Arial, sans-serif; letter-spacing: .12em; text-align: center; border: 1.5px solid #111; padding: 6px; }
+
+.prt h2 { font: bold 11.5pt Arial, sans-serif; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: .03em; color: #17213a; border-bottom: 1px solid #17213a; padding-bottom: 3px; }
+.prt h2.first { margin-top: 0; }
+.prt p { margin: 0 0 8px; text-align: justify; }
+.prt table.t { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 4px 0 6px; }
+.prt .t th, .prt .t td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; font-weight: 400; }
+.prt .t thead th { background: #e8eaef; font: bold 8.5pt Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.prt .t td.n { text-align: right; }
+.prt .t td.c { text-align: center; }
+.prt .nw { white-space: nowrap; }
+.prt .late { font-weight: bold; }
+.prt .muted { color: #444; font-size: 9.5pt; }
+.prt ol.find { margin: 0; padding-left: 20px; }
+.prt ol.find li { margin-bottom: 5px; text-align: justify; }
+.prt .box { border: 1px solid #888; padding: 10px 12px; min-height: 60px; }
+.prt .box p:last-child { margin-bottom: 0; }
+.prt .exec { border-left: 3px solid #17213a; padding: 2px 0 2px 12px; }
+.prt .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 10px; font-size: 10.5pt; }
+.prt .sign .stamp { border-bottom: 1px solid #111; min-height: 50px; display: flex; align-items: flex-end; padding-bottom: 4px; margin-bottom: 4px; font: italic 9.5pt Arial, sans-serif; color: #17213a; }
+.prt .sign .stamp.none { color: #b3261e; }
+.prt .sign dl { margin: 0; display: grid; grid-template-columns: 70px 1fr; row-gap: 3px; }
+.prt .sign dd { margin: 0; }
+.prt .keep { break-inside: avoid; }
+.prt tr { break-inside: avoid; }
+.prt thead { display: table-header-group; }
+.prt .appx { margin-top: 34px; }
+
+@media print {
+  @page { size: A4; margin: 18mm 17mm 18mm; }
+  .prt { padding: 0; max-width: none; }
+  .prt-btn { display: none; }
+}
