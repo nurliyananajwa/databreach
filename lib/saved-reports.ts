@@ -4,7 +4,7 @@
 import { CRITERION_ORDER, STATUS_LABEL, TYPE_LABEL, type CriterionCode, type IncidentType } from "@/lib/incidents";
 import { CATEGORY } from "@/lib/inventory";
 import { toldLate, type RegisterRow } from "@/lib/register";
-import { STAGES, type ReportFilters } from "@/lib/reports";
+import { impactEstimate, STAGES, type ReportFilters } from "@/lib/reports";
 
 export type ReportStatus = "prepared" | "returned" | "approved";
 export type SavedReport = {
@@ -76,7 +76,7 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
   const rows = [...s.rows].sort((a, b) => a.aware_at.localeCompare(b.aware_at)); // oldest first, like a register
   const total = rows.length;
   const open = rows.filter((r) => r.status !== "closed").length;
-  const people = rows.reduce((n, r) => n + (r.individuals_affected ?? 0), 0);
+  const { people, pendingLabel, allPending } = impactEstimate(rows);
   const sensitive = rows.filter((r) => r.sensitive).length;
   const commNeeded = rows.filter(needsCommissioner);
   const told = rows.filter((r) => r.commissioner_sent_at);
@@ -96,6 +96,7 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
   sum.push(total === 0
     ? `No personal data breaches were recorded between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}.`
     : `We recorded ${total} personal data breach${total === 1 ? "" : "es"} between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}${people ? `, affecting about ${people.toLocaleString("en-MY")} ${people === 1 ? "person" : "people"}` : ""}.`);
+  if (pendingLabel) sum.push(pendingLabel + ".");
   const issues: string[] = [];
   if (late.length === 1) issues.push(`${late[0].code} was reported to the Commissioner ${lateBy(late[0])} late`);
   else if (late.length > 1) issues.push(`${late.length} breaches were reported to the Commissioner late`);
@@ -155,6 +156,6 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
 
   return {
     rows, summary: sum.join(" "), findings, timeline, matrix, stageTotals, otherTypes, data, actions, assessment,
-    figures: { total, open, people, sensitive, onTime: told.length - late.length, late: late.length, peopleNeeded: peopleNeeded.length, peopleTold: peopleTold.length, registerOnly, commNeeded: commNeeded.length },
+    figures: { total, open, people, pendingLabel, allPending, undecided, sensitive, onTime: told.length - late.length, late: late.length, peopleNeeded: peopleNeeded.length, peopleTold: peopleTold.length, registerOnly, commNeeded: commNeeded.length },
   };
 }

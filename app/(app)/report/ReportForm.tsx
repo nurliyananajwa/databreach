@@ -5,6 +5,7 @@ import { startTransition, useActionState, useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import { INCIDENT_TYPES, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
 import { looksLikeRealData } from "@/lib/inventory";
+import { suggestReport } from "@/lib/report-helper";
 import { reportBreach, type ReportState } from "./actions";
 
 const KL = "Asia/Kuala_Lumpur";
@@ -19,6 +20,9 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
   const [f, setF] = useState({ title: "", description: "", date: "", time: "", type: "" as IncidentType | "", sets: [] as string[] });
   const [sentKey, setSentKey] = useState<string | null>(null);
   const today = nowKL().date;
+  const narrative = [f.title.trim(), f.description.trim()].join(" ").trim();
+  const [review, setReview] = useState<{ text: string; result: ReturnType<typeof suggestReport> } | null>(null);
+  const suggestions = review?.text === narrative ? review.result : null;
 
   // Read the date back in words, in Malaysian time: the boxes follow the
   // browser's language, which can show American order (11/24/2026, 11:47 PM).
@@ -66,6 +70,23 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
         <textarea id="rep-desc" name="description" required minLength={10} maxLength={4000} rows={4} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })}
           placeholder="Describe what happened and what you have done so far. Don't paste the personal data itself." />
         {realData && <p className="rep-warn" role="status"><Icon name="lock" className="size-4" />This looks like it contains real personal data (an IC number, phone number or email). Please describe it instead, for example &ldquo;the client&rsquo;s email address&rdquo;.</p>}
+      </fieldset>
+
+      <fieldset id="ai-report-helper" tabIndex={-1} className="rep-step">
+        <legend>AI report helper</legend>
+        <p className="rep-hint">Enter at least 10 characters in the summary or description above, then ask for suggestions about the breach type and affected data sets.</p>
+        <button type="button" className="hub-btn soft" disabled={narrative.length < 10}
+          onClick={() => setReview({ text: narrative, result: suggestReport(narrative, sets) })}>Suggest report details</button>
+        <div aria-live="polite">
+          {suggestions && <>
+            <p>{suggestions.type ? TYPE_LABEL[suggestions.type] : "The breach type is unclear. Choose it in step 3."}</p>
+            <p>{suggestions.places.length ? suggestions.places.map(place => place.name).join(", ") : "No matching data set found."}</p>
+            {(suggestions.type || suggestions.places.length > 0) && <button type="button" className="hub-btn soft" onClick={() => {
+              setF({ ...f, type: suggestions.type ?? f.type, sets: [...new Set([...f.sets, ...suggestions.places.map(place => place.id)])] });
+              setReview(null);
+            }}>Apply suggestions</button>}
+          </>}
+        </div>
       </fieldset>
 
       <fieldset className="rep-step">

@@ -22,16 +22,24 @@ export async function devSignIn(_prev: SignInState, formData: FormData): Promise
   if (!Object.hasOwn(TEST_ACCOUNTS, role)) return { error: "Unknown test account." };
   const email = TEST_ACCOUNTS[role as keyof typeof TEST_ACCOUNTS];
 
+  return passwordSession(email, process.env.DEV_TEST_PASSWORD);
+}
+
+export async function emailSignIn(_prev: SignInState, formData: FormData): Promise<SignInState> {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) return { error: "Enter your email and password." };
+  return passwordSession(email, password);
+}
+
+async function passwordSession(email: string, password: string): Promise<SignInState> {
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
-    email,
-    password: process.env.DEV_TEST_PASSWORD,
-  });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     return {
       error: /fetch failed|network/i.test(error.message)
         ? "Could not reach the sign-in service. Check your internet connection and try again."
-        : "Sign-in failed. Check that the test accounts exist and the password in .env.local is right.",
+        : "Sign-in failed. Check your email and password and try again.",
     };
   }
 

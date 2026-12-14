@@ -44,6 +44,14 @@ export function months(from: string, to: string) {
 export const monthLabel = (key: string, withYear = false) =>
   new Intl.DateTimeFormat("en-MY", { month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" }).format(new Date(`${key}-01T00:00:00Z`));
 
+export function impactEstimate(rows: RegisterRow[]) {
+  const known = rows.filter((row) => row.individuals_affected != null);
+  const pending = rows.length - known.length;
+  const people = known.reduce((sum, row) => sum + row.individuals_affected!, 0);
+  const pendingLabel = pending ? `Estimate pending for ${pending} incident${pending === 1 ? "" : "s"}` : "";
+  return { people, pendingLabel, allPending: pending > 0 && known.length === 0 };
+}
+
 export function summarise(rows: RegisterRow[], f: ReportFilters) {
   const ms = months(f.from, f.to);
   const byMonth = ms.map((k) => rows.filter((r) => klMonth(r.aware_at) === k).length);
@@ -58,7 +66,8 @@ export function summarise(rows: RegisterRow[], f: ReportFilters) {
     months: ms, byMonth, byType, byStage, matrix,
     total: rows.length,
     open: rows.filter((r) => r.status !== "closed").length,
-    people: rows.reduce((n, r) => n + (r.individuals_affected ?? 0), 0),
+    ...impactEstimate(rows),
+    undecided: rows.filter((r) => !r.decision_current || !r.decision).length,
     sensitive: rows.filter((r) => r.sensitive).length,
     needed: needed.length,
     onTime: told.filter((r) => !toldLate(r)).length,
