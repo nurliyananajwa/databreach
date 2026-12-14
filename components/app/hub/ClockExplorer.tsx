@@ -1,10 +1,11 @@
 "use client";
 
+import { timeLeft } from "@/lib/incidents";
 import { useRef, useState } from "react";
 
 export type Deadline = { type: string; due_at: string; status: string; provisional: boolean; met_at: string | null };
 
-const when = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const when = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const H = 3.6e6;
 
 const KIND: Record<string, { title: string; who: string; rule: string }> = {
@@ -22,10 +23,9 @@ export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { cod
   const start = new Date(awareAt).getTime();
   const now = nowMs;
   const used = Math.max(0, Math.min(72, Math.floor((now - start) / H)));
-  // Hours left, rounded down like the header ("71 hours left"), from the real due time.
   const due72 = deadlines.find((d) => d.type === "commissioner_72h")?.due_at;
-  const left = Math.max(0, Math.floor(((due72 ? new Date(due72).getTime() : start + 72 * H) - now) / H));
-  const over = Math.max(0, Math.floor((now - (due72 ? new Date(due72).getTime() : start + 72 * H)) / H));
+  const clock = timeLeft(due72 ?? new Date(start + 72 * H).toISOString(), now);
+  const remaining = clock.text;
   const [hover, setHover] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -43,9 +43,9 @@ export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { cod
           if (i !== undefined) setHover(Number(i));
         }}
         onPointerLeave={() => setHover(null)}
-        aria-label={`${code}: ${used} of 72 hours used. Open all deadlines`}
+        aria-label={`${code}: ${remaining}. Open all deadlines`}
       >
-        <span className="hub-legend"><span className={over > 0 ? "warn" : undefined}>{over > 0 ? `Overdue by ${over >= 24 ? `${Math.floor(over / 24)} d ${over % 24} h` : `${over} h`}` : `${left} h left`}</span><span>See all deadlines</span></span>
+        <span className="hub-legend"><span className={clock.overdue ? "warn" : undefined}>{remaining}</span><span>See all deadlines</span></span>
         <span className="hub-bars">
           {Array.from({ length: 72 }, (_, i) => (
             <i key={i} data-i={i} className={i < used ? (i >= 48 ? "hot" : "on") : ""} data-hover={hover === i || undefined} style={{ animationDelay: `${0.15 + i * 0.012}s` }} />
@@ -69,19 +69,24 @@ export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { cod
         </div>
         <ol className="hub-tl">
           <li data-state="done"><i /><div><b>Became aware</b><small>{when.format(new Date(start))}</small></div></li>
-          <li data-state="now"><i /><div><b>Now: hour {used}</b><small>{when.format(new Date(now))}</small></div></li>
+          <li data-state="now"><i /><div><b>Now</b><small>{when.format(new Date(now))}</small></div></li>
           {list.map((d) => {
             const k = KIND[d.type] ?? { title: d.type, who: "", rule: "" };
-            const state = d.status === "met" ? "done" : d.status === "missed" ? "late" : d.status === "not_required" ? "skip" : "next";
+            const running = d.status === "open" && !d.provisional;
+            const countdown = running ? timeLeft(d.due_at, now) : null;
+            let label = STATUS[d.status] ?? d.status;
+            if (countdown) label = countdown.text;
+            else if (d.status === "open" && d.provisional) label = "Not started";
+            const state = d.status === "met" ? "done" : (d.status === "missed" || countdown?.overdue) ? "late" : d.status === "not_required" ? "skip" : "next";
             return (
               <li key={d.type} data-state={state}>
                 <i />
                 <div>
                   <b>{k.title}</b>
-                  <small>{d.provisional ? `${k.rule} (date fixed once that notice is sent)` : `Due ${when.format(new Date(d.due_at))}`}</small>
+                  <small>{d.provisional ? `${k.rule} (starts when the Commissioner notice is recorded as sent)` : `Due ${when.format(new Date(d.due_at))}`}</small>
                   <small>{k.who}</small>
                 </div>
-                <span className={`hub-status ${state === "done" ? "done" : state === "late" ? "late" : state === "skip" ? "next" : "prog"}`}>{STATUS[d.status] ?? d.status}</span>
+                <span className={`hub-status ${state === "done" ? "done" : state === "late" ? "late" : state === "skip" ? "next" : "prog"}`}>{label}</span>
               </li>
             );
           })}

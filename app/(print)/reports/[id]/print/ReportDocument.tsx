@@ -71,7 +71,7 @@ export default function ReportDocument({ rep, prep, appr }: { rep: SavedReport &
       <table className="t"><tbody>
         <tr><td>Breaches recorded</td><td className="n">{f.total}</td><td>Commissioner notified within 72 hours</td><td className="n">{f.onTime}</td></tr>
         <tr><td>Open / closed</td><td className="n">{f.open} / {f.total - f.open}</td><td>Commissioner notified after 72 hours</td><td className="n">{f.late}</td></tr>
-        <tr><td>People affected (estimated)</td><td className="n">{f.people.toLocaleString("en-MY")}</td><td>Individuals notified</td><td className="n">{f.peopleNeeded ? `${f.peopleTold} of ${f.peopleNeeded}` : "None required"}</td></tr>
+        <tr><td>People affected (estimated)</td><td className="n">{!f.allPending && f.people.toLocaleString("en-MY")} {f.pendingLabel}</td><td>Individuals notified</td><td className="n">{f.peopleNeeded ? `${f.peopleTold} of ${f.peopleNeeded}` : f.undecided ? "Awaiting decision" : "None required"}</td></tr>
         <tr><td>Involving sensitive data</td><td className="n">{f.sensitive}</td><td>Recorded in the register only</td><td className="n">{f.registerOnly}</td></tr>
       </tbody></table>
 

@@ -41,7 +41,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <>
-      <PageHeader tabs={tabs} title="Tasks" intro={intro} />
+      <PageHeader tabs={tabs} title="Tasks" intro={intro} action={me.role === "staff" ? { href: "/report", label: "Report a breach with AI help" } : undefined} />
       <main id="main" className="hub-main">
         <section className="hub-card hub-view" aria-labelledby="t-h">
           <div className="hub-ch"><div>

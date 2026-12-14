@@ -66,8 +66,7 @@ Put the `.env.local` file in the `databreach` folder (the same folder as
 npm run dev
 ```
 
-Open http://localhost:3000. Until Google sign-in is switched on, open
-**Development access** on the sign-in page and pick a test role.
+Open http://localhost:3000. When local demo access is enabled, select Staff, Compliance Officer or Manager on the sign-in page.
 
 ### Commands
 
@@ -93,7 +92,7 @@ Open http://localhost:3000. Until Google sign-in is switched on, open
 ```
 app/
   page.tsx                 Landing page
-  sign-in/                 Sign-in page and its moving data background
+  sign-in/                 Sign-in page and demo account selection
   not-invited/             Shown to a signed-in account nobody invited
   auth/callback/           Google sign-in returns here
   (app)/                   Everything behind sign-in

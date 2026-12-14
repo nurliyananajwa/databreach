@@ -76,12 +76,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <Meter value={s.total - s.open} max={s.total} label={`${s.total - s.open} of ${s.total} closed`} />
             </Card>
             <Card icon="clock" title="Commissioner told in time" sub="Within 72 hours of becoming aware" delay={0.1}>
-              <p className="hub-big"><CountUp value={s.onTime} /><small>of {s.needed} needed</small></p>
+              <p className="hub-big">{s.needed ? <><CountUp value={s.onTime} /><small>of {s.needed} required</small></> : <small>No confirmed requirement</small>}</p>
               <div className="hub-legend"><span className={s.late ? "warn" : undefined}>Late: {s.late}</span><span>Not yet: {s.notYet}</span></div>
-              <Meter value={s.onTime} max={s.needed} label={`${s.onTime} of ${s.needed} told in time`} />
+              {s.undecided > 0 && <p>Awaiting notification decision: {s.undecided}</p>}
+              <Meter value={s.onTime} max={s.needed} label={s.needed ? `${s.onTime} of ${s.needed} told in time` : "No confirmed requirement"} />
             </Card>
             <Card icon="person" title="People affected" sub="Best estimates, added up" delay={0.15}>
-              <p className="hub-big"><CountUp value={s.people} /><small>people</small></p>
+              <p className="hub-big">{s.allPending ? <small>Awaiting estimate</small> : <><CountUp value={s.people} /><small>people{s.pendingLabel && " in known estimates"}</small></>}</p>
+              {s.pendingLabel && <p>{s.pendingLabel}</p>}
               <div className="hub-legend"><span className={s.sensitive ? "warn" : undefined}>Sensitive data: {s.sensitive}</span><span>Register only: {s.registerOnly}</span></div>
               <Meter value={s.sensitive} max={s.total} label={`${s.sensitive} of ${s.total} incidents exposed sensitive data`} />
             </Card>
