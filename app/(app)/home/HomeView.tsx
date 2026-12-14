@@ -28,6 +28,8 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   const now = Date.now();
   const hoursLeft = d.deadline ? Math.max(0, (new Date(d.deadline.due_at).getTime() - now) / 3.6e6) : null;
   const hoursUsed = hoursLeft === null ? 0 : Math.min(72, 72 - hoursLeft);
+  // How far past the 72 hours, so an old breach does not just read "72 h used".
+  const overdueH = d.deadline ? Math.max(0, (now - new Date(d.deadline.due_at).getTime()) / 3.6e6) : 0;
 
   const greeting =
     me.role === "staff"
@@ -45,10 +47,13 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
       ? { href: "/home?panel=feed", icon: "list", title: "Activity log", sub: d.audit.length ? `${d.audit.length} recent` : "Quiet so far", current: view === "feed" }
       : { href: "/home?panel=feed", icon: "bell", title: "Alerts", sub: d.alerts.length ? `${d.alerts.length} unread` : "None unread", current: view === "feed", warn: d.alerts.some((a) => a.level !== "info") },
     { href: "/home?panel=ai", icon: "sparkle", title: "AI helper", sub: "Coming soon", current: view === "ai" },
-    ...open.slice(0, 2).map((i) => ({
-      href: me.role === "staff" ? "/my-reports" : `/incidents/${i.id}`,
-      icon: "alert" as IconName, title: i.code, sub: STATUS_LABEL[i.status] ?? i.status,
-    })),
+    // Staff cannot open an incident, so one tab leads to their reports instead.
+    ...(me.role === "staff"
+      ? open.length ? [{ href: "/my-reports", icon: "inbox" as IconName, title: "My reports", sub: `${open.length} in progress` }] : []
+      : open.slice(0, 2).map((i) => ({
+          href: `/incidents/${i.id}`,
+          icon: "alert" as IconName, title: i.code, sub: STATUS_LABEL[i.status] ?? i.status,
+        }))),
   ];
 
   const waitH = d.oldestDraft ? Math.floor((now - new Date(d.oldestDraft).getTime()) / 3.6e6) : 0;
@@ -89,7 +94,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 <p><b>{alertLabel(a)}</b> {a.message}</p>
               </div>
             ))
-          : <Empty icon="bell" title="No alerts" body="You'll be reminded 24 hours and 6 hours before a deadline." />}
+          : <Empty icon="bell" title="No alerts" body={me.role === "staff" ? "Tasks given to you show up here." : "You'll be reminded 24 hours and 6 hours before a deadline."} />}
     </div>
   );
 
@@ -178,9 +183,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               <Card tour="clock" icon="clock" title="72-hour clock" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${kl.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline?.incidents ? `/incidents/${d.deadline.incidents.id}` : undefined} delay={0.05}>
                 {broke("deadlines") ? <Failed /> : d.deadline ? (
                   <>
-                    <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title="Less than a day left">!</span>}</p>
+                    {overdueH > 0
+                      ? <p className="hub-big"><CountUp value={overdueH >= 24 ? Math.floor(overdueH / 24) : Math.floor(overdueH)} /><small>{overdueH >= 24 ? (overdueH < 48 ? "day overdue" : "days overdue") : "h overdue"}</small><span className="hub-dot warn" title="Past the 72 hours">!</span></p>
+                      : <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title="Less than a day left">!</span>}</p>}
                     {d.deadline.incidents ? (
-                      <ClockExplorer code={d.deadline.incidents.code} awareAt={d.deadline.incidents.aware_at} deadlines={d.deadline.incidents.deadlines ?? []} />
+                      <ClockExplorer code={d.deadline.incidents.code} awareAt={d.deadline.incidents.aware_at} deadlines={d.deadline.incidents.deadlines ?? []} nowMs={now} />
                     ) : (
                       <Bars n={72} on={Math.floor(hoursUsed)} hotFrom={48} />
                     )}
@@ -222,7 +229,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               {me.role === "manager" ? (
                 <Card icon="users" title="Your team" sub="People and roles" href="/users" className={calm ? "wide" : ""} delay={0.19}>
                   <p className="hub-big"><CountUp value={d.people} /><small>active</small><span className="hub-dot g">✓</span></p>
-                  <div className="hub-legend"><span>Active</span><span>{d.invites} invite{d.invites === 1 ? "" : "s"} pending</span></div>
+                  <div className="hub-legend">{d.leads === 0 ? <span className="warn">No active Compliance Officer: nobody can handle a breach</span> : <span>Active</span>}<span>{d.invites} invite{d.invites === 1 ? "" : "s"} pending</span></div>
                   <Meter value={d.people} max={d.people + d.invites} label={`${d.people} active, ${d.invites} invited`} />
                 </Card>
               ) : calm ? null : (

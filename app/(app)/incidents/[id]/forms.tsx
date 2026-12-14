@@ -6,7 +6,8 @@ import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { CATEGORY, type Category } from "@/lib/inventory";
 import { CRITERIA, INCIDENT_TYPES, JUDGEMENTS, RESULT_LABEL, TYPE_LABEL, decisionText, lowerFirst, type CriterionCode, type IncidentType } from "@/lib/incidents";
-import { linkDataSet, recordDecision, runAssessment, saveExposure, setType, unlinkDataSet } from "../actions";
+import { linkDataSet, recordDecision, runAssessment, saveExposure, setAwareTime, setType, unlinkDataSet } from "../actions";
+import { toKlInput } from "@/lib/notices";
 
 type Field = { id: string; name: string; category: string; sensitive: boolean };
 export type LinkedSet = { id: string; code: string; name: string; fields: Field[] };
@@ -36,6 +37,38 @@ export function TypeForm({ incidentId, type }: { incidentId: string; type: Incid
       {value !== type && <button type="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Save type"}</button>}
       <Message state={state} />
     </form>
+  );
+}
+
+/** The time the business found out: shown, and correctable before the decision. */
+export function AwareForm({ incidentId, awareAt, reportedAt, shown, reason, canChange }: {
+  incidentId: string; awareAt: string; reportedAt: string; shown: string; reason: string | null; canChange: boolean;
+}) {
+  const { state, pending, onSubmit } = useAction(setAwareTime);
+  const [open, setOpen] = useState(false);
+  const old = Date.parse(reportedAt) - Date.parse(awareAt) > 30 * 864e5;
+  return (
+    <>
+      {shown}
+      {old && <span className="inc-hot"> · more than 30 days before the report: check it</span>}
+      {reason && <span className="inc-aside">Corrected: {reason}</span>}
+      {canChange && !open && <button type="button" className="inc-link" onClick={() => setOpen(true)}>Change</button>}
+      {canChange && open && (
+        <form onSubmit={onSubmit} className="inc-aware">
+          <input type="hidden" name="incident" value={incidentId} />
+          <label htmlFor="aware-at" className="sr-only">When the business found out (Malaysian time)</label>
+          <input id="aware-at" type="datetime-local" name="aware_at" required defaultValue={toKlInput(new Date(awareAt))} max={toKlInput(new Date(reportedAt))} />
+          <label htmlFor="aware-why" className="sr-only">Why it is being changed</label>
+          <textarea id="aware-why" name="reason" rows={2} required minLength={10} maxLength={300} placeholder="Why, e.g. the post office called on Monday morning" />
+          <p className="inv-note">The 72-hour clock moves with it. It locks once a decision is recorded.</p>
+          <div className="inc-row">
+            <button type="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Save the time"}</button>
+            <button type="button" className="inc-link" onClick={() => setOpen(false)}>Cancel</button>
+          </div>
+          <Message state={state} />
+        </form>
+      )}
+    </>
   );
 }
 
@@ -245,7 +278,7 @@ type Current = { id: string; text: string; commissioner: boolean; subjects: bool
 
 export function DecisionCard({ incidentId, canEdit, ready, run, outOfDate, suggestion, current }: {
   incidentId: string; canEdit: boolean; ready: boolean; run: number; outOfDate: boolean;
-  suggestion: { commissioner: boolean; subjects: boolean; because: string[] } | null; current: Current | null;
+  suggestion: { commissioner: boolean; subjects: boolean; because: string[]; idOnly?: boolean } | null; current: Current | null;
 }) {
   const { state, pending, onSubmit } = useAction(recordDecision);
   const start = () => ({ commissioner: suggestion?.commissioner ?? false, subjects: suggestion?.subjects ?? false, reason: "" });
@@ -281,6 +314,7 @@ export function DecisionCard({ incidentId, canEdit, ready, run, outOfDate, sugge
           <div className="inc-suggest">
             <b>Suggested: {lowerFirst(decisionText({ notify_commissioner: suggestion.commissioner, notify_subjects: suggestion.subjects }))}.</b>
             <p>{suggestion.because.length ? `Because these are met: ${suggestion.because.join(", ")}.` : "Because no rule is met."} This is a suggestion; you decide.</p>
+            {suggestion.idOnly && !suggestion.subjects && <p className="inc-hot">An ID number was exposed. Together with a name, an IC number can still be misused for identity fraud. Consider telling the Commissioner and the people affected.</p>}
           </div>
           <label className="inc-tick">
             <input type="checkbox" name="commissioner" checked={v.commissioner} onChange={(e) => setV((o) => ({ ...o, commissioner: e.target.checked, subjects: e.target.checked && o.subjects }))} />

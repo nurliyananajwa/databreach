@@ -16,13 +16,16 @@ const STATUS: Record<string, string> = { open: "Open", met: "Done", missed: "Mis
 
 // The 72-hour bar you can explore: hover a bar to see that hour's time;
 // click (or press Enter) to open every deadline for the incident on a timeline.
-export default function ClockExplorer({ code, awareAt, deadlines }: { code: string; awareAt: string; deadlines: Deadline[] }) {
+// `nowMs` comes from the server so the first paint on the browser matches the
+// server's page exactly (a clock read in the browser differs by a second or two).
+export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { code: string; awareAt: string; deadlines: Deadline[]; nowMs: number }) {
   const start = new Date(awareAt).getTime();
-  const now = Date.now();
+  const now = nowMs;
   const used = Math.max(0, Math.min(72, Math.floor((now - start) / H)));
   // Hours left, rounded down like the header ("71 hours left"), from the real due time.
   const due72 = deadlines.find((d) => d.type === "commissioner_72h")?.due_at;
   const left = Math.max(0, Math.floor(((due72 ? new Date(due72).getTime() : start + 72 * H) - now) / H));
+  const over = Math.max(0, Math.floor((now - (due72 ? new Date(due72).getTime() : start + 72 * H)) / H));
   const [hover, setHover] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -42,7 +45,7 @@ export default function ClockExplorer({ code, awareAt, deadlines }: { code: stri
         onPointerLeave={() => setHover(null)}
         aria-label={`${code}: ${used} of 72 hours used. Open all deadlines`}
       >
-        <span className="hub-legend"><span>{left} h left</span><span>See all deadlines</span></span>
+        <span className="hub-legend"><span className={over > 0 ? "warn" : undefined}>{over > 0 ? `Overdue by ${over >= 24 ? `${Math.floor(over / 24)} d ${over % 24} h` : `${over} h`}` : `${left} h left`}</span><span>See all deadlines</span></span>
         <span className="hub-bars">
           {Array.from({ length: 72 }, (_, i) => (
             <i key={i} data-i={i} className={i < used ? (i >= 48 ? "hot" : "on") : ""} data-hover={hover === i || undefined} style={{ animationDelay: `${0.15 + i * 0.012}s` }} />

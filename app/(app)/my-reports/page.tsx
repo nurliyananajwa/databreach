@@ -15,7 +15,7 @@ const STAGES = [
   { key: "reported", label: "Reported", now: "Waiting for the Compliance Officer to look at it" },
   { key: "assessing", label: "Being checked", now: "The Compliance Officer is checking what data was exposed" },
   { key: "decided", label: "Decided", now: "A decision has been made on who must be told" },
-  { key: "notified", label: "Notified", now: "The people who had to be told have been told" },
+  { key: "notified", label: "Notified", now: "The Commissioner has been told. Anyone else who must be told comes next" },
   { key: "closed", label: "Closed", now: "Nothing more to do" },
 ] as const;
 const stageIndex = (s: string) => (s === "follow_up" ? 3 : Math.max(0, STAGES.findIndex((x) => x.key === s)));
@@ -66,7 +66,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                     <ol className="mr-steps" aria-label={`Stage: ${STAGES[at].label}`}>
                       {STAGES.map((s, i) => <li key={s.key} className={i < at ? "done" : i === at ? "now" : undefined}>{s.label}</li>)}
                     </ol>
-                    <p className="mr-now">{STAGES[at].now}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
+                    <p className="mr-now">{r.status === "follow_up" ? "Everyone who had to be told has been told" : STAGES[at].now}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
                   </li>
                 );
               })}

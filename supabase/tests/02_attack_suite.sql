@@ -653,7 +653,8 @@ select tests.check('The person given a task is told',
   exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000004' and kind = 'task'
             and message like '%Collect the wrongly posted payslips'));
 select tests.check('Giving yourself a task sends no alert',
-  not exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002' and kind = 'task'));
+  not exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002' and kind = 'task'
+                and message like '%new task for you%'));
 begin; select tests.login('siti.staff@example.test'); set local role authenticated;
 select tests.must_fail('Staff cannot add tasks',
   format($q$select public.add_task(%L, 'Sneaky task', null, null)$q$, :'inc_ro'));
@@ -762,6 +763,107 @@ update public.reports set prepared_by = '00000000-0000-0000-0000-000000000001' w
 begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
 select tests.must_fail('Nobody approves a report they prepared', format($q$select public.approve_report(%L)$q$, :'rep2'));
 commit;
+
+-- ============================================================ 17. QA fixes and lighter approval (migration 18)
+-- a fresh incident reported by Siti, found out yesterday
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.report_incident('QA: payslips posted to the wrong address', 'The December payslips went to an old address.',
+  now() - interval '1 day', '{}', 'wrong_recipient') as qa1 \gset
+commit;
+-- H1 correct the found-out time
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.must_fail('Staff cannot change the found-out time', format($q$select public.set_awareness_time(%L, now() - interval '2 days', 'Staff trying this')$q$, :'qa1'));
+commit;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('Changing the found-out time needs a reason', format($q$select public.set_awareness_time(%L, now() - interval '2 days', 'short')$q$, :'qa1'));
+select tests.must_fail('The found-out time cannot be after the report', format($q$select public.set_awareness_time(%L, now() + interval '1 hour', 'Typed the wrong day')$q$, :'qa1'));
+select public.set_awareness_time(:'qa1', now() - interval '2 days', 'Siti typed the wrong day; the post office called on Monday.');
+commit;
+select tests.check('Found-out time corrected, reason kept, 72-hour deadline moved',
+  (select aware_change_reason like 'Siti typed%' from public.incidents where id = :'qa1')
+  and (select abs(extract(epoch from d.due_at - (i.aware_at + interval '72 hours'))) < 1
+       from public.deadlines d join public.incidents i on i.id = d.incident_id where d.incident_id = :'qa1' and d.type = 'commissioner_72h'));
+select tests.check('The change is in the audit log',
+  exists (select 1 from public.audit_log where table_name = 'incidents' and record_id = :'qa1' and details::text like '%aware_at%'));
+
+-- decide: name + bank account -> notify both
+select id as qa_ds from public.data_sets where org_id = '00000000-0000-0000-0000-0000000000a1' and status = 'active' order by code limit 1 \gset
+insert into public.incident_data_sets (incident_id, data_set_id) values (:'qa1', :'qa_ds');
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.confirm_exposure(:'qa1', (select array_agg(id) from public.data_fields where data_set_id = :'qa_ds'), 12);
+select public.run_assessment(:'qa1', '{"PHYSICAL_PROPERTY":{"met":false,"reason":"No physical risk here."},"ILLEGAL_MISUSE":{"met":false,"reason":"No sign of misuse yet."}}');
+select tests.must_fail('People-only decision is refused', format($q$select public.record_decision(%L, false, true, 'Only the people, not the Commissioner')$q$, :'qa1'));
+select public.record_decision(:'qa1', true, true, 'Names with bank details: notify both.');
+select tests.must_fail('Found-out time is locked after the decision', format($q$select public.set_awareness_time(%L, now() - interval '3 days', 'Too late to change this')$q$, :'qa1'));
+-- B: the people-affected notice goes out without approval
+select public.save_notification_draft(:'qa1', 'data_subjects', '{"what_happened":"x"}') as qa_ds_notice \gset
+select tests.must_fail('Only the Commissioner notice can be sent for approval', format($q$select public.submit_notification(%L)$q$, :'qa_ds_notice'));
+select public.save_notification_draft(:'qa1', 'commissioner', '{"what_happened":"x"}') as qa_c \gset
+select tests.must_fail('Commissioner notice cannot be sent without approval while over 6 hours are left',
+  format($q$select public.record_notification_sent(%L, now(), 'Email to the Commissioner', null, null, 'The Manager is on leave today')$q$, :'qa_c'));
+select public.submit_notification(:'qa_c');
+commit;
+-- M1: with 5 hours left and the notice waiting, the Manager is warned
+set session_replication_role = replica;
+update public.deadlines set due_at = now() + interval '5 hours' where incident_id = :'qa1' and type = 'commissioner_72h';
+set session_replication_role = origin;
+select private.generate_alerts();
+select tests.check('Manager gets the 6-hour warning while the notice waits for approval',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000001' and incident_id = :'qa1'
+            and level = 'warning' and message like '%waiting for approval%'));
+-- B: with under 6 hours left (found out 67 hours ago), it may go out without approval
+set session_replication_role = replica;
+update public.incidents set aware_at = now() - interval '67 hours' where id = :'qa1';
+set session_replication_role = origin;
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('Sending without approval needs a reason',
+  format($q$select public.record_notification_sent(%L, now(), 'Email to the Commissioner', null, null, 'short')$q$, :'qa_c'));
+select public.record_notification_sent(:'qa_c', now(), 'Email to the Commissioner', null, null, 'Najwa is on a flight until tomorrow.');
+select public.record_notification_sent(:'qa_ds_notice', now(), 'Email to each person');
+commit;
+select tests.check('Sent without approval is recorded with its reason',
+  (select sent_without_approval like 'Najwa is on a flight%' from public.notifications where id = :'qa_c'));
+select tests.check('Managers are told it went out without approval',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000001' and message like '%sent without approval%'));
+select tests.check('People-affected notice sent with no approval step', (select status = 'sent' from public.notifications where id = :'qa_ds_notice'));
+-- H2: decision cannot drop a recipient already told
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.must_fail('Cannot switch to register only after the Commissioner was told',
+  format($q$select public.record_decision(%L, false, false, 'Changing my mind after sending')$q$, :'qa1'));
+select tests.must_fail('Cannot drop the people affected after they were told',
+  format($q$select public.record_decision(%L, true, false, 'Only the Commissioner after all')$q$, :'qa1'));
+commit;
+-- M4: task done tells the person who gave it, with the note
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.add_task(:'qa1', 'Collect the misposted payslips', '00000000-0000-0000-0000-000000000003', null) as qa_t \gset
+commit;
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select public.complete_task(:'qa_t', 'Collected all 12 from the old address');
+select tests.check('Staff see their done note', (select done_note like 'Collected all 12%' from public.list_tasks() where id = :'qa_t'));
+commit;
+select tests.check('The officer is told the task is done, with the note',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000002' and message like '%task done by%Collected all 12%'));
+-- H3: the last Compliance Officer stays
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.must_fail('The only Compliance Officer cannot be deactivated',
+  $q$select public.set_user_active('00000000-0000-0000-0000-000000000002', false)$q$);
+select tests.must_fail('The only Compliance Officer cannot be made Staff',
+  $q$select public.set_user_role('00000000-0000-0000-0000-000000000002', 'staff')$q$);
+select public.set_user_role('00000000-0000-0000-0000-000000000003', 'dp_lead');
+select public.set_user_active('00000000-0000-0000-0000-000000000002', false);
+commit;
+select tests.check('With a second officer, the first can be deactivated',
+  (select not is_active from public.profiles where id = '00000000-0000-0000-0000-000000000002'));
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select public.set_user_active('00000000-0000-0000-0000-000000000002', true);
+select public.set_user_role('00000000-0000-0000-0000-000000000003', 'staff');
+commit;
+-- when the only officer reports a breach, the Manager hears about it
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select public.report_incident('QA: officer reports one himself', 'Found a list on the meeting room table.', now() - interval '1 hour', '{}', 'other') as qa2 \gset
+commit;
+select tests.check('If no other officer can take it, the Manager is told about a new report',
+  exists (select 1 from public.alerts where user_id = '00000000-0000-0000-0000-000000000001' and incident_id = :'qa2' and kind = 'new_report'));
 
 -- ============================================================ summary
 \o

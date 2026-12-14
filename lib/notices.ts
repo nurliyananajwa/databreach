@@ -1,6 +1,7 @@
 // Notices (Sprint 4): what each one holds, and the steps it goes through.
-// The system never sends a notice. It drafts one, a Manager approves it, the
-// business sends it itself, and the Compliance Officer records that it was sent.
+// The system never sends a notice. It drafts one, a Manager approves the
+// Commissioner notice (only that one), the business sends it itself, and the
+// Compliance Officer records that it was sent.
 
 export type Recipient = "commissioner" | "data_subjects" | "commissioner_update";
 export type NoticeStatus = "draft" | "pending_approval" | "approved" | "returned" | "sent";
@@ -10,6 +11,7 @@ export type Notice = {
   recipient: Recipient; status: NoticeStatus; draft: Record<string, unknown>; review_note: string | null;
   created_by: string | null; created_at: string; approved_by: string | null; approved_at: string | null;
   sent_at: string | null; sent_by: string | null; method: string | null; reference_no: string | null;
+  sent_without_approval: string | null;
 };
 
 export const NOTICE_NAME: Record<Recipient, string> = {
@@ -52,8 +54,24 @@ export const FACTS: { key: string; label: string }[] = [
   { key: "contains_sensitive_data", label: "Sensitive data" },
 ];
 
-export const STEPS = ["Draft", "Waiting for approval", "Approved", "Sent"] as const;
-export const STEP_OF: Record<NoticeStatus, number> = { draft: 0, returned: 0, pending_approval: 1, approved: 2, sent: 3 };
+/** Only the Commissioner notice waits for a Manager (lighter approval, 9 Dec). */
+export const needsApproval = (r: Recipient) => r === "commissioner";
+/** With under 6 hours left, the Commissioner notice may go out without approval. */
+export const FALLBACK_HOURS = 66;
+
+export const STEPS: Record<"approval" | "direct", string[]> = {
+  approval: ["Draft", "Waiting for approval", "Approved", "Sent"],
+  direct: ["Draft", "Sent"],
+};
+export function stepOf(r: Recipient, s: NoticeStatus) {
+  if (needsApproval(r)) return { draft: 0, returned: 0, pending_approval: 1, approved: 2, sent: 3 }[s];
+  return s === "sent" ? 1 : 0;
+}
+
+/** The first written part still empty (fewer than 5 characters), if any. */
+export function missingPart(r: Recipient, get: (key: string) => string) {
+  return WRITTEN[r].find((f) => get(f.key).trim().length < 5);
+}
 
 export const METHODS = ["Email to the Commissioner", "Official online form", "Letter", "Email to each person", "Letter to each person", "Phone call", "Other"] as const;
 

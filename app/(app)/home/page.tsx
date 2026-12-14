@@ -30,7 +30,7 @@ async function load(me: CurrentUser) {
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
     me.role === "manager" ? db.from("notifications").select("created_at", { count: "exact" }).eq("status", "pending_approval").order("created_at").limit(1) : Promise.resolve({ count: 0, data: [] }),
-    me.role === "manager" ? db.from("profiles").select("id", { count: "exact", head: true }).eq("is_active", true) : Promise.resolve({ count: 0 }),
+    me.role === "manager" ? db.from("profiles").select("role").eq("is_active", true) : Promise.resolve({ data: [] }),
     me.role === "manager" ? db.from("invitations").select("id", { count: "exact", head: true }).is("accepted_at", null).is("revoked_at", null) : Promise.resolve({ count: 0 }),
     db.from("alerts").select("id, message, level, kind, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
@@ -66,7 +66,9 @@ async function load(me: CurrentUser) {
       .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, incidents: { code: t.incident_code } })),
     approvals: approvals.count ?? 0,
     oldestDraft: ((approvals as { data?: { created_at: string }[] }).data ?? [])[0]?.created_at ?? null,
-    people: people.count ?? 0,
+    people: (people.data ?? []).length,
+    // Nobody can handle a breach without an active Compliance Officer.
+    leads: ((people.data ?? []) as { role: string }[]).filter((p) => p.role === "dp_lead").length,
     invites: invites.count ?? 0,
     alerts: (alerts.data ?? []) as { id: string; message: string; level: string; kind: AlertKind; created_at: string }[],
     audit: groupEntries(((audit.data ?? []) as { id: number; table_name: string; action: string; created_at: string; actor_id: string | null }[]).map((a) => ({

@@ -642,6 +642,10 @@
 .inc-yesno { display: flex; gap: 18px; margin: 0 0 10px; clear: both; }
 .inc-yesno label { display: flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; cursor: pointer; }
 .inc-suggest { background: var(--accent-soft); border-radius: 14px; padding: 14px; font-size: 14px; }
+.inc-suggest.hot { background: var(--coral-soft); }
+.inc-aside { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+.inc-aware { display: grid; gap: 8px; margin-top: 8px; }
+.inc-aware input, .inc-aware textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .inc-suggest p, .inc-record p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.5; font-size: 13px; overflow-wrap: anywhere; }
 .inc-record { margin-top: 14px; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
 .inc-record.old { border-left-color: var(--coral); opacity: .75; }
@@ -674,6 +678,23 @@
 .reg-filters .inv-field:first-child { flex: 1 1 220px; max-width: 320px; }
 .reg-filters .hub-btn, .reg-filters .inc-link { margin-top: 0; }
 .reg-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.aud-lock { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.aud-acc { list-style: none; margin: 4px 0 10px; padding: 0; }
+.aud-acc li { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.aud-acc li:first-child { border-top: 0; }
+.aud-acc span { font-size: 12px; color: var(--muted); }
+.aud-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; table-layout: fixed; }
+.aud-table thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.aud-table thead th:nth-child(1) { width: 70px; }
+.aud-table thead th:nth-child(2) { width: 22%; }
+.aud-table thead th:nth-child(4) { width: 16%; }
+.aud-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; overflow-wrap: anywhere; }
+.aud-table td b { font-weight: 600; }
+.aud-table td small { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+.aud-table td a { color: var(--accent); font-weight: 600; }
+.aud-table tr.aud-day th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink); background: var(--sheet); padding: 8px 12px; }
+.aud-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.aud-more { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .reg-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; table-layout: fixed; }
 .reg-table thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .reg-table thead th:nth-child(1) { width: 27%; }
@@ -770,6 +791,7 @@
 .ntc .inv-h .inc-chip { margin-left: auto; white-space: normal; text-align: right; }
 .ntc.is-sent { opacity: .9; }
 .ntc-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 14px 0 0; padding: 0; }
+.ntc-steps.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ntc-steps li { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #98a2b3; padding-top: 10px; position: relative; }
 .ntc-steps li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--line); }
 .ntc-steps li.done { color: var(--ink-2); }
@@ -800,7 +822,7 @@
 .tsk-msg:empty { display: none; }
 .tsk-edit { margin: 0; flex: 1; }
 .tsk-list { list-style: none; margin: 10px 0 0; padding: 0; }
-.tsk-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.tsk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
 .tsk-list li:first-child { border-top: 0; }
 .tsk-list li.is-done .tsk-text { opacity: .6; }
 .tsk-list li.is-done .tsk-text b { text-decoration: line-through; }
@@ -809,6 +831,11 @@
 .tsk-text small { font-size: 12px; color: var(--muted); }
 .tsk-text small a { color: var(--accent); font-weight: 600; }
 .tsk-done { display: contents; }
+.tsk-box.half { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.tsk-note { order: 5; flex-basis: 100%; display: grid; gap: 6px; padding-left: 36px; font-size: 13px; }
+.tsk-note label span { color: var(--muted); font-weight: 400; }
+.tsk-note textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tsk-text small.tsk-said { color: var(--ink-2); font-style: italic; }
 .tsk-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #c4cad6; background: #fff; display: grid; place-items: center; padding: 0; color: #fff; cursor: pointer; transition: background .2s, border-color .2s; }
 button.tsk-box:hover { border-color: var(--accent); background: var(--accent-soft); }
 .tsk-box.on, button.tsk-box:disabled { background: var(--accent); border-color: var(--accent); cursor: default; }

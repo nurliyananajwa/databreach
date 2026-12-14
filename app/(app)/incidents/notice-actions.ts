@@ -4,12 +4,13 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { UUID, failWith, type ActionState } from "@/lib/action-state";
-import { METHODS, WRITTEN, fromKlInput, type Recipient } from "@/lib/notices";
+import { METHODS, WRITTEN, fromKlInput, missingPart, needsApproval, type Notice, type Recipient } from "@/lib/notices";
 
-// Notices: the Compliance Officer drafts and records them as sent, the Manager
-// approves or sends back. The database checks every rule again (migration 16).
+// Notices: the Compliance Officer drafts and records them as sent; the Manager
+// approves or sends back the Commissioner notice. The database checks every
+// rule again (migrations 16 and 18).
 
-const fail = failWith(/^(Record a decision first|The decision is out of date|The current decision does not|Extra information needs|This notice already has|Only drafts|You cannot approve|Say what needs to change|Sent time must|Say how it was sent|Sent after 72 hours|Incident is closed)/);
+const fail = failWith(/^(Record a decision first|The decision is out of date|The current decision does not|Extra information needs|This notice already has|Only drafts|You cannot approve|Say what needs to change|Sent time must|Say how it was sent|Sent after 72 hours|Incident is closed|Only the Commissioner notice|The Commissioner notice needs|Say why it is going out)/);
 const RECIPIENTS: Recipient[] = ["commissioner", "data_subjects", "commissioner_update"];
 const GONE: ActionState = { error: "That notice was not found. Please reload the page." };
 const MOVED: ActionState = { error: "Someone changed this notice since you opened the page. Please reload it." };
@@ -51,7 +52,7 @@ export async function startNotice(_prev: ActionState, form: FormData): Promise<A
   const { error } = await db.rpc("save_notification_draft", { p_incident: incident, p_recipient: recipient, p_draft: draft });
   if (error) return fail(error.message, "The draft could not be started. Please try again.");
   refresh(incident);
-  return { ok: "Draft started. Check every part, then send it for approval." };
+  return { ok: needsApproval(recipient) ? "Draft started. Check every part, then send it for approval." : "Draft started. Check every part, save it, send it yourself, then record it as sent." };
 }
 
 export async function saveNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -60,9 +61,9 @@ export async function saveNotice(_prev: ActionState, form: FormData): Promise<Ac
   const notice = read(form, "notice");
   const recipient = read(form, "recipient") as Recipient;
   if (!UUID.test(incident) || !UUID.test(notice) || !RECIPIENTS.includes(recipient)) return GONE;
-  const send = form.get("intent") === "submit";
+  const send = form.get("intent") === "submit" && needsApproval(recipient);
   if (send) {
-    const empty = WRITTEN[recipient].find((f) => read(form, f.key).length < 5);
+    const empty = missingPart(recipient, (k) => read(form, k));
     if (empty) return { error: `Fill in "${empty.label}" before sending it for approval.` };
   }
   const db = await createClient();
@@ -75,7 +76,7 @@ export async function saveNotice(_prev: ActionState, form: FormData): Promise<Ac
     if (error) return fail(error.message, "Saved, but it could not be sent for approval. Please try again.");
   }
   refresh(incident);
-  return { ok: send ? "Sent for approval. The Manager has been told." : "Draft saved." };
+  return { ok: send ? "Sent for approval. The Manager has been told." : needsApproval(recipient) ? "Draft saved." : "Draft saved. When it is ready, send it and record it as sent below." };
 }
 
 export async function approveNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
@@ -108,13 +109,23 @@ export async function recordSent(_prev: ActionState, form: FormData): Promise<Ac
   if (!at) return { error: "Enter the date and time it was sent." };
   if (!(METHODS as readonly string[]).includes(method)) return { error: "Choose how it was sent." };
   const db = await createClient();
+  // A notice that skips approval must still be complete, as saved.
+  const { data: list } = await db.rpc("list_notices", { p_incident: incident });
+  const n = (list as Notice[] | null)?.find((x) => x.id === notice);
+  if (!n) return GONE;
+  if (n.status !== "approved") {
+    const empty = missingPart(n.recipient, (k) => String(n.draft[k] ?? ""));
+    if (empty) return { error: `Fill in "${empty.label}" and save the draft before recording it as sent.` };
+  }
+  const without = read(form, "without_approval");
   const { error } = await db.rpc("record_notification_sent", {
     p_notification: notice, p_sent_at: at.toISOString(), p_method: method,
     p_reference: read(form, "reference").slice(0, 40) || null, p_delay_reason: read(form, "delay_reason").slice(0, 1000) || null,
+    p_without_approval: without.slice(0, 300) || null,
   });
   if (error) return error.message.startsWith("Notification is") ? MOVED : fail(error.message, "It could not be recorded. Please try again.");
   refresh(incident);
-  return { ok: "Recorded as sent. The deadlines are updated." };
+  return { ok: without ? "Recorded as sent without approval. The Manager has been told." : "Recorded as sent. The deadlines are updated." };
 }
 
 export async function markFollowupDone(_prev: ActionState, form: FormData): Promise<ActionState> {

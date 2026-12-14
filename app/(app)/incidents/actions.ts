@@ -4,13 +4,14 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { INCIDENT_TYPES, JUDGEMENTS, type IncidentType } from "@/lib/incidents";
+import { fromKlInput } from "@/lib/notices";
 import { UUID, failWith, type ActionState } from "@/lib/action-state";
 
 // Everything the Compliance Officer does on the Response tab. The database
 // checks the role, the organisation and the rules again for every call.
 
 // Messages the database writes for people; anything else is a generic error.
-const fail = failWith(/^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Incident is closed)/);
+const fail = failWith(/^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Incident is closed|The time the business found out|Say why the time|The time is locked|If the people affected must|The Commissioner has already|The people affected have already)/);
 
 async function start(form: FormData) {
   await requireRole("dp_lead");
@@ -33,6 +34,20 @@ export async function setType(_prev: ActionState, form: FormData): Promise<Actio
   if (error) return fail(error.message, "The type could not be changed. Please try again.");
   refresh(id);
   return { ok: "Type saved." };
+}
+
+/** Correct when the business found out (before the decision), with a reason. */
+export async function setAwareTime(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { id, db } = await start(form);
+  if (!id) return BAD;
+  const at = fromKlInput(String(form.get("aware_at") ?? ""));
+  const reason = String(form.get("reason") ?? "").trim();
+  if (!at) return { error: "Enter the date and time the business found out." };
+  if (reason.length < 10) return { error: "Say why the time is being changed (at least 10 characters)." };
+  const { error } = await db.rpc("set_awareness_time", { p_incident: id, p_aware_at: at.toISOString(), p_reason: reason.slice(0, 300) });
+  if (error) return fail(error.message, "The time could not be changed. Please try again.");
+  refresh(id);
+  return { ok: "Time corrected. The deadlines now count from it." };
 }
 
 export async function linkDataSet(_prev: ActionState, form: FormData): Promise<ActionState> {

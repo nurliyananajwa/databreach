@@ -11,6 +11,7 @@ import { addTask, closeIncident, completeTask, updateTask } from "./task-actions
 export type Task = {
   id: string; incident_id: string; incident_code: string; title: string; assignee_id: string | null; assignee_name: string | null;
   due_at: string | null; completed_at: string | null; created_by: string | null; created_at: string;
+  done_note?: string | null;
 };
 export type Person = { id: string; name: string; role: string };
 
@@ -65,12 +66,23 @@ export function AddTask({ incidentId, people }: { incidentId: string; people: Pe
 
 function Done({ t }: { t: Task }) {
   const { state, pending, onSubmit } = useAction(completeTask);
+  const [open, setOpen] = useState(false);
   return (
     <form onSubmit={onSubmit} className="tsk-done">
       <input type="hidden" name="task" value={t.id} />
       <input type="hidden" name="incident" value={t.incident_id} />
-      <button type="submit" className="tsk-box" disabled={pending} aria-label={`Mark done: ${t.title}`}>{pending && <Icon name="check" />}</button>
-      {state.error && <Message state={state} />}
+      <button type="button" className={`tsk-box${open ? " half" : ""}`} aria-expanded={open} onClick={() => setOpen(!open)} aria-label={`Mark done: ${t.title}`}>{open && <Icon name="check" />}</button>
+      {open && (
+        <div className="tsk-note">
+          <label htmlFor={`note-${t.id}`}>Note for the Compliance Officer <span>(optional)</span></label>
+          <textarea id={`note-${t.id}`} name="note" rows={2} maxLength={300} placeholder="e.g. Shredded at 3 pm, nothing left on the printer" />
+          <div className="inc-row">
+            <button key="done" type="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Mark done"}</button>
+            <button key="cancel" type="button" className="inc-link" onClick={() => setOpen(false)}>Cancel</button>
+          </div>
+          {state.error && <Message state={state} />}
+        </div>
+      )}
     </form>
   );
 }
@@ -118,6 +130,7 @@ export function TaskList({ tasks, people, meId, canManage, showIncident, empty, 
                   {showIncident === "code" && <>{t.incident_code} · </>}
                   {t.assignee_id ? (t.assignee_id === meId ? "You" : t.assignee_name ?? "A former user") : "Nobody yet"}
                 </small>
+                {t.done_note && <small className="tsk-said">Note: {t.done_note}</small>}
               </span>
               <Due t={t} now={now} />
               {canManage && !t.completed_at && <button type="button" className="inc-link" onClick={() => setEditing(t.id)}>Edit</button>}
