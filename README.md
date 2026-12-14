@@ -66,7 +66,7 @@ Put the `.env.local` file in the `databreach` folder (the same folder as
 npm run dev
 ```
 
-Open http://localhost:3000. When local demo access is enabled, select Staff, Compliance Officer or Manager on the sign-in page.
+Open http://localhost:3000. Invited people sign in with Google. On a test setup (`DEV_LOGIN=true`) the page also shows email sign-in and a demo card for Staff, Compliance Officer or Manager.
 
 ### Commands
 

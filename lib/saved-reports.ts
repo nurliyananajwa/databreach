@@ -3,7 +3,7 @@
 // (snapshot), so the PDF always shows what was approved.
 import { CRITERION_ORDER, STATUS_LABEL, TYPE_LABEL, type CriterionCode, type IncidentType } from "@/lib/incidents";
 import { CATEGORY } from "@/lib/inventory";
-import { toldLate, type RegisterRow } from "@/lib/register";
+import { isUndecided, toldLate, type RegisterRow } from "@/lib/register";
 import { impactEstimate, STAGES, type ReportFilters } from "@/lib/reports";
 
 export type ReportStatus = "prepared" | "returned" | "approved";
@@ -84,7 +84,7 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
   const peopleNeeded = rows.filter(needsPeople);
   const peopleTold = peopleNeeded.filter((r) => r.subjects_sent_at);
   const registerOnly = rows.filter((r) => r.decision_current && r.decision === "Register only").length;
-  const undecided = rows.filter((r) => !r.decision_current).length;
+  const undecided = rows.filter(isUndecided).length;
   const outstanding = s.tasks.filter((t) => !t.completed_at).length;
 
   // ---- executive summary: two or three plain sentences ----
@@ -95,7 +95,7 @@ export function buildReport(s: Snapshot, rep: SavedReport) {
   const sum: string[] = [];
   sum.push(total === 0
     ? `No personal data breaches were recorded between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}.`
-    : `We recorded ${total} personal data breach${total === 1 ? "" : "es"} between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}${people ? `, affecting about ${people.toLocaleString("en-MY")} ${people === 1 ? "person" : "people"}` : ""}.`);
+    : `We recorded ${total} personal data breach${total === 1 ? "" : "es"} between ${dateLong(rep.period_from)} and ${dateLong(rep.period_to)}${people ? `, affecting about ${people.toLocaleString("en-MY")} ${people === 1 ? "person" : "people"}` : pendingLabel ? "" : ", with no people estimated to be affected"}.`);
   if (pendingLabel) sum.push(pendingLabel + ".");
   const issues: string[] = [];
   if (late.length === 1) issues.push(`${late[0].code} was reported to the Commissioner ${lateBy(late[0])} late`);

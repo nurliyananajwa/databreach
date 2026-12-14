@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Icon from "@/components/app/hub/icons";
 import DevSignIn from "./DevSignIn";
 
-export default function SignInCards({ demoEnabled, children }: { demoEnabled: boolean; children: ReactNode }) {
+export default function SignInCards({ demoEnabled, title, children }: { demoEnabled: boolean; title: string; children: ReactNode }) {
   const [demo, setDemo] = useState(false);
   const switched = useRef(false);
   const emailHeading = useRef<HTMLHeadingElement>(null);
@@ -23,8 +23,8 @@ export default function SignInCards({ demoEnabled, children }: { demoEnabled: bo
     <div className="auth-deck" data-mode={demo ? "demo" : "email"}>
       <section className="auth-card auth-email-card" inert={demo} aria-hidden={demo} aria-labelledby="email-title">
         <div className="auth-mark"><Icon name="shield" /></div>
-        <h1 id="email-title" tabIndex={-1} ref={emailHeading}>Sign in with email</h1>
-        <p className="auth-intro">PDPA Breach Response Tracker</p>
+        <h1 id="email-title" tabIndex={-1} ref={emailHeading}>{title}</h1>
+        <p className="auth-intro">Data Breach System</p>
         {children}
         {demoEnabled && <button className="auth-switch" onClick={() => switchCard(true)}>Use a demo account <span aria-hidden="true">→</span></button>}
       </section>

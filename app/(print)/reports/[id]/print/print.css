@@ -48,3 +48,5 @@ html:has(.prt-page), body:has(.prt-page) { background: #fff; }
   .prt { padding: 0; max-width: none; }
   .prt-btn { display: none; }
 }
+
+.prt .t td.n small { display: block; font-weight: 400; font-size: 8.5pt; color: #555; }

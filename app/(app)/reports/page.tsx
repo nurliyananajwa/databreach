@@ -78,7 +78,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <Card icon="clock" title="Commissioner told in time" sub="Within 72 hours of becoming aware" delay={0.1}>
               <p className="hub-big">{s.needed ? <><CountUp value={s.onTime} /><small>of {s.needed} required</small></> : <small>No confirmed requirement</small>}</p>
               <div className="hub-legend"><span className={s.late ? "warn" : undefined}>Late: {s.late}</span><span>Not yet: {s.notYet}</span></div>
-              {s.undecided > 0 && <p>Awaiting notification decision: {s.undecided}</p>}
+              {s.undecided > 0 && <p>Decision pending or out of date: {s.undecided}</p>}
               <Meter value={s.onTime} max={s.needed} label={s.needed ? `${s.onTime} of ${s.needed} told in time` : "No confirmed requirement"} />
             </Card>
             <Card icon="person" title="People affected" sub="Best estimates, added up" delay={0.15}>

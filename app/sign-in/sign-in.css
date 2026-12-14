@@ -80,11 +80,8 @@
 .auth-input input { width: 100%; min-width: 0; min-height: 44px; background: transparent; outline: none; font-size: 16px; }
 .auth-input input::placeholder { color: #a4afc7; }
 .auth-input + label { margin-top: 14px; }
-.auth-reveal, .auth-help summary { cursor: pointer; font-size: 13px; color: #d1dcff; }
-.auth-help { margin-top: 9px; text-align: right; }
-.auth-help summary { list-style: none; }
-.auth-help p { margin-top: 8px; font-size: 13px; color: var(--on-space-2); }
-.auth-secondary { margin-top: 12px; width: 100%; min-height: 44px; border: 1px solid #c5d5ff55; border-radius: 10px; cursor: pointer; }
+.auth-reveal { cursor: pointer; font-size: 13px; color: #d1dcff; }
+.auth-secondary { margin-top: 0; color: inherit; background: #ffffff10; width: 100%; min-height: 44px; border: 1px solid #c5d5ff55; border-radius: 10px; cursor: pointer; }
 .auth-deck {
   display: grid;
   align-items: center;
@@ -115,3 +112,10 @@
   .auth-aurora i { animation: none; }
   .auth-deck > .auth-card, .auth-deck .auth-card::after { transition: none; }
 }
+
+/* Divider between Google and the email form, and small help text. */
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 18px 0 16px; color: var(--on-space-2); font-size: 13px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: #a7bcf530; }
+.auth-or span { line-height: 1; }
+.auth-help-text { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--on-space-2); text-align: left; }
+.auth-card > .auth-help-text:first-of-type { text-align: center; }

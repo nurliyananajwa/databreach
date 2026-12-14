@@ -1,7 +1,7 @@
 // Reports (Sprint 5): incidents by type, stage and month for a chosen period.
 // Built from breach_register(), so the numbers always match the register.
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
-import { toldLate, type RegisterRow } from "@/lib/register";
+import { isUndecided, toldLate, type RegisterRow } from "@/lib/register";
 
 export const STAGES = ["reported", "assessing", "decided", "notified", "follow_up", "closed"] as const;
 export type Stage = (typeof STAGES)[number];
@@ -67,7 +67,7 @@ export function summarise(rows: RegisterRow[], f: ReportFilters) {
     total: rows.length,
     open: rows.filter((r) => r.status !== "closed").length,
     ...impactEstimate(rows),
-    undecided: rows.filter((r) => !r.decision_current || !r.decision).length,
+    undecided: rows.filter(isUndecided).length,
     sensitive: rows.filter((r) => r.sensitive).length,
     needed: needed.length,
     onTime: told.filter((r) => !toldLate(r)).length,

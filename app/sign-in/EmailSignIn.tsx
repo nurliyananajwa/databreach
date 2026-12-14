@@ -22,10 +22,7 @@ export default function EmailSignIn() {
           {visible ? "Hide" : "Show"}
         </button>
       </div>
-      <details className="auth-help">
-        <summary>Forgot password?</summary>
-        <p>Contact your workspace manager for help recovering access.</p>
-      </details>
+      <p className="auth-help-text">Email sign-in is for test accounts. Invited people use Continue with Google.</p>
       {state.error && <p role="alert" className="auth-error">{state.error}</p>}
       <button type="submit" className="auth-submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
     </form>

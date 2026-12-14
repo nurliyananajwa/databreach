@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { devLoginEnabled, googleEnabled } from "@/lib/dev-login";
+import { devLoginEnabled, emailPasswordEnabled, googleEnabled } from "@/lib/dev-login";
 
 const TEST_ACCOUNTS = {
   manager: "manager@test.local",
@@ -26,6 +26,7 @@ export async function devSignIn(_prev: SignInState, formData: FormData): Promise
 }
 
 export async function emailSignIn(_prev: SignInState, formData: FormData): Promise<SignInState> {
+  if (!emailPasswordEnabled()) return { error: "Email sign-in is turned off. Use Continue with Google." };
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Enter your email and password." };

@@ -25,6 +25,8 @@ export function readFilters(sp: Record<string, string | undefined>): Filters {
 const klYear = (iso: string) => new Intl.DateTimeFormat("en-MY", { year: "numeric", timeZone: "Asia/Kuala_Lumpur" }).format(new Date(iso));
 
 export const isNotified = (r: RegisterRow) => Boolean(r.commissioner_sent_at || r.subjects_sent_at);
+/** No decision yet, or the decision is out of date. One rule for the dashboard and the saved report. */
+export const isUndecided = (r: RegisterRow) => !r.decision || !r.decision_current;
 export const isRegisterOnly = (r: RegisterRow) => r.decision === "Register only" && r.decision_current;
 
 export function applyFilters(rows: RegisterRow[], f: Filters) {

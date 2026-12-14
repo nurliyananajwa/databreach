@@ -1,442 +1,598 @@
 [
-  {
-    "text": "Laptop with the appointment list was stolen from my car last night",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "I lost my phone at the mall, it has the clinic WhatsApp group",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "The USB drive with payroll files is missing from the office drawer",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Someone broke into the shop and took the computer at the counter",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "laptop kena curi dalam kereta, ada patient list",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Phone hilang masa balik kerja, ada gambar resit customer",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "A box of paper job applications went missing during the office move",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Our tablet used for check-in was taken from the front desk",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "I left the visitor logbook on the train",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "External hard drive with CCTV backups cannot be found",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Bag with printed invoices was snatched outside the bank",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Staff laptop not returned after resignation and cannot be traced",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "The cashier's phone with customer contacts was stolen",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Pendrive berisi senarai gaji hilang",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Patient files were left in a taxi and are missing",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "A folder of medical certificates disappeared from the HR cabinet",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Sent the payroll spreadsheet to the wrong email address",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Emailed a patient's lab results to another patient by mistake",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Forwarded the customer list to a supplier instead of our accountant",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Posted a screenshot with customer phone numbers in the wrong WhatsApp group",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Tersalah hantar invoice customer kepada customer lain",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Used CC instead of BCC when emailing all 300 members",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Mailed a letter with someone's IC number to the wrong address",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Shared the Google Sheet link publicly by accident",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Sent a parent the exam results of another student",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Courier delivered the order with the customer's address label to the wrong house",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Replied all with the salary file attached",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Tersalah share gambar slip gaji dalam group staff",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Uploaded the applicant list to the public website folder",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Faxed medical records to the wrong clinic",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Gave a customer someone else's receipt with their card details",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Printed patient labels went home with the wrong patient",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Hackers copied the customer database from our online store",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Someone logged into our booking system with a stolen password",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Ransomware locked our files and the attackers say they took copies",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "A former staff member still logs in and downloads customer records",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Our website was hacked and order details were exposed",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Sistem kena hack, data customer dicuri",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "An unknown person accessed the shared drive with HR files",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Staff clicked a phishing link and the attacker read the inbox",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "A part-time worker looked up patient records without a reason",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Suspicious login from overseas into the accounting software",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Our cloud storage bucket was open and someone downloaded the files",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Malware on the counter PC sent card details to an outside server",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "A vendor's account was used to access our member database",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Ada orang masuk akaun email syarikat tanpa kebenaran",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Intern copied the student database to a personal laptop without permission",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "CCTV system was accessed remotely by someone we don't know",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Old paper files were thrown in the normal bin without shredding",
-    "type": "other"
-  },
-  {
-    "text": "Customer forms were found blowing around the car park",
-    "type": "other"
-  },
-  {
-    "text": "The database was corrupted and patient records cannot be recovered",
-    "type": "other"
-  },
-  {
-    "text": "A fire damaged the room with the paper records",
-    "type": "other"
-  },
-  {
-    "text": "We are not sure if anything leaked but the server behaved strangely",
-    "type": "other"
-  },
-  {
-    "text": "Staff discussed a patient's illness loudly in the waiting area",
-    "type": "other"
-  },
-  {
-    "text": "Old computers were sold without wiping the hard disks",
-    "type": "other"
-  },
-  {
-    "text": "Fail lama dibuang tanpa dirincih",
-    "type": "other"
-  },
-  {
-    "text": "Flood damaged the cabinet with employee files",
-    "type": "other"
-  },
-  {
-    "text": "Backup failed and a month of booking records is gone",
-    "type": "other"
-  },
-  {
-    "text": "A printer kept copies of ID cards in its memory and was returned to the rental company",
-    "type": "other"
-  },
-  {
-    "text": "Records were accidentally deleted during a system update",
-    "type": "other"
-  },
-  {
-    "text": "Someone overheard staff reading out IC numbers on the phone",
-    "type": "other"
-  },
-  {
-    "text": "Customer data was kept longer than allowed and never deleted",
-    "type": "other"
-  },
-  {
-    "text": "My work laptop was stolen at the petrol station",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Lost the company phone somewhere in the LRT station",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "The clinic iPad went missing after the open day",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Thief took the cash register computer during the break-in",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Handbag with the patient appointment book was stolen",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Beg kena ragut, ada fail pelanggan dalam beg",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Misplaced the file of tuition student records, cannot find it anywhere",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Delivery rider lost the parcel of signed customer forms",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Hard disk with salary data stolen from the store room",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Lost a notebook with members' phone numbers at a cafe",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Phone dicuri, WhatsApp business ada senarai customer",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Server stolen from the back office",
-    "type": "lost_stolen"
-  },
-  {
-    "text": "Accidentally emailed the attendance list with IC numbers to all parents",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Sent a customer's order confirmation with address to the wrong customer",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Shared salary details in the wrong Telegram chat",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Posted a photo of a patient's file on Instagram story by mistake",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Tersilap emel laporan perubatan kepada pesakit lain",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "The mailing list was sent as an attachment to every member",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Gave the wrong student's report card to a parent",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Disclosed a client's bank details to another client on the phone",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Auto-complete picked the wrong email address and the file went out",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Made the folder of resumes public on Google Drive",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Handed a printed customer list to the wrong delivery company",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Hantar gambar IC customer dalam group yang salah",
-    "type": "wrong_recipient"
-  },
-  {
-    "text": "Someone hacked our Facebook page and read customer messages",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Attackers got into the email server and downloaded attachments",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "An employee used a colleague's login to view salaries",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Database of members was dumped and posted on a forum",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "The POS system was compromised and card numbers were captured",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Akaun admin website kena godam",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Someone guessed the WiFi password and accessed the file server",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Our tuition centre app had a bug letting anyone see other students' records",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Phishing email led to the accounts team password being stolen",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Unknown device connected to our network and scanned the patient system",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Contractor kept remote access and opened the customer database",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Data customer dijual oleh bekas pekerja",
-    "type": "unauthorised_access"
-  },
-  {
-    "text": "Paper forms with IC numbers were reused as scrap paper",
-    "type": "other"
-  },
-  {
-    "text": "Water leak destroyed the archive of patient cards",
-    "type": "other"
-  },
-  {
-    "text": "System crash wiped the booking history with no backup",
-    "type": "other"
-  },
-  {
-    "text": "Old CCTV recordings were never deleted after the retention period",
-    "type": "other"
-  },
-  {
-    "text": "Staff left customer forms on the photocopier overnight",
-    "type": "other"
-  },
-  {
-    "text": "Rosak sistem, rekod pelanggan hilang terus",
-    "type": "other"
-  },
-  {
-    "text": "We kept job applicants' data for years without a reason",
-    "type": "other"
-  },
-  {
-    "text": "A recycling company received unshredded HR documents",
-    "type": "other"
-  },
-  {
-    "text": "Monitor at the counter shows patient details to people in the queue",
-    "type": "other"
-  },
-  {
-    "text": "Software update deleted the member list",
-    "type": "other"
-  },
-  {
-    "text": "Discarded hard disks were found at the rubbish dump",
-    "type": "other"
-  },
-  {
-    "text": "Forms with addresses were stored in an unlocked cabinet in the corridor",
-    "type": "other"
-  }
+ {
+  "text": "Laptop with the appointment list was stolen from my car last night",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "I lost my phone at the mall, it has the clinic WhatsApp group",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "The USB drive with payroll files is missing from the office drawer",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Someone broke into the shop and took the computer at the counter",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "laptop kena curi dalam kereta, ada patient list",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Phone hilang masa balik kerja, ada gambar resit customer",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "A box of paper job applications went missing during the office move",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Our tablet used for check-in was taken from the front desk",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "I left the visitor logbook on the train",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "External hard drive with CCTV backups cannot be found",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Bag with printed invoices was snatched outside the bank",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Staff laptop not returned after resignation and cannot be traced",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "The cashier's phone with customer contacts was stolen",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Pendrive berisi senarai gaji hilang",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Patient files were left in a taxi and are missing",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "A folder of medical certificates disappeared from the HR cabinet",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Sent the payroll spreadsheet to the wrong email address",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Emailed a patient's lab results to another patient by mistake",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Forwarded the customer list to a supplier instead of our accountant",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Posted a screenshot with customer phone numbers in the wrong WhatsApp group",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Tersalah hantar invoice customer kepada customer lain",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Used CC instead of BCC when emailing all 300 members",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Mailed a letter with someone's IC number to the wrong address",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Shared the Google Sheet link publicly by accident",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Sent a parent the exam results of another student",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Courier delivered the order with the customer's address label to the wrong house",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Replied all with the salary file attached",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Tersalah share gambar slip gaji dalam group staff",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Uploaded the applicant list to the public website folder",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Faxed medical records to the wrong clinic",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Gave a customer someone else's receipt with their card details",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Printed patient labels went home with the wrong patient",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Hackers copied the customer database from our online store",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Someone logged into our booking system with a stolen password",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Ransomware locked our files and the attackers say they took copies",
+  "type": "malware"
+ },
+ {
+  "text": "A former staff member still logs in and downloads customer records",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Our website was hacked and order details were exposed",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Sistem kena hack, data customer dicuri",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "An unknown person accessed the shared drive with HR files",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Staff clicked a phishing link and the attacker read the inbox",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "A part-time worker looked up patient records without a reason",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Suspicious login from overseas into the accounting software",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Our cloud storage bucket was open and someone downloaded the files",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Malware on the counter PC sent card details to an outside server",
+  "type": "malware"
+ },
+ {
+  "text": "A vendor's account was used to access our member database",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Ada orang masuk akaun email syarikat tanpa kebenaran",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Intern copied the student database to a personal laptop without permission",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "CCTV system was accessed remotely by someone we don't know",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Old paper files were thrown in the normal bin without shredding",
+  "type": "other"
+ },
+ {
+  "text": "Customer forms were found blowing around the car park",
+  "type": "other"
+ },
+ {
+  "text": "The database was corrupted and patient records cannot be recovered",
+  "type": "other"
+ },
+ {
+  "text": "A fire damaged the room with the paper records",
+  "type": "other"
+ },
+ {
+  "text": "We are not sure if anything leaked but the server behaved strangely",
+  "type": "other"
+ },
+ {
+  "text": "Staff discussed a patient's illness loudly in the waiting area",
+  "type": "other"
+ },
+ {
+  "text": "Old computers were sold without wiping the hard disks",
+  "type": "other"
+ },
+ {
+  "text": "Fail lama dibuang tanpa dirincih",
+  "type": "other"
+ },
+ {
+  "text": "Flood damaged the cabinet with employee files",
+  "type": "other"
+ },
+ {
+  "text": "Backup failed and a month of booking records is gone",
+  "type": "other"
+ },
+ {
+  "text": "A printer kept copies of ID cards in its memory and was returned to the rental company",
+  "type": "other"
+ },
+ {
+  "text": "Records were accidentally deleted during a system update",
+  "type": "other"
+ },
+ {
+  "text": "Someone overheard staff reading out IC numbers on the phone",
+  "type": "other"
+ },
+ {
+  "text": "Customer data was kept longer than allowed and never deleted",
+  "type": "other"
+ },
+ {
+  "text": "My work laptop was stolen at the petrol station",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Lost the company phone somewhere in the LRT station",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "The clinic iPad went missing after the open day",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Thief took the cash register computer during the break-in",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Handbag with the patient appointment book was stolen",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Beg kena ragut, ada fail pelanggan dalam beg",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Misplaced the file of tuition student records, cannot find it anywhere",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Delivery rider lost the parcel of signed customer forms",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Hard disk with salary data stolen from the store room",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Lost a notebook with members' phone numbers at a cafe",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Phone dicuri, WhatsApp business ada senarai customer",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Server stolen from the back office",
+  "type": "lost_stolen"
+ },
+ {
+  "text": "Accidentally emailed the attendance list with IC numbers to all parents",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Sent a customer's order confirmation with address to the wrong customer",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Shared salary details in the wrong Telegram chat",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Posted a photo of a patient's file on Instagram story by mistake",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Tersilap emel laporan perubatan kepada pesakit lain",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "The mailing list was sent as an attachment to every member",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Gave the wrong student's report card to a parent",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Disclosed a client's bank details to another client on the phone",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Auto-complete picked the wrong email address and the file went out",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Made the folder of resumes public on Google Drive",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Handed a printed customer list to the wrong delivery company",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Hantar gambar IC customer dalam group yang salah",
+  "type": "wrong_recipient"
+ },
+ {
+  "text": "Someone hacked our Facebook page and read customer messages",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Attackers got into the email server and downloaded attachments",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "An employee used a colleague's login to view salaries",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Database of members was dumped and posted on a forum",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "The POS system was compromised and card numbers were captured",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Akaun admin website kena godam",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Someone guessed the WiFi password and accessed the file server",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Our tuition centre app had a bug letting anyone see other students' records",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Phishing email led to the accounts team password being stolen",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Unknown device connected to our network and scanned the patient system",
+  "type": "unauthorised_access"
+ },
+ {
+  "text": "Contractor kept remote access and opened the customer database",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Data customer dijual oleh bekas pekerja",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Paper forms with IC numbers were reused as scrap paper",
+  "type": "other"
+ },
+ {
+  "text": "Water leak destroyed the archive of patient cards",
+  "type": "other"
+ },
+ {
+  "text": "System crash wiped the booking history with no backup",
+  "type": "other"
+ },
+ {
+  "text": "Old CCTV recordings were never deleted after the retention period",
+  "type": "other"
+ },
+ {
+  "text": "Staff left customer forms on the photocopier overnight",
+  "type": "other"
+ },
+ {
+  "text": "Rosak sistem, rekod pelanggan hilang terus",
+  "type": "other"
+ },
+ {
+  "text": "We kept job applicants' data for years without a reason",
+  "type": "other"
+ },
+ {
+  "text": "A recycling company received unshredded HR documents",
+  "type": "other"
+ },
+ {
+  "text": "Monitor at the counter shows patient details to people in the queue",
+  "type": "other"
+ },
+ {
+  "text": "Software update deleted the member list",
+  "type": "other"
+ },
+ {
+  "text": "Discarded hard disks were found at the rubbish dump",
+  "type": "other"
+ },
+ {
+  "text": "Forms with addresses were stored in an unlocked cabinet in the corridor",
+  "type": "other"
+ },
+ {
+  "text": "Ransomware encrypted our server and demanded payment in bitcoin",
+  "type": "malware"
+ },
+ {
+  "text": "The antivirus found a trojan on the reception computer",
+  "type": "malware"
+ },
+ {
+  "text": "A virus spread across the office computers and corrupted the files",
+  "type": "malware"
+ },
+ {
+  "text": "All our documents were locked and a ransom note appeared on screen",
+  "type": "malware"
+ },
+ {
+  "text": "Spyware was installed on the manager's laptop after opening an email attachment",
+  "type": "malware"
+ },
+ {
+  "text": "Fail kena ransomware, semua dokumen tak boleh dibuka",
+  "type": "malware"
+ },
+ {
+  "text": "Komputer kena virus dan fail pelanggan rosak",
+  "type": "malware"
+ },
+ {
+  "text": "Keylogger was found on the cashier's PC",
+  "type": "malware"
+ },
+ {
+  "text": "Infected USB stick brought malware into the clinic network",
+  "type": "malware"
+ },
+ {
+  "text": "Malicious software on our web server copied the order database",
+  "type": "malware"
+ },
+ {
+  "text": "Staff opened a fake invoice file and the whole network was encrypted",
+  "type": "malware"
+ },
+ {
+  "text": "Virus menyerang sistem dan data pelajar dikunci",
+  "type": "malware"
+ },
+ {
+  "text": "A staff member copied the customer list to sell to a competitor",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "An employee looked at a celebrity's medical record out of curiosity",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Admin staff snooped on the salaries of colleagues",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "A nurse checked the records of her neighbour without any reason",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Sales rep took the client database with him when he joined another company",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Kakitangan salin senarai pelanggan untuk dijual kepada pesaing",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Pekerja tengok rekod pesakit tanpa sebab kerja",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Manager shared employee personal details with a friend outside the company",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "A technician used his admin access to browse customer emails",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "An employee forwarded confidential files to his personal email before resigning",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "HR officer used applicants' phone numbers to sell insurance",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Staff downloaded member records without approval and kept them at home",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "We accidentally published the patient list on our public website",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "The newsletter included a link to a spreadsheet of members that anyone can open",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Photo of the customer's IC was posted on our Facebook page by mistake",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "A confidential report was uploaded to the website instead of the draft",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "The shared drive was set to anyone with the link and the HR folder was visible",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Student results were put on a public notice board with full names and IC numbers",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Kami tersilap muat naik senarai pelanggan ke laman web",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Senarai nama dan nombor telefon ahli terbuka kepada umum di Google Drive",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Screenshot with customer details was posted in a public Facebook group",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "The wrong file was attached to the website's download page and anyone could get it",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "A spreadsheet with salaries was left visible on a shared screen in a public event",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Our app showed other users' names and addresses on the public profile page by mistake",
+  "type": "accidental_disclosure"
+ },
+ {
+  "text": "Kami tak pasti sama ada data bocor tetapi pelayan berfungsi pelik",
+  "type": "other"
+ },
+ {
+  "text": "Fail pelanggan lama tidak dimusnahkan dan disimpan terlalu lama",
+  "type": "other"
+ },
+ {
+  "text": "Dokumen terbiar atas mesin fotostat semalaman",
+  "type": "other"
+ }
 ]

@@ -72,20 +72,25 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
         {realData && <p className="rep-warn" role="status"><Icon name="lock" className="size-4" />This looks like it contains real personal data (an IC number, phone number or email). Please describe it instead, for example &ldquo;the client&rsquo;s email address&rdquo;.</p>}
       </fieldset>
 
-      <fieldset id="ai-report-helper" tabIndex={-1} className="rep-step">
-        <legend>AI report helper</legend>
-        <p className="rep-hint">Enter at least 10 characters in the summary or description above, then ask for suggestions about the breach type and affected data sets.</p>
+      <fieldset id="report-helper" tabIndex={-1} className="rep-step">
+        <legend>Report helper</legend>
+        <p className="rep-hint">Not sure what to choose? Write at least 10 characters above, then ask for suggestions. It compares your words with example reports. It can be wrong, so check it. You decide.</p>
         <button type="button" className="hub-btn soft" disabled={narrative.length < 10}
           onClick={() => setReview({ text: narrative, result: suggestReport(narrative, sets) })}>Suggest report details</button>
         <div aria-live="polite">
-          {suggestions && <>
-            <p>{suggestions.type ? TYPE_LABEL[suggestions.type] : "The breach type is unclear. Choose it in step 3."}</p>
-            <p>{suggestions.places.length ? suggestions.places.map(place => place.name).join(", ") : "No matching data set found."}</p>
-            {(suggestions.type || suggestions.places.length > 0) && <button type="button" className="hub-btn soft" onClick={() => {
-              setF({ ...f, type: suggestions.type ?? f.type, sets: [...new Set([...f.sets, ...suggestions.places.map(place => place.id)])] });
-              setReview(null);
-            }}>Apply suggestions</button>}
-          </>}
+          {suggestions && (suggestions.tooShort
+            ? <p>Add a little more detail (what happened, to what, and how), then try again.</p>
+            : <>
+              <p><b>Breach type:</b> {suggestions.type ? TYPE_LABEL[suggestions.type] : "unclear. Choose it in step 3."}</p>
+              <p><b>Data sets:</b> {suggestions.places.length ? suggestions.places.map(place => place.name).join(", ") : "no match found."}</p>
+              {(suggestions.type || suggestions.places.length > 0) && <>
+                {suggestions.type && f.type && f.type !== suggestions.type && <p className="rep-hint">You already chose &ldquo;{TYPE_LABEL[f.type]}&rdquo;. Applying keeps your choice and adds only the data sets.</p>}
+                <button type="button" className="hub-btn soft" onClick={() => {
+                  setF({ ...f, type: f.type || suggestions.type || "", sets: [...new Set([...f.sets, ...suggestions.places.map(place => place.id)])] });
+                  setReview(null);
+                }}>Apply suggestions</button>
+              </>}
+            </>)}
         </div>
       </fieldset>
 
