@@ -4,7 +4,8 @@ import { useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { klDateTime } from "@/lib/incidents";
-import { FACTS, METHODS, NOTICE_NAME, STEPS, STEP_OF, WRITTEN, toKlInput, type Notice, type Recipient } from "@/lib/notices";
+import { recordMessageForDraft } from "@/lib/action-state";
+import { FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, needsApproval, stepOf, toKlInput, type Notice, type Recipient } from "@/lib/notices";
 import { approveNotice, markFollowupDone, recordSent, saveNotice, startNotice } from "./notice-actions";
 
 const kl = (iso: string) => klDateTime.format(new Date(iso));
@@ -17,15 +18,16 @@ export type NoticeView = {
   canEdit: boolean;            // Compliance Officer, incident open
   canStart: boolean;           // the current decision needs this notice and none exists yet
   awareAt: string;             // for "sent after 72 hours"
+  now: number;                 // the server's clock, so server and browser draw the same
   names: Record<string, string>;
   showIncident?: boolean;      // on the Approvals page
   note?: string;               // e.g. "Not needed by the current decision"
 };
 
-function Stepper({ step }: { step: number }) {
+function Stepper({ recipient, step }: { recipient: Recipient; step: number }) {
   return (
-    <ol className="ntc-steps" aria-label="Steps">
-      {STEPS.map((s, i) => (
+    <ol className={`ntc-steps${needsApproval(recipient) ? "" : " two"}`} aria-label="Steps">
+      {STEPS[needsApproval(recipient) ? "approval" : "direct"].map((s, i) => (
         <li key={s} className={i < step ? "done" : i === step ? "now" : undefined} aria-current={i === step ? "step" : undefined}>
           {i < step && <Icon name="check" />}{s}
         </li>
@@ -57,8 +59,8 @@ function Body({ recipient, draft }: { recipient: Recipient; draft: Record<string
   );
 }
 
-function Editor({ v }: { v: NoticeView & { notice: Notice } }) {
-  const { state, pending, onSubmit } = useAction(saveNotice);
+function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnType<typeof useAction> }) {
+  const { state, pending, onSubmit } = save;
   const n = v.notice;
   return (
     <form onSubmit={onSubmit} className="ntc-form">
@@ -84,8 +86,10 @@ function Editor({ v }: { v: NoticeView & { notice: Notice } }) {
       </div>
       <p className="inv-note">Never paste real personal data (names, IC numbers, phone numbers) into a notice here.</p>
       <div className="inc-row">
-        <button type="submit" name="intent" value="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Send for approval"}</button>
-        <button type="submit" name="intent" value="save" className="hub-btn soft" disabled={pending}>Save draft</button>
+        {needsApproval(n.recipient)
+          ? <><button type="submit" name="intent" value="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Send for approval"}</button>
+              <button type="submit" name="intent" value="save" className="hub-btn soft" disabled={pending}>Save draft</button></>
+          : <button type="submit" name="intent" value="save" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Save draft"}</button>}
       </div>
       <Message state={state} />
     </form>
@@ -112,24 +116,32 @@ function Review({ v }: { v: NoticeView & { notice: Notice } }) {
   );
 }
 
-function RecordSent({ v }: { v: NoticeView & { notice: Notice } }) {
+function RecordSent({ v, without, draftRevision = 0 }: { v: NoticeView & { notice: Notice }; without?: boolean; draftRevision?: number }) {
   const { state, pending, onSubmit } = useAction(recordSent);
   const n = v.notice;
-  const [at, setAt] = useState(() => toKlInput(new Date()));
+  const [at, setAt] = useState(() => toKlInput(new Date(v.now)));
   const late = n.recipient === "commissioner" && new Date(`${at}:00+08:00`).getTime() > new Date(v.awareAt).getTime() + 72 * 3.6e6;
   const methods = n.recipient === "data_subjects" ? METHODS.filter((m) => !m.includes("Commissioner") && m !== "Official online form") : METHODS.filter((m) => !m.includes("each person"));
   return (
     <form onSubmit={onSubmit} className="ntc-form">
+      <input type="hidden" name="draft_revision" value={draftRevision} />
       <input type="hidden" name="incident" value={v.incidentId} />
       <input type="hidden" name="notice" value={n.id} />
-      <div className="inc-suggest">
-        <b>Next: send it yourself, then record it here.</b>
-        <p>The system never sends notices. {n.recipient === "data_subjects" ? "Send it to each person affected" : "Email it to the Commissioner or use the official form"}, then fill this in.</p>
-      </div>
+      {without ? (
+        <div className="inc-suggest hot">
+          <b>Under 6 hours left and not approved yet.</b>
+          <p>You may send it without the Manager&rsquo;s approval. Say why; the Manager is told and it shows in the History.</p>
+        </div>
+      ) : (
+        <div className="inc-suggest">
+          <b>{needsApproval(n.recipient) ? "Next: send it yourself, then record it here." : "When it is ready: send it yourself, then record it here."}</b>
+          <p>The system never sends notices. {n.recipient === "data_subjects" ? "Send it to each person affected" : "Email it to the Commissioner or use the official form"}, then fill this in.{!needsApproval(n.recipient) && " Save the draft first: what is saved is what is kept as sent."}</p>
+        </div>
+      )}
       <div className="ntc-grid three">
         <div className="inv-field">
           <label htmlFor={`${n.id}-at`}>Sent on <span>(Malaysian time)</span></label>
-          <input id={`${n.id}-at`} type="datetime-local" name="sent_at" value={at} max={toKlInput(new Date())} onChange={(e) => setAt(e.target.value)} required />
+          <input id={`${n.id}-at`} type="datetime-local" name="sent_at" value={at} onChange={(e) => setAt(e.target.value)} required />
         </div>
         <div className="inv-field">
           <label htmlFor={`${n.id}-how`}>How it was sent</label>
@@ -143,14 +155,20 @@ function RecordSent({ v }: { v: NoticeView & { notice: Notice } }) {
           <input id={`${n.id}-ref`} name="reference" maxLength={40} />
         </div>
       </div>
+      {without && (
+        <div className="inv-field">
+          <label htmlFor={`${n.id}-skip`}>Why it is going out without approval</label>
+          <textarea id={`${n.id}-skip`} name="without_approval" rows={2} minLength={10} maxLength={300} required />
+        </div>
+      )}
       {late && (
         <div className="inv-field">
           <label htmlFor={`${n.id}-why`}>Reason for the delay <span className="inc-hot">needed: sent after the 72 hours</span></label>
           <textarea id={`${n.id}-why`} name="delay_reason" rows={2} minLength={10} maxLength={1000} required />
         </div>
       )}
-      <div className="inc-row"><button type="submit" className="hub-btn" disabled={pending}>{pending ? "Recording…" : "Record as sent"}</button></div>
-      <Message state={state} />
+      <div className="inc-row"><button type="submit" className="hub-btn" disabled={pending}>{pending ? "Recording…" : without ? "Record as sent without approval" : "Record as sent"}</button></div>
+      <Message state={recordMessageForDraft(state, draftRevision)} />
     </form>
   );
 }
@@ -169,9 +187,15 @@ function Start({ v }: { v: NoticeView }) {
 
 export default function NoticeCard(v: NoticeView) {
   const n = v.notice;
+  // Keep save action state in the same parent that renders the record form.
+  // The confirmed server response, rather than an effect, advances the revision.
+  const save = useAction(saveNotice);
+  const draftRevision = save.state.draftRevision ?? 0;
   const who = (id: string | null) => (id ? v.names[id] ?? "A former user" : "System");
   const title = v.showIncident && n ? `${n.incident_code} · ${NOTICE_NAME[v.recipient]}` : NOTICE_NAME[v.recipient];
 
+  const direct = !needsApproval(v.recipient);
+  const fallback = !direct && v.now >= new Date(v.awareAt).getTime() + FALLBACK_HOURS * 3.6e6;
   let tag = "Not started";
   if (n?.status === "draft") tag = "Draft";
   if (n?.status === "returned") tag = "Sent back";
@@ -192,16 +216,20 @@ export default function NoticeCard(v: NoticeView) {
         {n.status === "returned" && n.review_note && (
           <p className="inc-warn"><Icon name="alert" className="size-4" /><span><b>Sent back:</b> {n.review_note}</span></p>
         )}
-        {(n.status === "draft" || n.status === "returned") && v.canEdit ? <Editor key={`${n.id}-${n.status}`} v={nv} />
+        {(n.status === "draft" || n.status === "returned") && v.canEdit ? <><Editor key={`${n.id}-${n.status}`} v={nv} save={save} />{(direct || fallback) && <RecordSent v={nv} without={!direct} draftRevision={draftRevision} />}</>
           : n.status === "approved" && v.canEdit ? <><details className="ntc-facts"><summary>The approved notice</summary><Body recipient={n.recipient} draft={n.draft} /></details><RecordSent v={nv} /></>
           : n.status === "sent" ? <details className="ntc-facts"><summary>What was sent</summary><Body recipient={n.recipient} draft={n.draft} /></details>
           : <Body recipient={n.recipient} draft={n.draft} />}
         {n.status === "pending_approval" && v.role === "manager" && <Review key={n.id} v={nv} />}
-        {n.status === "pending_approval" && v.role === "dp_lead" && <p className="inv-note">Waiting for the Manager. You will be told in your bell when it is approved or sent back.</p>}
+        {n.status === "pending_approval" && v.role === "dp_lead" && <p className="inv-note">Waiting for the Manager. You will be told in your bell when it is approved or sent back.{!fallback && " If it is still waiting with under 6 hours left, you can send it without approval."}</p>}
+        {n.status === "pending_approval" && v.canEdit && fallback && <RecordSent v={nv} without />}
         {(n.status === "draft" || n.status === "returned") && !v.canEdit && <p className="inv-note">Being written by {who(n.created_by)}.</p>}
         {n.status === "approved" && !v.canEdit && <p className="inv-note">Approved. Waiting for the Compliance Officer to send it and record it as sent.</p>}
         {n.status === "sent" && (
           <p className="ntc-sent"><Icon name="check" className="size-4" />Sent {kl(n.sent_at!)} by {who(n.sent_by)} · {n.method}{n.reference_no ? ` · ref. ${n.reference_no}` : ""}</p>
+        )}
+        {n.status === "sent" && n.sent_without_approval && (
+          <p className="inc-warn"><Icon name="alert" className="size-4" /><span><b>Sent without approval:</b> {n.sent_without_approval}</span></p>
         )}
         {v.note && <p className="inv-note">{v.note}</p>}
       </>
@@ -211,7 +239,7 @@ export default function NoticeCard(v: NoticeView) {
   return (
     <section className={`hub-card ntc${n?.status === "sent" ? " is-sent" : ""}`} id={`notice-${v.recipient}`} aria-labelledby={`ntc-${n?.id ?? v.recipient}`}>
       <h2 id={`ntc-${n?.id ?? v.recipient}`} className="inv-h"><Icon name="mail" />{title}<span className={`inc-chip${tone}`}>{tag}</span></h2>
-      {n && <Stepper step={STEP_OF[n.status]} />}
+      {n && <Stepper recipient={n.recipient} step={stepOf(n.recipient, n.status)} />}
       {body}
     </section>
   );

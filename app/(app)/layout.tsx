@@ -14,7 +14,6 @@ import { markAllRead } from "@/app/(app)/notifications/actions";
 import LiveUpdates from "@/components/app/LiveUpdates";
 import Tour from "@/components/app/Tour";
 import { Suspense } from "react";
-import Pending from "@/components/app/hub/Pending";
 import Motion from "@/components/app/Motion";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -25,7 +24,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const actions: Action[] = [
     ...(me.role === "manager" ? [{ label: "Invite someone", icon: "users", href: "/users?view=invites#invite-heading" } as Action] : []),
     { label: "Mark all notifications as read", icon: "bell", run: "markRead" },
-    { label: "Ask AI (coming soon)", icon: "sparkle", href: "/home?panel=ai" },
     { label: "Show the How it works tour", icon: "log", run: "tour" },
   ];
   // Unread notifications for the bell (RLS: only this person's own alerts).
@@ -46,11 +44,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="hub-me">
             <SearchButton items={searchable} actions={actions} markRead={markAllRead} />
             <BellLink unread={unread ?? 0} />
-            {/* The AI helper is "Coming soon" until the supervisor approves it. */}
-            <Link href="/home?panel=ai" className="hub-ai" data-tour="ai" aria-label="Ask AI, coming soon" title="Ask AI (coming soon)">
-              <Icon name="sparkle" className="size-4" /><span className="lbl">Ask AI</span><span className="hub-tag">Soon</span>
-              <Pending />
-            </Link>
             <AccountMenu name={me.fullName} email={me.email} role={ROLE_LABEL[me.role]} signOut={signOut} />
           </div>
         </header>

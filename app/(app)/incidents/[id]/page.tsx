@@ -11,8 +11,8 @@ import {
   type CriterionCode, type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
-import { NOTICE_NAME, type Notice, type Recipient } from "@/lib/notices";
-import { AssessmentCard, DecisionCard, ExposureCard, TypeForm, type LinkedSet, type Rule } from "./forms";
+import { NOTICE_NAME, noticeSummary, type Notice, type Recipient } from "@/lib/notices";
+import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, TypeForm, type LinkedSet, type Rule } from "./forms";
 import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
 import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
 
@@ -34,7 +34,7 @@ export default async function Page({ params, searchParams }: {
   // Everything is fetched together with the sign-in check.
   const db = await createClient();
   const [me, results] = await Promise.all([requirePage("/incidents"), Promise.all([
-    db.from("incidents").select("id, code, title, status, incident_type, individuals_affected, reported_by, reported_at, aware_at, needs_reassessment, followup_done_at").eq("id", id).maybeSingle(),
+    db.from("incidents").select("id, code, title, status, incident_type, individuals_affected, reported_by, reported_at, aware_at, aware_change_reason, needs_reassessment, followup_done_at").eq("id", id).maybeSingle(),
     db.from("incident_data_sets").select("data_set_id").eq("incident_id", id),
     db.from("data_sets").select("id, code, name, status").order("code"),
     db.from("data_fields").select("id, data_set_id, field_name, category, is_sensitive").order("field_name"),
@@ -139,21 +139,11 @@ export default async function Page({ params, searchParams }: {
   const names = Object.fromEntries(who);
   const view = (recipient: Recipient, notice: Notice | null, needed: boolean): NoticeView => ({
     recipient, notice, incidentId: id, role: me.role === "manager" ? "manager" : "dp_lead", canEdit,
-    canStart: needed && !notice, awareAt: incident.aware_at, names,
+    canStart: needed && !notice, awareAt: incident.aware_at, names, now,
     note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
   });
   const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
-  const noticeSub = (() => {
-    const active = notices.filter((n) => n.status !== "sent");
-    if (!current) return outOfDate ? "Decision out of date" : "After the decision";
-    if (!current.notify_commissioner) return "Not needed";
-    if (active.some((n) => n.status === "approved")) return "Approved: record as sent";
-    if (active.some((n) => n.status === "pending_approval")) return "Waiting for approval";
-    if (active.some((n) => n.status === "returned")) return "Sent back";
-    if (active.length) return active.length === 1 ? "1 draft" : `${active.length} drafts`;
-    if (!sentC || (current.notify_subjects && !notices.some((n) => n.recipient === "data_subjects"))) return "Not started";
-    return `${notices.filter((n) => n.status === "sent").length} sent`;
-  })();
+  const noticeSub = noticeSummary(notices, current, outOfDate);
 
   const tab = sp.tab === "history" || sp.tab === "notices" || sp.tab === "tasks" ? sp.tab : "response";
   const history = tab === "history";
@@ -223,7 +213,7 @@ export default async function Page({ params, searchParams }: {
         {deadlinesCard}
         <section className="hub-card" aria-labelledby="who-h">
           <h2 id="who-h" className="inv-h"><Icon name="stamp" />Who approves</h2>
-          <p className="inv-sub">A Manager approves every notice before it is sent. Nobody can approve a draft they wrote. The system never sends a notice itself.</p>
+          <p className="inv-sub">A Manager approves the Commissioner notice before it is sent; nobody approves a draft they wrote. With under 6 hours left it may go out without approval, with a reason. The notice to the people affected and extra information need no approval. The system never sends a notice itself.</p>
           {notices.length > 0 && (
             <ol className="inc-log">
               {notices.flatMap((n) => [
@@ -247,7 +237,7 @@ export default async function Page({ params, searchParams }: {
         <section className="hub-card" aria-labelledby="tsk-h">
           <h2 id="tsk-h" className="inv-h"><Icon name="check" />Tasks for this incident{tasks.length > 0 && <span className="inc-chip">{openTasks.length} open · {tasks.length - openTasks.length} done</span>}</h2>
           {canEdit && <AddTask incidentId={id} people={people} />}
-          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
+          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} now={now} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
           {canEdit && <p className="inv-note">The person given a task is told in their bell. Staff see only the tasks given to them, never the rest of the incident.</p>}
         </section>
       </div>
@@ -334,7 +324,8 @@ export default async function Page({ params, searchParams }: {
                 exposed={exposed.map((e) => ({ name: e.field_name_snapshot, category: e.category_snapshot, sensitive: e.sensitive_snapshot }))} />
               <AssessmentCard incidentId={id} canEdit={canEdit} confirmed={confirmed} run={latestRun} stale={stale} rules={rules} />
               <DecisionCard incidentId={id} canEdit={canEdit} ready={ready} run={latestRun} outOfDate={outOfDate}
-                suggestion={ready ? { commissioner: s!.notify_commissioner, subjects: s!.notify_subjects, because: met } : null}
+                suggestion={ready ? { commissioner: s!.notify_commissioner, subjects: s!.notify_subjects, because: met,
+                  idOnly: rules.some((r) => r.code === "IDENTITY_FRAUD" && r.result === "not_met" && r.reason.startsWith("An ID number was exposed")) } : null}
                 current={decision ? {
                   id: decision.id, text: decisionText(decision), commissioner: decision.notify_commissioner, subjects: decision.notify_subjects,
                   reason: decision.reason, by: name(decision.decided_by), at: kl(decision.decided_at),
@@ -349,7 +340,8 @@ export default async function Page({ params, searchParams }: {
                     ? <TypeForm incidentId={id} type={incident.incident_type as IncidentType} />
                     : TYPE_LABEL[incident.incident_type as IncidentType]}</dd></div>
                   <div><dt>Reported by</dt><dd>{name(incident.reported_by)} · {kl(incident.reported_at)}</dd></div>
-                  <div><dt>Business became aware</dt><dd>{kl(incident.aware_at)}</dd></div>
+                  <div><dt>Business became aware</dt><dd><AwareForm incidentId={id} awareAt={incident.aware_at} reportedAt={incident.reported_at}
+                    shown={kl(incident.aware_at)} reason={incident.aware_change_reason} canChange={canEdit && decisions.length === 0} /></dd></div>
                   <div><dt>What happened</dt><dd className="inc-text">{description ?? "Not recorded"}</dd></div>
                   {containment && <div><dt>Containment</dt><dd className="inc-text">{containment}</dd></div>}
                 </dl>

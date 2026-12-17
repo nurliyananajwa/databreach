@@ -1,51 +1,22 @@
 "use client";
 
 import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
 import { devSignIn, type SignInState } from "./actions";
 import { ROLE_LABEL } from "@/lib/roles";
 
-const ACCOUNTS = [
-  { role: "manager", label: ROLE_LABEL.manager, who: "Najwa" },
-  { role: "dp_lead", label: ROLE_LABEL.dp_lead, who: "Farid" },
-  { role: "staff", label: ROLE_LABEL.staff, who: "Siti" },
-];
-
-function AccountButton({ role, label, who }: (typeof ACCOUNTS)[number]) {
-  const { pending, data } = useFormStatus();
-  const busy = pending && data?.get("role") === role;
-  return (
-    <button
-      type="submit"
-      name="role"
-      value={role}
-      disabled={pending}
-      className="pa-account-button"
-    >
-      <span>{label}</span>
-      <span>{busy ? "Signing in…" : who}</span>
-    </button>
-  );
-}
-
 export default function DevSignIn() {
-  const [state, action] = useActionState<SignInState, FormData>(devSignIn, {});
+  const [state, action, pending] = useActionState<SignInState, FormData>(devSignIn, {});
   return (
-    <section className="pa-dev" aria-labelledby="dev-heading">
-      <h2 id="dev-heading">Local test access</h2>
-      <p>
-        Test accounts for building the system. Turned off on the live site.
-      </p>
-      <form action={action}>
-        {ACCOUNTS.map((a) => (
-          <AccountButton key={a.role} {...a} />
-        ))}
-      </form>
-      {state.error && (
-        <p role="alert" className="pa-error">
-          {state.error}
-        </p>
-      )}
-    </section>
+    <form action={action} className="auth-form" aria-busy={pending}>
+      <label htmlFor="demo-role">Demo account</label>
+      <select id="demo-role" name="role" required defaultValue="" disabled={pending}>
+        <option value="" disabled>Choose your role</option>
+        <option value="staff">{ROLE_LABEL.staff} · Siti</option>
+        <option value="dp_lead">{ROLE_LABEL.dp_lead} · Farid</option>
+        <option value="manager">{ROLE_LABEL.manager} · Najwa</option>
+      </select>
+      {state.error && <p role="alert" className="auth-error">{state.error}</p>}
+      <button type="submit" className="auth-submit" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
+    </form>
   );
 }

@@ -13,7 +13,8 @@ export default async function Page() {
   const sets = ((data ?? []) as { id: string; name: string }[]);
   return (
     <>
-      <PageHeader title="Report a breach" intro="Tell the Compliance Officer what happened. Report it even if you are not sure. It takes about two minutes." />
+      <PageHeader title="Report a breach" intro="Describe what happened, even if you are unsure. The report helper can suggest a breach type and data sets."
+        action={{ href: "#report-helper", label: "Go to report helper" }} />
       <main id="main" className="hub-main">
         <div className="rep-grid">
           <ReportForm sets={sets} followHref={me.role === "staff" ? "/my-reports" : "/incidents"} />

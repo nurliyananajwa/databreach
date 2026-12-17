@@ -25,7 +25,11 @@ IMS568 Capstone, Faculty of Information Science, UiTM Puncak Perdana.
 | 3 | Incidents: report a breach (with type), incident list and page, exposure, assessment, decision, deadlines, history; an out-of-date decision switches deadlines back on | Done |
 | – | Galaxy glass look: night-sky header with a radar on Home, liquid-glass menu and folder tabs, Geist font; the landing page is switched off (`/` goes to sign-in) | Done |
 | 4 | Tasks, notices with Manager approval (drafted, approved, recorded as sent), closing an incident, Approvals and Tasks pages, breach register with CSV | Done |
-| 5 | Reports, testing, deployment | Next |
+| 5 | Reports, testing, deployment | Reports implemented; QA in progress; deployment pending |
+
+The current fictional demo organisation is **Teras Payroll Solutions Sdn Bhd**.
+Earlier archived HTML mockups used a clinic scenario; those are historical designs,
+not the current live demo data.
 
 Pages for later sprints show a "Coming in Sprint N" card.
 
@@ -66,8 +70,7 @@ Put the `.env.local` file in the `databreach` folder (the same folder as
 npm run dev
 ```
 
-Open http://localhost:3000. Until Google sign-in is switched on, open
-**Development access** on the sign-in page and pick a test role.
+Open http://localhost:3000. Invited people sign in with Google. On a test setup (`DEV_LOGIN=true`) the page also shows email sign-in and a demo card for Staff, Compliance Officer or Manager.
 
 ### Commands
 
@@ -77,6 +80,7 @@ Open http://localhost:3000. Until Google sign-in is switched on, open
 | `npm run build` | Builds the app the way the live site runs it |
 | `npm start` | Runs the built app (after `npm run build`) |
 | `npm run typecheck` | Checks the TypeScript for errors |
+| `npm run test:unit` | Runs report-helper, notice-summary, report filtering and CSV regression tests without Supabase |
 | `npm run db:test` | Runs the database test suite on a local PostgreSQL (see `supabase/README.md`) |
 
 ### Settings (`.env.local`)
@@ -93,7 +97,7 @@ Open http://localhost:3000. Until Google sign-in is switched on, open
 ```
 app/
   page.tsx                 Landing page
-  sign-in/                 Sign-in page and its moving data background
+  sign-in/                 Sign-in page and demo account selection
   not-invited/             Shown to a signed-in account nobody invited
   auth/callback/           Google sign-in returns here
   (app)/                   Everything behind sign-in

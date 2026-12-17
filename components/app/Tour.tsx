@@ -20,7 +20,6 @@ const STEPS: Step[] = [
   { target: "side", title: "Activity log", body: "Every change by anyone, saved and locked so it can never be edited. New entries appear live, no refresh needed.", roles: ["manager"] },
   { target: "side", title: "Alerts", body: "Reminders meant for you. New ones appear live, no refresh needed.", roles: ["staff", "dp_lead"] },
   { target: "progress", title: "The four steps", body: "Every breach goes Locate, Assess, Notify, Record. Click a step to see what happens and who does it.", roles: ["dp_lead", "manager"] },
-  { target: "ai", title: "Ask AI (coming soon)", body: "An AI helper is on its way. It will suggest; a person always decides." },
 ];
 
 const PAD = 8;

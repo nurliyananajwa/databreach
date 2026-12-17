@@ -62,10 +62,10 @@ export async function completeTask(_prev: ActionState, form: FormData): Promise<
   const incident = read(form, "incident");
   if (!UUID.test(task)) return GONE;
   const db = await createClient();
-  const { error } = await db.rpc("complete_task", { p_task: task });
+  const { error } = await db.rpc("complete_task", { p_task: task, p_note: read(form, "note").slice(0, 300) || null });
   if (error) return error.code === "P0002" ? GONE : fail(error.message, "It could not be marked done. Please try again.");
   refresh(UUID.test(incident) ? incident : null);
-  return { ok: "Done." };
+  return { ok: "Done. The Compliance Officer has been told." };
 }
 
 export async function closeIncident(_prev: ActionState, form: FormData): Promise<ActionState> {

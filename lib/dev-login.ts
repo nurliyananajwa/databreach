@@ -8,3 +8,7 @@ export function devLoginEnabled() {
 export function googleEnabled() {
   return process.env.GOOGLE_SIGN_IN === "true";
 }
+
+// Email and password sign-in is for the test accounts only. Invited people sign
+// in with Google, so on the live site this stays off.
+export const emailPasswordEnabled = devLoginEnabled;
