@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { klDateTime } from "@/lib/incidents";
+import { recordMessageForDraft } from "@/lib/action-state";
 import { FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, needsApproval, stepOf, toKlInput, type Notice, type Recipient } from "@/lib/notices";
 import { approveNotice, markFollowupDone, recordSent, saveNotice, startNotice } from "./notice-actions";
 
@@ -58,9 +59,8 @@ function Body({ recipient, draft }: { recipient: Recipient; draft: Record<string
   );
 }
 
-function Editor({ v, onSaved }: { v: NoticeView & { notice: Notice }; onSaved: () => void }) {
-  const { state, pending, onSubmit } = useAction(saveNotice);
-  useEffect(() => { if (state.ok) onSaved(); }, [state, onSaved]);
+function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnType<typeof useAction> }) {
+  const { state, pending, onSubmit } = save;
   const n = v.notice;
   return (
     <form onSubmit={onSubmit} className="ntc-form">
@@ -119,12 +119,12 @@ function Review({ v }: { v: NoticeView & { notice: Notice } }) {
 function RecordSent({ v, without, draftRevision = 0 }: { v: NoticeView & { notice: Notice }; without?: boolean; draftRevision?: number }) {
   const { state, pending, onSubmit } = useAction(recordSent);
   const n = v.notice;
-  const [submittedRevision, setSubmittedRevision] = useState(draftRevision);
   const [at, setAt] = useState(() => toKlInput(new Date(v.now)));
   const late = n.recipient === "commissioner" && new Date(`${at}:00+08:00`).getTime() > new Date(v.awareAt).getTime() + 72 * 3.6e6;
   const methods = n.recipient === "data_subjects" ? METHODS.filter((m) => !m.includes("Commissioner") && m !== "Official online form") : METHODS.filter((m) => !m.includes("each person"));
   return (
-    <form onSubmit={(e) => { setSubmittedRevision(draftRevision); onSubmit(e); }} className="ntc-form">
+    <form onSubmit={onSubmit} className="ntc-form">
+      <input type="hidden" name="draft_revision" value={draftRevision} />
       <input type="hidden" name="incident" value={v.incidentId} />
       <input type="hidden" name="notice" value={n.id} />
       {without ? (
@@ -168,7 +168,7 @@ function RecordSent({ v, without, draftRevision = 0 }: { v: NoticeView & { notic
         </div>
       )}
       <div className="inc-row"><button type="submit" className="hub-btn" disabled={pending}>{pending ? "Recording…" : without ? "Record as sent without approval" : "Record as sent"}</button></div>
-      <Message state={submittedRevision === draftRevision ? state : {}} />
+      <Message state={recordMessageForDraft(state, draftRevision)} />
     </form>
   );
 }
@@ -187,8 +187,10 @@ function Start({ v }: { v: NoticeView }) {
 
 export default function NoticeCard(v: NoticeView) {
   const n = v.notice;
-  const [draftRevision, setDraftRevision] = useState(0);
-  const onDraftSaved = useCallback(() => setDraftRevision(r => r + 1), []);
+  // Keep save action state in the same parent that renders the record form.
+  // The confirmed server response, rather than an effect, advances the revision.
+  const save = useAction(saveNotice);
+  const draftRevision = save.state.draftRevision ?? 0;
   const who = (id: string | null) => (id ? v.names[id] ?? "A former user" : "System");
   const title = v.showIncident && n ? `${n.incident_code} · ${NOTICE_NAME[v.recipient]}` : NOTICE_NAME[v.recipient];
 
@@ -214,7 +216,7 @@ export default function NoticeCard(v: NoticeView) {
         {n.status === "returned" && n.review_note && (
           <p className="inc-warn"><Icon name="alert" className="size-4" /><span><b>Sent back:</b> {n.review_note}</span></p>
         )}
-        {(n.status === "draft" || n.status === "returned") && v.canEdit ? <><Editor key={`${n.id}-${n.status}`} v={nv} onSaved={onDraftSaved} />{(direct || fallback) && <RecordSent v={nv} without={!direct} draftRevision={draftRevision} />}</>
+        {(n.status === "draft" || n.status === "returned") && v.canEdit ? <><Editor key={`${n.id}-${n.status}`} v={nv} save={save} />{(direct || fallback) && <RecordSent v={nv} without={!direct} draftRevision={draftRevision} />}</>
           : n.status === "approved" && v.canEdit ? <><details className="ntc-facts"><summary>The approved notice</summary><Body recipient={n.recipient} draft={n.draft} /></details><RecordSent v={nv} /></>
           : n.status === "sent" ? <details className="ntc-facts"><summary>What was sent</summary><Body recipient={n.recipient} draft={n.draft} /></details>
           : <Body recipient={n.recipient} draft={n.draft} />}

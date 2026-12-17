@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { UUID, failWith, type ActionState } from "@/lib/action-state";
+import { UUID, failWith, afterDraftSave, type ActionState } from "@/lib/action-state";
 import { METHODS, WRITTEN, fromKlInput, missingPart, needsApproval, type Notice, type Recipient } from "@/lib/notices";
 
 // Notices: the Compliance Officer drafts and records them as sent; the Manager
@@ -55,7 +55,11 @@ export async function startNotice(_prev: ActionState, form: FormData): Promise<A
   return { ok: needsApproval(recipient) ? "Draft started. Check every part, then send it for approval." : "Draft started. Check every part, save it, send it yourself, then record it as sent." };
 }
 
-export async function saveNotice(_prev: ActionState, form: FormData): Promise<ActionState> {
+export async function saveNotice(prev: ActionState, form: FormData): Promise<ActionState> {
+  return afterDraftSave(prev, await saveNoticeDraft(form));
+}
+
+async function saveNoticeDraft(form: FormData): Promise<ActionState> {
   await requireRole("dp_lead");
   const incident = read(form, "incident");
   const notice = read(form, "notice");
@@ -100,6 +104,12 @@ export async function approveNotice(_prev: ActionState, form: FormData): Promise
 }
 
 export async function recordSent(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const revision = Number(form.get("draft_revision") ?? 0);
+  const result = await recordSentNotice(form);
+  return { ...result, draftRevision: Number.isSafeInteger(revision) && revision >= 0 ? revision : 0 };
+}
+
+async function recordSentNotice(form: FormData): Promise<ActionState> {
   await requireRole("dp_lead");
   const incident = read(form, "incident");
   const notice = read(form, "notice");

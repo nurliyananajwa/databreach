@@ -9,7 +9,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "databreach-unit-"));
 execFileSync(process.execPath, [
-  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts",
+  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts",
   "--module", "commonjs", "--moduleResolution", "node", "--target", "ES2022",
   "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
 ], { cwd: root, stdio: "inherit" });
@@ -105,4 +105,17 @@ test("report CSV filters rows and includes matching aggregate tables", () => {
   assert.ok(!result.includes("INC-EXCLUDED"));
   assert.ok(result.includes("Total,1,0,0,0,0,0,1"));
   assert.ok(result.includes("Feb 2026,1"));
+});
+
+const { afterDraftSave, recordMessageForDraft } = require(path.join(out, "action-state.js"));
+test("record validation is visible until a successful draft save", () => {
+  const blank = afterDraftSave({}, {ok:"Draft saved"});
+  const error = {error:"Fill in What you can do", draftRevision:blank.draftRevision};
+  assert.equal(recordMessageForDraft(error, blank.draftRevision).error, error.error);
+  const failed = afterDraftSave(blank, {error:"Save failed"});
+  assert.equal(recordMessageForDraft(error, failed.draftRevision).error, error.error);
+  const corrected = afterDraftSave(failed, {ok:"Draft saved"});
+  assert.deepEqual(recordMessageForDraft(error, corrected.draftRevision), {});
+  const newError = {error:"Choose how it was sent", draftRevision:corrected.draftRevision};
+  assert.equal(recordMessageForDraft(newError, corrected.draftRevision).error, newError.error);
 });
