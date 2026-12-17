@@ -80,7 +80,7 @@ Open http://localhost:3000. Invited people sign in with Google. On a test setup 
 | `npm run build` | Builds the app the way the live site runs it |
 | `npm start` | Runs the built app (after `npm run build`) |
 | `npm run typecheck` | Checks the TypeScript for errors |
-| `npm run test:unit` | Runs report-helper and notice-summary regression tests without Supabase |
+| `npm run test:unit` | Runs report-helper, notice-summary, report filtering and CSV regression tests without Supabase |
 | `npm run db:test` | Runs the database test suite on a local PostgreSQL (see `supabase/README.md`) |
 
 ### Settings (`.env.local`)

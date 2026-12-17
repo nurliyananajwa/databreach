@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <PageHeader title="Reports" intro="Incidents by type and stage for any period. Save one as a report for the Manager to approve, then print it as a PDF." />
+      <PageHeader title="Reports" intro="Incidents by type and stage for a period of up to three years. Save one as a report for the Manager to approve, then print it as a PDF." />
       <main id="main" className="hub-main">
         <div className="hub-grid">
           <section className="hub-card rpt-wide rpt-bar" aria-labelledby="f-h">
@@ -48,7 +48,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                 <a href={`/reports/csv${q}`} className="hub-btn soft" download>Download CSV</a>
               </span>
             </form>
-            <p className="reg-note">Showing {filterText(f)}. Incidents count in the month the business became aware of them. Times are Malaysian time.</p>
+            <p className="reg-note">Showing {filterText(f)}. {f.rangeLimited && "The selected period was shortened to the latest 36 months. "}Incidents count in the month the business became aware of them. Times are Malaysian time.</p>
           </section>
 
           <section className="hub-card rpt-wide rpt-saved" aria-labelledby="sv-h">

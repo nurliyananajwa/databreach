@@ -1,6 +1,6 @@
 // The breach register (Sprint 4): shared by the page and its CSV download, so
 // both always show the same rows and columns.
-import { STATUS_LABEL, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
+import { STATUS_LABEL, TYPE_LABEL, type IncidentType } from "./incidents";
 
 export type RegisterRow = {
   incident_id: string; code: string; title: string; incident_type: IncidentType; status: string;
@@ -17,7 +17,7 @@ export type Filters = { view: View; q: string; type: IncidentType | ""; year: st
 
 export function readFilters(sp: Record<string, string | undefined>): Filters {
   const view = VIEWS.includes(sp.view as View) ? (sp.view as View) : "all";
-  const type = sp.type && sp.type in TYPE_LABEL ? (sp.type as IncidentType) : "";
+  const type = sp.type && Object.hasOwn(TYPE_LABEL, sp.type) ? (sp.type as IncidentType) : "";
   const year = /^\d{4}$/.test(sp.year ?? "") ? sp.year! : "";
   return { view, q: (sp.q ?? "").trim().slice(0, 80), type, year };
 }
@@ -77,7 +77,7 @@ export const CSV_COLUMNS: [string, (r: RegisterRow) => string][] = [
 
 /** One CSV cell. A leading = + - @ is neutralised so a spreadsheet never runs it as a formula. */
 export function csvCell(v: string) {
-  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  const safe = /^(?:\s*[=+\-@＝＋－＠]|[\t\r\n])/.test(v) ? `'${v}` : v;
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 

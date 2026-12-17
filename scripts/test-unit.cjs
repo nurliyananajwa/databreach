@@ -9,7 +9,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "databreach-unit-"));
 execFileSync(process.execPath, [
-  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts",
+  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts",
   "--module", "commonjs", "--moduleResolution", "node", "--target", "ES2022",
   "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
 ], { cwd: root, stdio: "inherit" });
@@ -62,4 +62,47 @@ test("notices summary preserves approval workflow statuses", () => {
   assert.equal(needsApproval("commissioner"), true);
   assert.equal(needsApproval("data_subjects"), false);
   assert.equal(needsApproval("commissioner_update"), false);
+});
+
+const { readReportFilters, inReport, summarise } = require(path.join(out, "reports.js"));
+const { csvCell, toCsv } = require(path.join(out, "register.js"));
+const { reportCsv } = require(path.join(out, "report-csv.js"));
+const row = (overrides) => ({ incident_id: "id", code: "INC-TEST", title: "Synthetic payroll event", incident_type: "wrong_recipient", status: "reported", aware_at: "2026-01-31T16:00:00Z", reported_at: "2026-01-31T17:00:00Z", individuals_affected: null, data_types: ["Name", "Salary"], sensitive: false, decision: null, decision_reason: null, decided_at: null, decision_current: false, commissioner_sent_at: null, subjects_sent_at: null, delay_reason: null, closed_at: null, retain_until: null, ...overrides });
+test("report periods are bounded consistently to 36 months", () => {
+  const f = readReportFilters({from: "2020-01", to: "2026-12", type: "constructor"});
+  assert.equal(f.rangeLimited, true);
+  assert.equal(f.from, "2024-01");
+  assert.equal(f.type, "");
+  const rows = inReport([row({aware_at: "2023-12-01T00:00:00Z"}), row({})], f);
+  const s = summarise(rows, f);
+  assert.equal(s.months.length, 36);
+  assert.equal(s.byMonth.reduce((a,b)=>a+b,0), s.total);
+});
+test("report month and filters use Malaysian time", () => {
+  const f = readReportFilters({from: "2026-02", to: "2026-02", type: "wrong_recipient", stage: "reported"});
+  const rows = inReport([row({}), row({status:"closed"}), row({incident_type:"malware"}), row({aware_at:"2026-01-31T15:59:00Z"})], f);
+  assert.equal(rows.length, 1);
+  const s = summarise(rows, f);
+  assert.equal(s.total, 1);
+  assert.deepEqual(s.byMonth, [1]);
+  assert.equal(s.matrix.flatMap(r=>r.cells).reduce((a,b)=>a+b,0),1);
+});
+test("CSV handles quotes, commas, lines, formula prefixes and UTF-8 BOM", () => {
+  assert.equal(csvCell('A,"B"'), '"A,""B"""');
+  assert.equal(csvCell("=1+1"), "'=1+1");
+  assert.equal(csvCell("  +1"), "'  +1");
+  assert.equal(csvCell("\n@SUM(A1)"), "\"'\n@SUM(A1)\"");
+  const result = toCsv([row({title:'Payroll, "QA"'})]);
+  assert.equal(result.charCodeAt(0), 0xFEFF);
+  assert.ok(result.includes('"Payroll, ""QA"""'));
+  assert.ok(result.endsWith("\r\n"));
+});
+test("report CSV filters rows and includes matching aggregate tables", () => {
+  const f = readReportFilters({from:"2026-02",to:"2026-02",type:"wrong_recipient",stage:"reported"});
+  const result = reportCsv([row({code:"INC-INCLUDED"}),row({code:"INC-EXCLUDED",status:"closed"})],f);
+  assert.equal(result.charCodeAt(0),0xFEFF);
+  assert.ok(result.includes("INC-INCLUDED"));
+  assert.ok(!result.includes("INC-EXCLUDED"));
+  assert.ok(result.includes("Total,1,0,0,0,0,0,1"));
+  assert.ok(result.includes("Feb 2026,1"));
 });

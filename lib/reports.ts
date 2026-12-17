@@ -1,14 +1,16 @@
 // Reports (Sprint 5): incidents by type, stage and month for a chosen period.
 // Built from breach_register(), so the numbers always match the register.
-import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
-import { isUndecided, toldLate, type RegisterRow } from "@/lib/register";
+import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL, type IncidentType } from "./incidents";
+import { isUndecided, toldLate, type RegisterRow } from "./register";
 
 export const STAGES = ["reported", "assessing", "decided", "notified", "follow_up", "closed"] as const;
 export type Stage = (typeof STAGES)[number];
 
-export type ReportFilters = { from: string; to: string; type: IncidentType | ""; stage: Stage | "" };
+export type ReportFilters = { from: string; to: string; type: IncidentType | ""; stage: Stage | ""; rangeLimited?: boolean };
 
-const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+const MONTH = /^[1-9]\d{3}-(0[1-9]|1[0-2])$/;
+const monthIndex = (key: string) => { const [y, m] = key.split("-").map(Number); return y * 12 + m - 1; };
+const monthKey = (index: number) => `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, "0")}`;
 const klMonth = (iso: string) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(new Date(iso)).slice(0, 7);
 
 /** Default: January to this month, this year (Malaysian time). */
@@ -17,9 +19,12 @@ export function readReportFilters(sp: Record<string, string | undefined>, now = 
   let from = MONTH.test(sp.from ?? "") ? sp.from! : `${thisMonth.slice(0, 4)}-01`;
   let to = MONTH.test(sp.to ?? "") ? sp.to! : thisMonth;
   if (from > to) [from, to] = [to, from];
-  const type = sp.type && sp.type in TYPE_LABEL ? (sp.type as IncidentType) : "";
+  // Match the saved-report limit; never include rows outside the chart period.
+  const rangeLimited = monthIndex(to) - monthIndex(from) >= 36;
+  if (rangeLimited) from = monthKey(monthIndex(to) - 35);
+  const type = sp.type && Object.hasOwn(TYPE_LABEL, sp.type) ? (sp.type as IncidentType) : "";
   const stage = STAGES.includes(sp.stage as Stage) ? (sp.stage as Stage) : "";
-  return { from, to, type, stage };
+  return { from, to, type, stage, rangeLimited };
 }
 
 export function inReport(rows: RegisterRow[], f: ReportFilters) {
