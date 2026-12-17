@@ -536,6 +536,26 @@
   "type": "insider_misuse"
  },
  {
+  "text": "An employee intentionally copied and sold confidential personnel records to a third party",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "A worker deliberately copied staff records and sold them without authorisation",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "An insider used their authorised access to steal employee data for personal profit",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "An employee secretly exported payroll data and sold it to an unauthorised buyer",
+  "type": "insider_misuse"
+ },
+ {
+  "text": "Pekerja sengaja menyalin dan menjual rekod kakitangan kepada pihak luar",
+  "type": "insider_misuse"
+ },
+ {
   "text": "We accidentally published the patient list on our public website",
   "type": "accidental_disclosure"
  },

@@ -11,7 +11,7 @@ import {
   type CriterionCode, type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
-import { NOTICE_NAME, type Notice, type Recipient } from "@/lib/notices";
+import { NOTICE_NAME, noticeSummary, type Notice, type Recipient } from "@/lib/notices";
 import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, TypeForm, type LinkedSet, type Rule } from "./forms";
 import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
 import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
@@ -143,17 +143,7 @@ export default async function Page({ params, searchParams }: {
     note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
   });
   const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
-  const noticeSub = (() => {
-    const active = notices.filter((n) => n.status !== "sent");
-    if (!current) return outOfDate ? "Decision out of date" : "After the decision";
-    if (!current.notify_commissioner) return "Not needed";
-    if (active.some((n) => n.status === "approved")) return "Approved: record as sent";
-    if (active.some((n) => n.status === "pending_approval")) return "Waiting for approval";
-    if (active.some((n) => n.status === "returned")) return "Sent back";
-    if (active.length) return active.length === 1 ? "1 draft" : `${active.length} drafts`;
-    if (!sentC || (current.notify_subjects && !notices.some((n) => n.recipient === "data_subjects"))) return "Not started";
-    return `${notices.filter((n) => n.status === "sent").length} sent`;
-  })();
+  const noticeSub = noticeSummary(notices, current, outOfDate);
 
   const tab = sp.tab === "history" || sp.tab === "notices" || sp.tab === "tasks" ? sp.tab : "response";
   const history = tab === "history";

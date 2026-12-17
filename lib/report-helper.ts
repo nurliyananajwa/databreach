@@ -14,7 +14,9 @@ const SAME: Record<string, string> = {
   hantar: "sent", send: "sent", sending: "sent", emel: "email", emailed: "email", emails: "email", mail: "email", mailed: "email",
   dedah: "public", terdedah: "public", didedahkan: "public", umum: "public", publicly: "public", published: "public", publish: "public", terbuka: "public",
   ransom: "ransomware", encrypted: "ransomware", locked: "ransomware", dikunci: "ransomware", virus: "malware", trojan: "malware", spyware: "malware", keylogger: "malware",
-  pekerja: "employee", kakitangan: "employee", employees: "employee", worker: "employee",
+  pekerja: "employee", kakitangan: "employee", employees: "employee", worker: "employee", workers: "employee",
+  copied: "copy", copying: "copy", copies: "copy", sold: "sell", selling: "sell", sells: "sell",
+  deliberately: "intentional", intentionally: "intentional", purposeful: "intentional",
   muat: "upload", uploaded: "upload", naik: "upload",
 };
 function stem(w: string) {
@@ -26,6 +28,42 @@ function stem(w: string) {
 }
 function words(text: string, dropGeneric = false) {
   return new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(w => !STOP.has(w)).map(stem).filter(w => !(dropGeneric && GENERIC.has(w))));
+}
+
+// Data-set matching has a different purpose from category matching. Preserve
+// people words here (staff/employee), and require every distinctive name term.
+// A mention of the wrong client alone must not imply their contact list.
+const DATA_ALIASES: Record<string, string> = {
+  staff: "employee", employees: "employee", personnel: "employee", workers: "employee", worker: "employee",
+  pekerja: "employee", kakitangan: "employee", rekod: "record", records: "record",
+  details: "record", information: "record", data: "record", databases: "database",
+  lists: "list", files: "file", systems: "system", contacts: "contact",
+  salaries: "payroll", salary: "payroll", wages: "payroll", wage: "payroll", gaji: "payroll",
+  clients: "client", customers: "customer", pelanggan: "customer", patients: "patient",
+};
+const DATA_GENERIC = new Set(["record", "list", "file", "system", "database", "set", "register", "info"]);
+const PEOPLE_TERMS = new Set(["employee", "client", "customer", "patient", "student", "member", "applicant"]);
+function dataWords(text: string) {
+  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+    .map(w => DATA_ALIASES[w] ?? w)
+    .filter(w => !STOP.has(w) || w === "employee");
+}
+function matchingDataSets(text: string, sets: { id: string; name: string }[]) {
+  const tokens = dataWords(text);
+  const terms = new Set(tokens);
+  return sets.map(set => {
+    const name = [...new Set(dataWords(set.name).filter(w => !DATA_GENERIC.has(w)))];
+    if (!name.length || !name.every(w => terms.has(w))) return { ...set, score: 0 };
+    // A people group by itself is not a data set: "staff member" and "wrong
+    // client" are not evidence. Require a nearby record/list/file qualifier.
+    if (name.length === 1 && PEOPLE_TERMS.has(name[0])) {
+      const recordMention = tokens.some((word, i) => word === name[0] &&
+        [tokens[i - 1], tokens[i + 1]].some(w => DATA_GENERIC.has(w)));
+      if (!recordMention) return { ...set, score: 0 };
+    }
+    return { ...set, score: name.length };
+  }).filter(set => set.score > 0).sort((a, b) => b.score - a.score).slice(0, 2)
+    .map(({ id, name }) => ({ id, name }));
 }
 
 const samples = examples.map(row => ({ type: row.type, terms: words(row.text, true) }));
@@ -65,11 +103,15 @@ export function suggestReport(text: string, sets: { id: string; name: string }[]
     const found = new Set([...terms].map(t => keywords.get(t)).filter(Boolean) as string[]);
     if (found.size === 1) pick = [...found][0];
   }
+  // Stolen credentials can otherwise look like a stolen-device incident. Only
+  // use this explicit access cue when the report has no confident sample match.
+  if (!pick && terms.has("hack") &&
+      (terms.has("credential") || terms.has("access") || terms.has("account")) &&
+      !terms.has("ransomware") && !terms.has("malware") &&
+      !/\b(?:not|never|no)\s+(?:been\s+)?hack(?:ed|ing|er)?\b/i.test(text)) {
+    pick = "unauthorised_access";
+  }
   const type = INCIDENT_TYPES.find(t => t === pick) ?? null;
-  const places = sets.map(set => {
-    const name = [...words(set.name, true)];
-    const hits = name.filter(word => terms.has(word)).length;
-    return { id: set.id, name: set.name, score: name.length ? hits / name.length : 0 };
-  }).filter(set => set.score >= 0.5).sort((a, b) => b.score - a.score).slice(0, 2).map(({ id, name }) => ({ id, name }));
+  const places = matchingDataSets(text, sets);
   return { type: type as IncidentType | null, places, tooShort: false };
 }

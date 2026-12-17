@@ -68,6 +68,28 @@ export function stepOf(r: Recipient, s: NoticeStatus) {
   return s === "sent" ? 1 : 0;
 }
 
+/** Compact summary for the incident's Notices tab. A completed Commissioner
+ * notice is never described as "Not started" while another notice is needed. */
+export function noticeSummary(
+  notices: Pick<Notice, "recipient" | "status">[],
+  decision: { notify_commissioner: boolean; notify_subjects: boolean } | null,
+  outOfDate = false,
+) {
+  if (!decision) return outOfDate ? "Decision out of date" : "After the decision";
+  if (!decision.notify_commissioner) return "Not needed";
+  const sent = notices.filter(n => n.status === "sent");
+  const active = notices.filter(n => n.status !== "sent");
+  const prefix = sent.length ? `${sent.length} sent · ` : "";
+  if (active.some(n => n.status === "approved")) return `${prefix}Approved: record as sent`;
+  if (active.some(n => n.status === "pending_approval")) return `${prefix}Waiting for approval`;
+  if (active.some(n => n.status === "returned")) return `${prefix}Sent back`;
+  if (active.length) return `${prefix}${active.length} draft${active.length === 1 ? "" : "s"}`;
+  const required = (["commissioner", ...(decision.notify_subjects ? ["data_subjects"] : [])] as Recipient[]);
+  const pending = required.filter(r => !sent.some(n => n.recipient === r)).length;
+  if (pending) return sent.length ? `${prefix}${pending} pending` : "Not started";
+  return `${sent.length} sent`;
+}
+
 /** The first written part still empty (fewer than 5 characters), if any. */
 export function missingPart(r: Recipient, get: (key: string) => string) {
   return WRITTEN[r].find((f) => get(f.key).trim().length < 5);
