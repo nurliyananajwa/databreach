@@ -6,7 +6,7 @@ import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 
 // The top of every signed-in page: the night-sky band with the title, then the
 // folder tabs (the current page's tab joins the light sheet below).
-// Home (big) adds the radar and the glass attention cards; other pages with a
+// Home (big) adds the radar and the glass card stack; other pages with a
 // running deadline show the 72-hour clock as a glass card.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
@@ -24,7 +24,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   action?: { href: string; label: string; urgent?: boolean; tour?: string };
   /** Home only: the radar's deadline dot. "hot" (coral) in the last 24 hours and after. */
   deadline?: "hot" | "calm" | null;
-  /** Home only: all current glass attention cards. */
+  /** Home only: the glass cards that take turns in front. */
   stack?: StackItem[];
   children?: React.ReactNode;
 }) {
