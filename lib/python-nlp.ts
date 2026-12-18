@@ -1,6 +1,6 @@
 import "server-only";
 
-import { spawn } from "node:child_process";
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import path from "node:path";
 import { INCIDENT_TYPES, type IncidentType } from "./incidents";
 
@@ -19,14 +19,14 @@ export async function classifyLocally(text: string): Promise<NlpResult> {
   try { return await new Promise<NlpResult>((resolve) => {
     let finished = false;
     let output = "";
-    const child = spawn(process.env.PYTHON_NLP_COMMAND || "python", [
+    const child: ChildProcessWithoutNullStreams = spawn(process.env.PYTHON_NLP_COMMAND || "python", [
       "-I", "-B", "-X", "utf8", path.join(process.cwd(), "nlp", "classifier.py")
     ], {
       shell: false,
       windowsHide: true,
-      stdio: ["pipe", "pipe", "ignore"],
+      stdio: "pipe",
       // Do not forward database credentials or other application secrets.
-      env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR,
+      env: { NODE_ENV: "development", PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR,
         TEMP: process.env.TEMP, TMP: process.env.TMP },
     });
     function finish(result: NlpResult) {
@@ -37,6 +37,8 @@ export async function classifyLocally(text: string): Promise<NlpResult> {
       resolve(result);
     }
     const timer = setTimeout(() => { child.kill(); finish(unavailable); }, 4000);
+    // Drain stderr without retaining or logging its contents.
+    child.stderr.resume();
     child.stdout.setEncoding("utf8");
     child.stdout.on("data", (chunk: string) => {
       output += chunk;
