@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { TabStrip, type Tab } from "@/components/app/PageTabs";
 import Sky from "@/components/app/Sky";
-import Radar from "@/components/app/Radar";
+import Radar, { type RadarMarker } from "@/components/app/Radar";
 import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 
 // The top of every signed-in page: the night-sky band with the title, then the
 // folder tabs (the current page's tab joins the light sheet below).
-// Home (big) adds the radar and the glass card stack; other pages with a
+// Home (big) adds the radar and glass attention strips; other pages with a
 // running deadline show the 72-hour clock as a glass card.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, deadline = null, stack, children }: {
+export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, children }: {
   title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
@@ -22,9 +22,9 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   meta?: React.ReactNode;
   /** The one thing to do now: a button under the intro. */
   action?: { href: string; label: string; urgent?: boolean; tour?: string };
-  /** Home only: the radar's deadline dot. "hot" (coral) in the last 24 hours and after. */
-  deadline?: "hot" | "calm" | null;
-  /** Home only: the glass cards that take turns in front. */
+  /** Home only: genuine role-scoped incident markers, prioritising the active deadline. */
+  radarMarkers?: RadarMarker[];
+  /** Home only: attention strips below the scan surface. */
   stack?: StackItem[];
   children?: React.ReactNode;
 }) {
@@ -35,7 +35,6 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
     <>
     <div className={`hub-band${big ? " big" : ""}${tabbed ? " tabbed" : ""}`}>
       <Sky />
-      {big && <Radar deadline={deadline} />}
       <div className="hub-hero">
         <div className="hub-hero-text">
           <small>{eyebrow ?? today.format(new Date())}</small>
@@ -44,7 +43,10 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
           {meta && <div className="hub-meta">{meta}</div>}
           {action && <Link href={action.href} className={`hub-cta${action.urgent ? " urgent" : ""}`} data-tour={action.tour}>{action.label}</Link>}
         </div>
-        {big ? stack && <GlassStack items={stack} /> : ring !== undefined && <ClockCard used={ring} label={ringLabel} />}
+        {big ? <div className="hub-radar-panel">
+          <Radar markers={radarMarkers} />
+          {stack && <GlassStack items={stack} />}
+        </div> : ring !== undefined && <ClockCard used={ring} label={ringLabel} />}
         {children && <div className="actions">{children}</div>}
       </div>
     </div>

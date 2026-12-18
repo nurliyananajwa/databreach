@@ -1,34 +1,61 @@
-.hub-sky, .hub-sky i { position: absolute; inset: 0; pointer-events: none; }
-.hub-sky .stars { background: radial-gradient(0.9px 1.0px at 60% 58%, #ffffffb3 99%, transparent), radial-gradient(1.0px 1.0px at 24% 66%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.0px at 24% 13%, #ffffffb3 99%, transparent), radial-gradient(0.9px 0.7px at 69% 89%, #ffffffb3 99%, transparent), radial-gradient(1.0px 1.0px at 51% 58%, #ffffffb3 99%, transparent), radial-gradient(1.1px 1.0px at 21% 80%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.0px at 8% 5%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.8px at 4% 60%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.0px at 26% 67%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 1% 85%, #ffffffb3 99%, transparent), radial-gradient(0.7px 1.1px at 53% 71%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.2px at 91% 33%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 37% 4%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.1px at 52% 14%, #ffffffb3 99%, transparent), radial-gradient(1.2px 0.9px at 3% 88%, #ffffffb3 99%, transparent), radial-gradient(0.6px 0.7px at 7% 61%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.1px at 54% 10%, #ffffffb3 99%, transparent), radial-gradient(1.0px 0.7px at 87% 35%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 2% 53%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 32% 91%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.6px at 63% 23%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 66% 25%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.1px at 54% 83%, #ffffffb3 99%, transparent), radial-gradient(0.9px 0.9px at 28% 1%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.3px at 76% 39%, #ffffffb3 99%, transparent), radial-gradient(1.3px 0.6px at 24% 51%, #ffffffb3 99%, transparent), radial-gradient(1.3px 1.0px at 74% 13%, #ffffffb3 99%, transparent), radial-gradient(0.6px 0.7px at 57% 34%, #ffffffb3 99%, transparent), radial-gradient(0.6px 1.0px at 38% 50%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.7px at 75% 82%, #ffffffb3 99%, transparent), radial-gradient(0.8px 1.0px at 48% 80%, #ffffffb3 99%, transparent), radial-gradient(0.9px 1.3px at 62% 74%, #ffffffb3 99%, transparent), radial-gradient(0.7px 0.9px at 81% 20%, #ffffffb3 99%, transparent), radial-gradient(0.8px 0.8px at 79% 32%, #ffffffb3 99%, transparent), radial-gradient(1.1px 0.7px at 81% 71%, #ffffffb3 99%, transparent), radial-gradient(0.7px 1.3px at 62% 78%, #ffffffb3 99%, transparent); }
-.hub-sky .twinkle { background: radial-gradient(1.1px 1.1px at 14% 5%, #ffffff 99%, transparent), radial-gradient(1.4px 1.3px at 95% 91%, #ffffff 99%, transparent), radial-gradient(1.3px 1.4px at 77% 63%, #ffffff 99%, transparent), radial-gradient(1.3px 1.2px at 93% 9%, #ffffff 99%, transparent), radial-gradient(1.2px 1.4px at 84% 79%, #ffffff 99%, transparent), radial-gradient(1.5px 1.3px at 27% 96%, #ffffff 99%, transparent), radial-gradient(1.1px 1.3px at 58% 32%, #ffffff 99%, transparent), radial-gradient(1.1px 1.2px at 48% 68%, #ffffff 99%, transparent), radial-gradient(1.4px 1.2px at 47% 18%, #ffffff 99%, transparent), radial-gradient(1.6px 1.7px at 85% 94%, #ffffff 99%, transparent), radial-gradient(1.5px 1.5px at 18% 76%, #ffffff 99%, transparent), radial-gradient(1.1px 1.1px at 46% 90%, #ffffff 99%, transparent); animation: hub-twinkle 4s ease-in-out infinite alternate; }
-.hub-sky .shooting { inset: 70px auto auto 26%; width: 140px; height: 1px; background: linear-gradient(90deg, transparent, #fff); opacity: 0; transform: rotate(18deg); animation: hub-shoot 9s ease-in 3s infinite; }
-.hub-radar { --radar-cx: 69%; --radar-cy: 250px; --radar-size: 620px; position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-.hub-radar i { position: absolute; }
-.hub-radar .light { inset: -40px; filter: blur(8px); /* soft light from the top-left corner: three wide, blurred beams and a glow; static, so it is drawn once */
-  background: radial-gradient(180px 150px at 100px 70px, #8aa2ff33, transparent),
-    conic-gradient(from 96deg at 0% 0%, transparent 0deg, #6f8bff1a 5deg, transparent 11deg 15deg, #8aa2ff29 22deg, #8aa2ff12 30deg, transparent 36deg 41deg, #6f8bff14 45deg, transparent 50deg);
-  -webkit-mask: radial-gradient(ellipse 75% 95% at 0% 0%, #000 0%, #0008 40%, transparent 75%); mask: radial-gradient(ellipse 75% 95% at 0% 0%, #000 0%, #0008 40%, transparent 75%); }
-.hub-radar .under { left: calc(var(--radar-cx) - var(--radar-size) * .6); top: calc(var(--radar-cy) + var(--radar-size) * .08); width: calc(var(--radar-size) * 1.2); height: calc(var(--radar-size) * .3); border-radius: 50%; background: radial-gradient(closest-side, #2b4dff66, transparent); }
-.hub-radar .dish { position: absolute; left: calc(var(--radar-cx) - var(--radar-size) / 2); top: calc(var(--radar-cy) - var(--radar-size) / 2); width: var(--radar-size); height: var(--radar-size); transform: perspective(1400px) rotateX(58deg) rotateZ(-20deg); }
-.hub-radar .dish i { border-radius: 50%; }
-.hub-radar .face, .hub-radar .rings, .hub-radar .spokes, .hub-radar .ticks, .hub-radar .sweep { inset: 0; }
-.hub-radar .face { background: radial-gradient(circle, #2a4be0 0%, #142f9e 22%, #0b1d72 45%, #06104a 70%, #040a30 100%); box-shadow: inset 0 0 0 2px #5b78ff, 0 0 0 1px #5b78ff, 0 0 60px #2b4dff99; }
-.hub-radar .rings { background: repeating-radial-gradient(circle, transparent 0 calc(var(--radar-size) * .07), #8aa2ff38 0 calc(var(--radar-size) * .07 + 2px)) /* rings scale with the dish */; }
-.hub-radar .spokes { background: repeating-conic-gradient(from 0deg, #8aa2ff1f 0deg .5deg, transparent .5deg 30deg); }
-.hub-radar .ticks { background: repeating-conic-gradient(#b7c6ff66 0deg .4deg, transparent .4deg 3deg); -webkit-mask: radial-gradient(circle, transparent 48%, #000 48.5% 50%, transparent 50.5%); mask: radial-gradient(circle, transparent 48%, #000 48.5% 50%, transparent 50.5%); }
-.hub-radar .sweep { background: conic-gradient(from 0deg, transparent 0 230deg, #6f8bff0d 260deg, #6f8bff40 330deg, #c9d4ffb3 356deg, #fff 359.6deg, transparent 360deg); animation: hub-spin 6s linear infinite; }
-.hub-radar .dot { width: 10px; height: 10px; margin: -5px; background: #c9d4ff; color: #c9d4ff; box-shadow: 0 0 18px currentColor, 0 0 4px #fff; animation: hub-ping 6s ease-out infinite; }
-.hub-radar .dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid currentColor; animation: hub-ripple 6s ease-out infinite; animation-delay: inherit; }
-.hub-radar .d1 { left: 64%; top: 40%; animation-delay: -3s; }
-.hub-radar .d2 { left: 42%; top: 78%; animation-delay: -4.6s; }
-.hub-radar .d3 { left: 70%; top: 70%; animation-delay: -2.2s; }
-.hub-radar .deadline { left: 30%; top: 58%; width: 16px; height: 16px; margin: -8px; animation-delay: -1.2s; }
-.hub-radar .deadline.hot { background: var(--coral); color: var(--coral); }
-.hub-radar .fade { inset: -2px; background: linear-gradient(170deg, var(--space) 0%, #02040fcc 18%, #02040f00 45%); }
-.hub-radar .core { left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px; background: #fff; box-shadow: 0 0 30px 10px #ffffffa6, 0 0 80px 20px #6f8bff80; }
-.hub-radar .beam { left: var(--radar-cx); top: 0; width: 1px; height: var(--radar-cy); background: linear-gradient(#ffffff00, #ffffffcc); }
-@keyframes hub-spin { to { transform: rotate(360deg); } }
-@keyframes hub-ping { 0%, 100% { opacity: .5; transform: scale(1); } 6% { opacity: 1; transform: scale(1.5); } 25% { opacity: .8; transform: scale(1); } }
-@keyframes hub-ripple { 0% { opacity: .9; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(4); } }
-@keyframes hub-twinkle { from { opacity: .25; } to { opacity: 1; } }
-@keyframes hub-shoot { 0% { opacity: 0; transform: rotate(18deg) translateX(0); } 2% { opacity: 1; } 8% { opacity: 0; transform: rotate(18deg) translateX(420px); } 100% { opacity: 0; } }
+/* Original, quiet galaxy-glass scene. The photograph is pre-compressed and
+   shared by every signed-in header; just the little scan trace moves. */
+.hub-sky {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url("/galaxy-sky.webp");
+  background-size: cover; background-position: center 54%;
+  mix-blend-mode: screen; opacity: .84;
+}
+.hub-band:not(.big) .hub-sky { opacity: .76; background-position: center 48%; }
+
+/* A dark optical-glass ellipse with interrupted arcs rather than a grid,
+   dish-wide wedge, beam or bright central lamp. The rim catches cobalt light. */
+.hub-radar-panel { display: flex; flex: 0 1 48%; flex-direction: column; align-self: center; gap: 10px; width: 48%; max-width: 680px; min-width: 0; }
+.hub-radar { position: relative; isolation: isolate; width: 100%; height: clamp(170px, 15.2vw, 236px); }
+.hub-radar-dish {
+  position: absolute; inset: 12% 3% 8%; border-radius: 50%; overflow: hidden;
+  transform: rotate(-7deg); pointer-events: none;
+  background: radial-gradient(ellipse at 50% 34%, #5178d65c 0%, #2b459433 32%, transparent 68%),
+    linear-gradient(164deg, #2c4e9acb 0%, #18356ad9 45%, #0d2667f0 100%);
+  border: 1px solid #a9c5ffb8;
+  box-shadow: inset 0 1px 3px #c8dcff96, inset 0 -4px 12px #668ffc73,
+    0 4px 0 -1px #315abbc0, 0 6px 0 -1px #91b9ff80, 0 12px 25px #1c47b66b, 0 20px 36px #081a4e66;
+}
+.hub-radar-dish i { position: absolute; pointer-events: none; }
+.radar-rim { inset: 2% 1.6% 3%; border-radius: 50%; border: 1px solid #b0cbff52; box-shadow: inset 0 -3px 6px #6f9aff5c; }
+.radar-arc { border: 1px solid transparent; border-radius: 50%; }
+.radar-arc-outer { inset: 15% 12%; border-top-color: #a9c5ff8c; border-bottom-color: #799fea7a; transform: rotate(-4deg); }
+.radar-arc-mid { inset: 27% 24%; border-left-color: #a2bfff79; border-bottom-color: #8ab0fb79; transform: rotate(4deg); }
+.radar-arc-inner { inset: 39% 37%; border-top-color: #a9c9ff8c; border-right-color: #a7c7ff85; transform: rotate(-3deg); }
+.radar-ticks { inset: 9% 6%; border-radius: 50%; background: repeating-conic-gradient(transparent 0deg 28deg, #b6d1ff78 28deg 28.55deg, transparent 28.55deg 30deg); mask: radial-gradient(ellipse, transparent 0 87%, #000 88% 95%, transparent 96%); opacity: .76; }
+/* A narrow trace follows an elliptical path. No wedge or beam is painted. A
+   static fallback is visible where CSS motion paths aren't supported. */
+.radar-scan { left: 75%; top: 34%; width: 68px; height: 4px; border-radius: 50%; background: linear-gradient(90deg, transparent, #769dffaf 68%, #d2e1ff); box-shadow: 3px 0 9px #89b6ff8c; }
+@supports (offset-path: ellipse(33% 27% at 50% 50%)) {
+  .radar-scan { left: 0; top: 0; offset-path: ellipse(33% 27% at 50% 50%); offset-anchor: 95% 50%; offset-rotate: auto; animation: radar-trace 9s linear infinite; }
+  @keyframes radar-trace { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+}
+/* The dots are actual incident links placed above the glass so labels stay
+   upright. Their fixed positions are illustrative, not geographical locations. */
+.radar-marker { position: absolute; z-index: 1; display: flex; align-items: center; gap: 7px; min-height: 38px; text-decoration: none; color: #dbe7ff; white-space: nowrap; border-radius: 9px; }
+.radar-marker-0 { left: 57%; top: 23%; }
+.radar-marker-1 { left: 14%; top: 64%; }
+.radar-marker > i { flex: none; position: relative; display: block; width: 9px; height: 9px; border-radius: 50%; background: #a3c9ff; box-shadow: 0 0 9px #6bafff8c; }
+.radar-marker.hot > i { background: #ffa28f; box-shadow: 0 0 11px #ff7a5c80; }
+.radar-marker > span { display: flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid #8cadde4f; border-radius: 8px; font-size: 12px; line-height: 1.25; background: linear-gradient(130deg, #1e2c43f2, #111a2bed); box-shadow: inset 0 1px 0 #ffffff20, 0 4px 10px #0005; transition: border-color .2s, background .2s; }
+.radar-marker b { font-weight: 600; color: #fff; }
+.radar-marker > span > span { color: #c6d5ef; }
+.radar-marker:hover > span, .radar-marker:focus-visible > span { border-color: #a7c6ff; background: #243b64; }
+.radar-marker:focus-visible { outline: 2px solid #c4d8ff; outline-offset: 3px; }
+@media (max-width: 1000px) {
+  .hub-radar-panel { flex: none; align-self: center; width: 100%; max-width: 580px; }
+  .hub-radar { height: clamp(170px, 31vw, 220px); }
+}
+@media (max-width: 720px) {
+  .hub-radar { height: clamp(145px, 45vw, 200px); }
+  .radar-marker-0 { left: auto; right: 3%; top: 18%; }
+  .radar-marker-1 { left: 8%; top: 60%; }
+  .radar-marker > span { padding: 6px 8px; font-size: 11px; }
+}
+@media (max-width: 350px) { .radar-marker > span { flex-direction: column; gap: 2px; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .radar-scan { animation: none !important; } }

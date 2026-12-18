@@ -38,6 +38,18 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         ? { t: `${d.deadline.incidents?.code} needs attention.`, p: `Commissioner notification clock: ${timeLeft(d.deadline.due_at, now).text}. Open the incident to review the response.` }
         : { t: `Hello, ${first}.`, p: open.length ? `${open.length} open incident${open.length > 1 ? "s" : ""}, no deadline running right now.` : "No open incidents. A good time to keep your data inventory up to date." };
 
+  // Prioritise the current deadline, then the newest other visible incident.
+  // Staff retain their existing reports-only destination; no new query or permission.
+  const radarFocus = me.role !== "staff" ? d.deadline?.incidents : null;
+  const radarMarkers = [
+    ...(radarFocus ? [radarFocus] : []),
+    ...open.filter((i) => i.id !== radarFocus?.id),
+  ].slice(0, 2).map((i) => ({
+    id: i.id, code: i.code, status: STATUS_LABEL[i.status] ?? i.status,
+    href: me.role === "staff" ? "/my-reports" : `/incidents/${i.id}`,
+    hot: i.id === radarFocus?.id && hoursUsed >= 48,
+  }));
+
   const view = panel === "feed" ? "feed" : "overview";
   // ---- folder tabs: what is inside Home. The top menu already lists every
   // page, so the tabs show live news instead: one tab per open incident.
@@ -105,8 +117,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         eyebrow={me.orgName}
         big
         tabs={tabs}
-        // The radar's coral dot: the most urgent Commissioner deadline (Staff never see deadlines).
-        deadline={me.role !== "staff" && d.deadline ? (hoursUsed >= 48 ? "hot" : "calm") : null}
+        radarMarkers={radarMarkers}
         stack={attention}
         action={
           me.role === "staff"
