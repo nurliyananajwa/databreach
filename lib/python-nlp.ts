@@ -14,9 +14,9 @@ export function localNlpEnabled() {
 }
 
 export async function classifyLocally(text: string): Promise<NlpResult> {
-  if (!localNlpEnabled() || active >= 2 || text.length > 4161) return unavailable;
+  if (!localNlpEnabled() || active >= 2 || typeof text !== "string" || text.length > 4161) return unavailable;
   active++;
-  return new Promise((resolve) => {
+  try { return await new Promise<NlpResult>((resolve) => {
     let finished = false;
     let output = "";
     const child = spawn(process.env.PYTHON_NLP_COMMAND || "python", [
@@ -58,5 +58,9 @@ export async function classifyLocally(text: string): Promise<NlpResult> {
     });
     // No shell interpolation, command arguments, report persistence or logging.
     child.stdin.end(JSON.stringify({ text }), "utf8");
-  });
+  }); } catch {
+    // Also handle synchronous launch errors without leaving the concurrency slot occupied.
+    active--;
+    return unavailable;
+  }
 }
