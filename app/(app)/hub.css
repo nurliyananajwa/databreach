@@ -83,9 +83,9 @@
 /* ---------- 4  Page header: night sky, radar, title ---------- */
 .hub-band { position: relative; overflow: hidden; padding: var(--bar-h) 0 var(--sheet-top); color: var(--on-space);
   isolation: isolate;
-  background: radial-gradient(ellipse 52% 100% at 88% 44%, #3159b5aa, transparent 75%),
-    radial-gradient(ellipse 48% 75% at 15% 6%, #97abff25, transparent 80%),
-    linear-gradient(118deg, #15254f 0%, #18316c 54%, #123597 100%); }
+  background: radial-gradient(ellipse 60% 70% at 78% 30%, color-mix(in srgb, var(--nebula-1) 60%, transparent), transparent 60%),
+              radial-gradient(ellipse 50% 60% at 55% 90%, color-mix(in srgb, var(--nebula-2) 50%, transparent), transparent 65%),
+              radial-gradient(ellipse 40% 50% at 15% 5%, color-mix(in srgb, var(--nebula-1) 30%, transparent), transparent 70%), var(--space); }
 .hub-band::after { content: ""; position: absolute; inset: auto 0 0; height: var(--sheet-top); z-index: 2; border-radius: 28px 28px 0 0; background: var(--sheet-glow); } /* the light sheet's rounded top */
 .hub-band.tabbed { padding-bottom: calc(var(--sheet-top) + 78px); } /* room for the folder tabs */
 .hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 40px 34px 56px; } /* starts left of the first folder tab, so the two do not line up */
