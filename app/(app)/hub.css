@@ -82,7 +82,10 @@
 
 /* ---------- 4  Page header: night sky, radar, title ---------- */
 .hub-band { position: relative; overflow: hidden; padding: var(--bar-h) 0 var(--sheet-top); color: var(--on-space);
-  background: #050a15; }
+  isolation: isolate;
+  background: radial-gradient(ellipse 52% 100% at 88% 44%, #3159b5aa, transparent 75%),
+    radial-gradient(ellipse 48% 75% at 15% 6%, #97abff25, transparent 80%),
+    linear-gradient(118deg, #15254f 0%, #18316c 54%, #123597 100%); }
 .hub-band::after { content: ""; position: absolute; inset: auto 0 0; height: var(--sheet-top); z-index: 2; border-radius: 28px 28px 0 0; background: var(--sheet-glow); } /* the light sheet's rounded top */
 .hub-band.tabbed { padding-bottom: calc(var(--sheet-top) + 78px); } /* room for the folder tabs */
 .hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 40px 34px 56px; } /* starts left of the first folder tab, so the two do not line up */
@@ -103,12 +106,15 @@
 .hub-cta:active { transform: scale(.94); }
 .hub-cta.urgent { background: var(--coral-strong); box-shadow: 0 10px 24px #d2401f4d; }
 .hub-cta::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
-/* The home scan surface is drawn in radar-scene.css. Keep operational alerts
-   in visible compact strips below it; no information is hidden or rotated. */
-.hub-stack { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.hub-stack .card { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 14px; border-radius: 12px; color: #fff; text-decoration: none; }
-.hub-stack .card small { flex: none; font-size: 12px; color: #c3cbe6; }
-.hub-stack .card span { font-size: 13px; line-height: 1.4; font-weight: 500; }
+/* Roomy, card-shaped attention notices beneath the radar. Retain the
+   original frosted shape, without stretching text across the full scene. */
+.hub-stack { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 572px); margin-left: auto; }
+.hub-stack:has(> .card:only-child) { width: min(100%, 280px); grid-template-columns: minmax(0, 1fr); margin-top: -18px; }
+.hub-stack .card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; min-height: 100px; padding: 16px 18px; border-radius: 18px; color: #fff; text-decoration: none; background: linear-gradient(145deg, #b7c6ff2e, #bed5ff0c 65%, #87a6ff20); border: 1px solid #c4d3ff73; box-shadow: inset 0 1px 0 #ffffff70, inset 0 -1px 0 #ffffff22, 0 9px 25px #0a1a5040; }
+.hub-stack .card small { font-size: 12px; color: #d5e0fb; }
+.hub-stack .card span { font-size: 17px; line-height: 1.35; font-weight: 550; text-wrap: pretty; }
+.hub-stack .card:hover { border-color: #d8e3ffb3; background: linear-gradient(145deg, #b7c6ff42, #bed5ff15 65%, #87a6ff30); }
+@media (max-width: 720px) { .hub-stack { margin-inline: auto; grid-template-columns: minmax(0, 1fr); } .hub-stack:has(> .card:only-child) { margin-top: 0; } }
 /* the 72-hour clock as a glass card (pages other than Home) */
 .hub-clock { flex: none; width: 230px; padding: 16px 18px; border-radius: 18px; }
 .hub-clock small { display: block; font-size: 12px; color: #c9d2f2; }

@@ -2,8 +2,9 @@
    shared by every signed-in header; just the little scan trace moves. */
 .hub-sky {
   position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(90deg, #02040f48 0%, #02040f18 55%, #02040f00), url("/galaxy-sky.webp");
+  background-image: url("/galaxy-sky.webp");
   background-size: cover; background-position: center 54%;
+  mix-blend-mode: screen; opacity: .84;
 }
 .hub-band:not(.big) .hub-sky { opacity: .76; background-position: center 48%; }
 
@@ -14,23 +15,24 @@
 .hub-radar-dish {
   position: absolute; inset: 12% 3% 8%; border-radius: 50%; overflow: hidden;
   transform: rotate(-7deg); pointer-events: none;
-  background: radial-gradient(ellipse at 52% 22%, #3058a82c, transparent 64%),
-    linear-gradient(164deg, #152438d9 0%, #0b1425ed 44%, #1b3159d9 100%);
-  border: 1px solid #93b9f080;
-  box-shadow: inset 0 1px 2px #c0d6ff5c, inset 0 -3px 9px #426acc45,
-    0 4px 0 -1px #213d80ae, 0 6px 0 -1px #6e97fa66, 0 10px 19px #17377b40, 0 22px 32px #0008;
+  background: radial-gradient(ellipse at 50% 34%, #5178d65c 0%, #2b459433 32%, transparent 68%),
+    linear-gradient(164deg, #2c4e9acb 0%, #18356ad9 45%, #0d2667f0 100%);
+  border: 1px solid #a9c5ffb8;
+  box-shadow: inset 0 1px 3px #c8dcff96, inset 0 -4px 12px #668ffc73,
+    0 4px 0 -1px #315abbc0, 0 6px 0 -1px #91b9ff80, 0 12px 25px #1c47b66b, 0 20px 36px #081a4e66;
 }
 .hub-radar-dish i { position: absolute; pointer-events: none; }
-.radar-rim { inset: 2% 1.6% 3%; border-radius: 50%; border: 1px solid #83a9e42e; box-shadow: inset 0 -3px 5px #4f80f02c; }
+.radar-rim { inset: 2% 1.6% 3%; border-radius: 50%; border: 1px solid #b0cbff52; box-shadow: inset 0 -3px 6px #6f9aff5c; }
 .radar-arc { border: 1px solid transparent; border-radius: 50%; }
-.radar-arc-outer { inset: 17% 12%; border-top-color: #8cb3f25c; border-bottom-color: #41629b60; transform: rotate(-13deg); }
-.radar-arc-inner { inset: 33% 29%; border-left-color: #6993dc54; border-right-color: #97baf75e; transform: rotate(15deg); }
-.radar-ticks { inset: 9% 6%; border-radius: 50%; background: repeating-conic-gradient(transparent 0deg 28deg, #b6d1ff78 28deg 28.55deg, transparent 28.55deg 30deg); mask: radial-gradient(ellipse, transparent 0 87%, #000 88% 95%, transparent 96%); opacity: .56; }
+.radar-arc-outer { inset: 15% 12%; border-top-color: #a9c5ff8c; border-bottom-color: #799fea7a; transform: rotate(-4deg); }
+.radar-arc-mid { inset: 27% 24%; border-left-color: #a2bfff79; border-bottom-color: #8ab0fb79; transform: rotate(4deg); }
+.radar-arc-inner { inset: 39% 37%; border-top-color: #a9c9ff8c; border-right-color: #a7c7ff85; transform: rotate(-3deg); }
+.radar-ticks { inset: 9% 6%; border-radius: 50%; background: repeating-conic-gradient(transparent 0deg 28deg, #b6d1ff78 28deg 28.55deg, transparent 28.55deg 30deg); mask: radial-gradient(ellipse, transparent 0 87%, #000 88% 95%, transparent 96%); opacity: .76; }
 /* A narrow trace follows an elliptical path. No wedge or beam is painted. A
    static fallback is visible where CSS motion paths aren't supported. */
-.radar-scan { left: 75%; top: 34%; width: 54px; height: 3px; border-radius: 50%; background: linear-gradient(90deg, transparent, #4a79d98c 72%, #a5c7ff); box-shadow: 4px 0 8px #77a7fa69; }
+.radar-scan { left: 75%; top: 34%; width: 68px; height: 4px; border-radius: 50%; background: linear-gradient(90deg, transparent, #769dffaf 68%, #d2e1ff); box-shadow: 3px 0 9px #89b6ff8c; }
 @supports (offset-path: ellipse(33% 27% at 50% 50%)) {
-  .radar-scan { left: 0; top: 0; offset-path: ellipse(33% 27% at 50% 50%); offset-anchor: 95% 50%; offset-rotate: auto; animation: radar-trace 12s linear infinite; }
+  .radar-scan { left: 0; top: 0; offset-path: ellipse(33% 27% at 50% 50%); offset-anchor: 95% 50%; offset-rotate: auto; animation: radar-trace 9s linear infinite; }
   @keyframes radar-trace { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 }
 /* The dots are actual incident links placed above the glass so labels stay

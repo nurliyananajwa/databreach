@@ -10,6 +10,7 @@ export default function Radar({ markers = [] }: { markers?: RadarMarker[] }) {
       <div className="hub-radar-dish" aria-hidden="true">
         <i className="radar-rim" />
         <i className="radar-arc radar-arc-outer" />
+        <i className="radar-arc radar-arc-mid" />
         <i className="radar-arc radar-arc-inner" />
         <i className="radar-ticks" />
         <i className="radar-scan" />
