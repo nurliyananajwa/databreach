@@ -1,7 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, requirePage } from "@/lib/auth";
+import { classifyLocally, localNlpEnabled, type NlpResult } from "@/lib/python-nlp";
+import { looksLikeRealData } from "@/lib/inventory";
 import { createClient } from "@/lib/supabase/server";
 import { INCIDENT_TYPES, type IncidentType } from "@/lib/incidents";
 
@@ -42,4 +44,12 @@ export async function reportBreach(_prev: ReportState, form: FormData): Promise<
   revalidatePath("/my-reports");
   revalidatePath("/incidents");
   return { sent: { id: id as string, code: row?.code ?? "your report" } };
+}
+
+// A suggestion only: authenticates every invocation and does not write the report.
+export async function suggestLocalType(narrative: string): Promise<NlpResult> {
+  await requirePage("/report");
+  if (!localNlpEnabled() || typeof narrative !== "string" || narrative.length > 4161) return { type: null, reason: "unavailable" };
+  if (looksLikeRealData(narrative)) return { type: null, reason: "privacy" };
+  return classifyLocally(narrative);
 }

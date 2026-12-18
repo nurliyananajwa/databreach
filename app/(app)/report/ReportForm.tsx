@@ -6,7 +6,8 @@ import Icon from "@/components/app/hub/icons";
 import { INCIDENT_TYPES, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
 import { looksLikeRealData } from "@/lib/inventory";
 import { suggestReport } from "@/lib/report-helper";
-import { reportBreach, type ReportState } from "./actions";
+import { reportBreach, suggestLocalType, type ReportState } from "./actions";
+import type { NlpResult } from "@/lib/python-nlp";
 
 const KL = "Asia/Kuala_Lumpur";
 function nowKL() {
@@ -15,14 +16,16 @@ function nowKL() {
   return { date: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}` };
 }
 
-export default function ReportForm({ sets, followHref }: { sets: { id: string; name: string }[]; followHref: string }) {
+export default function ReportForm({ sets, followHref, localNlp }: { sets: { id: string; name: string }[]; followHref: string; localNlp: boolean }) {
   const [state, action, pending] = useActionState<ReportState, FormData>(reportBreach, {});
   const [f, setF] = useState({ title: "", description: "", date: "", time: "", type: "" as IncidentType | "", sets: [] as string[] });
   const [sentKey, setSentKey] = useState<string | null>(null);
   const today = nowKL().date;
   const narrative = [f.title.trim(), f.description.trim()].join(" ").trim();
-  const [review, setReview] = useState<{ text: string; result: ReturnType<typeof suggestReport> } | null>(null);
+  const [review, setReview] = useState<{ text: string; result: ReturnType<typeof suggestReport>; nlp?: NlpResult } | null>(null);
+  const [suggesting, setSuggesting] = useState(false);
   const suggestions = review?.text === narrative ? review.result : null;
+  const nlp = review?.text === narrative ? review.nlp : undefined;
 
   // Read the date back in words, in Malaysian time: the boxes follow the
   // browser's language, which can show American order (11/24/2026, 11:47 PM).
@@ -37,6 +40,25 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
   // A warning only: a report must never be blocked when the clock is running,
   // but people are reminded not to paste the personal data itself.
   const realData = looksLikeRealData(f.title) || looksLikeRealData(f.description);
+
+  const askForSuggestions = async () => {
+    const text = narrative;
+    const baseline = suggestReport(text, sets);
+    if (!localNlp) { setReview({ text, result: baseline }); return; }
+    setReview(null);
+    setSuggesting(true);
+    // Only dataset-name matching stays in the browser; Python supplies the type.
+    // Detected personal values are not sent to the local classifier.
+    let prediction: NlpResult;
+    try {
+      prediction = realData ? { type: null, reason: "privacy" } : await suggestLocalType(text);
+    } catch {
+      prediction = { type: null, reason: "unavailable" };
+    } finally {
+      setSuggesting(false);
+    }
+    setReview({ text, result: { ...baseline, type: prediction.type }, nlp: prediction });
+  };
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,11 +95,16 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
       </fieldset>
 
       <fieldset id="report-helper" tabIndex={-1} className="rep-step">
-        <legend>Report helper</legend>
-        <p className="rep-hint">Not sure what to choose? Write at least 10 characters above, then ask for suggestions. It compares your words with example reports. It can be wrong, so check it. You decide.</p>
-        <button type="button" className="hub-btn soft" disabled={narrative.length < 10}
-          onClick={() => setReview({ text: narrative, result: suggestReport(narrative, sets) })}>Suggest report details</button>
+        <legend>{localNlp ? "AI report helper (experimental)" : "Report helper"}</legend>
+        <p className="rep-hint">{localNlp
+          ? "A local Python classifier suggests a breach type using fictional training examples. No external AI API. It may be wrong or unsure; check and choose yourself. Do not include actual personal data."
+          : "Not sure what to choose? Write at least 10 characters above, then ask for suggestions. It compares your words with example reports. It can be wrong, so check it. You decide."}</p>
+        <button type="button" className="hub-btn soft" disabled={narrative.length < 10 || suggesting || (localNlp && realData)}
+          aria-busy={suggesting} onClick={askForSuggestions}>{suggesting ? "Checking locally…" : "Suggest report details"}</button>
         <div aria-live="polite">
+          {nlp?.reason === "unavailable" && <p role="status">Local Python is unavailable. Choose the breach type yourself or try again later.</p>}
+          {nlp?.reason === "privacy" && <p role="status">Remove personal data values before requesting an AI suggestion.</p>}
+          {nlp?.reason === "uncertain" && <p role="status">The model is uncertain. Review the details and choose the breach type yourself.</p>}
           {suggestions && (suggestions.tooShort
             ? <p>Add a little more detail (what happened, to what, and how), then try again.</p>
             : <>

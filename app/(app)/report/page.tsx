@@ -1,4 +1,5 @@
 import { requirePage } from "@/lib/auth";
+import { localNlpEnabled } from "@/lib/python-nlp";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
 import ReportForm from "./ReportForm";
@@ -17,7 +18,7 @@ export default async function Page() {
         action={{ href: "#report-helper", label: "Go to report helper" }} />
       <main id="main" className="hub-main">
         <div className="rep-grid">
-          <ReportForm sets={sets} followHref={me.role === "staff" ? "/my-reports" : "/incidents"} />
+          <ReportForm sets={sets} localNlp={localNlpEnabled()} followHref={me.role === "staff" ? "/my-reports" : "/incidents"} />
           <aside className="rep-side">
             <section className="hub-card">
               <div className="hub-ch"><div><h2><Icon name="log" />What happens next</h2></div></div>

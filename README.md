@@ -150,3 +150,17 @@ mockups/                   Design mockups kept for the record (not part of the a
 - Deploy on Vercel with the two `NEXT_PUBLIC_SUPABASE_*` settings.
 
 See `supabase/README.md` for the database design and its tests.
+
+## Experimental local Python AI report helper
+
+This branch uses a standard-library multinomial Naive Bayes classifier on binary word features, with Malay/English normalization and 154 existing fictional examples. It is an advisory classifier, not a chatbot or generative AI. It abstains when evidence is insufficient or ambiguous; even confident suggestions may be wrong. Data-set names still use the existing browser matching. No model input is stored, logged intentionally or sent to a third-party AI API; the report itself still follows the normal Supabase workflow after explicit submission. Avoid including real personal data.
+
+**Install Python 3.12 or newer**, check `python --version`, then evaluate locally:
+
+```bash
+python -B nlp/evaluate.py
+```
+
+Set `PYTHON_NLP=true` in your local `.env.local` and restart `npm run dev`. If your Python executable is not on PATH, set `PYTHON_NLP_COMMAND` to its executable path. The helper remains disabled by default, in production builds and on Vercel. The experimental feature runs only in local development; bind the server to localhost for testing. It uses a bounded child process with no shell, read-only synthetic data and a four-second timeout. A user can still report manually if Python is unavailable. No changes to the database schema or the 72-hour workflow.
+
+The 35 synthetic evaluation descriptions are separate from training. Run the script to produce per-category counts, suggestion precision, coverage and abstentions. These small artificial results are not evidence of real-world accuracy; independent, de-identified SME examples and supervised UAT are still needed before considering production adoption.
