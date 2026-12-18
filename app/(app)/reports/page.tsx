@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <>
       <PageHeader title="Reports" intro="Incidents by type and stage for a period of up to three years. Save one as a report for the Manager to approve, then print it as a PDF." />
       <main id="main" className="hub-main">
-        <div className="hub-grid">
+        <div className="hub-grid reports-grid">
           <section className="hub-card rpt-wide rpt-bar" aria-labelledby="f-h">
             <h2 id="f-h" className="sr-only">Choose the report</h2>
             <form method="get" className="reg-filters rpt-filters">

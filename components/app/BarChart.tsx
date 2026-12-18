@@ -5,6 +5,18 @@ import { BarController, BarElement, CategoryScale, Chart, LinearScale, Tooltip }
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
+// Multiline category ticks keep the full breach-type labels readable on a
+// narrow chart. The original labels still drive data, tooltips and the table.
+function wrapLabel(label: string, limit = 17): string[] {
+  const lines: string[] = [];
+  for (const word of label.split(/\s+/)) {
+    const last = lines[lines.length - 1];
+    if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += " " + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 /** A simple bar chart (Chart.js, as named in the proposal). The numbers are
  *  also given as a table for screen readers, so the chart is never the only copy. */
 export default function BarChart({ labels, values, title, horizontal = false, height = 220, unit = "incidents" }: {
@@ -28,7 +40,11 @@ export default function BarChart({ labels, values, title, horizontal = false, he
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed[horizontal ? "x" : "y"]} ${unit}` } } },
         scales: {
           [horizontal ? "x" : "y"]: { beginAtZero: true, ticks: { precision: 0, color: muted, font: { family: "Geist Variable" } }, grid: { color: line }, border: { display: false } },
-          [horizontal ? "y" : "x"]: { ticks: { color: muted, font: { family: "Geist Variable" } }, grid: { display: false }, border: { display: false } },
+          [horizontal ? "y" : "x"]: {
+            ticks: { color: muted, font: { family: "Geist Variable", size: 12 },
+              ...(horizontal ? { autoSkip: false, callback: (value) => wrapLabel(labels[Number(value)] ?? String(value)) } : {}) },
+            grid: { display: false }, border: { display: false },
+          },
         },
       },
     });

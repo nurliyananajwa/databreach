@@ -9,36 +9,36 @@
 :root {
   color-scheme: light;
 
-  /* light gradient behind the sign-in page, left to right */
-  --brand-1: #dfe5ff;
-  --brand-2: #e7e3ff;
-  --brand-3: #eef2ff;
-  --brand-gradient: linear-gradient(90deg, var(--brand-1) 0%, var(--brand-2) 50%, var(--brand-3) 100%);
+  /* Blue identity: periwinkle to deep cobalt. Dark overlay on text-bearing headers. */
+  --brand-1: #97abff;
+  --brand-2: #4365c8;
+  --brand-3: #123597;
+  --brand-gradient: linear-gradient(125deg, var(--brand-1) 0%, var(--brand-2) 50%, var(--brand-3) 100%);
 
   /* the night sky in the page headers */
-  --space: #02040f;
-  --nebula-1: #2a1d6b;          /* purple glow */
-  --nebula-2: #0d2a8a;          /* blue glow */
+  --space: #07142f;
+  --nebula-1: #3454b1;          /* periwinkle glow */
+  --nebula-2: #123597;          /* blue glow */
   --on-space: #ffffff;          /* text on the sky */
-  --on-space-2: #c3cbe6;        /* secondary text on the sky (11:1) */
+  --on-space-2: #d4e0fa;        /* secondary text on the sky (11:1) */
 
   /* accent: links, buttons, the current item (white text on it: 5.1:1) */
-  --accent: #2e5bff;
-  --accent-hover: #1d44d6;
-  --accent-light: #6f8bff;      /* the radar's rings, dots */
-  --accent-line: #b7c6ff;       /* underlines, faint outlines */
-  --accent-soft: #eef2ff;       /* tinted backgrounds */
+  --accent: #254fc7;
+  --accent-hover: #123597;
+  --accent-light: #97abff;      /* the radar's rings, dots */
+  --accent-line: #b6c8f9;       /* underlines, faint outlines */
+  --accent-soft: #e8effd;       /* tinted backgrounds */
 
   /* the light sheet under the header, and its cards */
-  --sheet: #f3f5fb;
-  --sheet-glow: #e9edfb;        /* top of the sheet, just under the header */
+  --sheet: #edf2fc;
+  --sheet-glow: #dce7fb;        /* top of the sheet, just under the header */
   --card: #ffffff;
-  --line: #e6e9ef;
+  --line: #d5deef;
 
   /* text */
-  --ink: #0a0d12;               /* main text */
-  --ink-2: #414857;             /* secondary text (9:1) */
-  --muted: #5d6576;             /* labels and hints (5.5:1 on the sheet) */
+  --ink: #101d37;               /* main text */
+  --ink-2: #33435c;             /* secondary text (9:1) */
+  --muted: #52627a;             /* labels and hints (5.5:1 on the sheet) */
 
   /* deadlines, breaches, errors */
   --coral: #ff7a5c;
@@ -59,13 +59,13 @@
 /* Tailwind colour names (bg-sheet, text-muted, text-met…) for the pages
    built with utility classes: Users and Not invited. */
 @theme {
-  --color-paper: #f3f5fb;
+  --color-paper: #edf2fc;
   --color-sheet: #ffffff;
-  --color-ink: #0a0d12;
-  --color-muted: #5d6576;
-  --color-rule: #e6e9ef;
+  --color-ink: #101d37;
+  --color-muted: #52627a;
+  --color-rule: #d5deef;
   --color-stamp: #b42318; /* errors, deactivated */
-  --color-met: #2e5bff;   /* success, active: same as --accent */
+  --color-met: #254fc7;   /* success, active: same as --accent */
 
   --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
 }

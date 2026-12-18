@@ -29,24 +29,24 @@ export default function Motion() {
     const { tabs, i } = tabIndex();
     const prev = last.current;
     last.current = { path, tab: i };
-    if (!prev) return; // first load: the cards' own entrance is enough
+    if (!prev) return; // first load: show the content immediately
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const main = document.getElementById("main");
     if (!main) return;
 
     if (prev.path === path && i !== -1 && prev.tab !== -1 && i !== prev.tab) {
-      const from = i > prev.tab ? 36 : -36;
+      const from = i > prev.tab ? 6 : -6;
       main.animate(
-        [{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }],
-        { duration: 320, easing: EASE },
+        [{ opacity: .96, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }],
+        { duration: 160, easing: EASE },
       );
       tabs[i]?.animate(
-        [{ transform: "none" }, { transform: "translateY(-5px)" }, { transform: "none" }],
-        { duration: 420, easing: SPRING },
+        [{ transform: "none" }, { transform: "translateY(-2px)" }, { transform: "none" }],
+        { duration: 180, easing: SPRING },
       );
     } else if (prev.path !== path) {
-      main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      main.animate([{ opacity: .96 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
     }
   }, [path, query]);
 

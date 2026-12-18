@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import Icon, { type IconName } from "@/components/app/hub/icons";
 import Pending from "@/components/app/hub/Pending";
 
@@ -8,8 +11,18 @@ import Pending from "@/components/app/hub/Pending";
 export type Tab = { href: string; icon: IconName; title: string; sub: string; current?: boolean; metric?: [string, string]; warn?: boolean };
 
 export function TabStrip({ tabs, label = "Views of this page" }: { tabs: Tab[]; label?: string }) {
+  const nav = useRef<HTMLElement>(null);
+  const current = tabs.find((t) => t.current)?.href;
+  useEffect(() => {
+    const strip = nav.current;
+    const active = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!strip || !active) return;
+    const a = active.getBoundingClientRect();
+    const n = strip.getBoundingClientRect();
+    if (a.left < n.left || a.right > n.right) strip.scrollLeft += a.left - n.left - 8;
+  }, [current]);
   return (
-    <nav className="hub-tabs" aria-label={label}>
+    <nav ref={nav} className="hub-tabs" aria-label={label}>
       {tabs.map((t) => (
         <Link key={t.title + t.href} href={t.href} scroll={false} className={`hub-tab${t.warn ? " warn" : ""}`} aria-current={t.current ? "page" : undefined}>
           <span className="ic"><Icon name={t.icon} /></span>

@@ -38,14 +38,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <div className="hub-top">
         <header className="hub-bar">
           <Link href="/home" className="hub-logo">
-            <i><Icon name="shield" className="size-5" /></i>Data Breach System
+            <i><Icon name="shield" className="size-5" /></i><span>Data Breach System</span>
           </Link>
-          <HubNav items={items} />
           <div className="hub-me">
             <SearchButton items={searchable} actions={actions} markRead={markAllRead} />
             <BellLink unread={unread ?? 0} />
             <AccountMenu name={me.fullName} email={me.email} role={ROLE_LABEL[me.role]} signOut={signOut} />
           </div>
+          <HubNav items={items} />
         </header>
       </div>
       {children}
