@@ -1,0 +1,142 @@
+[
+  {
+    "expected": "unauthorised_access",
+    "text": "An unfamiliar login used a stolen password to access the HR portal after midnight."
+  },
+  {
+    "expected": "unauthorised_access",
+    "text": "Our firewall detected a hacker who had broken into the employee account."
+  },
+  {
+    "expected": "unauthorised_access",
+    "text": "Akaun pengurus digodam dan orang luar mendapat akses kepada portal gaji."
+  },
+  {
+    "expected": "unauthorised_access",
+    "text": "Someone guessed the administrator password and downloaded the contact directory."
+  },
+  {
+    "expected": "lost_stolen",
+    "text": "A payroll laptop was taken out of a locked van while the accountant was visiting a customer."
+  },
+  {
+    "expected": "lost_stolen",
+    "text": "The courier bag with printed contracts went missing during the journey."
+  },
+  {
+    "expected": "lost_stolen",
+    "text": "Telefon pekerja hilang dalam teksi semasa perjalanan pulang."
+  },
+  {
+    "expected": "lost_stolen",
+    "text": "An external drive containing backups cannot be found after moving desks."
+  },
+  {
+    "expected": "wrong_recipient",
+    "text": "A clerk sent the payroll attachment to the wrong email address in a supplier directory."
+  },
+  {
+    "expected": "wrong_recipient",
+    "text": "We posted a sealed envelope to the wrong household and asked for it back."
+  },
+  {
+    "expected": "wrong_recipient",
+    "text": "Staf tersalah hantar emel slip gaji kepada penerima yang salah."
+  },
+  {
+    "expected": "wrong_recipient",
+    "text": "An invoice was forwarded to a different client with a similar name."
+  },
+  {
+    "expected": "accidental_disclosure",
+    "text": "An internal spreadsheet was uploaded to the public downloads page and remained accessible."
+  },
+  {
+    "expected": "accidental_disclosure",
+    "text": "The cloud folder link was set to anyone and the directory appeared in search results."
+  },
+  {
+    "expected": "accidental_disclosure",
+    "text": "Kami tidak sengaja muat naik maklumat pelanggan di laman web umum."
+  },
+  {
+    "expected": "accidental_disclosure",
+    "text": "A private roster was displayed on a public screen at a conference."
+  },
+  {
+    "expected": "malware",
+    "text": "A ransomware infection encrypted the shared payroll drive and demanded a payment."
+  },
+  {
+    "expected": "malware",
+    "text": "A Trojan installed through an attachment began recording keystrokes on an HR computer."
+  },
+  {
+    "expected": "malware",
+    "text": "Komputer dijangkiti virus dan fail gaji dikunci untuk tebusan."
+  },
+  {
+    "expected": "malware",
+    "text": "Spyware was found on the server after a suspicious program installed itself."
+  },
+  {
+    "expected": "insider_misuse",
+    "text": "A payroll employee deliberately copied the confidential roster and sold it to an outsider."
+  },
+  {
+    "expected": "insider_misuse",
+    "text": "A manager intentionally exported contact details for a personal marketing business."
+  },
+  {
+    "expected": "insider_misuse",
+    "text": "Pekerja sengaja menyalin rekod gaji untuk menjualnya kepada pihak luar."
+  },
+  {
+    "expected": "insider_misuse",
+    "text": "A former contractor used legitimate access to copy personnel information for profit."
+  },
+  {
+    "expected": "other",
+    "text": "Archived job application forms were discarded in rubbish without shredding."
+  },
+  {
+    "expected": "other",
+    "text": "A flood destroyed hard-copy staff files before they could be recovered."
+  },
+  {
+    "expected": "other",
+    "text": "Dokumen lama dibuang dalam tong sampah tanpa dirincih."
+  },
+  {
+    "expected": "other",
+    "text": "The drive was corrupted and the only backup could not be restored."
+  },
+  {
+    "expected": null,
+    "text": "We are not sure whether the payroll records were affected."
+  },
+  {
+    "expected": null,
+    "text": "Something unusual happened this morning but the cause is unclear."
+  },
+  {
+    "expected": null,
+    "text": "Tidak pasti sama ada sebarang data telah bocor."
+  },
+  {
+    "expected": null,
+    "text": "There is no evidence of hacking or a stolen laptop."
+  },
+  {
+    "expected": null,
+    "text": "Please investigate the situation."
+  },
+  {
+    "expected": null,
+    "text": "x"
+  },
+  {
+    "expected": null,
+    "text": "Rain clouds over a football field and a picnic basket."
+  }
+]
