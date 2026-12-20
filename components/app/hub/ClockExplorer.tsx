@@ -1,12 +1,15 @@
 "use client";
 
 import { timeLeft } from "@/lib/incidents";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 export type Deadline = { type: string; due_at: string; status: string; provisional: boolean; met_at: string | null };
 
 const when = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const H = 3.6e6;
+// A half circle, centre (110, 112), radius 92. The mark sits at hour 48 (two thirds round).
+const ARC = "M18 112 A92 92 0 0 1 202 112";
+const MARK = { x1: 110 + 80 * 0.5, y1: 112 - 80 * 0.866, x2: 110 + 104 * 0.5, y2: 112 - 104 * 0.866 };
 
 const KIND: Record<string, { title: string; who: string; rule: string }> = {
   commissioner_72h: { title: "Notify the Commissioner", who: "Compliance Officer drafts, Manager approves", rule: "Within 72 hours of becoming aware" },
@@ -15,8 +18,8 @@ const KIND: Record<string, { title: string; who: string; rule: string }> = {
 };
 const STATUS: Record<string, string> = { open: "Open", met: "Done", missed: "Missed", not_required: "Not needed" };
 
-// The 72-hour bar you can explore: hover a bar to see that hour's time;
-// click (or press Enter) to open every deadline for the incident on a timeline.
+// The 72-hour clock as a half-circle gauge; click (or press Enter) to open
+// every deadline for the incident on a timeline.
 // `nowMs` comes from the server so the first paint on the browser matches the
 // server's page exactly (a clock read in the browser differs by a second or two).
 export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { code: string; awareAt: string; deadlines: Deadline[]; nowMs: number }) {
@@ -26,8 +29,13 @@ export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { cod
   const due72 = deadlines.find((d) => d.type === "commissioner_72h")?.due_at;
   const clock = timeLeft(due72 ?? new Date(start + 72 * H).toISOString(), now);
   const remaining = clock.text;
-  const [hover, setHover] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  // Half-circle gauge: blue while there is time, coral in the last 24 hours and after.
+  const pct = clock.overdue ? 100 : (used / 72) * 100;
+  const state = clock.overdue ? "late" : used >= 48 ? "hot" : "";
+  const lateH = Math.floor((now - new Date(due72 ?? start + 72 * H).getTime()) / H);
+  const lateBig = lateH >= 24 ? Math.floor(lateH / 24) : lateH;
+  const lateUnit = lateH >= 24 ? (lateH < 48 ? "day overdue" : "days overdue") : "hours overdue";
 
   const order = ["commissioner_72h", "subjects_7d", "followup_30d"];
   const list = [...deadlines].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
@@ -36,27 +44,27 @@ export default function ClockExplorer({ code, awareAt, deadlines, nowMs }: { cod
     <>
       <button
         type="button"
-        className="hub-clockbar"
+        className={`hub-gauge${state ? " " + state : ""}`}
         onClick={() => dialog.current?.showModal()}
-        onPointerOver={(e) => {
-          const i = (e.target as HTMLElement).dataset.i;
-          if (i !== undefined) setHover(Number(i));
-        }}
-        onPointerLeave={() => setHover(null)}
-        aria-label={`${code}: ${remaining}. Open all deadlines`}
+        aria-label={`${code}: ${used >= 72 ? "72 of 72 hours used" : `${used} of 72 hours used`}, ${remaining}. Open all deadlines`}
       >
-        <span className="hub-legend"><span className={clock.overdue ? "warn" : undefined}>{remaining}</span><span>See all deadlines</span></span>
-        <span className="hub-bars">
-          {Array.from({ length: 72 }, (_, i) => (
-            <i key={i} data-i={i} className={i < used ? (i >= 48 ? "hot" : "on") : ""} data-hover={hover === i || undefined} style={{ animationDelay: `${0.15 + i * 0.012}s` }} />
-          ))}
+        <svg viewBox="0 0 220 124" aria-hidden="true">
+          <defs>
+            <linearGradient id="gauge-blue" x1="0" x2="1"><stop offset="0" stopColor="#8fb0ff" /><stop offset="1" stopColor="#3d6bff" /></linearGradient>
+            <linearGradient id="gauge-hot" x1="0" x2="1"><stop offset="0" stopColor="#ffb08f" /><stop offset="1" stopColor="#ff6a45" /></linearGradient>
+          </defs>
+          <path className="track" d={ARC} pathLength={100} />
+          <path className="fill" d={ARC} pathLength={100} strokeDasharray={`${pct} 100`} />
+          {/* the last 24 hours, when the 24 h and 6 h warnings go out */}
+          <line className="mark" x1={MARK.x1} y1={MARK.y1} x2={MARK.x2} y2={MARK.y2} />
+        </svg>
+        <span className="hub-gauge-c">
+          {clock.overdue
+            ? <><b>{lateBig}</b><small>{lateUnit}</small></>
+            : <><b>{used}</b><small>of 72 hours used</small><em>{remaining}</em></>}
         </span>
-        {hover !== null && (
-          <span className="hub-tip" style={{ left: `${Math.min(80, Math.max(20, (((hover % 24) + 0.5) / 24) * 100))}%` }} aria-hidden="true">
-            <b>Hour {hover + 1}</b> {when.format(new Date(start + hover * H))}
-            {hover === used && " · now"}
-          </span>
-        )}
+        <span className="hub-gauge-ends"><span>Aware</span><span>72 h</span></span>
+        <span className="hub-gauge-more">See all deadlines</span>
       </button>
 
       <dialog ref={dialog} className="hub-dialog" aria-labelledby="clock-title" onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>

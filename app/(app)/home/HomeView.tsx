@@ -180,9 +180,9 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               <Card tour="clock" icon="clock" title="Response deadline" className="obs-deadline" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${klDateTime.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline?.incidents ? `/incidents/${d.deadline.incidents.id}` : undefined} delay={0.05}>
                 {broke("deadlines") ? <Failed /> : d.deadline ? (
                   <>
-                    {overdueH > 0
+                    {!d.deadline.incidents && (overdueH > 0
                       ? <p className="hub-big"><CountUp value={overdueH >= 24 ? Math.floor(overdueH / 24) : Math.floor(overdueH)} /><small>{overdueH >= 24 ? (overdueH < 48 ? "day overdue" : "days overdue") : "h overdue"}</small><span className="hub-dot warn" title={timeLeft(d.deadline.due_at, now).text}>!</span></p>
-                      : <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title={timeLeft(d.deadline.due_at, now).text}>!</span>}</p>}
+                      : <p className="hub-big"><CountUp value={Math.floor(hoursUsed)} /><small>h used</small>{hoursLeft! < 24 && <span className="hub-dot warn" title={timeLeft(d.deadline.due_at, now).text}>!</span>}</p>)}
                     {d.deadline.incidents ? (
                       <ClockExplorer code={d.deadline.incidents.code} awareAt={d.deadline.incidents.aware_at} deadlines={d.deadline.incidents.deadlines ?? []} nowMs={now} />
                     ) : (

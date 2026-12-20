@@ -9,13 +9,11 @@ export function Card({ icon, title, sub, href, delay = 0, className = "", tour, 
     <section className={`hub-card ${className}`} style={{ animationDelay: `${delay}s` }} data-tour={tour}>
       <div className="hub-ch">
         <div>
-          <h2>
-            {href ? (
-              <Link href={href} className="hub-title-link"><Icon name={icon} />{title}<Icon name="chev" className="go" /><Pending /></Link>
-            ) : (<><Icon name={icon} />{title}</>)}
-          </h2>
+          <h2><Icon name={icon} />{title}</h2>
           {sub && <p className="sub">{sub}</p>}
         </div>
+        {/* One round "open" button per card, in the same corner every time. */}
+        {href && <Link href={href} className="hub-open" aria-label={`Open ${title}`} data-tip="Open"><Icon name="arrow" /><Pending /></Link>}
       </div>
       {children}
     </section>

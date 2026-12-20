@@ -124,7 +124,7 @@
 .hub-clock > i.hot > i { background: var(--coral); }
 
 /* ---------- 5  Glass: frosted pieces on the night sky ---------- */
-.hub-glass, .hub-nav, .hub-bell, .hub-ai, .hub-chip, .hub-meta span, .hub-tab:not([aria-current]) {
+.hub-glass, .hub-nav, .hub-bell, .hub-ai, .hub-chip, .hub-meta span {
   border: 1px solid #ffffff40;
   background: linear-gradient(135deg, #ffffff30, #ffffff0a 55%, #ffffff14);
   backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
@@ -133,27 +133,29 @@
 }
 /* a sheen sweeps across on hover (not on the menu, bell or AI button: their
    labels and badge hang outside them and would be cut off) */
-.hub-glass, .hub-chip, .hub-tab:not([aria-current]) { position: relative; overflow: hidden; }
-.hub-glass::before, .hub-chip::before, .hub-tab:not([aria-current])::before {
+.hub-glass, .hub-chip { position: relative; overflow: hidden; }
+.hub-glass::before, .hub-chip::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: linear-gradient(115deg, transparent 30%, #ffffff47 48%, transparent 64%); transform: translateX(-130%); transition: transform 1s var(--ease);
 }
-:is(.hub-glass, .hub-chip, .hub-tab:not([aria-current])):hover::before { transform: translateX(130%); }
-:is(.hub-bell, .hub-ai, .hub-chip, .hub-tab:not([aria-current]), a.hub-glass):hover { transform: translateY(-2px); background: linear-gradient(135deg, #ffffff40, #ffffff12 55%, #ffffff1f); }
+:is(.hub-glass, .hub-chip):hover::before { transform: translateX(130%); }
+:is(.hub-bell, .hub-ai, .hub-chip, a.hub-glass):hover { transform: translateY(-2px); background: linear-gradient(135deg, #ffffff40, #ffffff12 55%, #ffffff1f); }
 
 /* ---------- 6  Folder tabs: glass tabs on the sky; the current one joins the sheet ---------- */
-.hub-tabs { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 12px; height: 78px; margin: calc(-78px - var(--sheet-top)) 0 var(--sheet-top); padding: 0 76px; scrollbar-width: none; }
+.hub-tabs { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 6px; height: 78px; margin: calc(-78px - var(--sheet-top)) 0 var(--sheet-top); padding: 0 76px; scrollbar-width: none; }
 .hub-tabs::-webkit-scrollbar { display: none; }
-.hub-tab { flex: 0 1 230px; min-width: 0; height: 58px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; border-radius: 16px; color: #fff; text-decoration: none; }
-.hub-tab .ic { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid #ffffff33; display: grid; place-items: center; }
+/* One folder: only the current view is a raised tab joined to the sheet.
+   The other views are plain links beside it, so the strip never feels crowded. */
+.hub-tab { flex: none; min-width: 0; height: 40px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; border-radius: 12px; color: var(--on-space-2); text-decoration: none; font-size: 14px; transition: color .2s, background .2s; }
+.hub-tab:not([aria-current]):hover { color: #fff; background: #ffffff12; }
+.hub-tab b { display: block; font-weight: 500; font-size: 14px; }
+.hub-tab .n { padding: 1px 8px; border-radius: 10px; background: #ffffff1f; color: #fff; font-size: 12px; font-weight: 600; }
+.hub-tab.warn .n { background: #ff9d5c33; color: #ffd2a6; }
+.hub-tab:active { transform: translateY(1px); }
+.hub-tab[aria-current] { flex: 0 1 300px; height: 78px; margin: 0 14px 0 0; gap: 12px; align-items: flex-start; padding: 15px 20px 0 16px; border-radius: 20px 20px 0 0; background: linear-gradient(var(--sheet), var(--sheet-glow)); color: var(--ink); }
+.hub-tab .ic { width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--accent); color: #fff; }
 .hub-tab .ic svg { width: 16px; height: 16px; }
-.hub-tab b { display: block; font-weight: 500; font-size: 13px; }
-.hub-tab small { display: block; font-size: 12px; color: #aab4d4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-tab.warn small { color: #ffd2a6; }
-.hub-tab:active { transform: translateY(2px); }
-.hub-tab[aria-current] { height: 78px; margin-bottom: 0; align-items: flex-start; padding-top: 14px; border-radius: 18px 18px 0 0; background: linear-gradient(var(--sheet), var(--sheet-glow)); color: var(--ink); }
-.hub-tab[aria-current] .ic { border: 0; border-radius: 10px; background: var(--accent); color: #fff; }
-.hub-tab[aria-current] small { color: var(--muted); }
+.hub-tab small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hub-tab[aria-current].warn small { color: var(--warn-text); }
 .hub-tab .metric { margin-left: auto; flex: none; padding: 3px 9px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 11px; white-space: nowrap; }
 .hub-tab .metric b { display: inline; font-size: 12px; font-weight: 700; }
@@ -188,6 +190,10 @@
 .hub-title-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hub-meter { height: 8px; border-radius: 8px; background: #e7eaf3; overflow: hidden; margin-top: 6px; }
 .hub-meter i { display: block; height: 100%; border-radius: 8px; background: var(--accent); transform-origin: left; animation: hub-grow .8s cubic-bezier(.2,.8,.2,1) .2s both; }
+.hub-open { grid-row: 1; grid-column: 2; position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink-2); text-decoration: none; transition: transform .25s var(--spring), background .2s, color .2s, border-color .2s; }
+.hub-open svg { width: 16px; height: 16px; }
+.hub-open:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(45deg); }
+.hub-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hub-ch .sub { grid-row: 2; grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .hub-go { margin-left: auto; width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, transform .25s; }
 .hub-go:hover { background: var(--ink); color: #fff; }
@@ -850,7 +856,7 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--accent-line) transparent; }
   .hub-tabs::-webkit-scrollbar { display: block; height: 4px; }
   .hub-tabs::-webkit-scrollbar-thumb { background: var(--accent-line); border-radius: 4px; }
-  .hub-tab { flex: 0 0 auto; min-width: 150px; max-width: 230px; }
+  .hub-tab[aria-current] { flex: 0 0 auto; min-width: 200px; max-width: 260px; }
   .hub-band.big .hub-hero { align-items: flex-start; }
   .hub-band.big .hub-hero-text { flex: none; }
   .hub-hero p { max-width: 430px; }
@@ -880,7 +886,7 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-band.big .hub-hero { padding-top: 24px; }
   .hub-clock { width: 100%; box-sizing: border-box; }
   .hub-tabs { padding: 0 18px; overflow-x: auto; }
-  .hub-tab { flex: 0 0 auto; max-width: 220px; }
+  .hub-tab[aria-current] { max-width: 240px; }
   .hub-main { padding-left: 18px; padding-right: 18px; }
   .hub-grid.reports-grid { grid-template-columns: minmax(0, 1fr); }
   .hub-grid.reports-grid > .hub-card { grid-column: 1 / -1; grid-row: auto; }
