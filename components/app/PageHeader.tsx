@@ -35,7 +35,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   const tabbed = Boolean(tabs && tabs.length > 1);
   return (
     <>
-    <div className={`hub-band${big ? " big" : ""}${tabbed ? " tabbed" : ""}${variant === "observatory" ? " home-observatory" : ""}`}>
+    <div className={`hub-band${big ? " big" : ""}${variant === "observatory" ? " home-observatory" : ""}`}>
       <Sky />
       <div className="hub-hero">
         <div className="hub-hero-text">

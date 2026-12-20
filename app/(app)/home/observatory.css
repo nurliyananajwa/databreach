@@ -79,9 +79,6 @@
   min-width: 0;
   padding: clamp(20px, 1.8vw, 29px);
   border-radius: 22px;
-  background: linear-gradient(145deg, #fff 32%, #f8faff);
-  border: 1px solid #ffffffdc;
-  box-shadow: 0 2px 3px #142a5206, 0 8px 24px #223b6a0c;
 }
 .observatory-main .hub-ch h2 { font-size: 17px; line-height: 1.35; }
 .observatory-main .hub-ch .sub { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }

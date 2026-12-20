@@ -32,7 +32,15 @@
 }
 
 /* ---------- 2  Page frame ---------- */
-.hub-frame { position: relative; min-height: calc(100vh - 28px); border-radius: 30px; overflow: clip; background: var(--sheet); box-shadow: 0 30px 80px #02040f73; }
+.hub-frame { position: relative; min-height: calc(100vh - 28px); border-radius: 30px; overflow: clip; box-shadow: 0 30px 80px #02040f73;
+  /* The light sheet: soft periwinkle light (from the original #97ABFF palette)
+     behind the frosted cards. The header paints over the top of it. */
+  background:
+    radial-gradient(700px 420px at 4% 520px, #97abff80, transparent 72%),
+    radial-gradient(620px 420px at 98% 640px, #b3a6ff6b, transparent 72%),
+    radial-gradient(800px 520px at 45% 1150px, #8fb0ff59, transparent 72%),
+    radial-gradient(600px 420px at 90% 1500px, #b3a6ff47, transparent 72%),
+    linear-gradient(var(--sheet-glow) 300px, var(--sheet) 700px); }
 .hub :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .hub .muted { color: var(--muted); }
 
@@ -87,7 +95,6 @@
               radial-gradient(ellipse 50% 60% at 55% 90%, color-mix(in srgb, var(--nebula-2) 50%, transparent), transparent 65%),
               radial-gradient(ellipse 40% 50% at 15% 5%, color-mix(in srgb, var(--nebula-1) 30%, transparent), transparent 70%), var(--space); }
 .hub-band::after { content: ""; position: absolute; inset: auto 0 0; height: var(--sheet-top); z-index: 2; border-radius: 28px 28px 0 0; background: var(--sheet-glow); } /* the light sheet's rounded top */
-.hub-band.tabbed { padding-bottom: calc(var(--sheet-top) + 78px); } /* room for the folder tabs */
 .hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 40px 34px 56px; } /* starts left of the first folder tab, so the two do not line up */
 .hub-hero-text { max-width: 760px; min-width: 0; }
 .hub-hero small { font-size: 13px; color: var(--on-space-2); }
@@ -142,27 +149,26 @@
 :is(.hub-bell, .hub-ai, .hub-chip, a.hub-glass):hover { transform: translateY(-2px); background: linear-gradient(135deg, #ffffff40, #ffffff12 55%, #ffffff1f); }
 
 /* ---------- 6  Folder tabs: glass tabs on the sky; the current one joins the sheet ---------- */
-.hub-tabs { position: relative; z-index: 4; display: flex; align-items: flex-end; gap: 6px; height: 78px; margin: calc(-78px - var(--sheet-top)) 0 var(--sheet-top); padding: 0 76px; scrollbar-width: none; }
+/* Views inside a page: the same light underline switch as Home's
+   Overview / Activity log, at the top of the sheet. No folder boxes. */
+.hub-tabs { position: relative; z-index: 4; display: flex; align-items: stretch; gap: clamp(20px, 3vw, 40px); min-height: 58px; margin: 0; padding: 6px 30px 0; scrollbar-width: none; }
+.hub-tabs::after { content: ""; position: absolute; left: 30px; right: 30px; bottom: 0; height: 1px; background: var(--line); }
 .hub-tabs::-webkit-scrollbar { display: none; }
-/* One folder: only the current view is a raised tab joined to the sheet.
-   The other views are plain links beside it, so the strip never feels crowded. */
-.hub-tab { flex: none; min-width: 0; height: 40px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; border-radius: 12px; color: var(--on-space-2); text-decoration: none; font-size: 14px; transition: color .2s, background .2s; }
-.hub-tab:not([aria-current]):hover { color: #fff; background: #ffffff12; }
-.hub-tab b { display: block; font-weight: 500; font-size: 14px; }
-.hub-tab .n { padding: 1px 8px; border-radius: 10px; background: #ffffff1f; color: #fff; font-size: 12px; font-weight: 600; }
-.hub-tab.warn .n { background: #ff9d5c33; color: #ffd2a6; }
-.hub-tab:active { transform: translateY(1px); }
-.hub-tab[aria-current] { flex: 0 1 300px; height: 78px; margin: 0 14px 0 0; gap: 12px; align-items: flex-start; padding: 15px 20px 0 16px; border-radius: 20px 20px 0 0; background: linear-gradient(var(--sheet), var(--sheet-glow)); color: var(--ink); }
-.hub-tab .ic { width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center; background: var(--accent); color: #fff; }
-.hub-tab .ic svg { width: 16px; height: 16px; }
-.hub-tab small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hub-tab[aria-current].warn small { color: var(--warn-text); }
-.hub-tab .metric { margin-left: auto; flex: none; padding: 3px 9px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 11px; white-space: nowrap; }
-.hub-tab .metric b { display: inline; font-size: 12px; font-weight: 700; }
+.hub-tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .2s; }
+.hub-tab b { font-weight: inherit; }
+.hub-tab:hover { color: var(--accent); }
+.hub-tab[aria-current] { color: var(--ink); font-weight: 650; }
+.hub-tab[aria-current]::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+.hub-tab .n { padding: 1px 8px; border-radius: 10px; background: #e6ebf7; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.hub-tab[aria-current] .n { background: var(--accent-soft); color: var(--accent); }
+.hub-tab.warn .n { background: var(--warn-soft); color: var(--warn-text); }
+.hub-tabs-note { margin-left: auto; align-self: center; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.hub-tabs-note.warn { color: var(--warn-text); font-weight: 600; }
 .hub-tab:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 2px; }
 
 /* ---------- 7  Content grid ---------- */
-.hub-main { position: relative; z-index: 3; padding: 0 30px 40px; background: linear-gradient(var(--sheet-glow), var(--sheet) 220px); }
+.hub-main { position: relative; z-index: 3; padding: 0 30px 40px; }
+.hub-tabs + .hub-main { padding-top: 24px; }
 .hub-grid { display: grid; gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(270px, 2fr); align-items: stretch; }
 .hub-grid > .hub-card { grid-column: span 2; }
 .hub-grid > .hub-card.wide { grid-column: span 3; }
@@ -228,7 +234,11 @@
 .hub-btn:disabled { opacity: .6; cursor: default; }
 .hub-legend .warn { color: var(--warn-text); font-weight: 600; }
 .hub-pending-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
-.hub-card { background: var(--card); border-radius: var(--r); padding: 18px 20px; box-shadow: 0 1px 2px #0a0d120a, var(--shadow); animation: hub-pop .55s var(--spring) backwards; transition: transform .3s var(--spring), box-shadow .25s; }
+.hub-card { border-radius: var(--r); padding: 18px 20px;
+  /* Frosted glass: mostly white so text stays crisp, with the light behind showing through. */
+  background: linear-gradient(150deg, #ffffffeb 0%, #ffffffa6 55%, #ffffffbf 100%); border: 1px solid #ffffffe6;
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff80, 0 1px 2px #1a2a6a0d, 0 12px 32px #2a3f8a17; animation: hub-pop .55s var(--spring) backwards; transition: transform .3s var(--spring), box-shadow .25s; }
 /* summary cards lift a little on hover; cards with forms and long lists stay still */
 .hub-grid > .hub-card:not(.inv-wide):not(:has(input, select, textarea)):hover { box-shadow: 0 1px 2px #0a0d120a, 0 18px 40px #0a0d121a; transform: translateY(-4px) rotate(-.4deg); }
 .hub-skel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -734,7 +744,7 @@
 /* one saved report */
 .rpt-facts { display: grid; grid-template-columns: 82px 1fr; gap: 6px 10px; margin: 12px 0 0; font-size: 13px; }
 /* the report itself, shown as a sheet of paper */
-.hub-card.rpt-paper { padding: 44px 52px; border-radius: 10px; }
+.hub-card.rpt-paper { padding: 44px 52px; border-radius: 10px; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .prt.prt-embed { max-width: none; padding: 0; font-size: 10.5pt; }
 .prt-embed .prt-cover { min-height: 0; break-after: auto; margin-bottom: 34px; }
 .prt-embed .prt-cover .mid { margin-top: 34px; }
@@ -856,7 +866,6 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--accent-line) transparent; }
   .hub-tabs::-webkit-scrollbar { display: block; height: 4px; }
   .hub-tabs::-webkit-scrollbar-thumb { background: var(--accent-line); border-radius: 4px; }
-  .hub-tab[aria-current] { flex: 0 0 auto; min-width: 200px; max-width: 260px; }
   .hub-band.big .hub-hero { align-items: flex-start; }
   .hub-band.big .hub-hero-text { flex: none; }
   .hub-hero p { max-width: 430px; }
@@ -885,8 +894,9 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-hero { padding: 24px 18px 30px; }
   .hub-band.big .hub-hero { padding-top: 24px; }
   .hub-clock { width: 100%; box-sizing: border-box; }
-  .hub-tabs { padding: 0 18px; overflow-x: auto; }
-  .hub-tab[aria-current] { max-width: 240px; }
+  .hub-tabs { padding: 6px 18px 0; overflow-x: auto; }
+  .hub-tabs::after { left: 18px; right: 18px; }
+  .hub-tabs-note { display: none; }
   .hub-main { padding-left: 18px; padding-right: 18px; }
   .hub-grid.reports-grid { grid-template-columns: minmax(0, 1fr); }
   .hub-grid.reports-grid > .hub-card { grid-column: 1 / -1; grid-row: auto; }
