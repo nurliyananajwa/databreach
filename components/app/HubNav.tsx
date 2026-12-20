@@ -16,7 +16,7 @@ export default function HubNav({ items }: { items: { href: string; label: string
         return (
           <Link key={it.href} href={it.href} aria-current={active ? "page" : undefined} aria-label={it.label} data-tip={it.label}>
             <Icon name={PAGE_ICON[it.href] ?? "home"} />
-            <span className={active ? "lbl" : ["/incidents", "/inventory", "/approvals"].includes(it.href) ? "hub-nav-key-label" : "sr-only"}>{it.label}</span>
+            <span className={active ? "lbl" : "sr-only"}>{it.label}</span>
             <Pending />
           </Link>
         );
