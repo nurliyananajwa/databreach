@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import PageHeader from "@/components/app/PageHeader";
-import type { Tab } from "@/components/app/PageTabs";
-import Icon, { type IconName } from "@/components/app/hub/icons";
+import Icon from "@/components/app/hub/icons";
 import { Bars, Card, Empty, Meter } from "@/components/app/hub/ui";
 import CountUp from "@/components/app/hub/CountUp";
 import ClockExplorer from "@/components/app/hub/ClockExplorer";
@@ -12,6 +11,7 @@ import Pending from "@/components/app/hub/Pending";
 import type { HomeData } from "./page";
 import { firstName } from "@/lib/names";
 import { alertLabel, klDateTime, timeLeft } from "@/lib/incidents";
+import "./observatory.css";
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const STEP: Record<string, number> = { reported: 0, assessing: 1, decided: 2, notified: 3, follow_up: 3, closed: 4 };
@@ -51,32 +51,16 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   }));
 
   const view = panel === "feed" ? "feed" : "overview";
-  // ---- folder tabs: what is inside Home. The top menu already lists every
-  // page, so the tabs show live news instead: one tab per open incident.
-  const tabs: Tab[] = [
-    { href: "/home", icon: "home", title: "Overview", sub: "Today", current: view === "overview" },
-    me.role === "manager"
-      ? { href: "/home?panel=feed", icon: "list", title: "Activity log", sub: d.audit.length ? `${d.audit.length} recent` : "Quiet so far", current: view === "feed" }
-      : { href: "/home?panel=feed", icon: "bell", title: "Alerts", sub: d.alerts.length ? `${d.alerts.length} unread` : "None unread", current: view === "feed", warn: d.alerts.some((a) => a.level !== "info") },
-    // Staff cannot open an incident, so one tab leads to their reports instead.
-    ...(me.role === "staff"
-      ? open.length ? [{ href: "/my-reports", icon: "inbox" as IconName, title: "My reports", sub: `${open.length} in progress` }] : []
-      : open.slice(0, 2).map((i) => ({
-          href: `/incidents/${i.id}`,
-          icon: "alert" as IconName, title: i.code, sub: STATUS_LABEL[i.status] ?? i.status,
-        }))),
-  ];
-
   const waitH = d.oldestDraft ? Math.floor((now - new Date(d.oldestDraft).getTime()) / 3.6e6) : 0;
   const unassessed = open.filter((i) => i.status === "reported").length;
-  const top = open[0];
+  const top = open.find((i) => i.id === radarFocus?.id) ?? open[0];
+  const recent = top ? [top, ...open.filter((i) => i.id !== top.id)].slice(0, 4) : [];
   // Which cards could not load their data (see load() in page.tsx).
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
   const broke = (...keys: string[]) => keys.some((k) => failed.has(k));
   const Failed = () => <Empty icon="alert" title="Couldn't load this" body="Refresh the page to try again." />;
-  // Nothing happening: one "Breach response" card replaces the empty clock card
-  // and the empty incidents (or approvals) card, so "all clear" is said once.
-  const calm = me.role !== "staff" && !d.deadline && (me.role === "manager" ? d.approvals === 0 : open.length === 0);
+  // Only claim an all-clear if the incident and deadline queries succeeded.
+  const calm = me.role !== "staff" && !d.deadline && open.length === 0 && !broke("incidents", "deadlines") && (me.role !== "manager" || (!broke("approvals") && d.approvals === 0));
   // Small to-do list under the alerts, from real data only.
   const attention: { href: string; label: string; text: string }[] = me.role === "staff" ? [] : [
     ...(me.role === "dp_lead" && d.noOwner ? [{ href: "/inventory?view=no-owner", label: "Inventory", text: `${d.noOwner} data set${d.noOwner === 1 ? " has" : "s have"} no owner` }] : []),
@@ -116,9 +100,8 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         intro={greeting.p}
         eyebrow={me.orgName}
         big
-        tabs={tabs}
+        variant="observatory"
         radarMarkers={radarMarkers}
-        stack={attention}
         action={
           me.role === "staff"
             ? { href: "/report", label: "Report a breach", tour: "report" }
@@ -133,21 +116,31 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
       />
 
 
-      <main id="main" className="hub-main">
+      <main id="main" className="hub-main observatory-main">
+        <div className="observatory-toolbar">
+          <nav aria-label="Home views">
+            <Link href="/home" scroll={false} aria-current={view === "overview" ? "page" : undefined}>Overview</Link>
+            <Link href="/home?panel=feed" scroll={false} aria-current={view === "feed" ? "page" : undefined}>{feedTitle}</Link>
+          </nav>
+          <Link className="observatory-all" href={me.role === "staff" ? "/my-reports" : "/incidents"}>
+            {me.role === "staff" ? "View my reports" : "View all incidents"}<Icon name="chev" />
+          </Link>
+        </div>
         {view === "feed" ? (
           <section className="hub-card hub-view" aria-labelledby="feed-h">
             <div className="hub-ch"><div>
               <h2 id="feed-h"><Icon name={me.role === "manager" ? "list" : "bell"} />{feedTitle}</h2>
               <p className="sub">{feedSub}</p>
             </div></div>
-            {feed(20)}
+            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(20)}
             {me.role === "manager" && d.audit.length > 0 && <Link href="/audit" className="hub-back">See the full audit log</Link>}
           </section>
         ) : (
-        <div className="hub-grid">
-          {me.role === "staff" ? (
-            <>
-              <Card icon="inbox" title="My reports" sub="What happened after you reported" href="/my-reports" className="wide" delay={0.12}>
+        <div className="observatory-workspace">
+          <div className={`observatory-priority${me.role === "staff" ? " staff" : ""}`}>
+            {me.role === "staff" ? (
+              <>
+              <Card icon="inbox" title="My reports" sub="What happened after you reported" href="/my-reports"  delay={0.12}>
                 {broke("incidents") ? <Failed /> : open.length ? (
                   <ul className="hub-myrep">
                     {open.slice(0, 3).map((i) => {
@@ -162,14 +155,14 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                   </ul>
                 ) : <Empty icon="inbox" title="Nothing reported" body="Reports you make will show their progress here." />}
               </Card>
-              <Card icon="check" title="My tasks" sub="Given to you during a breach" href="/tasks" className="wide" delay={0.19}>
+              <Card icon="check" title="My tasks" sub="Given to you during a breach" href="/tasks"  delay={0.19}>
                 {broke("tasks") ? <Failed /> : d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No tasks" body="Nothing has been given to you. You're all clear." />}
               </Card>
-            </>
-          ) : (
-            <>
+              </>
+            ) : (
+              <>
               {calm ? (
-                <Card tour="clock" icon="shield" title="Breach response" sub="No incident open, no 72-hour clock running" className="wide" delay={0.05}>
+                <Card tour="clock" icon="shield" title="Breach response" sub="No incident open, no 72-hour clock running" className="obs-deadline" delay={0.05}>
                   <div className="hub-calm">
                     <p>{me.role === "manager"
                       ? "When the Compliance Officer drafts a notice, it waits here for your approval. The 72-hour clock keeps running while it waits."
@@ -178,7 +171,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                   </div>
                 </Card>
               ) : (<>
-              <Card tour="clock" icon="clock" title="72-hour clock" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${klDateTime.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline?.incidents ? `/incidents/${d.deadline.incidents.id}` : undefined} delay={0.05}>
+              <Card tour="clock" icon="clock" title="Response deadline" className="obs-deadline" sub={d.deadline ? `${d.deadline.incidents?.code} · due ${klDateTime.format(new Date(d.deadline.due_at))}` : "Commissioner deadline"} href={d.deadline?.incidents ? `/incidents/${d.deadline.incidents.id}` : undefined} delay={0.05}>
                 {broke("deadlines") ? <Failed /> : d.deadline ? (
                   <>
                     {overdueH > 0
@@ -197,78 +190,8 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 
               </>)}
 
-              {me.role === "manager" ? (calm ? null :
-                <Card tour="approve" icon="stamp" title="Waiting for you" sub="Notice drafts to approve" href="/approvals" delay={0.12}>
-                  {broke("approvals") ? <Failed /> : d.approvals ? (
-                    <>
-                      <p className="hub-big"><CountUp value={d.approvals} /><small>to approve</small><span className="hub-dot warn">!</span></p>
-                      <div className="hub-legend"><span>Oldest waiting {waitH} h</span><span>72 h</span></div>
-                      <Bars n={72} on={Math.min(72, waitH)} hotFrom={24} />
-                      <Link href="/approvals" className="hub-btn">Review {d.approvals === 1 ? "the draft" : "drafts"}<Pending /></Link>
-                    </>
-                  ) : (
-                    <Empty icon="stamp" title="Nothing to approve" body="Notice drafts wait here for you. The clock keeps running while they wait." />
-                  )}
-                </Card>
-              ) : (
-                <Card tour="inventory" icon="db" title="Data inventory" sub="Where personal data is kept" href="/inventory" className={calm ? "wide" : ""} delay={0.12}>
-                  {broke("sets", "fields") ? <Failed /> : d.sets ? (
-                    <>
-                      <p className="hub-big"><CountUp value={d.sets} /><small>data set{d.sets === 1 ? "" : "s"}</small>{d.noOwner > 0 && <Link href="/inventory?view=no-owner" className="inv-flag warn hub-owner-warn">{d.noOwner} without an owner</Link>}</p>
-                      <div className="hub-legend"><span>Sensitive fields: {d.fieldSensitive}</span><span>All fields: {d.fieldTotal}</span></div>
-                      <Meter value={d.fieldSensitive} max={d.fieldTotal} label={`${d.fieldSensitive} of ${d.fieldTotal} fields are sensitive`} />
-                    </>
-                  ) : (
-                    <Empty icon="db" title="Start your inventory" body="List where personal data lives. Incidents start from this list." href="/inventory" cta="Add a data set" />
-                  )}
-                </Card>
-              )}
-
-              {me.role === "manager" ? (
-                <Card icon="users" title="Your team" sub="People and roles" href="/users" className={calm ? "wide" : ""} delay={0.19}>
-                  <p className="hub-big"><CountUp value={d.people} /><small>active</small><span className="hub-dot g">✓</span></p>
-                  <div className="hub-legend">{d.leads === 0 ? <span className="warn">No active Compliance Officer: nobody can handle a breach</span> : <span>Active</span>}<span>{d.invites} invite{d.invites === 1 ? "" : "s"} pending</span></div>
-                  <Meter value={d.people} max={d.people + d.invites} label={`${d.people} active, ${d.invites} invited`} />
-                </Card>
-              ) : calm ? null : (
-                <Card icon="alert" title="Open incidents" sub="Not closed yet" href="/incidents" delay={0.19}>
-                  {broke("incidents") ? <Failed /> : open.length ? (
-                    <>
-                      <p className="hub-big"><CountUp value={open.length} /><small>open</small></p>
-                      <div className="hub-legend"><span className={unassessed ? "warn" : undefined}>Not assessed yet: {unassessed}</span><span>Assessed: {open.length - unassessed} of {open.length}</span></div>
-                      {/* The bar shows progress (assessed), so a full bar means done. */}
-                      <Meter value={open.length - unassessed} max={open.length} label={`${open.length - unassessed} of ${open.length} assessed`} />
-                    </>
-                  ) : <Empty icon="alert" title="No open incidents" body="Nothing to respond to right now." href="/report" cta="Report a breach" />}
-                </Card>
-              )}
-            </>
-          )}
-
-          {/* right column: alerts (or, for the Manager, the activity log) */}
-          <section className="hub-card hub-side" style={{ animationDelay: ".26s" }} data-tour="side">
-            <div className="hub-ch">
-              <div>
-                <h2><Icon name={me.role === "manager" ? "list" : "bell"} />{feedTitle}</h2>
-                <p className="sub">{feedSub}</p>
-              </div>
-            </div>
-            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(me.role === "manager" ? 8 : 4)}
-            {me.role === "manager" && d.audit.length > 0 && <Link href="/audit" className="hub-back">See the full audit log</Link>}
-            {me.role !== "staff" && (
-              <div className="hub-attn">
-                <h3>Needs your attention</h3>
-                {attention.length ? (
-                  <ul>{attention.map((a) => <li key={a.href}><Link href={a.href}>{a.text}<Icon name="chev" /></Link></li>)}</ul>
-                ) : <p>Nothing right now.</p>}
-              </div>
-            )}
-          </section>
-
-          {me.role !== "staff" && (
-            <>
-              <Card tour="progress" className="wide" icon="alert" title="Incident progress" sub={top ? `${top.code} · ${top.title}` : "The four steps of every breach"} href={top ? `/incidents/${top.id}` : undefined} delay={0.33}>
-                {top ? (
+              <Card tour="progress" className="obs-progress" icon="alert" title="Incident progress" sub={top ? `${top.code} · ${top.title}` : "The four steps of every breach"} href={top ? `/incidents/${top.id}` : undefined} delay={0.33}>
+                {broke("incidents") ? <Failed /> : top ? (
                   <>
                     <div className="hub-figs">
                       {top.people !== null
@@ -288,11 +211,90 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                   </>
                 )}
               </Card>
-              <Card icon="check" title={me.role === "manager" ? "Open tasks" : "Tasks"} sub="Follow-up work during a breach" href="/tasks" className="wide" delay={0.4}>
+              <Card icon="alert" title="Open incidents" sub="Recent open incidents" href="/incidents" className="obs-incidents" delay={0.19}>
+                {broke("incidents") ? <Failed /> : recent.length ? (
+                  <>
+                    <ul className="observatory-incidents">
+                      {recent.map((i) => (
+                        <li key={i.id}>
+                          <Link href={`/incidents/${i.id}`}>
+                            <span className="obs-incident-copy"><b>{i.code}</b><span>{i.title}</span></span>
+                            <span className={`obs-incident-status${i.status === "reported" ? " warn" : ""}`}>{STATUS_LABEL[i.status] ?? i.status}</span>
+                            <Icon name="chev" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {unassessed > 0 && <p className="obs-queue-note">{unassessed} not assessed yet among recent incidents</p>}
+                  </>
+                ) : <Empty icon="alert" title="No open incidents" body="Nothing to respond to right now." href="/report" cta="Report a breach" />}
+              </Card>
+              </>
+            )}
+          </div>
+          <div className={`observatory-secondary${me.role === "staff" ? " staff" : ""}`}>
+          <section className="hub-card obs-feed" style={{ animationDelay: ".26s" }} data-tour="side">
+            <div className="hub-ch">
+              <div>
+                <h2><Icon name={me.role === "manager" ? "list" : "bell"} />{feedTitle}</h2>
+                <p className="sub">{feedSub}</p>
+              </div>
+            </div>
+            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(me.role === "manager" ? 8 : 4)}
+            {me.role === "manager" && d.audit.length > 0 && <Link href="/audit" className="hub-back">See the full audit log</Link>}
+            {me.role !== "staff" && (
+              <div className="hub-attn">
+                <h3>Needs your attention</h3>
+                {attention.length ? (
+                  <ul>{attention.map((a) => <li key={a.href + a.text}><Link href={a.href}>{a.text}<Icon name="chev" /></Link></li>)}</ul>
+                ) : <p>Nothing right now.</p>}
+              </div>
+            )}
+          </section>
+
+            {me.role !== "staff" && (
+              <div className="observatory-operations">
+              {me.role === "manager" ? (
+                <Card tour="approve" icon="stamp" title="Waiting for you" sub="Notice drafts to approve" href="/approvals" delay={0.12}>
+                  {broke("approvals") ? <Failed /> : d.approvals ? (
+                    <>
+                      <p className="hub-big"><CountUp value={d.approvals} /><small>to approve</small><span className="hub-dot warn">!</span></p>
+                      <div className="hub-legend"><span>Oldest waiting {waitH} h</span><span>72 h</span></div>
+                      <Bars n={72} on={Math.min(72, waitH)} hotFrom={24} />
+                      <Link href="/approvals" className="hub-btn">Review {d.approvals === 1 ? "the draft" : "drafts"}<Pending /></Link>
+                    </>
+                  ) : (
+                    <Empty icon="stamp" title="Nothing to approve" body="Notice drafts wait here for you. The clock keeps running while they wait." />
+                  )}
+                </Card>
+              ) : (
+                <Card tour="inventory" icon="db" title="Data inventory" sub="Where personal data is kept" href="/inventory" delay={0.12}>
+                  {broke("sets", "fields") ? <Failed /> : d.sets ? (
+                    <>
+                      <p className="hub-big"><CountUp value={d.sets} /><small>data set{d.sets === 1 ? "" : "s"}</small>{d.noOwner > 0 && <Link href="/inventory?view=no-owner" className="inv-flag warn hub-owner-warn">{d.noOwner} without an owner</Link>}</p>
+                      <div className="hub-legend"><span>Sensitive fields: {d.fieldSensitive}</span><span>All fields: {d.fieldTotal}</span></div>
+                      <Meter value={d.fieldSensitive} max={d.fieldTotal} label={`${d.fieldSensitive} of ${d.fieldTotal} fields are sensitive`} />
+                    </>
+                  ) : (
+                    <Empty icon="db" title="Start your inventory" body="List where personal data lives. Incidents start from this list." href="/inventory" cta="Add a data set" />
+                  )}
+                </Card>
+              )}
+
+                {me.role === "manager" && (
+                <Card icon="users" title="Your team" sub="People and roles" href="/users" delay={0.19}>
+                  {broke("people", "invites") ? <Failed /> : <><p className="hub-big"><CountUp value={d.people} /><small>active</small><span className="hub-dot g">✓</span></p>
+                  <div className="hub-legend">{d.leads === 0 ? <span className="warn">No active Compliance Officer: nobody can handle a breach</span> : <span>Active</span>}<span>{d.invites} invite{d.invites === 1 ? "" : "s"} pending</span></div>
+                  <Meter value={d.people} max={d.people + d.invites} label={`${d.people} active, ${d.invites} invited`} />
+                </>}
+                </Card>
+                )}
+              <Card icon="check" title={me.role === "manager" ? "Open tasks" : "Tasks"} sub="Follow-up work during a breach" href="/tasks"  delay={0.4}>
                 {broke("tasks") ? <Failed /> : d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No open tasks" body="Tasks given during an incident appear here with their owner and due date." />}
               </Card>
-            </>
-          )}
+              </div>
+            )}
+          </div>
         </div>
         )}
       </main>

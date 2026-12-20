@@ -10,7 +10,7 @@ import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 // running deadline show the 72-hour clock as a glass card.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, children }: {
+export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, variant, children }: {
   title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
@@ -26,6 +26,8 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   radarMarkers?: RadarMarker[];
   /** Home only: attention strips below the scan surface. */
   stack?: StackItem[];
+  /** Optional Home-only layout experiment. The default header is unchanged. */
+  variant?: "observatory";
   children?: React.ReactNode;
 }) {
   // Folder tabs only when the page really has parts to switch between;
@@ -33,7 +35,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   const tabbed = Boolean(tabs && tabs.length > 1);
   return (
     <>
-    <div className={`hub-band${big ? " big" : ""}${tabbed ? " tabbed" : ""}`}>
+    <div className={`hub-band${big ? " big" : ""}${tabbed ? " tabbed" : ""}${variant === "observatory" ? " home-observatory" : ""}`}>
       <Sky />
       <div className="hub-hero">
         <div className="hub-hero-text">
