@@ -1,26 +1,4 @@
 /* Home-only design experiment. The shared gradient, sky and radar scene stay intact. */
-.hub-frame:has(> .home-observatory) .hub-nav {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  border-radius: 0;
-  gap: 4px;
-}
-.hub-frame:has(> .home-observatory) .hub-nav a[aria-current="page"] {
-  background: transparent;
-  box-shadow: none;
-  color: #fff;
-  border-radius: 8px;
-}
-.hub-frame:has(> .home-observatory) .hub-nav a[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  inset: auto 10px -3px;
-  height: 2px;
-  background: #9fbdff;
-  border-radius: 2px;
-}
 .home-observatory.big .hub-hero {
   min-height: 286px;
   padding: 34px clamp(32px, 4.4vw, 72px) 40px;
