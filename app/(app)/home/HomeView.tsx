@@ -137,6 +137,12 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
           </section>
         ) : (
         <div className="observatory-workspace">
+          {me.role !== "staff" && attention.length > 0 && (
+            <section className="obs-attn" aria-labelledby="attn-h">
+              <h2 id="attn-h"><Icon name="alert" />Needs your attention</h2>
+              <ul>{attention.map((a) => <li key={a.href + a.text}><Link href={a.href}>{a.text}<Icon name="chev" /></Link></li>)}</ul>
+            </section>
+          )}
           <div className={`observatory-priority${me.role === "staff" ? " staff" : ""}`}>
             {me.role === "staff" ? (
               <>
@@ -182,6 +188,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                     ) : (
                       <Bars n={72} on={Math.floor(hoursUsed)} hotFrom={48} />
                     )}
+                    {overdueH > 0 && <p className="obs-next">The 72-hour window has passed. Notify the Commissioner as soon as you can and record the reason for the delay.</p>}
                   </>
                 ) : (
                   <Empty icon="clock" title="No clock running" body="When a breach is reported, its 72-hour countdown starts here." />
@@ -225,7 +232,6 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                         </li>
                       ))}
                     </ul>
-                    {unassessed > 0 && <p className="obs-queue-note">{unassessed} not assessed yet among recent incidents</p>}
                   </>
                 ) : <Empty icon="alert" title="No open incidents" body="Nothing to respond to right now." href="/report" cta="Report a breach" />}
               </Card>
@@ -240,34 +246,25 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 <p className="sub">{feedSub}</p>
               </div>
             </div>
-            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(me.role === "manager" ? 8 : 4)}
+            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(5)}
             {me.role === "manager" && d.audit.length > 0 && <Link href="/audit" className="hub-back">See the full audit log</Link>}
-            {me.role !== "staff" && (
-              <div className="hub-attn">
-                <h3>Needs your attention</h3>
-                {attention.length ? (
-                  <ul>{attention.map((a) => <li key={a.href + a.text}><Link href={a.href}>{a.text}<Icon name="chev" /></Link></li>)}</ul>
-                ) : <p>Nothing right now.</p>}
-              </div>
-            )}
           </section>
 
             {me.role !== "staff" && (
               <div className="observatory-operations">
-              {me.role === "manager" ? (
+              {me.role === "manager" && (broke("approvals") || d.approvals > 0) && (
                 <Card tour="approve" icon="stamp" title="Waiting for you" sub="Notice drafts to approve" href="/approvals" delay={0.12}>
-                  {broke("approvals") ? <Failed /> : d.approvals ? (
+                  {broke("approvals") ? <Failed /> : (
                     <>
                       <p className="hub-big"><CountUp value={d.approvals} /><small>to approve</small><span className="hub-dot warn">!</span></p>
                       <div className="hub-legend"><span>Oldest waiting {waitH} h</span><span>72 h</span></div>
                       <Bars n={72} on={Math.min(72, waitH)} hotFrom={24} />
                       <Link href="/approvals" className="hub-btn">Review {d.approvals === 1 ? "the draft" : "drafts"}<Pending /></Link>
                     </>
-                  ) : (
-                    <Empty icon="stamp" title="Nothing to approve" body="Notice drafts wait here for you. The clock keeps running while they wait." />
                   )}
                 </Card>
-              ) : (
+              )}
+              {me.role === "dp_lead" && (
                 <Card tour="inventory" icon="db" title="Data inventory" sub="Where personal data is kept" href="/inventory" delay={0.12}>
                   {broke("sets", "fields") ? <Failed /> : d.sets ? (
                     <>
@@ -280,18 +277,31 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                   )}
                 </Card>
               )}
-
-                {me.role === "manager" && (
-                <Card icon="users" title="Your team" sub="People and roles" href="/users" delay={0.19}>
-                  {broke("people", "invites") ? <Failed /> : <><p className="hub-big"><CountUp value={d.people} /><small>active</small><span className="hub-dot g">✓</span></p>
-                  <div className="hub-legend">{d.leads === 0 ? <span className="warn">No active Compliance Officer: nobody can handle a breach</span> : <span>Active</span>}<span>{d.invites} invite{d.invites === 1 ? "" : "s"} pending</span></div>
-                  <Meter value={d.people} max={d.people + d.invites} label={`${d.people} active, ${d.invites} invited`} />
-                </>}
+              {(broke("tasks") || d.tasks.length > 0) && (
+                <Card icon="check" title={me.role === "manager" ? "Open tasks" : "Tasks"} sub="Follow-up work during a breach" href="/tasks" delay={0.19}>
+                  {broke("tasks") ? <Failed /> : <TaskRows tasks={d.tasks} />}
                 </Card>
-                )}
-              <Card icon="check" title={me.role === "manager" ? "Open tasks" : "Tasks"} sub="Follow-up work during a breach" href="/tasks"  delay={0.4}>
-                {broke("tasks") ? <Failed /> : d.tasks.length ? <TaskRows tasks={d.tasks} /> : <Empty icon="check" title="No open tasks" body="Tasks given during an incident appear here with their owner and due date." />}
-              </Card>
+              )}
+              {/* Calm items share one card instead of each getting a large empty box. */}
+              {(me.role === "manager" || (!broke("tasks") && d.tasks.length === 0)) && <section className="hub-card obs-glance" style={{ animationDelay: ".26s" }} data-tour={me.role === "manager" && d.approvals === 0 ? "approve" : undefined}>
+                <div className="hub-ch"><div>
+                  <h2><Icon name="check" />At a glance</h2>
+                  <p className="sub">{me.role === "manager" ? "Approvals, tasks and your team" : "Tasks and follow-up work"}</p>
+                </div></div>
+                <ul className="obs-glance-list">
+                  {me.role === "manager" && !broke("approvals") && d.approvals === 0 && (
+                    <li><Link href="/approvals"><span className="ic"><Icon name="stamp" /></span><span><b>Nothing to approve</b><small>Notice drafts wait here. The clock keeps running while they wait.</small></span><Icon name="chev" /></Link></li>
+                  )}
+                  {!broke("tasks") && d.tasks.length === 0 && (
+                    <li><Link href="/tasks"><span className="ic"><Icon name="check" /></span><span><b>No open tasks</b><small>Tasks given during an incident appear with their owner and due date.</small></span><Icon name="chev" /></Link></li>
+                  )}
+                  {me.role === "manager" && (
+                    <li><Link href="/users"><span className="ic"><Icon name="users" /></span>{broke("people", "invites")
+                      ? <span><b>Team</b><small>Couldn&apos;t load this. Refresh to try again.</small></span>
+                      : <span><b>{d.people} active member{d.people === 1 ? "" : "s"}</b><small className={d.leads === 0 ? "warn" : undefined}>{d.leads === 0 ? "No active Compliance Officer: nobody can handle a breach" : `${d.invites} invite${d.invites === 1 ? "" : "s"} pending`}</small></span>}<Icon name="chev" /></Link></li>
+                  )}
+                </ul>
+              </section>}
               </div>
             )}
           </div>
