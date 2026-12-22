@@ -28,6 +28,7 @@
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --shadow: 0 10px 30px #0a0d1214;
+  --field-line: #c3cad8;   /* form field borders: visible on white (3:1) */
   min-height: 100vh; padding: 14px; background: #0b1230; font-family: var(--font-body); font-size: 15px; color: var(--ink);
 }
 
@@ -36,9 +37,10 @@
   /* The light sheet: soft periwinkle light (from the original #97ABFF palette)
      behind the frosted cards. The header paints over the top of it. */
   background:
-    radial-gradient(700px 420px at 4% 520px, #97abff80, transparent 72%),
-    radial-gradient(620px 420px at 98% 640px, #b3a6ff6b, transparent 72%),
-    radial-gradient(800px 520px at 45% 1150px, #8fb0ff59, transparent 72%),
+    radial-gradient(760px 460px at 4% 520px, #97abffa6, transparent 72%),
+    radial-gradient(680px 460px at 98% 620px, #b3a6ff94, transparent 72%),
+    radial-gradient(520px 360px at 55% 760px, #c7d3ff80, transparent 72%),
+    radial-gradient(800px 520px at 45% 1150px, #8fb0ff7a, transparent 72%),
     radial-gradient(600px 420px at 90% 1500px, #b3a6ff47, transparent 72%),
     linear-gradient(var(--sheet-glow) 300px, var(--sheet) 700px); }
 .hub :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -138,7 +140,7 @@
 /* the 72-hour clock as a glass card (pages other than Home) */
 .hub-clock { flex: none; width: 230px; padding: 16px 18px; border-radius: 18px; }
 .hub-clock small { display: block; font-size: 12px; color: #c9d2f2; }
-.hub-clock b { display: block; margin-top: 6px; font-weight: 300; font-size: 28px; line-height: 1.1; }
+.hub-clock b { display: block; margin-top: 6px; font-weight: 400; font-size: 28px; line-height: 1.1; }
 .hub-clock > i { display: block; height: 4px; margin-top: 12px; border-radius: 2px; background: #ffffff26; overflow: hidden; }
 .hub-clock > i > i { display: block; height: 100%; background: #fff; }
 .hub-clock > i.hot > i { background: var(--coral); }
@@ -252,10 +254,10 @@
 .hub-open svg { width: 16px; height: 16px; }
 .hub-open:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(45deg); }
 .hub-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.hub-ch .sub { grid-row: 2; grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.hub-ch .sub { grid-row: 2; grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .hub-go { margin-left: auto; width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, transform .25s; }
 .hub-go:hover { background: var(--ink); color: #fff; }
-.hub-big { font-family: var(--font-display); font-weight: 300; font-size: 52px; letter-spacing: -.01em; line-height: 1; margin: 24px 0 20px; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.hub-big { font-family: var(--font-display); font-weight: 400; font-size: 52px; letter-spacing: -.01em; line-height: 1; margin: 24px 0 20px; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
 .hub-big.hot { color: var(--coral-text); }
 .hub-big small { font-family: var(--font-body); font-size: 15px; color: var(--muted); letter-spacing: 0; }
 .hub-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
@@ -288,9 +290,11 @@
 .hub-pending-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
 .hub-card { border-radius: var(--r); padding: 18px 20px;
   /* Frosted glass: mostly white so text stays crisp, with the light behind showing through. */
-  background: linear-gradient(150deg, #ffffffeb 0%, #ffffffa6 55%, #ffffffbf 100%); border: 1px solid #ffffffe6;
-  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background: linear-gradient(150deg, #ffffffd9 0%, #ffffff8c 55%, #ffffffad 100%); border: 1px solid #ffffffe6;
+  backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
   box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff80, 0 1px 2px #1a2a6a0d, 0 12px 32px #2a3f8a17; animation: hub-pop .55s var(--spring) backwards; transition: transform .3s var(--spring), box-shadow .25s; }
+/* Work surfaces (forms, tables) stay solid white so fields and rows read clearly. */
+.hub-card:has(input:not([type="hidden"]), select, textarea, table) { background: #fff; border-color: var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
 /* summary cards lift a little on hover; cards with forms and long lists stay still */
 .hub-grid > .hub-card:not(.inv-wide):not(:has(input, select, textarea)):hover { box-shadow: 0 1px 2px #0a0d120a, 0 18px 40px #0a0d121a; transform: translateY(-4px) rotate(-.4deg); }
 .hub-skel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -496,14 +500,14 @@
 .inv-detail { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; margin-top: 16px; align-items: start; }
 .inv-main, .inv-editor { display: grid; gap: 20px; }
 .inv-side { display: grid; gap: 20px; position: sticky; top: 16px; }
-.inv-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin: 0; }
+.inv-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; letter-spacing: -.005em; margin: 0; }
 .inv-h svg { width: 18px; height: 18px; color: var(--accent); }
-.inv-sub { color: var(--muted); font-size: 13px; margin: 4px 0 16px; }
+.inv-sub { color: var(--ink-2); font-size: 14px; margin: 4px 0 16px; }
 .inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
 .inv-field { display: grid; gap: 5px; align-content: start; }
 .inv-field label { font-size: 13px; font-weight: 600; color: var(--ink); }
 .inv-field label span { font-weight: 400; color: var(--muted); }
-.inv-field input, .inv-field textarea, .inv-field select, .inv-fields input:not([type="checkbox"]), .inv-fields select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; width: 100%; }
+.inv-field input, .inv-field textarea, .inv-field select, .inv-fields input:not([type="checkbox"]), .inv-fields select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--field-line); border-radius: 9px; padding: 9px 11px; width: 100%; }
 .inv-field textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
 .inv-field input:focus, .inv-field textarea:focus, .inv-field select:focus, .inv-fields input:focus, .inv-fields select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .inv-field small { font-size: 12px; color: var(--muted); line-height: 1.4; }
@@ -569,7 +573,7 @@
 .rep-step legend { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 4px; padding: 0; }
 .rep-step legend .n { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; }
 .rep-step legend .opt { font-weight: 400; color: var(--muted); font-size: 13px; }
-.rep-step input:not([type="radio"]):not([type="checkbox"]), .rep-step textarea { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.rep-step input:not([type="radio"]):not([type="checkbox"]), .rep-step textarea { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--field-line); border-radius: 10px; padding: 10px 12px; }
 .rep-step > input, .rep-step > textarea { width: 100%; }
 .rep-step textarea { resize: vertical; line-height: 1.5; }
 .rep-step input:focus, .rep-step textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -664,7 +668,7 @@
 .inc-unlink { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .inc-link { font: inherit; font-size: 13px; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; min-height: 28px; cursor: pointer; text-decoration: underline; }
 .inc-linker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
-.inc-linker select, .inc-type select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; max-width: 100%; }
+.inc-linker select, .inc-type select { font: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--field-line); border-radius: 9px; padding: 9px 11px; max-width: 100%; }
 .inc-linker .hub-btn, .inc-row .hub-btn, .inc-type .hub-btn { margin-top: 0; }
 .inc-fields { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .inc-fields legend, .inc-ask legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0; }
@@ -693,7 +697,7 @@
 .inc-suggest.hot { background: var(--coral-soft); }
 .inc-aside { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-2); }
 .inc-aware { display: grid; gap: 8px; margin-top: 8px; }
-.inc-aware input, .inc-aware textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.inc-aware input, .inc-aware textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--field-line); border-radius: 10px; background: #fff; }
 .inc-suggest p, .inc-record p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.5; font-size: 13px; overflow-wrap: anywhere; }
 .inc-record { margin-top: 14px; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; }
 .inc-record.old { border-left-color: var(--coral); opacity: .75; }
@@ -877,7 +881,7 @@
 .tsk-box.half { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .tsk-note { order: 5; flex-basis: 100%; display: grid; gap: 6px; padding-left: 36px; font-size: 13px; }
 .tsk-note label span { color: var(--muted); font-weight: 400; }
-.tsk-note textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tsk-note textarea { font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--field-line); border-radius: 10px; }
 .tsk-text small.tsk-said { color: var(--ink-2); font-style: italic; }
 .tsk-box { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid #c4cad6; background: #fff; display: grid; place-items: center; padding: 0; color: #fff; cursor: pointer; transition: background .2s, border-color .2s; }
 button.tsk-box:hover { border-color: var(--accent); background: var(--accent-soft); }
