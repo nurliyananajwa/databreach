@@ -63,12 +63,13 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
     <form onSubmit={submit} className="hub-card rep-form">
       <fieldset className="rep-step">
         <legend><span className="n">1</span>What happened</legend>
-        <label className="sr-only" htmlFor="rep-title">One-line summary</label>
+        <label className="rep-label" htmlFor="rep-title">One-line summary</label>
         <input id="rep-title" name="title" required minLength={3} maxLength={160} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
-          placeholder="In one line, for example: Payroll file sent to the wrong client" />
-        <label className="sr-only" htmlFor="rep-desc">What happened, in more detail</label>
+          placeholder="For example: Payroll file sent to the wrong client" />
+        <label className="rep-label" htmlFor="rep-desc">What happened, and what you have done so far</label>
         <textarea id="rep-desc" name="description" required minLength={10} maxLength={4000} rows={4} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })}
-          placeholder="Describe what happened and what you have done so far. Don't paste the personal data itself." />
+          aria-describedby="rep-desc-hint" />
+        <p id="rep-desc-hint" className="rep-hint">Describe the data, don&rsquo;t paste it. For example &ldquo;the client&rsquo;s email address&rdquo;.</p>
         {realData && <p className="rep-warn" role="status"><Icon name="lock" className="size-4" />This looks like it contains real personal data (an IC number, phone number or email). Please describe it instead, for example &ldquo;the client&rsquo;s email address&rdquo;.</p>}
       </fieldset>
 
@@ -97,8 +98,8 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
       <fieldset className="rep-step">
         <legend><span className="n">2</span>When the business found out</legend>
         <div className="rep-when">
-          <label><span className="sr-only">Date</span><input type="date" name="date" required max={today} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
-          <label><span className="sr-only">Time</span><input type="time" name="time" required value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} /></label>
+          <label className="rep-label-wrap"><span className="rep-label">Date</span><input type="date" name="date" required max={today} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></label>
+          <label className="rep-label-wrap"><span className="rep-label">Time</span><input type="time" name="time" required value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} /></label>
           <button type="button" className="hub-btn soft" onClick={() => setF({ ...f, ...nowKL() })}>Just now</button>
         </div>
         {when ? (
@@ -130,7 +131,7 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
                 <label key={s.id} className={on ? "on" : undefined}>
                   <input type="checkbox" name="sets" value={s.id} checked={on}
                     onChange={() => setF({ ...f, sets: on ? f.sets.filter((x) => x !== s.id) : [...f.sets, s.id] })} />
-                  {s.name}
+                  {on && <Icon name="check" className="size-4" />}{s.name}
                 </label>
               );
             })}

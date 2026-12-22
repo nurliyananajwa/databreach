@@ -32,14 +32,28 @@ export default function BarChart({ labels, values, title, horizontal = false, he
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const chart = new Chart(ref.current, {
       type: "bar",
-      data: { labels, datasets: [{ data: values, backgroundColor: accent, hoverBackgroundColor: "#1d44d6", borderRadius: 6, maxBarThickness: 34 }] },
+      data: { labels, datasets: [{
+        data: values,
+        // Cobalt fading to periwinkle along each bar, like the header.
+        backgroundColor: (c) => {
+          const a = c.chart.chartArea;
+          if (!a) return accent;
+          const g = horizontal ? c.chart.ctx.createLinearGradient(a.left, 0, a.right, 0) : c.chart.ctx.createLinearGradient(0, a.bottom, 0, a.top);
+          g.addColorStop(0, accent); g.addColorStop(1, "#97abff");
+          return g;
+        },
+        hoverBackgroundColor: "#1d44d6", borderRadius: 999, borderSkipped: false, maxBarThickness: 26,
+      }] },
       options: {
         indexAxis: horizontal ? "y" : "x",
         responsive: true, maintainAspectRatio: false,
         animation: still ? false : { duration: 700, easing: "easeOutQuart" },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed[horizontal ? "x" : "y"]} ${unit}` } } },
+        plugins: { legend: { display: false }, tooltip: {
+          backgroundColor: "#0a0d12e6", padding: 10, cornerRadius: 10, displayColors: false,
+          titleFont: { family: "Geist Variable", weight: 600 }, bodyFont: { family: "Geist Variable" },
+          callbacks: { label: (c) => `${c.parsed[horizontal ? "x" : "y"]} ${unit}` } } },
         scales: {
-          [horizontal ? "x" : "y"]: { beginAtZero: true, ticks: { precision: 0, color: muted, font: { family: "Geist Variable" } }, grid: { color: line }, border: { display: false } },
+          [horizontal ? "x" : "y"]: { beginAtZero: true, ticks: { precision: 0, color: muted, font: { family: "Geist Variable" } }, grid: { color: line + "99" }, border: { display: false, dash: [3, 4] } },
           [horizontal ? "y" : "x"]: {
             ticks: { color: muted, font: { family: "Geist Variable", size: 12 },
               ...(horizontal ? { autoSkip: false, callback: (value) => wrapLabel(labels[Number(value)] ?? String(value)) } : {}) },
