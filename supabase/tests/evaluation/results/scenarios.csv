@@ -1,0 +1,11 @@
+n,title,people,exposed,expected_met,actual_met,expected_suggestion,actual_suggestion,all_checks
+1,Payroll file emailed to the wrong client,240,"Full name, Bank account number, Salary",FINANCIAL_LOSS,FINANCIAL_LOSS,both,both,PASS
+2,Newsletter sent with every client address visible,1240,"Full name, Email address",SCALE_1000,SCALE_1000,commissioner,commissioner,PASS
+3,"Contact list shared with the wrong supplier, exactly 1,000 people",1000,"Full name, Phone number",none,none,register,register,PASS
+4,"Mailing account opened by an outsider, 1,001 people",1001,"Full name, Email address, Phone number",SCALE_1000,SCALE_1000,commissioner,commissioner,PASS
+5,HR laptop with medical certificates stolen,5,"Full name, Medical certificate details",SENSITIVE_DATA,SENSITIVE_DATA,both,both,PASS
+6,Printed name list with IC numbers left in a taxi,30,"Full name, IC number",none,none,register,register,PASS
+7,One employee's form left at the front counter,1,"Full name, IC number, Home address",IDENTITY_FRAUD,IDENTITY_FRAUD,both,both,PASS
+8,Client portal passwords posted on a forum,60,"Username, Password",ILLEGAL_MISUSE,ILLEGAL_MISUSE,both,both,PASS
+9,Home address given to an angry former client,1,"Full name, Home address",PHYSICAL_PROPERTY,PHYSICAL_PROPERTY,both,both,PASS
+10,Ransomware on the payroll and staff files,2000,"Full name, IC number, Bank account number, Medical certificate details",SCALE_1000 SENSITIVE_DATA FINANCIAL_LOSS IDENTITY_FRAUD ILLEGAL_MISUSE,SCALE_1000 SENSITIVE_DATA FINANCIAL_LOSS IDENTITY_FRAUD ILLEGAL_MISUSE,both,both,PASS

@@ -1,0 +1,661 @@
+part,case,check,expected,actual,result
+A,1,SCALE_1000,not_met,not_met,PASS
+A,1,SENSITIVE_DATA,not_met,not_met,PASS
+A,1,FINANCIAL_LOSS,met,met,PASS
+A,1,IDENTITY_FRAUD,not_met,not_met,PASS
+A,1,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,1,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,1,"Every result shows its reason, input and guideline version",6,6,PASS
+A,1,Suggested decision,both,both,PASS
+A,1,Deadline commissioner_72h after the decision,open,open,PASS
+A,1,Deadline subjects_7d after the decision,open,open,PASS
+A,1,Deadline followup_30d after the decision,open,open,PASS
+A,1,Every step was accepted,yes,yes,PASS
+A,2,SCALE_1000,met,met,PASS
+A,2,SENSITIVE_DATA,not_met,not_met,PASS
+A,2,FINANCIAL_LOSS,not_met,not_met,PASS
+A,2,IDENTITY_FRAUD,not_met,not_met,PASS
+A,2,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,2,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,2,"Every result shows its reason, input and guideline version",6,6,PASS
+A,2,Suggested decision,commissioner,commissioner,PASS
+A,2,Deadline commissioner_72h after the decision,open,open,PASS
+A,2,Deadline subjects_7d after the decision,not_required,not_required,PASS
+A,2,Deadline followup_30d after the decision,open,open,PASS
+A,2,Every step was accepted,yes,yes,PASS
+A,3,SCALE_1000,not_met,not_met,PASS
+A,3,SENSITIVE_DATA,not_met,not_met,PASS
+A,3,FINANCIAL_LOSS,not_met,not_met,PASS
+A,3,IDENTITY_FRAUD,not_met,not_met,PASS
+A,3,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,3,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,3,"Every result shows its reason, input and guideline version",6,6,PASS
+A,3,Suggested decision,register,register,PASS
+A,3,Deadline commissioner_72h after the decision,not_required,not_required,PASS
+A,3,Deadline subjects_7d after the decision,not_required,not_required,PASS
+A,3,Deadline followup_30d after the decision,not_required,not_required,PASS
+A,3,Every step was accepted,yes,yes,PASS
+A,4,SCALE_1000,met,met,PASS
+A,4,SENSITIVE_DATA,not_met,not_met,PASS
+A,4,FINANCIAL_LOSS,not_met,not_met,PASS
+A,4,IDENTITY_FRAUD,not_met,not_met,PASS
+A,4,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,4,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,4,"Every result shows its reason, input and guideline version",6,6,PASS
+A,4,Suggested decision,commissioner,commissioner,PASS
+A,4,Deadline commissioner_72h after the decision,open,open,PASS
+A,4,Deadline subjects_7d after the decision,not_required,not_required,PASS
+A,4,Deadline followup_30d after the decision,open,open,PASS
+A,4,Every step was accepted,yes,yes,PASS
+A,5,SCALE_1000,not_met,not_met,PASS
+A,5,SENSITIVE_DATA,met,met,PASS
+A,5,FINANCIAL_LOSS,not_met,not_met,PASS
+A,5,IDENTITY_FRAUD,not_met,not_met,PASS
+A,5,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,5,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,5,"Every result shows its reason, input and guideline version",6,6,PASS
+A,5,Suggested decision,both,both,PASS
+A,5,Deadline commissioner_72h after the decision,open,open,PASS
+A,5,Deadline subjects_7d after the decision,open,open,PASS
+A,5,Deadline followup_30d after the decision,open,open,PASS
+A,5,Every step was accepted,yes,yes,PASS
+A,6,SCALE_1000,not_met,not_met,PASS
+A,6,SENSITIVE_DATA,not_met,not_met,PASS
+A,6,FINANCIAL_LOSS,not_met,not_met,PASS
+A,6,IDENTITY_FRAUD,not_met,not_met,PASS
+A,6,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,6,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,6,"Every result shows its reason, input and guideline version",6,6,PASS
+A,6,Suggested decision,register,register,PASS
+A,6,Deadline commissioner_72h after the decision,not_required,not_required,PASS
+A,6,Deadline subjects_7d after the decision,not_required,not_required,PASS
+A,6,Deadline followup_30d after the decision,not_required,not_required,PASS
+A,6,Every step was accepted,yes,yes,PASS
+A,7,SCALE_1000,not_met,not_met,PASS
+A,7,SENSITIVE_DATA,not_met,not_met,PASS
+A,7,FINANCIAL_LOSS,not_met,not_met,PASS
+A,7,IDENTITY_FRAUD,met,met,PASS
+A,7,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,7,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,7,"Every result shows its reason, input and guideline version",6,6,PASS
+A,7,Suggested decision,both,both,PASS
+A,7,Deadline commissioner_72h after the decision,open,open,PASS
+A,7,Deadline subjects_7d after the decision,open,open,PASS
+A,7,Deadline followup_30d after the decision,open,open,PASS
+A,7,Every step was accepted,yes,yes,PASS
+A,8,SCALE_1000,not_met,not_met,PASS
+A,8,SENSITIVE_DATA,not_met,not_met,PASS
+A,8,FINANCIAL_LOSS,not_met,not_met,PASS
+A,8,IDENTITY_FRAUD,not_met,not_met,PASS
+A,8,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,8,ILLEGAL_MISUSE,met,met,PASS
+A,8,"Every result shows its reason, input and guideline version",6,6,PASS
+A,8,Suggested decision,both,both,PASS
+A,8,Deadline commissioner_72h after the decision,open,open,PASS
+A,8,Deadline subjects_7d after the decision,open,open,PASS
+A,8,Deadline followup_30d after the decision,open,open,PASS
+A,8,Every step was accepted,yes,yes,PASS
+A,9,SCALE_1000,not_met,not_met,PASS
+A,9,SENSITIVE_DATA,not_met,not_met,PASS
+A,9,FINANCIAL_LOSS,not_met,not_met,PASS
+A,9,IDENTITY_FRAUD,not_met,not_met,PASS
+A,9,PHYSICAL_PROPERTY,met,met,PASS
+A,9,ILLEGAL_MISUSE,not_met,not_met,PASS
+A,9,"Every result shows its reason, input and guideline version",6,6,PASS
+A,9,Suggested decision,both,both,PASS
+A,9,Deadline commissioner_72h after the decision,open,open,PASS
+A,9,Deadline subjects_7d after the decision,open,open,PASS
+A,9,Deadline followup_30d after the decision,open,open,PASS
+A,9,Every step was accepted,yes,yes,PASS
+A,10,SCALE_1000,met,met,PASS
+A,10,SENSITIVE_DATA,met,met,PASS
+A,10,FINANCIAL_LOSS,met,met,PASS
+A,10,IDENTITY_FRAUD,met,met,PASS
+A,10,PHYSICAL_PROPERTY,not_met,not_met,PASS
+A,10,ILLEGAL_MISUSE,met,met,PASS
+A,10,"Every result shows its reason, input and guideline version",6,6,PASS
+A,10,Suggested decision,both,both,PASS
+A,10,Deadline commissioner_72h after the decision,open,open,PASS
+A,10,Deadline subjects_7d after the decision,open,open,PASS
+A,10,Deadline followup_30d after the decision,open,open,PASS
+A,10,Every step was accepted,yes,yes,PASS
+B,1,Commissioner due (72 hours),2026-11-20 10:00,2026-11-20 10:00,PASS
+B,1,"People affected, provisional",2026-11-27 10:00 provisional,2026-11-27 10:00 provisional,PASS
+B,1,"Commissioner due, as the app shows it","20 Nov 2026, 10:00","20 Nov 2026, 10:00",PASS
+B,1,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,1,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,1,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,1,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,1,Commissioner notice sent in time,met,met,PASS
+B,1,People affected due (7 days),2026-11-25 15:30 final,2026-11-25 15:30 final,PASS
+B,1,Extra information due (30 days),2026-12-18 15:30 final,2026-12-18 15:30 final,PASS
+B,1,"People affected due, as the app shows it","25 Nov 2026, 15:30","25 Nov 2026, 15:30",PASS
+B,1,"Extra information due, as the app shows it","18 Dec 2026, 15:30","18 Dec 2026, 15:30",PASS
+B,1,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,1,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,1,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,1,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,1,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,1,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,1,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,1,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,1,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,1,Every step was accepted,yes,yes,PASS
+B,2,Commissioner due (72 hours),2026-11-20 23:59,2026-11-20 23:59,PASS
+B,2,"People affected, provisional",2026-11-27 23:59 provisional,2026-11-27 23:59 provisional,PASS
+B,2,"Commissioner due, as the app shows it","20 Nov 2026, 23:59","20 Nov 2026, 23:59",PASS
+B,2,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,2,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,2,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,2,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,2,Commissioner notice sent in time,met,met,PASS
+B,2,People affected due (7 days),2026-11-27 23:59 final,2026-11-27 23:59 final,PASS
+B,2,Extra information due (30 days),2026-12-20 23:59 final,2026-12-20 23:59 final,PASS
+B,2,"People affected due, as the app shows it","27 Nov 2026, 23:59","27 Nov 2026, 23:59",PASS
+B,2,"Extra information due, as the app shows it","20 Dec 2026, 23:59","20 Dec 2026, 23:59",PASS
+B,2,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,2,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,2,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,2,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,2,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,2,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,2,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,2,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,2,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,2,Every step was accepted,yes,yes,PASS
+B,3,Commissioner due (72 hours),2026-11-21 00:00,2026-11-21 00:00,PASS
+B,3,"People affected, provisional",2026-11-28 00:00 provisional,2026-11-28 00:00 provisional,PASS
+B,3,"Commissioner due, as the app shows it","21 Nov 2026, 00:00","21 Nov 2026, 00:00",PASS
+B,3,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,3,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,3,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,3,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,3,Commissioner notice sent in time,met,met,PASS
+B,3,People affected due (7 days),2026-11-27 23:45 final,2026-11-27 23:45 final,PASS
+B,3,Extra information due (30 days),2026-12-20 23:45 final,2026-12-20 23:45 final,PASS
+B,3,"People affected due, as the app shows it","27 Nov 2026, 23:45","27 Nov 2026, 23:45",PASS
+B,3,"Extra information due, as the app shows it","20 Dec 2026, 23:45","20 Dec 2026, 23:45",PASS
+B,3,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,3,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,3,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,3,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,3,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,3,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,3,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,3,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,3,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,3,Every step was accepted,yes,yes,PASS
+B,4,Commissioner due (72 hours),2027-01-01 09:00,2027-01-01 09:00,PASS
+B,4,"People affected, provisional",2027-01-08 09:00 provisional,2027-01-08 09:00 provisional,PASS
+B,4,"Commissioner due, as the app shows it","1 Jan 2027, 09:00","1 Jan 2027, 09:00",PASS
+B,4,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,4,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,4,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,4,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,4,Commissioner notice sent in time,met,met,PASS
+B,4,People affected due (7 days),2027-01-07 18:00 final,2027-01-07 18:00 final,PASS
+B,4,Extra information due (30 days),2027-01-30 18:00 final,2027-01-30 18:00 final,PASS
+B,4,"People affected due, as the app shows it","7 Jan 2027, 18:00","7 Jan 2027, 18:00",PASS
+B,4,"Extra information due, as the app shows it","30 Jan 2027, 18:00","30 Jan 2027, 18:00",PASS
+B,4,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,4,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,4,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,4,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,4,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,4,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,4,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,4,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,4,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,4,Every step was accepted,yes,yes,PASS
+B,5,Commissioner due (72 hours),2027-01-03 23:30,2027-01-03 23:30,PASS
+B,5,"People affected, provisional",2027-01-10 23:30 provisional,2027-01-10 23:30 provisional,PASS
+B,5,"Commissioner due, as the app shows it","3 Jan 2027, 23:30","3 Jan 2027, 23:30",PASS
+B,5,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,5,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,5,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,5,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,5,Commissioner notice sent in time,met,met,PASS
+B,5,People affected due (7 days),2027-01-08 00:00 final,2027-01-08 00:00 final,PASS
+B,5,Extra information due (30 days),2027-01-31 00:00 final,2027-01-31 00:00 final,PASS
+B,5,"People affected due, as the app shows it","8 Jan 2027, 00:00","8 Jan 2027, 00:00",PASS
+B,5,"Extra information due, as the app shows it","31 Jan 2027, 00:00","31 Jan 2027, 00:00",PASS
+B,5,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,5,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,5,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,5,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,5,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,5,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,5,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,5,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,5,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,5,Every step was accepted,yes,yes,PASS
+B,6,Commissioner due (72 hours),2027-01-04 00:01,2027-01-04 00:01,PASS
+B,6,"People affected, provisional",2027-01-11 00:01 provisional,2027-01-11 00:01 provisional,PASS
+B,6,"Commissioner due, as the app shows it","4 Jan 2027, 00:01","4 Jan 2027, 00:01",PASS
+B,6,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,6,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,6,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,6,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,6,Commissioner notice sent in time,met,met,PASS
+B,6,People affected due (7 days),2027-01-09 09:00 final,2027-01-09 09:00 final,PASS
+B,6,Extra information due (30 days),2027-02-01 09:00 final,2027-02-01 09:00 final,PASS
+B,6,"People affected due, as the app shows it","9 Jan 2027, 09:00","9 Jan 2027, 09:00",PASS
+B,6,"Extra information due, as the app shows it","1 Feb 2027, 09:00","1 Feb 2027, 09:00",PASS
+B,6,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,6,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,6,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,6,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,6,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,6,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,6,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,6,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,6,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,6,Every step was accepted,yes,yes,PASS
+B,7,Commissioner due (72 hours),2026-11-23 17:00,2026-11-23 17:00,PASS
+B,7,"People affected, provisional",2026-11-30 17:00 provisional,2026-11-30 17:00 provisional,PASS
+B,7,"Commissioner due, as the app shows it","23 Nov 2026, 17:00","23 Nov 2026, 17:00",PASS
+B,7,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,7,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,7,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,7,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,7,Commissioner notice sent in time,met,met,PASS
+B,7,People affected due (7 days),2026-11-30 09:15 final,2026-11-30 09:15 final,PASS
+B,7,Extra information due (30 days),2026-12-23 09:15 final,2026-12-23 09:15 final,PASS
+B,7,"People affected due, as the app shows it","30 Nov 2026, 09:15","30 Nov 2026, 09:15",PASS
+B,7,"Extra information due, as the app shows it","23 Dec 2026, 09:15","23 Dec 2026, 09:15",PASS
+B,7,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,7,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,7,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,7,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,7,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,7,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,7,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,7,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,7,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,7,Every step was accepted,yes,yes,PASS
+B,8,Commissioner due (72 hours),2026-11-24 08:00,2026-11-24 08:00,PASS
+B,8,"People affected, provisional",2026-12-01 08:00 provisional,2026-12-01 08:00 provisional,PASS
+B,8,"Commissioner due, as the app shows it","24 Nov 2026, 08:00","24 Nov 2026, 08:00",PASS
+B,8,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,8,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,8,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,8,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,8,Commissioner notice sent in time,met,met,PASS
+B,8,People affected due (7 days),2026-11-29 20:00 final,2026-11-29 20:00 final,PASS
+B,8,Extra information due (30 days),2026-12-22 20:00 final,2026-12-22 20:00 final,PASS
+B,8,"People affected due, as the app shows it","29 Nov 2026, 20:00","29 Nov 2026, 20:00",PASS
+B,8,"Extra information due, as the app shows it","22 Dec 2026, 20:00","22 Dec 2026, 20:00",PASS
+B,8,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,8,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,8,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,8,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,8,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,8,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,8,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,8,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,8,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,8,Every step was accepted,yes,yes,PASS
+B,9,Commissioner due (72 hours),2026-11-25 22:15,2026-11-25 22:15,PASS
+B,9,"People affected, provisional",2026-12-02 22:15 provisional,2026-12-02 22:15 provisional,PASS
+B,9,"Commissioner due, as the app shows it","25 Nov 2026, 22:15","25 Nov 2026, 22:15",PASS
+B,9,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,9,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,9,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,9,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,9,Commissioner notice sent in time,met,met,PASS
+B,9,People affected due (7 days),2026-12-01 11:00 final,2026-12-01 11:00 final,PASS
+B,9,Extra information due (30 days),2026-12-24 11:00 final,2026-12-24 11:00 final,PASS
+B,9,"People affected due, as the app shows it","1 Dec 2026, 11:00","1 Dec 2026, 11:00",PASS
+B,9,"Extra information due, as the app shows it","24 Dec 2026, 11:00","24 Dec 2026, 11:00",PASS
+B,9,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,9,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,9,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,9,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,9,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,9,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,9,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,9,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,9,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,9,Every step was accepted,yes,yes,PASS
+B,10,Commissioner due (72 hours),2028-03-01 12:00,2028-03-01 12:00,PASS
+B,10,"People affected, provisional",2028-03-08 12:00 provisional,2028-03-08 12:00 provisional,PASS
+B,10,"Commissioner due, as the app shows it","1 Mar 2028, 12:00","1 Mar 2028, 12:00",PASS
+B,10,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,10,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,10,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,10,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,10,Commissioner notice sent in time,met,met,PASS
+B,10,People affected due (7 days),2028-03-06 10:00 final,2028-03-06 10:00 final,PASS
+B,10,Extra information due (30 days),2028-03-29 10:00 final,2028-03-29 10:00 final,PASS
+B,10,"People affected due, as the app shows it","6 Mar 2028, 10:00","6 Mar 2028, 10:00",PASS
+B,10,"Extra information due, as the app shows it","29 Mar 2028, 10:00","29 Mar 2028, 10:00",PASS
+B,10,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,10,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,10,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,10,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,10,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,10,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,10,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,10,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,10,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,10,Every step was accepted,yes,yes,PASS
+B,11,Commissioner due (72 hours),2028-03-02 06:00,2028-03-02 06:00,PASS
+B,11,"People affected, provisional",2028-03-09 06:00 provisional,2028-03-09 06:00 provisional,PASS
+B,11,"Commissioner due, as the app shows it","2 Mar 2028, 06:00","2 Mar 2028, 06:00",PASS
+B,11,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,11,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,11,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,11,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,11,Commissioner notice sent in time,met,met,PASS
+B,11,People affected due (7 days),2028-03-07 14:00 final,2028-03-07 14:00 final,PASS
+B,11,Extra information due (30 days),2028-03-30 14:00 final,2028-03-30 14:00 final,PASS
+B,11,"People affected due, as the app shows it","7 Mar 2028, 14:00","7 Mar 2028, 14:00",PASS
+B,11,"Extra information due, as the app shows it","30 Mar 2028, 14:00","30 Mar 2028, 14:00",PASS
+B,11,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,11,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,11,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,11,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,11,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,11,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,11,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,11,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,11,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,11,Every step was accepted,yes,yes,PASS
+B,12,Commissioner due (72 hours),2027-03-01 12:00,2027-03-01 12:00,PASS
+B,12,"People affected, provisional",2027-03-08 12:00 provisional,2027-03-08 12:00 provisional,PASS
+B,12,"Commissioner due, as the app shows it","1 Mar 2027, 12:00","1 Mar 2027, 12:00",PASS
+B,12,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,12,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,12,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,12,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,12,Commissioner notice sent in time,met,met,PASS
+B,12,People affected due (7 days),2027-03-07 16:00 final,2027-03-07 16:00 final,PASS
+B,12,Extra information due (30 days),2027-03-30 16:00 final,2027-03-30 16:00 final,PASS
+B,12,"People affected due, as the app shows it","7 Mar 2027, 16:00","7 Mar 2027, 16:00",PASS
+B,12,"Extra information due, as the app shows it","30 Mar 2027, 16:00","30 Mar 2027, 16:00",PASS
+B,12,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,12,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,12,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,12,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,12,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,12,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,12,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,12,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,12,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,12,Every step was accepted,yes,yes,PASS
+B,13,Commissioner due (72 hours),2026-03-02 00:00,2026-03-02 00:00,PASS
+B,13,"People affected, provisional",2026-03-09 00:00 provisional,2026-03-09 00:00 provisional,PASS
+B,13,"Commissioner due, as the app shows it","2 Mar 2026, 00:00","2 Mar 2026, 00:00",PASS
+B,13,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,13,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,13,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,13,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,13,Commissioner notice sent in time,met,met,PASS
+B,13,People affected due (7 days),2026-03-06 08:30 final,2026-03-06 08:30 final,PASS
+B,13,Extra information due (30 days),2026-03-29 08:30 final,2026-03-29 08:30 final,PASS
+B,13,"People affected due, as the app shows it","6 Mar 2026, 08:30","6 Mar 2026, 08:30",PASS
+B,13,"Extra information due, as the app shows it","29 Mar 2026, 08:30","29 Mar 2026, 08:30",PASS
+B,13,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,13,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,13,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,13,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,13,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,13,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,13,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,13,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,13,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,13,Every step was accepted,yes,yes,PASS
+B,14,Commissioner due (72 hours),2026-07-03 16:00,2026-07-03 16:00,PASS
+B,14,"People affected, provisional",2026-07-10 16:00 provisional,2026-07-10 16:00 provisional,PASS
+B,14,"Commissioner due, as the app shows it","3 Jul 2026, 16:00","3 Jul 2026, 16:00",PASS
+B,14,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,14,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,14,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,14,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,14,Commissioner notice sent in time,met,met,PASS
+B,14,People affected due (7 days),2026-07-08 10:00 final,2026-07-08 10:00 final,PASS
+B,14,Extra information due (30 days),2026-07-31 10:00 final,2026-07-31 10:00 final,PASS
+B,14,"People affected due, as the app shows it","8 Jul 2026, 10:00","8 Jul 2026, 10:00",PASS
+B,14,"Extra information due, as the app shows it","31 Jul 2026, 10:00","31 Jul 2026, 10:00",PASS
+B,14,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,14,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,14,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,14,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,14,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,14,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,14,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,14,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,14,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,14,Every step was accepted,yes,yes,PASS
+B,15,Commissioner due (72 hours),2026-11-20 07:59,2026-11-20 07:59,PASS
+B,15,"People affected, provisional",2026-11-27 07:59 provisional,2026-11-27 07:59 provisional,PASS
+B,15,"Commissioner due, as the app shows it","20 Nov 2026, 07:59","20 Nov 2026, 07:59",PASS
+B,15,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,15,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,15,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,15,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,15,Commissioner notice sent in time,met,met,PASS
+B,15,People affected due (7 days),2026-11-26 07:59 final,2026-11-26 07:59 final,PASS
+B,15,Extra information due (30 days),2026-12-19 07:59 final,2026-12-19 07:59 final,PASS
+B,15,"People affected due, as the app shows it","26 Nov 2026, 07:59","26 Nov 2026, 07:59",PASS
+B,15,"Extra information due, as the app shows it","19 Dec 2026, 07:59","19 Dec 2026, 07:59",PASS
+B,15,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,15,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,15,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,15,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,15,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,15,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,15,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,15,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,15,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,15,Every step was accepted,yes,yes,PASS
+B,16,Commissioner due (72 hours),2026-11-20 08:00,2026-11-20 08:00,PASS
+B,16,"People affected, provisional",2026-11-27 08:00 provisional,2026-11-27 08:00 provisional,PASS
+B,16,"Commissioner due, as the app shows it","20 Nov 2026, 08:00","20 Nov 2026, 08:00",PASS
+B,16,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,16,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,16,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,16,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,16,Commissioner notice sent in time,met,met,PASS
+B,16,People affected due (7 days),2026-11-26 08:00 final,2026-11-26 08:00 final,PASS
+B,16,Extra information due (30 days),2026-12-19 08:00 final,2026-12-19 08:00 final,PASS
+B,16,"People affected due, as the app shows it","26 Nov 2026, 08:00","26 Nov 2026, 08:00",PASS
+B,16,"Extra information due, as the app shows it","19 Dec 2026, 08:00","19 Dec 2026, 08:00",PASS
+B,16,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,16,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,16,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,16,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,16,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,16,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,16,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,16,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,16,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,16,Every step was accepted,yes,yes,PASS
+B,17,Commissioner due (72 hours),2026-04-01 02:30,2026-04-01 02:30,PASS
+B,17,"People affected, provisional",2026-04-08 02:30 provisional,2026-04-08 02:30 provisional,PASS
+B,17,"Commissioner due, as the app shows it","1 Apr 2026, 02:30","1 Apr 2026, 02:30",PASS
+B,17,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,17,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,17,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,17,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,17,Commissioner notice sent in time,met,met,PASS
+B,17,People affected due (7 days),2026-04-07 12:00 final,2026-04-07 12:00 final,PASS
+B,17,Extra information due (30 days),2026-04-30 12:00 final,2026-04-30 12:00 final,PASS
+B,17,"People affected due, as the app shows it","7 Apr 2026, 12:00","7 Apr 2026, 12:00",PASS
+B,17,"Extra information due, as the app shows it","30 Apr 2026, 12:00","30 Apr 2026, 12:00",PASS
+B,17,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,17,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,17,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,17,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,17,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,17,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,17,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,17,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,17,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,17,Every step was accepted,yes,yes,PASS
+B,18,Commissioner due (72 hours),2026-11-03 23:00,2026-11-03 23:00,PASS
+B,18,"People affected, provisional",2026-11-10 23:00 provisional,2026-11-10 23:00 provisional,PASS
+B,18,"Commissioner due, as the app shows it","3 Nov 2026, 23:00","3 Nov 2026, 23:00",PASS
+B,18,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,18,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,18,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,18,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,18,Commissioner notice sent in time,met,met,PASS
+B,18,People affected due (7 days),2026-11-08 01:00 final,2026-11-08 01:00 final,PASS
+B,18,Extra information due (30 days),2026-12-01 01:00 final,2026-12-01 01:00 final,PASS
+B,18,"People affected due, as the app shows it","8 Nov 2026, 01:00","8 Nov 2026, 01:00",PASS
+B,18,"Extra information due, as the app shows it","1 Dec 2026, 01:00","1 Dec 2026, 01:00",PASS
+B,18,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,18,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,18,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,18,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,18,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,18,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,18,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,18,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,18,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,18,Every step was accepted,yes,yes,PASS
+B,19,Commissioner due (72 hours),2026-05-03 22:00,2026-05-03 22:00,PASS
+B,19,"People affected, provisional",2026-05-10 22:00 provisional,2026-05-10 22:00 provisional,PASS
+B,19,"Commissioner due, as the app shows it","3 May 2026, 22:00","3 May 2026, 22:00",PASS
+B,19,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,19,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,19,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,19,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,19,Commissioner notice sent in time,met,met,PASS
+B,19,People affected due (7 days),2026-05-08 09:00 final,2026-05-08 09:00 final,PASS
+B,19,Extra information due (30 days),2026-05-31 09:00 final,2026-05-31 09:00 final,PASS
+B,19,"People affected due, as the app shows it","8 May 2026, 09:00","8 May 2026, 09:00",PASS
+B,19,"Extra information due, as the app shows it","31 May 2026, 09:00","31 May 2026, 09:00",PASS
+B,19,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,19,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,19,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,19,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,19,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,19,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,19,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,19,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,19,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,19,Every step was accepted,yes,yes,PASS
+B,20,Commissioner due (72 hours),2026-10-03 21:00,2026-10-03 21:00,PASS
+B,20,"People affected, provisional",2026-10-10 21:00 provisional,2026-10-10 21:00 provisional,PASS
+B,20,"Commissioner due, as the app shows it","3 Oct 2026, 21:00","3 Oct 2026, 21:00",PASS
+B,20,"Alerts commissioner_72h, 24 h 1 min before",none,none,PASS
+B,20,"Alerts commissioner_72h, 23 h 59 min before",info:farid,info:farid,PASS
+B,20,"Alerts commissioner_72h, 6 h 1 min before",info:farid,info:farid,PASS
+B,20,"Alerts commissioner_72h, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts commissioner_72h, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts commissioner_72h, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,20,Commissioner notice sent in time,met,met,PASS
+B,20,People affected due (7 days),2026-10-09 17:00 final,2026-10-09 17:00 final,PASS
+B,20,Extra information due (30 days),2026-11-01 17:00 final,2026-11-01 17:00 final,PASS
+B,20,"People affected due, as the app shows it","9 Oct 2026, 17:00","9 Oct 2026, 17:00",PASS
+B,20,"Extra information due, as the app shows it","1 Nov 2026, 17:00","1 Nov 2026, 17:00",PASS
+B,20,"Alerts subjects_7d, 24 h 1 min before",none,none,PASS
+B,20,"Alerts subjects_7d, 23 h 59 min before",info:farid,info:farid,PASS
+B,20,"Alerts subjects_7d, 6 h 1 min before",info:farid,info:farid,PASS
+B,20,"Alerts subjects_7d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts subjects_7d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts subjects_7d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,20,"Alerts followup_30d, 24 h 1 min before",none,none,PASS
+B,20,"Alerts followup_30d, 23 h 59 min before",info:farid,info:farid,PASS
+B,20,"Alerts followup_30d, 6 h 1 min before",info:farid,info:farid,PASS
+B,20,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
+B,20,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
+B,20,Every step was accepted,yes,yes,PASS
