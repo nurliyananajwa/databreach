@@ -114,7 +114,8 @@ export default async function Page({ params, searchParams }: {
   const c72Left = c72?.status === "open" && !closed ? timeLeft(c72.due_at, now) : null;
   const hoursUsed = Math.max(0, (now - new Date(incident.aware_at).getTime()) / 3.6e6);
   const ring = c72Left ? Math.min(72, hoursUsed) : null;
-  const ringLabel = c72Left ? (c72Left.overdue ? "time is up" : undefined)
+  const lateH = c72Left?.overdue ? (now - new Date(c72!.due_at).getTime()) / 3.6e6 : 0;
+  const ringLabel = c72Left ? (c72Left.overdue ? (lateH >= 24 ? `${Math.floor(lateH / 24)} ${lateH < 48 ? "day" : "days"} overdue` : `${Math.max(1, Math.floor(lateH))} h overdue`) : undefined)
     : closed ? "Closed"
     : outOfDate ? "Check the decision"
     : c72?.status === "met" ? "Notified in time"
@@ -142,6 +143,29 @@ export default async function Page({ params, searchParams }: {
     canStart: needed && !notice, awareAt: incident.aware_at, names, now,
     note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
   });
+  // The four steps of every breach, and what happens next, for whoever is looking.
+  const noticeDone = sentC || (current !== null && !current.notify_commissioner);
+  const steps = [
+    { label: "Confirm what was exposed", done: confirmed },
+    { label: "Assess the harm", done: Boolean(latestRun) && !stale && (s?.pending_judgements ?? 0) === 0 },
+    { label: "Record the decision", done: current !== null },
+    { label: "Notify", done: noticeDone },
+  ];
+  const stepAt = steps.findIndex((st) => !st.done);
+  const officer = "The Compliance Officer";
+  const guide = stepAt === -1 ? { title: "All steps done.", body: openTasks.length ? `${openTasks.length} follow-up ${openTasks.length === 1 ? "task is" : "tasks are"} still open.` : "The Compliance Officer can close the incident once the follow-up is finished." }
+    : canEdit ? {
+        title: `Next: ${next?.label ?? (stepAt === 3 ? "Send the notices" : steps[stepAt].label)}.`,
+        body: stepAt === 0 ? "Pick the data sets involved and how many people are affected."
+          : stepAt === 1 ? "Answer the harm questions. The system suggests whether to notify."
+          : stepAt === 2 ? "Agree or disagree with the suggestion, and say why."
+          : "Draft the Commissioner notice in the Notices tab. The Manager approves it before it goes out.",
+      }
+    : me.role === "manager" ? {
+        title: stepAt === 3 ? "Waiting on the Commissioner notice." : `${officer} is on step ${stepAt + 1}.`,
+        body: stepAt === 3 ? "When it is drafted, it comes to you for approval. You will get an alert." : "Nothing is needed from you yet. You will be alerted when a notice needs your approval.",
+      }
+    : { title: `${officer} is on step ${stepAt + 1}.`, body: "If you remember more about what happened, add it to your report straight away." };
   const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
   const noticeSub = noticeSummary(notices, current, outOfDate);
 
@@ -313,6 +337,18 @@ export default async function Page({ params, searchParams }: {
         ) : (
           <div className="inv-detail">
             <div className="inv-main inc-main">
+              {!closed && (
+                <section className="hub-card inc-guide" aria-label="Where this incident is">
+                  <ol className="inc-steps">
+                    {steps.map((st, n) => (
+                      <li key={st.label} className={st.done ? "done" : n === stepAt ? "now" : undefined} aria-current={n === stepAt ? "step" : undefined}>
+                        <span className="inc-step-n">{st.done ? <Icon name="check" className="size-3" /> : n + 1}</span>{st.label}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="inc-guide-next"><b>{guide.title}</b> {guide.body}</p>
+                </section>
+              )}
               {outOfDate && (
                 <p role="status" className="inc-warn">
                   <Icon name="alert" className="size-4" />

@@ -188,7 +188,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                     ) : (
                       <Bars n={72} on={Math.floor(hoursUsed)} hotFrom={48} />
                     )}
-                    {overdueH > 0 && <p className="obs-next">The 72-hour window has passed. Notify the Commissioner as soon as you can and record the reason for the delay.</p>}
+                    {overdueH > 0 && <p className="obs-next">{lateAdvice(d.deadline.incidents?.status, me.role)}</p>}
                   </>
                 ) : (
                   <Empty icon="clock" title="No clock running" body="When a breach is reported, its 72-hour countdown starts here." />
@@ -310,6 +310,17 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
       </main>
     </>
   );
+}
+
+// What to do once the 72-hour window has passed, by where the incident is: the
+// Commissioner can't be told before the breach is assessed and a decision recorded.
+function lateAdvice(status: string | undefined, role: string) {
+  const late = "The 72-hour window has passed.";
+  if (role === "manager") return `${late} Approve the Commissioner notice as soon as the Compliance Officer sends it.`;
+  if (role === "staff") return `${late} The Compliance Officer is handling it. Add anything you know to the incident straight away.`;
+  if (status === "reported") return `${late} Confirm what was exposed and run the assessment first, then record the decision.`;
+  if (status === "assessing") return `${late} Finish the assessment and record the decision, so the Commissioner notice can go out.`;
+  return `${late} Send the Commissioner notice as soon as you can and record the reason for the delay.`;
 }
 
 function TaskRows({ tasks }: { tasks: { id: string; title: string; due_at: string | null; incidents: { code: string } | null }[] }) {

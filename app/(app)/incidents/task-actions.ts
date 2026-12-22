@@ -57,13 +57,22 @@ export async function updateTask(_prev: ActionState, form: FormData): Promise<Ac
 }
 
 export async function completeTask(_prev: ActionState, form: FormData): Promise<ActionState> {
-  await requireRole("staff", "dp_lead", "manager");
+  const me = await requireRole("staff", "dp_lead", "manager");
   const task = read(form, "task");
   const incident = read(form, "incident");
   if (!UUID.test(task)) return GONE;
   const db = await createClient();
   const { error } = await db.rpc("complete_task", { p_task: task, p_note: read(form, "note").slice(0, 300) || null });
   if (error) return error.code === "P0002" ? GONE : fail(error.message, "It could not be marked done. Please try again.");
+  // The "new task" alert has done its job; mark the doer's own copy read so the
+  // bell doesn't keep pointing at a task that is finished.
+  const { count: stillOpen } = UUID.test(incident)
+    ? await db.from("tasks").select("id", { count: "exact", head: true }).eq("incident_id", incident).eq("assignee_id", me.id).is("completed_at", null)
+    : { count: 1 };
+  if (stillOpen === 0) {
+    await db.from("alerts").update({ read_at: new Date().toISOString() })
+      .eq("user_id", me.id).eq("kind", "task").eq("incident_id", incident).is("read_at", null);
+  }
   refresh(UUID.test(incident) ? incident : null);
   return { ok: "Done. The Compliance Officer has been told." };
 }

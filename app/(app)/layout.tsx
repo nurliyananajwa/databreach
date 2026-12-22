@@ -28,7 +28,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   ];
   // Unread notifications for the bell (RLS: only this person's own alerts).
   const db = await createClient();
-  const { count: unread } = await db.from("alerts").select("id", { count: "exact", head: true }).is("read_at", null);
+  // An alert stops counting once nothing can be done about it: its incident is
+  // closed, or its deadline is no longer open. (It still shows on the page.)
+  const { data: unreadRows } = await db.from("alerts").select("id, incidents(status), deadlines(status)").is("read_at", null).limit(200);
+  const unread = ((unreadRows ?? []) as unknown as { incidents: { status: string } | null; deadlines: { status: string } | null }[])
+    .filter((a) => a.incidents?.status !== "closed" && (!a.deadlines || a.deadlines.status === "open")).length;
 
   return (
     <div className="hub">

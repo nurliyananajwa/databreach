@@ -16,7 +16,7 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   tabs?: Tab[];
   /** Hours used on the 72-hour clock, or null when no clock is running. Leave out for no clock. Not shown on Home (the radar shows it). */
   ring?: number | null;
-  /** Replaces the hours on the clock card ("time is up", "Notified in time"). */
+  /** Replaces the hours on the clock card ("3 days overdue", "Notified in time"). */
   ringLabel?: string;
   /** Small status line under the intro (Home: role and status). */
   meta?: React.ReactNode;

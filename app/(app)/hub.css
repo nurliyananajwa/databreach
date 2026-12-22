@@ -639,8 +639,19 @@
 .inc-step { scroll-margin-top: 16px; }
 .inc-step .inv-sub { margin: 8px 0 0; }
 .inc-step .inv-sub a { color: var(--accent); text-decoration: underline; }
-.inc-main { display: flex; flex-direction: column; align-self: stretch; }
-.inc-main > :last-child { flex: 1; }
+.inc-main { align-self: start; }
+/* Guided steps at the top of an incident: where it is, and what happens next. */
+.inc-guide { padding: 18px 22px; }
+.inc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; counter-reset: s; }
+.inc-steps li { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 3px solid var(--line); font-size: 13px; color: var(--muted); }
+.inc-steps li.done { border-color: var(--accent); color: var(--ink); }
+.inc-steps li.now { border-color: var(--warn-text); color: var(--ink); font-weight: 600; }
+.inc-step-n { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sheet); font-size: 12px; font-weight: 600; }
+.inc-steps li.done .inc-step-n { background: var(--accent); color: #fff; }
+.inc-steps li.now .inc-step-n { background: var(--warn-soft); color: var(--warn-text); }
+.inc-guide-next { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2, var(--ink)); }
+.inc-guide-next b { font-weight: 600; color: var(--ink); }
+@media (max-width: 720px) { .inc-steps { grid-template-columns: 1fr 1fr; } }
 .inc-step > .hub-btn { align-self: start; }
 .inc-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
 .inc-step .inv-h .inc-chip { margin-left: auto; }
