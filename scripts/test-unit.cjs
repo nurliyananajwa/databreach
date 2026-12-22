@@ -83,7 +83,7 @@ test("a finished notice from before a part was added is not called unwritten", (
 });
 
 const { readReportFilters, inReport, summarise } = require(path.join(out, "reports.js"));
-const { csvCell, toCsv } = require(path.join(out, "register.js"));
+const { csvCell, toCsv, readDetails, CSV_COLUMNS } = require(path.join(out, "register.js"));
 const { reportCsv } = require(path.join(out, "report-csv.js"));
 const row = (overrides) => ({ incident_id: "id", code: "INC-TEST", title: "Synthetic payroll event", incident_type: "wrong_recipient", status: "reported", aware_at: "2026-01-31T16:00:00Z", reported_at: "2026-01-31T17:00:00Z", individuals_affected: null, data_types: ["Name", "Salary"], sensitive: false, decision: null, decision_reason: null, decided_at: null, decision_current: false, commissioner_sent_at: null, subjects_sent_at: null, delay_reason: null, closed_at: null, retain_until: null, ...overrides });
 test("report periods are bounded consistently to 36 months", () => {
@@ -114,6 +114,17 @@ test("CSV handles quotes, commas, lines, formula prefixes and UTF-8 BOM", () => 
   assert.equal(result.charCodeAt(0), 0xFEFF);
   assert.ok(result.includes('"Payroll, ""QA"""'));
   assert.ok(result.endsWith("\r\n"));
+});
+test("register CSV adds the three details only when the database has them", () => {
+  const q = {data:[{incident_id:"id",data_records:"36",chronology:"09:10 sent\n10:25 found",likely_consequences:"=scam"}],error:null};
+  const withThem = toCsv([row({}),row({incident_id:"other"})], readDetails(q).details);
+  assert.ok(withThem.includes("Number of data records,Order of events,What it could mean for the people affected"));
+  assert.ok(withThem.includes('36,"09:10 sent\n10:25 found",\'=scam'));
+  assert.ok(withThem.endsWith(",,,\r\n"));
+  const old = readDetails({data:null,error:{code:"PGRST202"}});
+  assert.deepEqual(old, {details:null,failed:false});
+  assert.equal(toCsv([row({})], old.details).split("\r\n")[0].split(",").length, CSV_COLUMNS.length);
+  assert.equal(readDetails({data:null,error:{code:"42501"}}).failed, true);
 });
 test("report CSV filters rows and includes matching aggregate tables", () => {
   const f = readReportFilters({from:"2026-02",to:"2026-02",type:"wrong_recipient",stage:"reported"});

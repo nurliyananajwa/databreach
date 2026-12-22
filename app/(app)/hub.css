@@ -803,6 +803,16 @@
 .reg-table tbody tr.reg-wait > th { box-shadow: inset 3px 0 0 #c4cad6; }
 .reg-table tbody tr.reg-ok > th { box-shadow: inset 3px 0 0 var(--accent); }
 .reg-table tbody tr.reg-done > th { box-shadow: inset 3px 0 0 #2fa36b; }
+.reg-table tbody tr.has-extra > * { border-bottom: 0; padding-bottom: 6px; }
+.reg-table tr.reg-extra > td { padding: 0 12px 14px; font-size: 13px; }
+.reg-table tr.reg-extra > td::before { content: none; }
+.reg-table tbody tr.has-extra:hover, .reg-table tbody tr.reg-extra:hover { background: none; }
+.reg-table tbody tr.reg-hot > td[colspan] { box-shadow: inset 3px 0 0 var(--coral); }
+.reg-table tbody tr.reg-wait > td[colspan] { box-shadow: inset 3px 0 0 #c4cad6; }
+.reg-table tbody tr.reg-ok > td[colspan] { box-shadow: inset 3px 0 0 var(--accent); }
+.reg-table tbody tr.reg-done > td[colspan] { box-shadow: inset 3px 0 0 #2fa36b; }
+.reg-extra summary { cursor: pointer; width: fit-content; color: var(--ink-2); }
+.reg-extra .inc-link { margin: 4px 0 0; }
 .reg-more { margin: 8px 0 0 10px; font-size: 12px; color: var(--muted); }
 
 /* Reports (Sprint 5) */
@@ -1001,6 +1011,9 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .reg-table, .reg-table tbody, .reg-table tr, .reg-table td, .reg-table tbody th { display: block; width: auto; }
   .reg-table thead { display: none; }
   .reg-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .reg-table tbody tr.has-extra { border-bottom: 0; padding-bottom: 0; }
+  .reg-table tbody tr.reg-extra { padding-top: 0; }
+  .reg-table tbody tr.reg-extra > td { padding: 4px 0; box-shadow: none; }
   .reg-table td, .reg-table tbody th { border: 0; padding: 4px 0; }
   .reg-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); }
   .ntc-steps li { font-size: 11px; }

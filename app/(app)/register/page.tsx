@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -6,7 +7,7 @@ import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
 import { Empty } from "@/components/app/hub/ui";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
-import { applyFilters, decisionShort, isNotified, isRegisterOnly, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
+import { applyFilters, decisionShort, isNotified, isRegisterOnly, readDetails, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
 
 export const generateMetadata = titleFor("/register", "Breach register");
 
@@ -19,7 +20,8 @@ const query = (f: Partial<Filters>) => {
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const db = await createClient();
-  const [, sp, regQ] = await Promise.all([requirePage("/register"), searchParams, db.rpc("breach_register")]);
+  const [me, sp, regQ, detailsQ] = await Promise.all([requirePage("/register"), searchParams, db.rpc("breach_register"), db.rpc("register_details")]);
+  const { details, failed } = readDetails(detailsQ);
   const all = (regQ.data ?? []) as RegisterRow[];
   const f = readFilters(sp);
   const rows = applyFilters(all, f);
@@ -95,9 +97,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <button type="submit" className="hub-btn soft">Show</button>
             {filtered && <Link href={`/register${query({ view: f.view })}`} className="inc-link">Clear</Link>}
           </form>
-          <p className="reg-note">The CSV includes the reason for each decision. Keep the file safe. A breach is kept for 2 years after it is closed.</p>
+          <p className="reg-note">The CSV includes the reason for each decision{details && " and the details of each breach"}. Keep the file safe. A breach is kept for 2 years after it is closed.</p>
 
-          {regQ.error ? <p role="alert" className="hub-msg-err">The register could not be loaded. Please refresh the page.</p>
+          {regQ.error || failed ? <p role="alert" className="hub-msg-err">The register could not be loaded. Please refresh the page.</p>
             : rows.length === 0 ? (
               <Empty icon="book" title={filtered || f.view !== "all" ? "Nothing matches" : "No breaches yet"}
                 body={filtered ? "Try another search or clear the filters." : "Every reported breach appears here, whether it was notified or not."} />
@@ -115,8 +117,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                     const needS = Boolean(r.decision?.startsWith("Notify the Commissioner and"));
                     const told = (sent: string | null, need: boolean) =>
                       sent ? kl.format(new Date(sent)) : wait ? "after the decision" : need ? <b className="inc-hot">not yet</b> : "not needed";
+                    const d = details?.get(r.incident_id);
                     return (
-                      <tr key={r.incident_id} className={`reg-${tone(r)}`}>
+                      <Fragment key={r.incident_id}>
+                      <tr className={`reg-${tone(r)}${d ? " has-extra" : ""}`}>
                         <th scope="row">
                           <Link href={`/incidents/${r.incident_id}`}>{r.code}</Link>
                           <span className="reg-title">{r.title}</span>
@@ -125,6 +129,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                         <td data-label="Exposed">
                           {r.data_types.length ? <span className="reg-clamp">{r.data_types.join(", ")}</span> : <span className="inv-muted">Not confirmed yet</span>}
                           <small>{r.individuals_affected !== null ? `${r.individuals_affected.toLocaleString("en-MY")} people` : "Number not known"}{r.sensitive && <> · <span className="inc-hot">sensitive</span></>}</small>
+                          {d && <small>Data records: {d.data_records ?? "not recorded yet"}</small>}
                         </td>
                         <td data-label="Decision">
                           <span className={`inc-chip${r.decision && r.decision !== "Register only" ? " blue" : ""}`}>{decisionShort(r)}</span>
@@ -141,6 +146,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                           {r.retain_until && <small>Keep until {klDay.format(new Date(r.retain_until))}</small>}
                         </td>
                       </tr>
+                      {d && (
+                        <tr className={`reg-extra reg-${tone(r)}`}>
+                          <td colSpan={5}>
+                            {d.chronology || d.likely_consequences ? (
+                              <details>
+                                <summary>Order of events and what it could mean<span className="sr-only"> for {r.code}</span></summary>
+                                <dl className="ntc-dl">
+                                  <div><dt>Order of events</dt><dd className="inc-text">{d.chronology ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>
+                                  <div><dt>What it could mean for the people affected</dt><dd className="inc-text">{d.likely_consequences ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>
+                                </dl>
+                              </details>
+                            ) : <span className="inv-muted">Order of events and what it could mean: not recorded yet.</span>}
+                            {me.role === "dp_lead" && !(d.data_records && d.chronology && d.likely_consequences) &&
+                              <Link href={`/incidents/${r.incident_id}#register`} className="inc-link">Fill in<span className="sr-only"> the missing details of {r.code}</span></Link>}
+                          </td>
+                        </tr>
+                      )}
+                      </Fragment>
                     );
                   })}
                 </tbody>

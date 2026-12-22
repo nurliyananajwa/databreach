@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { UUID, failWith, afterDraftSave, type ActionState } from "@/lib/action-state";
+import type { RegisterDetails } from "@/lib/register";
 import { METHODS, WRITTEN, fromKlInput, missingPart, needsApproval, type Notice, type Recipient } from "@/lib/notices";
 
 // Notices: the Compliance Officer drafts and records them as sent; the Manager
@@ -44,6 +45,12 @@ export async function startNotice(_prev: ActionState, form: FormData): Promise<A
   // The notice to the people affected starts from the Commissioner notice, if there is one.
   let draft = await buildDraft(db, incident, recipient, null);
   if (!draft) return { error: "The draft could not be started. Please try again." };
+  if (recipient === "commissioner") {
+    // What the register already says about this breach, if anything.
+    const { data } = await db.rpc("register_details", { p_incident: incident });
+    const d = (data as RegisterDetails[] | null)?.[0];
+    if (d) draft = { ...draft, data_records: d.data_records ?? "", chronology: d.chronology ?? "", likely_consequences: d.likely_consequences ?? "" };
+  }
   if (recipient === "data_subjects") {
     const { data } = await db.rpc("list_notices", { p_incident: incident });
     const c = (data as { recipient: string; draft: Record<string, string> }[] | null)?.find((n) => n.recipient === "commissioner")?.draft;

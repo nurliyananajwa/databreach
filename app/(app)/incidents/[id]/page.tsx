@@ -13,7 +13,8 @@ import {
 } from "@/lib/incidents";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
 import { NOTICE_NAME, noticeSummary, type Notice, type Recipient } from "@/lib/notices";
-import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, TypeForm, type LinkedSet, type Rule } from "./forms";
+import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, RegisterCard, TypeForm, type LinkedSet, type Rule } from "./forms";
+import { readDetails } from "@/lib/register";
 import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
 import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
 
@@ -34,7 +35,7 @@ export default async function Page({ params, searchParams }: {
 
   // Everything is fetched together with the sign-in check.
   const db = await createClient();
-  const [me, results] = await Promise.all([requirePage("/incidents"), Promise.all([
+  const [me, detailsQ, results] = await Promise.all([requirePage("/incidents"), db.rpc("register_details", { p_incident: id }), Promise.all([
     db.from("incidents").select("id, code, title, status, incident_type, individuals_affected, reported_by, reported_at, aware_at, aware_change_reason, needs_reassessment, followup_done_at").eq("id", id).maybeSingle(),
     db.from("incident_data_sets").select("data_set_id").eq("incident_id", id),
     db.from("data_sets").select("id, code, name, status").order("code"),
@@ -54,7 +55,8 @@ export default async function Page({ params, searchParams }: {
   const incident = incidentQ.data;
   if (!incident && !incidentQ.error) notFound(); // also what RLS gives another organisation
   // Half a page would be worse than none: "no exposed fields" must never mean "the request failed".
-  if (!incident || results.some((r) => r.error)) {
+  const { details, failed } = readDetails(detailsQ);
+  if (!incident || failed || results.some((r) => r.error)) {
     return (
       <>
         <PageHeader title="Incident" />
@@ -367,6 +369,8 @@ export default async function Page({ params, searchParams }: {
                   id: decision.id, text: decisionText(decision), commissioner: decision.notify_commissioner, subjects: decision.notify_subjects,
                   reason: decision.reason, by: name(decision.decided_by), at: kl(decision.decided_at),
                 } : null} />
+              {/* Also open after closing: the register is kept for 2 years and must be complete. */}
+              {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
             </div>
             <aside className="inv-side inc-side">
               {deadlinesCard}

@@ -11,7 +11,7 @@ import { UUID, failWith, type ActionState } from "@/lib/action-state";
 // checks the role, the organisation and the rules again for every call.
 
 // Messages the database writes for people; anything else is a generic error.
-const fail = failWith(/^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Incident is closed|The time the business found out|Say why the time|The time is locked|If the people affected must|The Commissioner has already|The people affected have already)/);
+const fail = failWith(/^(Number of affected|Select at least|A field does not|Confirm the exposed|Give a reason|Run the assessment|Answer every|A reason of|The exposed data|Choose what kind|Fill in at least one|Each detail can|Incident is closed|The time the business found out|Say why the time|The time is locked|If the people affected must|The Commissioner has already|The people affected have already)/);
 
 async function start(form: FormData) {
   await requireRole("dp_lead");
@@ -96,6 +96,20 @@ export async function saveExposure(_prev: ActionState, form: FormData): Promise<
   if (error) return fail(error.message, "That could not be saved. Please try again.");
   refresh(id);
   return { ok: "Saved." };
+}
+
+/** The details the register keeps for every breach, notified or not. */
+export async function saveRegisterDetails(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const { id, db } = await start(form);
+  if (!id) return BAD;
+  const text = (key: string) => String(form.get(key) ?? "").trim().slice(0, 2000);
+  const { error } = await db.rpc("save_register_details", {
+    p_incident: id, p_data_records: text("data_records"), p_chronology: text("chronology"), p_likely_consequences: text("likely_consequences"),
+  });
+  if (error) return fail(error.message, "The details could not be saved. Please try again.");
+  refresh(id);
+  revalidatePath("/register");
+  return { ok: "Saved in the register." };
 }
 
 export async function runAssessment(_prev: ActionState, form: FormData): Promise<ActionState> {

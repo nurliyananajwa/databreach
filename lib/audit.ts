@@ -67,6 +67,7 @@ function changes(table: string, before: Record<string, unknown>, after: Record<s
   if (changed("aware_change_reason") && after.aware_change_reason) out.push(`reason: “${after.aware_change_reason}”`);
   if (changed("incident_type")) out.push("type changed");
   if (changed("individuals_affected")) out.push(`people affected: ${after.individuals_affected ?? "not known"}`);
+  if (changed("register_at")) out.push("register details saved");
   if (changed("needs_reassessment") && after.needs_reassessment) out.push("needs a new assessment");
   if (changed("owner_id")) out.push("owner changed");
   if (changed("review_note") && after.review_note) out.push(`note: “${after.review_note}”`);

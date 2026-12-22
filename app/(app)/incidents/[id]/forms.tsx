@@ -6,8 +6,9 @@ import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { CATEGORY, type Category } from "@/lib/inventory";
 import { CRITERIA, INCIDENT_TYPES, JUDGEMENTS, RESULT_LABEL, TYPE_LABEL, decisionText, lowerFirst, type CriterionCode, type IncidentType } from "@/lib/incidents";
-import { linkDataSet, recordDecision, runAssessment, saveExposure, setAwareTime, setType, unlinkDataSet } from "../actions";
+import { linkDataSet, recordDecision, runAssessment, saveExposure, saveRegisterDetails, setAwareTime, setType, unlinkDataSet } from "../actions";
 import { toKlInput } from "@/lib/notices";
+import { DETAILS, type RegisterDetails } from "@/lib/register";
 
 type Field = { id: string; name: string; category: string; sensitive: boolean };
 export type LinkedSet = { id: string; code: string; name: string; fields: Field[] };
@@ -340,5 +341,40 @@ export function DecisionCard({ incidentId, canEdit, ready, run, outOfDate, sugge
       {/* "Decision recorded" must not sit under a decision that is now out of date. */}
       <Message state={state.ok && (outOfDate || asking) ? {} : state} />
     </Step>
+  );
+}
+
+// ------------------------------------------------------------ for the register
+export function RegisterCard({ incidentId, canEdit, details }: { incidentId: string; canEdit: boolean; details: RegisterDetails }) {
+  const { state, pending, onSubmit } = useAction(saveRegisterDetails);
+  const filled = DETAILS.filter((d) => details[d.key]).length;
+  return (
+    <section className="hub-card" id="register" aria-labelledby="register-h">
+      <h2 id="register-h" className="inv-h"><Icon name="book" />Details for the breach register<span className="inc-chip">{filled} of {DETAILS.length} filled in</span></h2>
+      <p className="inv-sub">The register needs these for every breach, notified or not. A sent Commissioner notice fills them in.</p>
+      {canEdit ? (
+        <form onSubmit={onSubmit} className="ntc-form">
+          <input type="hidden" name="incident" value={incidentId} />
+          {/* The key takes over new saved text, for example after a notice is sent. */}
+          <div className="ntc-grid" key={DETAILS.map((d) => details[d.key]).join("|")}>
+            {DETAILS.map((d) => (
+              <div key={d.key} className={`inv-field${d.key === "data_records" ? " wide" : ""}`}>
+                <label htmlFor={`reg-${d.key}`}>{d.label}{d.key === "data_records" && <span> (an estimate is fine)</span>}{d.key === "chronology" && <span> (dates and times)</span>}</label>
+                {d.key === "data_records"
+                  ? <input id={`reg-${d.key}`} name={d.key} defaultValue={details[d.key] ?? ""} maxLength={2000} />
+                  : <textarea id={`reg-${d.key}`} name={d.key} rows={4} defaultValue={details[d.key] ?? ""} maxLength={2000} />}
+              </div>
+            ))}
+          </div>
+          <p className="inv-note">Never type real personal data here.</p>
+          <div className="inc-row"><button type="submit" className="hub-btn soft" disabled={pending}>{pending ? "Saving…" : "Save for the register"}</button></div>
+          <Message state={state} />
+        </form>
+      ) : (
+        <dl className="ntc-dl">
+          {DETAILS.map((d) => <div key={d.key} className="wide"><dt>{d.label}</dt><dd className="inc-text">{details[d.key] ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>)}
+        </dl>
+      )}
+    </section>
   );
 }

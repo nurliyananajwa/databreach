@@ -11,6 +11,19 @@ export type RegisterRow = {
   closed_at: string | null; retain_until: string | null;
 };
 
+/** The details DBN Guideline 14.1 asks for besides the row itself (migration 21). */
+export type RegisterDetails = { incident_id: string; data_records: string | null; chronology: string | null; likely_consequences: string | null };
+export const DETAILS: { key: Exclude<keyof RegisterDetails, "incident_id">; label: string }[] = [
+  { key: "data_records", label: "Number of data records" },
+  { key: "chronology", label: "Order of events" },
+  { key: "likely_consequences", label: "What it could mean for the people affected" },
+];
+/** By incident; null when the database does not have migration 21 yet, so the pages leave the details out. */
+export function readDetails(q: { data: unknown; error: { code?: string } | null }): { details: Map<string, RegisterDetails> | null; failed: boolean } {
+  if (q.error) return { details: null, failed: q.error.code !== "PGRST202" };
+  return { details: new Map(((q.data ?? []) as RegisterDetails[]).map((d) => [d.incident_id, d])), failed: false };
+}
+
 export const VIEWS = ["all", "notified", "register"] as const;
 export type View = (typeof VIEWS)[number];
 export type Filters = { view: View; q: string; type: IncidentType | ""; year: string };
@@ -81,8 +94,9 @@ export function csvCell(v: string) {
   return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
-export function toCsv(rows: RegisterRow[]) {
-  const lines = [CSV_COLUMNS.map(([h]) => csvCell(h)).join(",")];
-  for (const r of rows) lines.push(CSV_COLUMNS.map(([, get]) => csvCell(get(r))).join(","));
+export function toCsv(rows: RegisterRow[], details: Map<string, RegisterDetails> | null = null) {
+  const extra = details ? DETAILS : [];
+  const lines = [[...CSV_COLUMNS.map(([h]) => h), ...extra.map((d) => d.label)].map(csvCell).join(",")];
+  for (const r of rows) lines.push([...CSV_COLUMNS.map(([, get]) => get(r)), ...extra.map((d) => details?.get(r.incident_id)?.[d.key] ?? "")].map(csvCell).join(","));
   return "﻿" + lines.join("\r\n") + "\r\n";  // BOM so Excel reads it as UTF-8
 }

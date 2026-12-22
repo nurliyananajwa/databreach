@@ -698,6 +698,54 @@ begin; select tests.login('other.manager@example.test'); set local role authenti
 select tests.check('Another organisation sees none of these in its register',
   not exists (select 1 from public.breach_register() where incident_id in (:'inc_ro', :'inc1')));
 commit;
+-- ============================================================ 15b. register details (migration 21)
+begin; select tests.login('farid.lead@example.test'); set local role authenticated;
+select tests.check('The register covers every incident with its details',
+  (select count(*) from public.register_details()) = (select count(*) from public.breach_register()));
+select public.save_register_details(:'inc_ro', ' 5,200 ', 'Laptop lost, then found.', '');
+select tests.check('Details are saved, and an empty one stays not recorded',
+  (select data_records = '5,200' and chronology = 'Laptop lost, then found.' and likely_consequences is null
+   from public.register_details(:'inc_ro')));
+select public.save_register_details(:'inc1', '1240', 'Emailed, then reported.', 'Scam calls.');
+select tests.check('Details can be completed on a closed incident, which stays closed',
+  (select r.data_records = '1240' and i.status = 'closed' and i.retain_until is not null
+   from public.register_details(:'inc1') r join public.incidents i on i.id = r.incident_id));
+select tests.must_fail('Empty details are refused', format($q$select public.save_register_details(%L, ' ', null, '')$q$, :'inc1'));
+select tests.must_fail('Too long details are refused', format($q$select public.save_register_details(%L, '1', repeat('x', 2001), '')$q$, :'inc1'));
+select tests.must_fail('The Compliance Officer cannot write the column directly', format($q$update public.incidents set register_at = now() where id = %L$q$, :'inc1'));
+commit;
+begin; select tests.login('najwa.manager@example.test'); set local role authenticated;
+select tests.check('The Manager reads the details', (select chronology is not null from public.register_details(:'inc_ro')));
+select tests.must_fail('The Manager cannot change them', format($q$select public.save_register_details(%L, '1', '', '')$q$, :'inc_ro'));
+select tests.check('The audit log shows the save but never the text',
+  exists (select 1 from public.audit_log where record_id = :'inc_ro' and details -> 'after' ? 'register_at')
+  and not exists (select 1 from public.audit_log where details::text like '%Laptop lost, then found%' or details::text like '%register_enc%'));
+commit;
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.must_fail('Staff cannot read the register details', $q$select * from public.register_details()$q$);
+select tests.must_fail('Staff cannot save them', format($q$select public.save_register_details(%L, '1', '', '')$q$, :'inc_ro'));
+commit;
+begin; select tests.login('other.manager@example.test'); set local role authenticated;
+select tests.check('Another organisation sees none of these details', not exists (select 1 from public.register_details() where incident_id in (:'inc_ro', :'inc1'))
+  and not exists (select 1 from public.register_details(:'inc1')));
+commit;
+begin; set local role anon;
+select tests.must_fail('Signed out: no register details', $q$select * from public.register_details()$q$);
+commit;
+-- rolled back, so a wrong result stops the suite instead of being listed
+begin;
+do $$ declare i uuid := (select n.incident_id from public.notifications n where n.recipient = 'commissioner' and n.status = 'sent' limit 1); r record;
+begin
+  update public.notifications set draft_enc = private.encrypt('{"chronology":"From the notice","likely_consequences":"Notice harm"}') where incident_id = i and recipient = 'commissioner';
+  update public.incidents set register_enc = private.encrypt('{"data_records":"7","chronology":"Own text","likely_consequences":""}'), register_at = '2020-01-01' where id = i;
+  select * into r from private.register_details_of(i);
+  if (r.chronology = 'From the notice' and r.data_records = '7') is not true then raise exception 'FAILED: A newer notice wins, without hiding what only the register has'; end if;
+  update public.incidents set register_at = now() + interval '1 day' where id = i;
+  select * into r from private.register_details_of(i);
+  if (r.chronology = 'Own text' and r.likely_consequences = 'Notice harm') is not true then raise exception 'FAILED: Newer register text wins, and an empty one falls back to the notice'; end if;
+end $$;
+rollback;
+
 select tests.check('Old new-report alerts keep their kind',
   not exists (select 1 from public.alerts where deadline_id is null and kind = 'deadline'));
 
