@@ -1,0 +1,14 @@
+{
+  "about": "The worked examples in the Commissioner's guideline on data breach notification (English version, www.pdp.gov.my). The answers are the guideline's own. The field categories, and the number of people where the guideline gives none, were chosen for this test. Both judgement questions are answered no, so only the automatic rules decide.",
+  "examples": [
+    { "n": 1, "clause": "5.4 row 1", "example": "Lost laptop with customers' personal data, more than 1,000 people", "people": 1500, "fields": [["Full name", "other"], ["Email address", "contact"]], "commissioner": true },
+    { "n": 2, "clause": "5.4 row 2", "example": "Outsider gains access to patients' medical records", "people": 50, "fields": [["Medical record", "sensitive"]], "commissioner": true },
+    { "n": 3, "clause": "5.4 row 3", "example": "Stolen encrypted laptop with 200 employee email addresses", "people": 200, "fields": [["Email address", "contact"]], "commissioner": false },
+    { "n": 4, "clause": "5.4 row 4", "example": "Hospital medical records temporarily inaccessible after a cyberattack", "people": 50, "fields": [["Medical record", "sensitive"]], "commissioner": true },
+    { "n": 5, "clause": "5.4 row 5", "example": "One customer's account statement emailed to the wrong person", "people": 1, "fields": [["Account statement", "financial"]], "commissioner": true },
+    { "n": 6, "clause": "8.3 row 1", "example": "Names, account numbers and passwords stolen from a financial institution", "people": 500, "fields": [["Full name", "other"], ["Account number", "financial"], ["Password", "other"]], "subjects": true },
+    { "n": 7, "clause": "8.3 row 2", "example": "Server hacked, but the personal and financial data is unreadable to the attacker", "people": 500, "fields": [["Full name", "other"], ["Account number", "financial"]], "commissioner": true, "subjects": false,
+      "knownDifference": "Table 24 has no question about protected (unreadable) data, so the system suggests telling the people too." },
+    { "n": 8, "clause": "8.3 row 3", "example": "Ransom attack on a direct seller's personal and financial data, no backups", "people": 500, "fields": [["Full name", "other"], ["Bank account number", "financial"]], "subjects": true }
+  ]
+}

@@ -551,9 +551,17 @@ commit;
 select tests.check('A current "register only" decision switches all three deadlines off',
   (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')
   = 'commissioner_72h=not_required,followup_30d=not_required,subjects_7d=not_required');
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.check('The reporter is told that nobody needs to be told',
+  (select no_notice from public.my_report_steps() where incident_id = :'inc_ro'));
+commit;
 
 begin; select tests.login('farid.lead@example.test'); set local role authenticated;
 select public.confirm_exposure(:'inc_ro', array[:'f_name'::uuid, :'f_phone'::uuid], 5000);
+commit;
+begin; select tests.login('siti.staff@example.test'); set local role authenticated;
+select tests.check('An out-of-date decision no longer tells the reporter that (migration 20)',
+  (select not no_notice from public.my_report_steps() where incident_id = :'inc_ro'));
 commit;
 select tests.check('After the exposed data changes, the deadlines are open again',
   (select string_agg(type || '=' || status, ',' order by type) from public.deadlines where incident_id = :'inc_ro')

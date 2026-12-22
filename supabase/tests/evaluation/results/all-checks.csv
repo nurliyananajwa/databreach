@@ -659,3 +659,20 @@ B,20,"Alerts followup_30d, 5 h 59 min before",info:farid warning:farid,info:fari
 B,20,"Alerts followup_30d, 1 min before",info:farid warning:farid,info:farid warning:farid,PASS
 B,20,"Alerts followup_30d, 1 min after",info:farid overdue:farid overdue:najwa warning:farid,info:farid overdue:farid overdue:najwa warning:farid,PASS
 B,20,Every step was accepted,yes,yes,PASS
+C,1,Suggestion agrees with the guideline,yes,yes,PASS
+C,1,Every step was accepted,yes,yes,PASS
+C,2,Suggestion agrees with the guideline,yes,yes,PASS
+C,2,Every step was accepted,yes,yes,PASS
+C,3,Suggestion agrees with the guideline,yes,yes,PASS
+C,3,Every step was accepted,yes,yes,PASS
+C,4,Suggestion agrees with the guideline,yes,yes,PASS
+C,4,Every step was accepted,yes,yes,PASS
+C,5,Suggestion agrees with the guideline,yes,yes,PASS
+C,5,Every step was accepted,yes,yes,PASS
+C,6,Suggestion agrees with the guideline,yes,yes,PASS
+C,6,Every step was accepted,yes,yes,PASS
+C,7,Known difference from the guideline is still there,no,no,PASS
+C,7,The officer can record the guideline's answer,true false,true false,PASS
+C,7,Every step was accepted,yes,yes,PASS
+C,8,Suggestion agrees with the guideline,yes,yes,PASS
+C,8,Every step was accepted,yes,yes,PASS

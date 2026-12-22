@@ -1,0 +1,9 @@
+n,clause,example,guideline_commissioner,system_commissioner,guideline_people,system_people,agrees,note
+1,5.4 row 1,"Lost laptop with customers' personal data, more than 1,000 people",yes,yes,not stated,no,yes,
+2,5.4 row 2,Outsider gains access to patients' medical records,yes,yes,not stated,yes,yes,
+3,5.4 row 3,Stolen encrypted laptop with 200 employee email addresses,no,no,not stated,no,yes,
+4,5.4 row 4,Hospital medical records temporarily inaccessible after a cyberattack,yes,yes,not stated,yes,yes,
+5,5.4 row 5,One customer's account statement emailed to the wrong person,yes,yes,not stated,yes,yes,
+6,8.3 row 1,"Names, account numbers and passwords stolen from a financial institution",not stated,yes,yes,yes,yes,
+7,8.3 row 2,"Server hacked, but the personal and financial data is unreadable to the attacker",yes,yes,no,yes,no,"Table 24 has no question about protected (unreadable) data, so the system suggests telling the people too."
+8,8.3 row 3,"Ransom attack on a direct seller's personal and financial data, no backups",not stated,yes,yes,yes,yes,

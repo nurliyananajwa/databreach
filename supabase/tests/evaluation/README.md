@@ -4,9 +4,11 @@ Evidence for proposal Tables 2 and 25. All data is fictional and the database is
 
 - `scenarios.json`: the 10 breaches and the results expected from proposal Table 24.
 - `deadlines.csv`: the 20 awareness times (Malaysia time) and the due dates expected.
-- `run.cjs`: runs both and compares them. `node supabase/tests/evaluation/run.cjs`, after `npm ci`. Needs Linux with PostgreSQL 16 and libfaketime.
-- `results/`: the last run. `summary.txt`, one row per scenario, one row per time, and `all-checks.csv` with every single check.
+- `guideline-examples.json`: the worked examples in the Commissioner's guideline (5.4 and 8.3), with the guideline's own answers. One known difference is recorded there.
+- `run.cjs`: runs all three and compares them. `node supabase/tests/evaluation/run.cjs`, after `npm ci`. Needs Linux with PostgreSQL 16 and libfaketime.
+- `results/`: the last run. `summary.txt`, one row per scenario, one row per time, and `all-checks.csv` with every single check. `web-pages.csv` holds the checks made by clicking through the pages.
+- `web/`: the same scenarios and times on the real pages. `bash supabase/tests/evaluation/web/run.sh` starts a temporary PostgreSQL with Supabase Auth and PostgREST, builds the app and clicks through it with Playwright. `PARTS=A` runs only the scenarios and access checks, `B` the times, `C` the alerts. It writes to `/tmp/pdpa-web`.
 
 The runner acts as signed-in users (Siti reports, Farid assesses and decides, Najwa approves), so the database's own access rules apply. It moves the database clock to test the alerts one minute before and one minute after each alert moment.
 
-Not covered: the web pages, the live Supabase project and its 5-minute alert schedule (`pg_cron`), which can delay an alert by up to 5 minutes.
+Not covered: Google sign-in, and the pages of the deployed site. The live alert job runs every 5 minutes (`pg_cron`), so a live alert can appear up to 5 minutes late.

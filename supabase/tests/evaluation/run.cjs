@@ -5,7 +5,8 @@
 //      of the six criteria and the suggestion with scenarios.json;
 //   B. runs the 20 awareness times and compares every due date and alert with
 //      deadlines.csv. The database clock is moved with libfaketime, so alerts
-//      are tested at the real moments, not by changing the stored dates.
+//      are tested at the real moments, not by changing the stored dates;
+//   C. runs the guideline's own worked examples (guideline-examples.json).
 // Needs PostgreSQL 16 and libfaketime (Ubuntu: apt install postgresql-16 libfaketime).
 // PostgreSQL will not run as root; as root, the script uses the postgres user.
 const { spawnSync, execFileSync } = require("node:child_process");
@@ -187,6 +188,26 @@ function run() {
       expected_7d: t.due_7d, actual_7d: kl(d7.due_at), expected_30d: t.due_30d, actual_30d: kl(d30.due_at) });
   });
 
+  // ================================================================ C. the guideline's own examples
+  setClock(Date.now());
+  const { examples } = JSON.parse(fs.readFileSync(path.join(here, "guideline-examples.json"), "utf8"));
+  const exampleRows = [], yes = (v) => v === undefined ? "not stated" : v ? "yes" : "no";
+  for (const x of examples) attempt("C", x.n, () => {
+    const set = as(FARID, `select public.save_data_set(null, ${lit(`Guideline example ${x.n}`)}, 'Office system', 'HR team', 'Fictional', '7 years', null, null, 100, ${lit(JSON.stringify(x.fields.map(([name, category]) => ({ name, category }))))}::jsonb)`);
+    const fields = json(`select id from public.data_fields where data_set_id = ${lit(set)}`).map((f) => f.id);
+    const id = report(SITI, x.example.slice(0, 100), new Date(Date.now() - HOUR).toISOString(), [set], "other");
+    const answer = { answer: false, reason: "Only the automatic rules are being compared." };
+    // The decision recorded is the guideline's answer, so a difference also shows that the officer can overrule the suggestion.
+    const decide = x.knownDifference ? { c: x.commissioner, s: x.subjects } : undefined;
+    assessAndDecide(id, x.people, fields, { PHYSICAL_PROPERTY: answer, ILLEGAL_MISUSE: answer }, decide);
+    const d = json(`select suggested_commissioner c, suggested_subjects s, notify_commissioner nc, notify_subjects ns from public.decisions where incident_id = ${lit(id)}`)[0];
+    const same = (x.commissioner === undefined || x.commissioner === d.c) && (x.subjects === undefined || x.subjects === d.s);
+    check("C", x.n, x.knownDifference ? "Known difference from the guideline is still there" : "Suggestion agrees with the guideline", x.knownDifference ? "no" : "yes", same ? "yes" : "no");
+    if (x.knownDifference) check("C", x.n, "The officer can record the guideline's answer", `${x.commissioner} ${x.subjects}`, `${d.nc} ${d.ns}`);
+    exampleRows.push({ n: x.n, clause: x.clause, example: x.example, guideline_commissioner: yes(x.commissioner), system_commissioner: yes(d.c),
+      guideline_people: yes(x.subjects), system_people: yes(d.s), agrees: same ? "yes" : "no", note: x.knownDifference || "" });
+  });
+
   // ---------------------------------------------------------------- write the results
   const csv = (rows) => [Object.keys(rows[0]).join(","), ...rows.map((r) => Object.values(r).map((v) => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(","))].join("\n") + "\n";
   const wrong = (part, row) => checks.some((c) => c.part === part && c.case === row.n && c.result === "FAIL");
@@ -194,6 +215,7 @@ function run() {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "scenarios.csv"), csv(mark("A", scenarioRows)));
   fs.writeFileSync(path.join(outDir, "deadlines.csv"), csv(mark("B", deadlineRows)));
+  fs.writeFileSync(path.join(outDir, "guideline-examples.csv"), csv(exampleRows));
   fs.writeFileSync(path.join(outDir, "all-checks.csv"), csv(checks));
   const tally = (f) => { const c = checks.filter(f); return `${c.filter((x) => x.result === "PASS").length} of ${c.length}`; };
   const summary = [
@@ -205,6 +227,7 @@ function run() {
     `  due dates matching: ${tally((c) => c.part === "B" && / due \(|provisional/.test(c.check))}`,
     `  due dates shown correctly: ${tally((c) => /as the app shows it/.test(c.check))}`,
     `  alert moments correct: ${tally((c) => /^Alerts/.test(c.check))}`,
+    `Guideline examples where the suggestion agrees: ${exampleRows.filter((r) => r.agrees === "yes").length} of ${examples.length}`,
     `All checks: ${tally(() => true)}`, ""].join("\n");
   fs.writeFileSync(path.join(outDir, "summary.txt"), summary);
   console.log(summary);
