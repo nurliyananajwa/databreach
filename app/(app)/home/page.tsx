@@ -11,6 +11,7 @@ export const metadata = { title: "Home | Data Breach System" };
 type RawIncident = {
   id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; individuals_affected: number | null;
   assessments: { assessed_at: string }[] | null; notifications: { sent_at: string | null }[] | null; incident_data_sets: { count: number }[] | null;
+  decisions: { notify_commissioner: boolean; notify_subjects: boolean; decided_at: string }[] | null;
 };
 const earliest = (xs?: (string | null)[]) => (xs ?? []).filter((x): x is string => !!x).sort()[0] ?? null;
 
@@ -25,7 +26,7 @@ async function load(me: CurrentUser) {
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
     // Step dates and figures for the progress card come along in the same request.
-    db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count)").neq("status", "closed").order("reported_at", { ascending: false }).limit(10),
+    db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }).limit(10),
     lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
@@ -55,6 +56,9 @@ async function load(me: CurrentUser) {
       notifiedAt: earliest(i.notifications?.map((n) => n.sent_at)),
       people: i.individuals_affected,
       places: i.incident_data_sets?.[0]?.count ?? 0,
+      // The newest decision says nobody needs to be told, so Notify is not a step for it.
+      // (RLS shows decisions to the Compliance Officer and Manager only; staff get none.)
+      noNotice: (() => { const d = [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0]; return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
     })),
     sets: setRows.length,
     // FR19: a data set nobody is responsible for (or whose owner has left).

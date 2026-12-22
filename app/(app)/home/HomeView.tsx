@@ -160,7 +160,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 {broke("incidents") ? <Failed /> : open.length ? (
                   <ul className="hub-myrep">
                     {open.slice(0, 3).map((i) => {
-                      const at = stepOf(i.status);
+                      const at = stepOf(i.status, i.noNotice);
                       return (
                         <li key={i.id}>
                           <p><span className="code">{i.code}</span> {i.title}</p>
@@ -219,7 +219,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                         <div><dt>Stage</dt><dd>{STATUS_LABEL[top.status] ?? top.status}</dd></div>
                       </dl>
                     </div>
-                    <IncidentSteps at={stepOf(top.status)} dates={[null, top.assessedAt, null, top.notifiedAt]} />
+                    <IncidentSteps at={stepOf(top.status, top.noNotice)} noNotice={top.noNotice} dates={[null, top.assessedAt, null, top.notifiedAt]} />
                   </>
                 ) : (
                   <>

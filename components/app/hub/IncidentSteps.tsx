@@ -36,8 +36,8 @@ const STEPS = [
 // The four steps, each one clickable to explain itself. With an incident,
 // shows its progress and the date each step was done; without one, it is a
 // short guide to how every breach is handled.
-export default function IncidentSteps({ at, dates }: { at: number | null; dates?: (string | null)[] }) {
-  const [open, setOpen] = useState(Math.min(3, at ?? 0));
+export default function IncidentSteps({ at, dates, noNotice = false }: { at: number | null; dates?: (string | null)[]; noNotice?: boolean }) {
+  const [open, setOpen] = useState(Math.min(noNotice ? 2 : 3, at ?? 0));
   const step = STEPS[open];
 
   return (
@@ -59,7 +59,7 @@ export default function IncidentSteps({ at, dates }: { at: number | null; dates?
             >
               <i aria-hidden="true" />
               <b>{i + 1}. {s.name}</b>
-              {at !== null && <small>{when ? day.format(new Date(when)) : i < at ? "Done" : i === at ? "In progress" : "Not yet"}</small>}
+              {at !== null && <small>{i === 3 && noNotice ? "Not needed" : when ? day.format(new Date(when)) : i < at ? "Done" : i === at ? "In progress" : "Not yet"}</small>}
             </button>
           );
         })}
