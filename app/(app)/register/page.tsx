@@ -7,7 +7,7 @@ import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
 import { Empty } from "@/components/app/hub/ui";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
-import { applyFilters, decisionShort, isNotified, isRegisterOnly, readDetails, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
+import { applyFilters, decisionShort, detailsMissing, detailsIn, isNotified, isRegisterOnly, readDetails, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
 
 export const generateMetadata = titleFor("/register", "Breach register");
 
@@ -149,16 +149,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                       {d && (
                         <tr className={`reg-extra reg-${tone(r)}`}>
                           <td colSpan={5}>
-                            {d.chronology || d.likely_consequences ? (
+                            {detailsIn(d).some((x) => x.key !== "data_records" && d[x.key]) ? (
                               <details>
-                                <summary>Order of events and what it could mean<span className="sr-only"> for {r.code}</span></summary>
+                                <summary>Details of the breach<span className="sr-only"> {r.code}</span>{detailsMissing(d) > 0 && <span className="inv-muted"> · {detailsMissing(d)} not recorded yet</span>}</summary>
                                 <dl className="ntc-dl">
-                                  <div><dt>Order of events</dt><dd className="inc-text">{d.chronology ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>
-                                  <div><dt>What it could mean for the people affected</dt><dd className="inc-text">{d.likely_consequences ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>
+                                  {detailsIn(d).filter((x) => x.key !== "data_records").map((x) => (
+                                    <div key={x.key}><dt>{x.label}</dt><dd className="inc-text">{d[x.key] ?? <span className="inv-muted">Not recorded yet</span>}</dd></div>
+                                  ))}
                                 </dl>
                               </details>
-                            ) : <span className="inv-muted">Order of events and what it could mean: not recorded yet.</span>}
-                            {me.role === "dp_lead" && !(d.data_records && d.chronology && d.likely_consequences) &&
+                            ) : <span className="inv-muted">Details of the breach: not recorded yet.</span>}
+                            {me.role === "dp_lead" && detailsMissing(d) > 0 &&
                               <Link href={`/incidents/${r.incident_id}#register`} className="inc-link">Fill in<span className="sr-only"> the missing details of {r.code}</span></Link>}
                           </td>
                         </tr>

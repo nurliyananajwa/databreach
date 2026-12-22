@@ -103,8 +103,10 @@ export async function saveRegisterDetails(_prev: ActionState, form: FormData): P
   const { id, db } = await start(form);
   if (!id) return BAD;
   const text = (key: string) => String(form.get(key) ?? "").trim().slice(0, 2000);
+  // Only on the form once migration 22 has been run; the older function does not know them.
+  const newer = form.has("root_cause") ? { p_root_cause: text("root_cause"), p_containment_measures: text("containment_measures") } : {};
   const { error } = await db.rpc("save_register_details", {
-    p_incident: id, p_data_records: text("data_records"), p_chronology: text("chronology"), p_likely_consequences: text("likely_consequences"),
+    p_incident: id, p_data_records: text("data_records"), p_chronology: text("chronology"), p_likely_consequences: text("likely_consequences"), ...newer,
   });
   if (error) return fail(error.message, "The details could not be saved. Please try again.");
   refresh(id);

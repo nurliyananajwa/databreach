@@ -710,6 +710,15 @@ select public.save_register_details(:'inc1', '1240', 'Emailed, then reported.', 
 select tests.check('Details can be completed on a closed incident, which stays closed',
   (select r.data_records = '1240' and i.status = 'closed' and i.retain_until is not null
    from public.register_details(:'inc1') r join public.incidents i on i.id = r.incident_id));
+select public.save_register_details(:'inc1', '1240', 'Emailed, then reported.', 'Scam calls.', 'No second check before sending.', 'Recipient deleted the file.');
+select public.save_register_details(:'inc1', '1250', 'Emailed, then reported.', 'Scam calls.');
+select tests.check('A save from the older pages keeps the root cause and containment',
+  (select data_records = '1250' and root_cause like 'No second%' and containment_measures like 'Recipient%'
+   from public.register_details(:'inc1')));
+select tests.check('The system affected comes from the linked data sets',
+  (select r.systems_affected = (select string_agg(s.name || ' (' || s.storage_location || ')', '; ' order by s.name)
+     from public.incident_data_sets l join public.data_sets s on s.id = l.data_set_id where l.incident_id = r.incident_id)
+   from public.register_details(:'inc1') r));
 select tests.must_fail('Empty details are refused', format($q$select public.save_register_details(%L, ' ', null, '')$q$, :'inc1'));
 select tests.must_fail('Too long details are refused', format($q$select public.save_register_details(%L, '1', repeat('x', 2001), '')$q$, :'inc1'));
 select tests.must_fail('The Compliance Officer cannot write the column directly', format($q$update public.incidents set register_at = now() where id = %L$q$, :'inc1'));

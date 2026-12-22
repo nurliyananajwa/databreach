@@ -49,7 +49,8 @@ export async function startNotice(_prev: ActionState, form: FormData): Promise<A
     // What the register already says about this breach, if anything.
     const { data } = await db.rpc("register_details", { p_incident: incident });
     const d = (data as RegisterDetails[] | null)?.[0];
-    if (d) draft = { ...draft, data_records: d.data_records ?? "", chronology: d.chronology ?? "", likely_consequences: d.likely_consequences ?? "" };
+    if (d) draft = { ...draft, data_records: d.data_records ?? "", chronology: d.chronology ?? "", likely_consequences: d.likely_consequences ?? "",
+      ...(d.containment_measures && { containment_measures: d.containment_measures }) };
   }
   if (recipient === "data_subjects") {
     const { data } = await db.rpc("list_notices", { p_incident: incident });

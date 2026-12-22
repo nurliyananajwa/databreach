@@ -11,13 +11,26 @@ export type RegisterRow = {
   closed_at: string | null; retain_until: string | null;
 };
 
-/** The details DBN Guideline 14.1 asks for besides the row itself (migration 21). */
-export type RegisterDetails = { incident_id: string; data_records: string | null; chronology: string | null; likely_consequences: string | null };
-export const DETAILS: { key: Exclude<keyof RegisterDetails, "incident_id">; label: string }[] = [
-  { key: "data_records", label: "Number of data records" },
-  { key: "chronology", label: "Order of events" },
-  { key: "likely_consequences", label: "What it could mean for the people affected" },
+/** What DBN Guideline 14.1 asks for besides the row itself (migrations 21 and 22).
+ * The last three are missing from the data until migration 22 has been run. */
+export type RegisterDetails = {
+  incident_id: string; data_records: string | null; chronology: string | null; likely_consequences: string | null;
+  root_cause?: string | null; containment_measures?: string | null; systems_affected?: string | null;
+};
+export type Detail = { key: Exclude<keyof RegisterDetails, "incident_id">; label: string; hint?: string; typed: boolean };
+export const DETAILS: Detail[] = [
+  { key: "data_records", label: "Number of data records", hint: "an estimate is fine", typed: true },
+  { key: "chronology", label: "Order of events", hint: "dates and times", typed: true },
+  { key: "root_cause", label: "Root cause", hint: "why it could happen", typed: true },
+  { key: "likely_consequences", label: "What it could mean for the people affected", typed: true },
+  { key: "containment_measures", label: "What has been done to contain it", typed: true },
+  { key: "systems_affected", label: "System affected", typed: false },   // read from the linked data sets
 ];
+/** The details this database can hold. */
+export const detailsIn = (d: RegisterDetails | undefined) => (d ? DETAILS.filter((x) => x.key in d) : []);
+/** How many of the typed details are still empty. */
+export const detailsMissing = (d: RegisterDetails) => detailsIn(d).filter((x) => x.typed && !d[x.key]).length;
+
 /** By incident; null when the database does not have migration 21 yet, so the pages leave the details out. */
 export function readDetails(q: { data: unknown; error: { code?: string } | null }): { details: Map<string, RegisterDetails> | null; failed: boolean } {
   if (q.error) return { details: null, failed: q.error.code !== "PGRST202" };
@@ -95,7 +108,7 @@ export function csvCell(v: string) {
 }
 
 export function toCsv(rows: RegisterRow[], details: Map<string, RegisterDetails> | null = null) {
-  const extra = details ? DETAILS : [];
+  const extra = detailsIn(details?.values().next().value);
   const lines = [[...CSV_COLUMNS.map(([h]) => h), ...extra.map((d) => d.label)].map(csvCell).join(",")];
   for (const r of rows) lines.push([...CSV_COLUMNS.map(([, get]) => get(r)), ...extra.map((d) => details?.get(r.incident_id)?.[d.key] ?? "")].map(csvCell).join(","));
   return "﻿" + lines.join("\r\n") + "\r\n";  // BOM so Excel reads it as UTF-8

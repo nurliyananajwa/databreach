@@ -121,6 +121,9 @@ test("register CSV adds the three details only when the database has them", () =
   assert.ok(withThem.includes("Number of data records,Order of events,What it could mean for the people affected"));
   assert.ok(withThem.includes('36,"09:10 sent\n10:25 found",\'=scam'));
   assert.ok(withThem.endsWith(",,,\r\n"));
+  assert.ok(!withThem.includes("Root cause"));
+  const full = toCsv([row({})], readDetails({data:[{...q.data[0],root_cause:"No check",containment_measures:"File deleted",systems_affected:"Payroll (HR system)"}],error:null}).details);
+  for (const x of ["Root cause","What has been done to contain it","System affected","No check","File deleted","Payroll (HR system)"]) assert.ok(full.includes(x), x);
   const old = readDetails({data:null,error:{code:"PGRST202"}});
   assert.deepEqual(old, {details:null,failed:false});
   assert.equal(toCsv([row({})], old.details).split("\r\n")[0].split(",").length, CSV_COLUMNS.length);
