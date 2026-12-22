@@ -15,7 +15,7 @@ execFileSync(process.execPath, [
 ], { cwd: root, stdio: "inherit" });
 after(() => fs.rmSync(out, { recursive: true, force: true }));
 const { suggestReport } = require(path.join(out, "report-helper.js"));
-const { noticeSummary, needsApproval } = require(path.join(out, "notices.js"));
+const { noticeSummary, needsApproval, WRITTEN, missingPart, addedLater } = require(path.join(out, "notices.js"));
 const sets = [
   { id: "payroll", name: "Payroll records" },
   { id: "staff", name: "Staff records" },
@@ -62,6 +62,24 @@ test("notices summary preserves approval workflow statuses", () => {
   assert.equal(needsApproval("commissioner"), true);
   assert.equal(needsApproval("data_subjects"), false);
   assert.equal(needsApproval("commissioner_update"), false);
+});
+test("Commissioner notice asks for the parts in guideline 7.4", () => {
+  const keys = WRITTEN.commissioner.map((f) => f.key);
+  for (const k of ["data_records", "chronology", "measures_for_people"]) assert.ok(keys.includes(k), k);
+  const full = Object.fromEntries(keys.map((k) => [k, "Fictional text"]));
+  const missing = (draft) => missingPart("commissioner", (k) => draft[k] ?? "")?.key;
+  assert.equal(missing(full), undefined);
+  for (const k of keys) assert.equal(missing({ ...full, [k]: " " }), k);
+  assert.equal(missing({ ...full, data_records: "36" }), undefined);
+  assert.equal(missing({ ...full, data_records: "Not known yet" }), undefined);
+  assert.equal(missing({ ...full, data_records: "?" }), "data_records");
+  assert.equal(missing({ ...full, chronology: "36" }), "chronology");
+});
+test("a finished notice from before a part was added is not called unwritten", () => {
+  const old = { description: "Fictional text" };
+  for (const status of ["pending_approval", "approved", "sent"]) assert.equal(addedLater({ status, draft: old }, "chronology"), true);
+  for (const status of ["draft", "returned"]) assert.equal(addedLater({ status, draft: old }, "chronology"), false);
+  assert.equal(addedLater({ status: "sent", draft: { ...old, chronology: "" } }, "chronology"), false);
 });
 
 const { readReportFilters, inReport, summarise } = require(path.join(out, "reports.js"));

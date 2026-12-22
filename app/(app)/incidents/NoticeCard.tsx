@@ -5,7 +5,7 @@ import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { klDateTime } from "@/lib/incidents";
 import { recordMessageForDraft } from "@/lib/action-state";
-import { FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, needsApproval, stepOf, toKlInput, type Notice, type Recipient } from "@/lib/notices";
+import { FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, addedLater, needsApproval, stepOf, toKlInput, type Notice, type Recipient } from "@/lib/notices";
 import { approveNotice, markFollowupDone, recordSent, saveNotice, startNotice } from "./notice-actions";
 
 const kl = (iso: string) => klDateTime.format(new Date(iso));
@@ -46,14 +46,15 @@ function factText(key: string, v: unknown): string {
 }
 
 /** The notice as it stands, read-only. */
-function Body({ recipient, draft }: { recipient: Recipient; draft: Record<string, unknown> }) {
+function Body({ notice }: { notice: Notice }) {
+  const { recipient, draft } = notice;
   return (
     <dl className="ntc-dl">
       {recipient === "commissioner" && FACTS.map((f) => (
         <div key={f.key}><dt>{f.label}</dt><dd>{factText(f.key, draft[f.key])}</dd></div>
       ))}
       {WRITTEN[recipient].map((f) => (
-        <div key={f.key} className="wide"><dt>{f.label}</dt><dd className="inc-text">{String(draft[f.key] ?? "") || <span className="inv-muted">Not written yet</span>}</dd></div>
+        <div key={f.key} className="wide"><dt>{f.label}</dt><dd className="inc-text">{String(draft[f.key] ?? "") || <span className="inv-muted">{addedLater(notice, f.key) ? "Not in this notice. It was written before this part was added." : "Not written yet"}</span>}</dd></div>
       ))}
     </dl>
   );
@@ -76,7 +77,7 @@ function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnT
       {n.recipient === "data_subjects" && <p className="inv-sub">The law asks this notice to cover these five things. Write in plain words: the people reading it are not lawyers.</p>}
       <div className="ntc-grid">
         {WRITTEN[n.recipient].map((f) => (
-          <div key={f.key} className={`inv-field${f.rows === 1 ? " wide" : ""}`}>
+          <div key={f.key} className={`inv-field${f.wide ? " wide" : ""}`}>
             <label htmlFor={`${n.id}-${f.key}`}>{f.label}{f.hint && <span> ({f.hint})</span>}</label>
             {f.rows === 1
               ? <input id={`${n.id}-${f.key}`} name={f.key} defaultValue={String(n.draft[f.key] ?? "")} maxLength={2000} />
@@ -84,6 +85,7 @@ function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnT
           </div>
         ))}
       </div>
+      {n.recipient === "commissioner" && <p className="inv-note">If something is not known yet, write &ldquo;Not known yet&rdquo;. You can send it later as extra information, within 30 days.</p>}
       <p className="inv-note">Never paste real personal data (names, IC numbers, phone numbers) into a notice here.</p>
       <div className="inc-row">
         {needsApproval(n.recipient)
@@ -217,9 +219,9 @@ export default function NoticeCard(v: NoticeView) {
           <p className="inc-warn"><Icon name="alert" className="size-4" /><span><b>Sent back:</b> {n.review_note}</span></p>
         )}
         {(n.status === "draft" || n.status === "returned") && v.canEdit ? <><Editor key={`${n.id}-${n.status}`} v={nv} save={save} />{(direct || fallback) && <RecordSent v={nv} without={!direct} draftRevision={draftRevision} />}</>
-          : n.status === "approved" && v.canEdit ? <><details className="ntc-facts"><summary>The approved notice</summary><Body recipient={n.recipient} draft={n.draft} /></details><RecordSent v={nv} /></>
-          : n.status === "sent" ? <details className="ntc-facts"><summary>What was sent</summary><Body recipient={n.recipient} draft={n.draft} /></details>
-          : <Body recipient={n.recipient} draft={n.draft} />}
+          : n.status === "approved" && v.canEdit ? <><details className="ntc-facts"><summary>The approved notice</summary><Body notice={n} /></details><RecordSent v={nv} /></>
+          : n.status === "sent" ? <details className="ntc-facts"><summary>What was sent</summary><Body notice={n} /></details>
+          : <Body notice={n} />}
         {n.status === "pending_approval" && v.role === "manager" && <Review key={n.id} v={nv} />}
         {n.status === "pending_approval" && v.role === "dp_lead" && <p className="inv-note">Waiting for the Manager. You will be told in your bell when it is approved or sent back.{!fallback && " If it is still waiting with under 6 hours left, you can send it without approval."}</p>}
         {n.status === "pending_approval" && v.canEdit && fallback && <RecordSent v={nv} without />}

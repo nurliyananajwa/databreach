@@ -22,12 +22,17 @@ export const NOTICE_NAME: Record<Recipient, string> = {
 
 // The parts a person writes. Facts (dates, data types, people) come from the
 // incident each time the draft is saved, so they never go stale in a draft.
-export type TextField = { key: string; label: string; hint?: string; rows: number };
+// wide: takes the full width of the form. count: a figure, so "36" is enough.
+export type TextField = { key: string; label: string; hint?: string; rows: number; wide?: boolean; count?: boolean };
 export const WRITTEN: Record<Recipient, TextField[]> = {
+  // DBN Guideline 7.4: with the facts below, these cover what the Commissioner asks for.
   commissioner: [
     { key: "description", label: "What happened", hint: "how it happened and how it was found", rows: 4 },
+    { key: "chronology", label: "Order of events", hint: "dates and times, up to when it was found", rows: 4 },
     { key: "likely_consequences", label: "What it could mean for the people affected", rows: 3 },
     { key: "containment_measures", label: "What has been done to contain it", rows: 3 },
+    { key: "measures_for_people", label: "What is being done for the people affected", hint: "done or planned, such as telling them and helping them protect their accounts", rows: 3, wide: true },
+    { key: "data_records", label: "Number of data records", hint: "an estimate is fine", rows: 1, count: true },
     { key: "contact", label: "Who the Commissioner can contact", hint: "name, role, email or phone", rows: 1 },
   ],
   // DBN Guideline: a notice to individuals covers these five things.
@@ -36,11 +41,11 @@ export const WRITTEN: Record<Recipient, TextField[]> = {
     { key: "likely_consequences", label: "What it could mean for you", rows: 3 },
     { key: "measures_taken", label: "What we have done", rows: 3 },
     { key: "steps_for_you", label: "What you can do", rows: 3 },
-    { key: "contact", label: "Who to contact", rows: 1 },
+    { key: "contact", label: "Who to contact", rows: 1, wide: true },
   ],
   commissioner_update: [
     { key: "new_information", label: "What is new since the first notice", rows: 5 },
-    { key: "contact", label: "Who the Commissioner can contact", rows: 1 },
+    { key: "contact", label: "Who the Commissioner can contact", rows: 1, wide: true },
   ],
 };
 
@@ -90,10 +95,17 @@ export function noticeSummary(
   return `${sent.length} sent`;
 }
 
-/** The first written part still empty (fewer than 5 characters), if any. */
+/** The first written part still empty (fewer than 5 characters, or no figure for a count), if any. */
 export function missingPart(r: Recipient, get: (key: string) => string) {
-  return WRITTEN[r].find((f) => get(f.key).trim().length < 5);
+  return WRITTEN[r].find((f) => {
+    const text = get(f.key).trim();
+    return text.length < 5 && !(f.count && /\d/.test(text));
+  });
 }
+
+/** A part added to the form after this notice was finished: the notice never had it. */
+export const addedLater = (n: Pick<Notice, "status" | "draft">, key: string) =>
+  n.status !== "draft" && n.status !== "returned" && !(key in n.draft);
 
 export const METHODS = ["Email to the Commissioner", "Official online form", "Letter", "Email to each person", "Letter to each person", "Phone call", "Other"] as const;
 

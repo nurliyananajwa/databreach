@@ -123,7 +123,9 @@ async function recordSentNotice(form: FormData): Promise<ActionState> {
   const { data: list } = await db.rpc("list_notices", { p_incident: incident });
   const n = (list as Notice[] | null)?.find((x) => x.id === notice);
   if (!n) return GONE;
-  if (n.status !== "approved") {
+  // One waiting for approval was checked when it was sent for approval, and can
+  // no longer be edited, so a part added to the form since then must not block it.
+  if (n.status === "draft" || n.status === "returned") {
     const empty = missingPart(n.recipient, (k) => String(n.draft[k] ?? ""));
     if (empty) return { error: `Fill in "${empty.label}" and save the draft before recording it as sent.` };
   }
