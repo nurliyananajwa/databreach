@@ -6,6 +6,7 @@ import { Bars, Card, Empty, Meter } from "@/components/app/hub/ui";
 import CountUp from "@/components/app/hub/CountUp";
 import ClockExplorer from "@/components/app/hub/ClockExplorer";
 import IncidentSteps from "@/components/app/hub/IncidentSteps";
+import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { describeChange } from "@/lib/activity";
 import Pending from "@/components/app/hub/Pending";
 import type { HomeData } from "./page";
@@ -14,10 +15,8 @@ import { alertLabel, klDateTime, timeLeft } from "@/lib/incidents";
 import "./observatory.css";
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
-const STEP: Record<string, number> = { reported: 0, assessing: 1, decided: 2, notified: 3, follow_up: 3, closed: 4 };
 const STATUS_LABEL: Record<string, string> = { reported: "Reported", assessing: "Assessing", decided: "Decided", notified: "Notified", follow_up: "Follow-up", closed: "Closed" };
 // The same plain stages as the My reports page.
-const MY_STAGE = ["Reported", "Being checked", "Decided", "Notified"];
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeData; panel?: string }) {
@@ -31,11 +30,20 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   // How far past the 72 hours, so an old breach does not just read "72 h used".
   const overdueH = d.deadline ? Math.max(0, (now - new Date(d.deadline.due_at).getTime()) / 3.6e6) : 0;
 
+  // The incident with the running clock, and which of the four steps it is on.
+  const focus = d.deadline?.incidents ?? null;
+  const focusStep = focus ? stepOf(focus.status) : 0;
   const greeting =
     me.role === "staff"
       ? { t: `Hello, ${first}.`, p: "Something wrong with personal data? Report it straight away, even if you are not sure. The Compliance Officer takes it from there." }
-      : d.deadline
-        ? { t: `${d.deadline.incidents?.code} needs attention.`, p: `Commissioner notification clock: ${timeLeft(d.deadline.due_at, now).text}. Open the incident to review the response.` }
+      : focus
+        ? me.role === "manager"
+          ? d.approvals > 0
+            ? { t: "A notice is waiting for your approval.", p: `${focus.code}: the Compliance Officer has drafted it. It can't go out until you approve it.` }
+            : { t: `${focus.code} is with the Compliance Officer.`, p: focusStep < 4 ? `They are on step ${focusStep + 1} of 4: ${BREACH_STEPS[focusStep].label.toLowerCase()}. Nothing is needed from you yet. You'll be alerted when the Commissioner notice needs your approval.` : "Nothing is needed from you yet." }
+          : focusStep < 4
+            ? { t: `Next for ${focus.code}: ${BREACH_STEPS[focusStep].label.toLowerCase()}.`, p: `${focus.title}. ${overdueH > 0 ? "The response deadline below shows how late it is." : `Commissioner notice due in ${timeLeft(d.deadline!.due_at, now).text}.`}` }
+            : { t: `${focus.code} needs attention.`, p: `${focus.title}. Open the incident to finish the response.` }
         : { t: `Hello, ${first}.`, p: open.length ? `${open.length} open incident${open.length > 1 ? "s" : ""}, no deadline running right now.` : "No open incidents. A good time to keep your data inventory up to date." };
 
   // Prioritise the current deadline, then the newest other visible incident.
@@ -52,7 +60,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 
   const view = panel === "feed" ? "feed" : "overview";
   const waitH = d.oldestDraft ? Math.floor((now - new Date(d.oldestDraft).getTime()) / 3.6e6) : 0;
-  const unassessed = open.filter((i) => i.status === "reported").length;
+  const unassessed = open.filter((i) => i.status === "reported" && i.id !== d.deadline?.incidents?.id).length;
   const top = open.find((i) => i.id === radarFocus?.id) ?? open[0];
   const recent = top ? [top, ...open.filter((i) => i.id !== top.id)].slice(0, 4) : [];
   // Which cards could not load their data (see load() in page.tsx).
@@ -64,7 +72,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   // Small to-do list under the alerts, from real data only.
   const attention: { href: string; label: string; text: string }[] = me.role === "staff" ? [] : [
     ...(me.role === "dp_lead" && d.noOwner ? [{ href: "/inventory?view=no-owner", label: "Inventory", text: `${d.noOwner} data set${d.noOwner === 1 ? " has" : "s have"} no owner` }] : []),
-    ...(unassessed ? [{ href: "/incidents", label: "Incidents", text: `${unassessed} incident${unassessed === 1 ? "" : "s"} not assessed yet` }] : []),
+    ...(me.role === "dp_lead" && unassessed ? [{ href: "/incidents", label: "Incidents", text: `${unassessed} incident${unassessed === 1 ? "" : "s"} not assessed yet` }] : []),
     ...(me.role === "dp_lead" && d.sets === 0 ? [{ href: "/inventory/new", label: "Inventory", text: "Your inventory is empty" }] : []),
     ...(d.tasks.some((t) => t.due_at && new Date(t.due_at).getTime() < now) ? [{ href: "/tasks", label: "Tasks", text: "A task is overdue" }] : []),
   ];
@@ -105,13 +113,15 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         action={
           me.role === "staff"
             ? { href: "/report", label: "Report a breach", tour: "report" }
-            : d.deadline?.incidents
-              ? { href: `/incidents/${d.deadline.incidents.id}`, label: `Open ${d.deadline.incidents.code}`, urgent: true }
-              : undefined
+            : me.role === "manager" && d.approvals > 0
+              ? { href: "/approvals", label: "Review the notice", urgent: true }
+              : focus
+                ? { href: `/incidents/${focus.id}`, label: me.role === "manager" ? `View ${focus.code}` : `Open ${focus.code}`, urgent: me.role === "dp_lead" && (overdueH > 0 || hoursLeft! < 24) }
+                : undefined
         }
         meta={<>
           <span>Signed in as <b>{me.role === "dp_lead" ? "Compliance Officer" : me.role === "manager" ? "Manager" : "Staff"}</b></span>
-          {d.deadline && <span className="warn">{hoursLeft! <= 0 ? "Overdue" : "Clock running"}</span>}
+          {d.deadline && overdueH === 0 && <span>Clock running</span>}
         </>}
       />
 
@@ -150,11 +160,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 {broke("incidents") ? <Failed /> : open.length ? (
                   <ul className="hub-myrep">
                     {open.slice(0, 3).map((i) => {
-                      const at = Math.min(3, STEP[i.status] ?? 0);
+                      const at = stepOf(i.status);
                       return (
                         <li key={i.id}>
                           <p><span className="code">{i.code}</span> {i.title}</p>
-                          <ol aria-label={`Stage: ${MY_STAGE[at]}`}>{MY_STAGE.map((st, k) => <li key={st} className={k < at ? "done" : k === at ? "now" : undefined}>{st}</li>)}</ol>
+                          <ol aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>{BREACH_STEPS.map((st, k) => <li key={st.short} className={k < at ? "done" : k === at ? "now" : undefined}>{st.short}</li>)}</ol>
                         </li>
                       );
                     })}
@@ -209,7 +219,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                         <div><dt>Stage</dt><dd>{STATUS_LABEL[top.status] ?? top.status}</dd></div>
                       </dl>
                     </div>
-                    <IncidentSteps at={Math.min(3, STEP[top.status] ?? 0)} dates={[top.reportedAt, top.assessedAt, top.notifiedAt, null]} />
+                    <IncidentSteps at={stepOf(top.status)} dates={[null, top.assessedAt, null, top.notifiedAt]} />
                   </>
                 ) : (
                   <>
@@ -315,12 +325,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 // What to do once the 72-hour window has passed, by where the incident is: the
 // Commissioner can't be told before the breach is assessed and a decision recorded.
 function lateAdvice(status: string | undefined, role: string) {
-  const late = "The 72-hour window has passed.";
-  if (role === "manager") return `${late} Approve the Commissioner notice as soon as the Compliance Officer sends it.`;
-  if (role === "staff") return `${late} The Compliance Officer is handling it. Add anything you know to the incident straight away.`;
-  if (status === "reported") return `${late} Confirm what was exposed and run the assessment first, then record the decision.`;
-  if (status === "assessing") return `${late} Finish the assessment and record the decision, so the Commissioner notice can go out.`;
-  return `${late} Send the Commissioner notice as soon as you can and record the reason for the delay.`;
+  if (role === "manager") return "When the Compliance Officer sends the Commissioner notice, approve it straight away. Every hour of delay has to be explained.";
+  if (role === "staff") return "The Compliance Officer is handling it. Add anything you know to your report straight away.";
+  if (status === "reported") return "Confirm what was exposed and run the assessment, then record the decision. Note the reason for the delay.";
+  if (status === "assessing") return "Finish the assessment and record the decision, so the Commissioner notice can go out. Note the reason for the delay.";
+  return "Send the Commissioner notice as soon as you can and record the reason for the delay.";
 }
 
 function TaskRows({ tasks }: { tasks: { id: string; title: string; due_at: string | null; incidents: { code: string } | null }[] }) {

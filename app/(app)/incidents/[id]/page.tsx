@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { BREACH_STEPS } from "@/lib/steps";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
@@ -146,10 +147,10 @@ export default async function Page({ params, searchParams }: {
   // The four steps of every breach, and what happens next, for whoever is looking.
   const noticeDone = sentC || (current !== null && !current.notify_commissioner);
   const steps = [
-    { label: "Confirm what was exposed", done: confirmed },
-    { label: "Assess the harm", done: Boolean(latestRun) && !stale && (s?.pending_judgements ?? 0) === 0 },
-    { label: "Record the decision", done: current !== null },
-    { label: "Notify", done: noticeDone },
+    { label: BREACH_STEPS[0].label, done: confirmed },
+    { label: BREACH_STEPS[1].label, done: Boolean(latestRun) && !stale && (s?.pending_judgements ?? 0) === 0 },
+    { label: BREACH_STEPS[2].label, done: current !== null },
+    { label: BREACH_STEPS[3].label, done: noticeDone },
   ];
   const stepAt = steps.findIndex((st) => !st.done);
   const officer = "The Compliance Officer";
@@ -284,7 +285,7 @@ export default async function Page({ params, searchParams }: {
         title={incident.title}
         meta={<>
           <span><b>{STATUS_LABEL[incident.status] ?? incident.status}</b></span>
-          {c72Left && <span className={c72Left.overdue || hoursUsed >= 48 ? "warn" : undefined}>Commissioner notice {c72Left.overdue ? `overdue by ${c72Left.text.replace(" overdue", "")}` : `due: ${c72Left.text}`}</span>}
+          {c72Left && !c72Left.overdue && <span className={hoursUsed >= 48 ? "warn" : undefined}>Commissioner notice due: {c72Left.text}</span>}
           {outOfDate && <span className="warn">Decision out of date</span>}
           {decision && !outOfDate && <span>{decisionText(decision)}</span>}
         </>}

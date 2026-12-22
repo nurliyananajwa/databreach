@@ -1,3 +1,4 @@
+import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -11,14 +12,15 @@ export const generateMetadata = titleFor("/my-reports", "My reports");
 
 const kl = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 // What each stage means for the person who reported it.
-const STAGES = [
-  { key: "reported", label: "Reported", now: "Waiting for the Compliance Officer to look at it" },
-  { key: "assessing", label: "Being checked", now: "The Compliance Officer is checking what data was exposed" },
-  { key: "decided", label: "Decided", now: "A decision has been made on who must be told" },
-  { key: "notified", label: "Notified", now: "The Commissioner has been told. Anyone else who must be told comes next" },
-  { key: "closed", label: "Closed", now: "Nothing more to do" },
-] as const;
-const stageIndex = (s: string) => (s === "follow_up" ? 3 : Math.max(0, STAGES.findIndex((x) => x.key === s)));
+// What the reporter is told at each status (the steps themselves come from lib/steps).
+const NOW: Record<string, string> = {
+  reported: "The Compliance Officer is confirming what data was exposed",
+  assessing: "The Compliance Officer is assessing the harm",
+  decided: "A decision is recorded. Anyone who must be told is being notified",
+  notified: "The Commissioner has been told. Anyone else who must be told comes next",
+  follow_up: "Everyone who had to be told has been told",
+  closed: "Closed. Nothing more to do",
+};
 
 type Row = { id: string; code: string; title: string; status: string; incident_type: IncidentType; reported_at: string };
 
@@ -55,7 +57,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
           ) : (
             <ul className="mr-list">
               {shown.map((r) => {
-                const at = stageIndex(r.status);
+                const at = stepOf(r.status);
                 return (
                   <li key={r.id}>
                     <div className="mr-top">
@@ -63,10 +65,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                       <b>{r.title}</b>
                       <span className="mr-type">{TYPE_LABEL[r.incident_type] ?? r.incident_type}</span>
                     </div>
-                    <ol className="mr-steps" aria-label={`Stage: ${STAGES[at].label}`}>
-                      {STAGES.map((s, i) => <li key={s.key} className={i < at ? "done" : i === at ? "now" : undefined}>{s.label}</li>)}
+                    <ol className="mr-steps" aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>
+                      {BREACH_STEPS.map((s, i) => <li key={s.short} className={i < at ? "done" : i === at ? "now" : undefined}>{s.short}</li>)}
                     </ol>
-                    <p className="mr-now">{r.status === "follow_up" ? "Everyone who had to be told has been told" : STAGES[at].now}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
+                    <p className="mr-now">{NOW[r.status] ?? NOW.reported}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
                   </li>
                 );
               })}

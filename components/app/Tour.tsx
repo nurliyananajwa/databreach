@@ -19,7 +19,7 @@ const STEPS: Step[] = [
   { target: "inventory", title: "Your data inventory", body: "Where personal data is kept. Every incident starts from this list, so keep it up to date.", roles: ["dp_lead"] },
   { target: "side", title: "Activity log", body: "Every change by anyone, saved and locked so it can never be edited. New entries appear live, no refresh needed.", roles: ["manager"] },
   { target: "side", title: "Alerts", body: "Reminders meant for you. New ones appear live, no refresh needed.", roles: ["staff", "dp_lead"] },
-  { target: "progress", title: "The four steps", body: "Every breach goes Locate, Assess, Notify, Record. Click a step to see what happens and who does it.", roles: ["dp_lead", "manager"] },
+  { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. Click a step to see what happens and who does it.", roles: ["dp_lead", "manager"] },
 ];
 
 const PAD = 8;
