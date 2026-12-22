@@ -1,3 +1,4 @@
+import { noNoticeIds } from "@/lib/steps";
 import { requirePage, type CurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import HomeView from "./HomeView";
@@ -21,7 +22,7 @@ async function load(me: CurrentUser) {
   const db = await createClient();
   const lead = me.role !== "staff";
   const names = me.role === "manager" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit] = await Promise.all([
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
@@ -35,7 +36,10 @@ async function load(me: CurrentUser) {
     me.role === "manager" ? db.from("invitations").select("id", { count: "exact", head: true }).is("accepted_at", null).is("revoked_at", null) : Promise.resolve({ count: 0 }),
     db.from("alerts").select("id, message, level, kind, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
+    // Staff can't read decisions; this says, for their own reports, whether a notice is needed.
+    lead ? Promise.resolve({ data: [], error: null }) : db.rpc("my_report_steps"),
   ]);
+  const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
@@ -58,7 +62,7 @@ async function load(me: CurrentUser) {
       places: i.incident_data_sets?.[0]?.count ?? 0,
       // The newest decision says nobody needs to be told, so Notify is not a step for it.
       // (RLS shows decisions to the Compliance Officer and Manager only; staff get none.)
-      noNotice: (() => { const d = [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0]; return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
+      noNotice: staffNoNotice.has(i.id) || (() => { const d = [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0]; return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
     })),
     sets: setRows.length,
     // FR19: a data set nobody is responsible for (or whose owner has left).

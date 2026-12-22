@@ -88,7 +88,6 @@
 .observatory-main .obs-progress .hub-step-panel { background: #edf2fb; }
 .observatory-main .obs-progress .hub-timeline { gap: 8px; }
 .observatory-main .obs-progress .hub-timeline b { overflow-wrap: anywhere; }
-.observatory-main .obs-progress .hub-figs dl { flex-wrap: wrap; }
 .observatory-incidents { list-style: none; padding: 0; margin: 14px 0 0; }
 .observatory-incidents li + li { border-top: 1px solid var(--line); }
 .observatory-incidents a {

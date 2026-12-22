@@ -1,4 +1,4 @@
-import { BREACH_STEPS, stepOf } from "@/lib/steps";
+import { BREACH_STEPS, noNoticeIds, stepOf } from "@/lib/steps";
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -28,8 +28,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const db = await createClient();
   const [me, sp] = await Promise.all([requirePage("/my-reports"), searchParams]);
   // Only your own reports (RLS also allows nothing else for Staff).
-  const { data } = await db.from("incidents").select("id, code, title, status, incident_type, reported_at")
-    .eq("reported_by", me.id).order("reported_at", { ascending: false });
+  const [{ data }, steps] = await Promise.all([
+    db.from("incidents").select("id, code, title, status, incident_type, reported_at")
+      .eq("reported_by", me.id).order("reported_at", { ascending: false }),
+    db.rpc("my_report_steps"),
+  ]);
+  const noNotice = noNoticeIds(steps);
   const rows = (data ?? []) as Row[];
   const closedView = sp.view === "closed";
   const open = rows.filter((r) => r.status !== "closed");
@@ -57,7 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
           ) : (
             <ul className="mr-list">
               {shown.map((r) => {
-                const at = stepOf(r.status);
+                const at = stepOf(r.status, noNotice.has(r.id));
                 return (
                   <li key={r.id}>
                     <div className="mr-top">
@@ -68,7 +72,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                     <ol className="mr-steps" aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>
                       {BREACH_STEPS.map((s, i) => <li key={s.short} className={i < at ? "done" : i === at ? "now" : undefined}>{s.short}</li>)}
                     </ol>
-                    <p className="mr-now">{NOW[r.status] ?? NOW.reported}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
+                    <p className="mr-now">{r.status === "decided" && noNotice.has(r.id) ? "Decided: nobody needs to be told" : NOW[r.status] ?? NOW.reported}. <span>Reported {kl.format(new Date(r.reported_at))}</span></p>
                   </li>
                 );
               })}

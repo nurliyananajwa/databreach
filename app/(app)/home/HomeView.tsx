@@ -15,7 +15,6 @@ import { alertLabel, klDateTime, timeLeft } from "@/lib/incidents";
 import "./observatory.css";
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
-const STATUS_LABEL: Record<string, string> = { reported: "Reported", assessing: "Assessing", decided: "Decided", notified: "Notified", follow_up: "Follow-up", closed: "Closed" };
 // The same plain stages as the My reports page.
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -53,7 +52,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
     ...(radarFocus ? [radarFocus] : []),
     ...open.filter((i) => i.id !== radarFocus?.id),
   ].slice(0, 2).map((i) => ({
-    id: i.id, code: i.code, status: STATUS_LABEL[i.status] ?? i.status,
+    id: i.id, code: i.code, status: stepText(stepOf(i.status, "noNotice" in i && i.noNotice)),
     href: me.role === "staff" ? "/my-reports" : `/incidents/${i.id}`,
     hot: i.id === radarFocus?.id && hoursUsed >= 48,
   }));
@@ -201,7 +200,14 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                     {overdueH > 0 && <p className="obs-next">{lateAdvice(d.deadline.incidents?.status, me.role)}</p>}
                   </>
                 ) : (
-                  <Empty icon="clock" title="No clock running" body="When a breach is reported, its 72-hour countdown starts here." />
+                  <div className="obs-noclock">
+                    <p className="obs-noclock-h"><b>No clock running</b>When a breach is reported, its countdown starts here, from when the business became aware.</p>
+                    <ol>
+                      <li><b>72 hours</b><span>Notify the Commissioner</span></li>
+                      <li><b>7 days</b><span>Tell the people affected, if harm is likely</span></li>
+                      <li><b>30 days</b><span>Send any further information</span></li>
+                    </ol>
+                  </div>
                 )}
               </Card>
 
@@ -210,15 +216,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               <Card tour="progress" className="obs-progress" icon="alert" title="Incident progress" sub={top ? `${top.code} · ${top.title}` : "The four steps of every breach"} href={top ? `/incidents/${top.id}` : undefined} delay={0.33}>
                 {broke("incidents") ? <Failed /> : top ? (
                   <>
-                    <div className="hub-figs">
-                      {top.people !== null
-                        ? <p className="hub-big"><CountUp value={top.people} /><small>people affected</small></p>
-                        : <p className="hub-unknown"><b>Not counted yet</b><small>People affected</small></p>}
-                      <dl>
-                        <div><dt>Data sets</dt><dd>{top.places}</dd></div>
-                        <div><dt>Stage</dt><dd>{STATUS_LABEL[top.status] ?? top.status}</dd></div>
-                      </dl>
-                    </div>
+                    <dl className="obs-facts">
+                      <div><dt>People affected</dt><dd>{top.people !== null ? <CountUp value={top.people} /> : <span title="Not counted yet">–<small>not counted yet</small></span>}</dd></div>
+                      <div><dt>Data sets</dt><dd>{top.places}</dd></div>
+                      <div><dt>Step</dt><dd>{(() => { const k = stepOf(top.status, top.noNotice); return k < 4 ? <>{k + 1}<small>of 4 · {BREACH_STEPS[k].short}</small></> : "All done"; })()}</dd></div>
+                    </dl>
                     <IncidentSteps at={stepOf(top.status, top.noNotice)} noNotice={top.noNotice} dates={[null, top.assessedAt, null, top.notifiedAt]} />
                   </>
                 ) : (
@@ -236,12 +238,19 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                         <li key={i.id}>
                           <Link href={`/incidents/${i.id}`}>
                             <span className="obs-incident-copy"><b>{i.code}</b><span>{i.title}</span></span>
-                            <span className={`obs-incident-status${i.status === "reported" ? " warn" : ""}`}>{STATUS_LABEL[i.status] ?? i.status}</span>
+                            <span className={`obs-incident-status${i.status === "reported" ? " warn" : ""}`}>{stepText(stepOf(i.status, i.noNotice))}</span>
                             <Icon name="chev" />
                           </Link>
                         </li>
                       ))}
                     </ul>
+                    <div className="obs-bystep" aria-label="Open incidents by step">
+                      {[...BREACH_STEPS.map((st) => st.short), "Done"].map((label, k) => {
+                        const n = open.filter((i) => stepOf(i.status, i.noNotice) === k).length;
+                        return <div key={label} className={n ? (k === 4 ? "on done" : "on") : undefined}><b>{n}</b><small>{label}</small></div>;
+                      })}
+                    </div>
+                    {open.length > recent.length && <Link href="/incidents" className="hub-back">See all {open.length} open incidents</Link>}
                   </>
                 ) : <Empty icon="alert" title="No open incidents" body="Nothing to respond to right now." href="/report" cta="Report a breach" />}
               </Card>
@@ -324,6 +333,11 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
 
 // What to do once the 72-hour window has passed, by where the incident is: the
 // Commissioner can't be told before the breach is assessed and a decision recorded.
+// An incident's place in the four steps, as a short label ("2. Assess", "Done").
+function stepText(k: number) {
+  return k < 4 ? `${k + 1}. ${BREACH_STEPS[k].short}` : "Done";
+}
+
 function lateAdvice(status: string | undefined, role: string) {
   if (role === "manager") return "When the Compliance Officer sends the Commissioner notice, approve it straight away. Every hour of delay has to be explained.";
   if (role === "staff") return "The Compliance Officer is handling it. Add anything you know to your report straight away.";

@@ -37,8 +37,10 @@ const STEPS = [
 // shows its progress and the date each step was done; without one, it is a
 // short guide to how every breach is handled.
 export default function IncidentSteps({ at, dates, noNotice = false }: { at: number | null; dates?: (string | null)[]; noNotice?: boolean }) {
-  const [open, setOpen] = useState(Math.min(noNotice ? 2 : 3, at ?? 0));
-  const step = STEPS[open];
+  // All four done: no step is picked, and the panel says nothing is left.
+  const done = at !== null && at >= 4;
+  const [open, setOpen] = useState<number | null>(done ? null : Math.min(3, at ?? 0));
+  const step = open === null ? null : STEPS[open];
 
   return (
     <div className="hub-steps2">
@@ -53,6 +55,7 @@ export default function IncidentSteps({ at, dates, noNotice = false }: { at: num
               role="tab"
               id={`step-tab-${i}`}
               aria-selected={open === i}
+              tabIndex={open === null ? 0 : undefined}
               aria-controls="step-panel"
               data-state={state}
               onClick={() => setOpen(i)}
@@ -64,6 +67,11 @@ export default function IncidentSteps({ at, dates, noNotice = false }: { at: num
           );
         })}
       </div>
+      {step === null ? (
+        <div id="step-panel" className="hub-step-panel done">
+          <p><b>Nothing left to do on the four steps.</b> {noNotice ? "The decision says nobody needs to be told." : "Everyone who had to be told has been told."} Any follow-up tasks are on the incident page. Click a step to see what happened in it.</p>
+        </div>
+      ) : (
       <div id="step-panel" role="tabpanel" aria-labelledby={`step-tab-${open}`} className="hub-step-panel" key={open}>
         <p>{step.what}</p>
         <dl>
@@ -71,6 +79,7 @@ export default function IncidentSteps({ at, dates, noNotice = false }: { at: num
           <div><dt>The system</dt><dd>{step.system}</dd></div>
         </dl>
       </div>
+      )}
     </div>
   );
 }

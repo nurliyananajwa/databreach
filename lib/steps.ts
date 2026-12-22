@@ -12,6 +12,14 @@ export const BREACH_STEPS = [
 // is recorded, so the notices are next.
 // noNotice: the current decision says nobody needs to be told, so once decided
 // there is nothing left to do in Notify.
+// Reports whose current decision needs no notice, from my_report_steps()
+// (migration 19). Until that migration is run the call fails; then this is
+// empty and staff pages just show Notify as before.
+export function noNoticeIds(r: { data: unknown; error: unknown }): Set<string> {
+  if (r.error) return new Set();
+  return new Set(((r.data ?? []) as { incident_id: string; no_notice: boolean }[]).filter((x) => x.no_notice).map((x) => x.incident_id));
+}
+
 export function stepOf(status: string, noNotice = false): number {
   switch (status) {
     case "reported": return 0;
