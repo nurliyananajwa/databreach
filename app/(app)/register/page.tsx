@@ -4,8 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
-import { Card, Empty, Meter } from "@/components/app/hub/ui";
-import CountUp from "@/components/app/hub/CountUp";
+import { Empty } from "@/components/app/hub/ui";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
 import { applyFilters, decisionShort, isNotified, isRegisterOnly, readFilters, toldLate, years, type Filters, type RegisterRow } from "@/lib/register";
 
@@ -38,10 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   // Number cards
   const neededC = all.filter((r) => r.decision_current && r.decision !== "Register only");
   const onTime = all.filter((r) => r.commissioner_sent_at && !toldLate(r)).length;
-  const closedN = all.filter((r) => r.closed_at).length;
   const people = all.reduce((n, r) => n + (r.individuals_affected ?? 0), 0);
-  const sensitive = all.filter((r) => r.sensitive).length;
-  const uncounted = all.filter((r) => r.individuals_affected === null).length;
   // What still needs someone: a notice owed, or no current decision yet.
   const owes = (r: RegisterRow) => r.decision_current && (
     (r.decision !== "Register only" && !r.commissioner_sent_at)
@@ -52,46 +48,34 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <PageHeader tabs={tabs} title="Breach register" intro="Every breach, notified or not. The law asks you to keep this for at least 2 years." />
+      <PageHeader tabs={tabs} title="Breach register" intro="Every breach, notified or not. The law asks you to keep this for at least 2 years."
+        stats={[
+          { label: "breaches recorded", value: all.length },
+          { label: "told in time", value: <>{onTime}<small> of {neededC.length}</small></> },
+          { label: "told late", value: late, tone: late ? "hot" : undefined },
+          { label: "people affected", value: people },
+        ]} />
       <main id="main" className="hub-main">
         <div className="hub-grid">
-          <Card icon="book" title="In the register" sub="Every breach, notified or not" delay={0.05}>
-            <p className="hub-big"><CountUp value={all.length} /><small>breach{all.length === 1 ? "" : "es"}</small></p>
-            <div className="hub-legend"><span>Open: {all.length - closedN}</span><span>Closed: {closedN}</span></div>
-            <Meter value={closedN} max={all.length} label={`${closedN} of ${all.length} breaches are closed`} />
-          </Card>
-          <Card icon="clock" title="Commissioner told in time" sub="Within 72 hours of becoming aware" delay={0.1}>
-            <p className="hub-big"><CountUp value={onTime} /><small>of {neededC.length} needed</small></p>
-            <div className="hub-legend"><span className={late ? "warn" : undefined}>Late: {late}</span><span>Not yet: {neededC.filter((r) => !r.commissioner_sent_at).length}</span></div>
-            <Meter value={onTime} max={neededC.length} label={`${onTime} of ${neededC.length} were told in time`} />
-          </Card>
-          <Card icon="person" title="People affected" sub="Across every breach, best estimates" delay={0.15}>
-            <p className="hub-big"><CountUp value={people} /><small>people</small></p>
-            <div className="hub-legend"><span className={sensitive ? "warn" : undefined}>Sensitive data: {sensitive} breach{sensitive === 1 ? "" : "es"}</span><span>Not counted yet: {uncounted}</span></div>
-            <Meter value={all.length - uncounted} max={all.length} label={`${all.length - uncounted} of ${all.length} breaches have a confirmed number of people`} />
-          </Card>
-
-          <section className="hub-card reg-side" style={{ animationDelay: ".2s" }} aria-labelledby="att-h">
-            <div className="hub-ch"><div>
+          {/* What is still owed, as one strip above the register (only when something is). */}
+          {owedAll > 0 && (
+            <section className="obs-attn reg-attn" aria-labelledby="att-h">
               <h2 id="att-h"><Icon name="alert" />Still needs someone</h2>
-              <p className="sub">A decision or a notice is still owed</p>
-            </div></div>
-            {attention.length ? (
-              <ul className="reg-att">
+              <ul>
                 {attention.map((r) => (
                   <li key={r.incident_id}>
                     <Link href={`/incidents/${r.incident_id}${r.decision_current ? "?tab=notices" : "#decision"}`}>
-                      <b>{r.code}</b>
-                      <span>{!r.decision_current ? (r.decision ? "Decision out of date" : "Waiting for a decision")
-                        : !r.commissioner_sent_at && r.decision !== "Register only" ? "Commissioner not told yet" : "People affected not told yet"}</span>
+                      <b>{r.code}</b>{" "}
+                      {!r.decision_current ? (r.decision ? "decision out of date" : "waiting for a decision")
+                        : !r.commissioner_sent_at && r.decision !== "Register only" ? "Commissioner not told yet" : "people affected not told yet"}
+                      <Icon name="chev" />
                     </Link>
                   </li>
                 ))}
               </ul>
-            ) : null}
-            {owedAll > attention.length && <p className="reg-more">and {owedAll - attention.length} more in the list below</p>}
-            {attention.length === 0 && <Empty icon="check" title="Nothing owed" body="Every breach has a current decision and every notice it needs." />}
-          </section>
+              {owedAll > attention.length && <p className="reg-more">and {owedAll - attention.length} more below</p>}
+            </section>
+          )}
 
         <section className="hub-card reg-wide" style={{ animationDelay: ".25s" }} aria-labelledby="reg-h">
           <div className="hub-ch"><div>

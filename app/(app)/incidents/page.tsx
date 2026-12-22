@@ -2,8 +2,6 @@ import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
-import { Card } from "@/components/app/hub/ui";
-import CountUp from "@/components/app/hub/CountUp";
 import { firstName } from "@/lib/names";
 import {
   decisionText, isOutOfDate, runningDeadline, timeLeft, STATUS_LABEL,
@@ -79,21 +77,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <>
-      <PageHeader tabs={tabs} title="Incidents" intro="Every reported breach and where it is in the response." />
+      <PageHeader tabs={tabs} title="Incidents" intro="Every reported breach and where it is in the response."
+        stats={failed ? undefined : [
+          { label: "open", value: open.length },
+          { label: "overdue", value: n.overdue, tone: n.overdue ? "hot" : undefined },
+          { label: "not assessed", value: n.unassessed, tone: n.unassessed ? "warn" : undefined },
+          { label: "decided", value: n.decided },
+        ]} />
       <main id="main" className="hub-main">
         {failed ? (
           <p role="alert" className="hub-card">The incidents could not be loaded. Please refresh the page.</p>
         ) : (
           <div className="hub-grid">
-            <Card icon="clock" title="Overdue" sub="A deadline has passed" delay={0.05}>
-              <p className={`hub-big${n.overdue ? " hot" : ""}`}><CountUp value={n.overdue} /><small>of {open.length} open</small></p>
-            </Card>
-            <Card icon="alert" title="Not assessed" sub="Start these next" delay={0.1}>
-              <p className="hub-big"><CountUp value={n.unassessed} /><small>waiting</small></p>
-            </Card>
-            <Card icon="stamp" title="Decided" sub="A decision is recorded" delay={0.15}>
-              <p className="hub-big"><CountUp value={n.decided} /><small>open</small></p>
-            </Card>
             <IncidentList rows={shown.map((x) => x.row)} closedView={closedView} />
           </div>
         )}

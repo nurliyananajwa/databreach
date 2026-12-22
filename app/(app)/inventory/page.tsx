@@ -3,8 +3,7 @@ import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
-import { Card, Empty, Meter } from "@/components/app/hub/ui";
-import CountUp from "@/components/app/hub/CountUp";
+import { Empty } from "@/components/app/hub/ui";
 import Icon from "@/components/app/hub/icons";
 import { firstName } from "@/lib/names";
 import InventoryList, { type Row } from "./InventoryList";
@@ -84,8 +83,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   return (
     <>
       <PageHeader
-       
         tabs={tabs}
+        stats={error ? undefined : [
+          { label: "active data sets", value: n.active },
+          { label: "with sensitive data", value: n.sensitive },
+          { label: "without an owner", value: n.noOwner, tone: n.noOwner ? "warn" : undefined },
+          { label: "fields listed", value: n.fields },
+        ]}
         title="Data inventory"
         intro={lead
           ? "Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself."
@@ -96,22 +100,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
           <p role="alert" className="hub-card">The inventory could not be loaded. Please refresh the page.</p>
         ) : (
           <div className="hub-grid">
-            <Card icon="db" title="Data sets" sub="In use, not archived" delay={0.05}>
-              <p className="hub-big"><CountUp value={n.active} /><small>active</small></p>
-              <div className="hub-legend"><span>Fields: {n.fields}</span><span>Archived: {n.archived}</span></div>
-              <Meter value={n.active} max={rows.length} label={`${n.active} of ${rows.length} data sets are active`} />
-            </Card>
-            <Card icon="lock" title="Sensitive" sub="Health, religion, criminal records" delay={0.1}>
-              <p className="hub-big"><CountUp value={n.sensitive} /><small>of {n.active} sets</small></p>
-              <div className="hub-legend"><span>Sensitive fields: {n.sensFields}</span><span>All fields: {n.fields}</span></div>
-              <Meter value={n.sensFields} max={n.fields} label={`${n.sensFields} of ${n.fields} fields are sensitive`} />
-            </Card>
-            <Card icon="person" title="Owners" sub="Who keeps each one safe" delay={0.15}>
-              <p className="hub-big"><CountUp value={n.active - n.noOwner} /><small>of {n.active} owned</small></p>
-              <div className="hub-legend"><span className={n.noOwner ? "warn" : undefined}>{n.noOwner} without an owner</span><span>Owned: {n.active - n.noOwner}</span></div>
-              <Meter value={n.active - n.noOwner} max={n.active} label={`${n.active - n.noOwner} of ${n.active} data sets have an owner`} />
-            </Card>
-
             <section className="hub-card inv-side-card" style={{ animationDelay: ".2s" }} aria-labelledby="recent-h">
               <div className="hub-ch"><div>
                 <h2 id="recent-h"><Icon name="clock" />Recently changed</h2>

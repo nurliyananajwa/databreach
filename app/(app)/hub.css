@@ -122,6 +122,19 @@
 .hub-stack .card span { font-size: 17px; line-height: 1.35; font-weight: 550; text-wrap: pretty; }
 .hub-stack .card:hover { border-color: #d8e3ffb3; background: linear-gradient(145deg, #b7c6ff42, #bed5ff15 65%, #87a6ff30); }
 @media (max-width: 720px) { .hub-stack { margin-inline: auto; grid-template-columns: minmax(0, 1fr); } .hub-stack:has(> .card:only-child) { margin-top: 0; } }
+/* Inner pages: a compact header, with the page's key figures as one glass panel on the right. */
+.hub-band:not(.big) .hub-hero { padding-top: 18px; padding-bottom: 26px; align-items: flex-end; }
+.hub-band:not(.big) .hub-hero h1 { font-size: clamp(32px, 3.4vw, 46px); }
+.hub-band:not(.big) .hub-cta { margin-top: 14px; padding: 10px 18px; }
+.hub-stats { flex: none; display: flex; margin: 0; padding: 14px 6px; border-radius: 20px; }
+.hub-stats > div { display: grid; gap: 2px; min-width: 96px; padding: 0 18px; }
+.hub-stats > div + div { border-left: 1px solid #ffffff26; }
+.hub-stats dd { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.1; color: #fff; }
+.hub-stats dd small { font-size: 14px; color: var(--on-space-2); }
+.hub-stats dt { font-size: 12px; color: var(--on-space-2); white-space: nowrap; }
+.hub-stats .warn dd { color: #ffd59a; }
+.hub-stats .hot dd { color: #ffb39c; }
+@media (max-width: 720px) { .hub-stats { flex-wrap: wrap; row-gap: 12px; } .hub-stats > div { min-width: 0; flex: 1 1 40%; } .hub-stats > div:nth-child(odd) { border-left: 0; } }
 /* the 72-hour clock as a glass card (pages other than Home) */
 .hub-clock { flex: none; width: 230px; padding: 16px 18px; border-radius: 18px; }
 .hub-clock small { display: block; font-size: 12px; color: #c9d2f2; }
@@ -179,6 +192,45 @@
 .hub-grid > .hub-card:not(.hub-side):has(> .hub-empty) { align-self: start; }
 
 /* ---------- 8  Cards and shared pieces ---------- */
+/* Attention strip: what still needs someone, above the work (Home, Register). */
+.obs-attn {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 12px 14px 12px 18px;
+  border-radius: 16px;
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn-text) 14%, transparent);
+}
+.obs-attn h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--warn-text);
+}
+.obs-attn h2 svg { width: 16px; height: 16px; }
+.obs-attn ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.obs-attn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #fff;
+  color: var(--warn-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px #6b3f0010;
+}
+.obs-attn a svg { width: 14px; height: 14px; }
+.obs-attn a:hover { box-shadow: 0 2px 8px #6b3f0024; }
+.obs-attn .reg-more { margin: 0; font-size: 13px; color: var(--warn-text); }
+.hub-grid > .obs-attn { grid-column: 1 / -1; }
 .hub-bars i[data-hover] { transform: scale(1.5); background: var(--ink); }
 .hub-card .sub svg { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 3px; }
 .hub-back { display: inline-flex; align-items: center; min-height: 24px; margin-top: 14px; font-size: 12px; color: var(--accent); text-decoration: none; }
@@ -709,13 +761,7 @@
 .reg-table tbody tr.reg-wait > th { box-shadow: inset 3px 0 0 #c4cad6; }
 .reg-table tbody tr.reg-ok > th { box-shadow: inset 3px 0 0 var(--accent); }
 .reg-table tbody tr.reg-done > th { box-shadow: inset 3px 0 0 #2fa36b; }
-.reg-att { list-style: none; margin: 10px 0 0; padding: 0; }
-.reg-att a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; color: inherit; transition: background .2s, transform .2s var(--spring); }
-.reg-att li + li { border-top: 1px solid var(--line); }
 .reg-more { margin: 8px 0 0 10px; font-size: 12px; color: var(--muted); }
-.reg-att a:hover { background: var(--sheet); transform: translateX(3px); }
-.reg-att b { font-weight: 600; color: var(--accent); font-size: 14px; }
-.reg-att span { font-size: 12px; color: var(--coral-text); text-align: right; }
 
 /* Reports (Sprint 5) */
 .hub-grid > .hub-card.rpt-wide { grid-column: 1 / -1; }

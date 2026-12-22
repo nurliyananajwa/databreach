@@ -10,7 +10,7 @@ import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 // running deadline show the 72-hour clock as a glass card.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, variant, children }: {
+export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, variant, stats, children }: {
   title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
@@ -28,6 +28,8 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   stack?: StackItem[];
   /** Optional Home-only layout experiment. The default header is unchanged. */
   variant?: "observatory";
+  /** The page's few key figures, shown as one glass panel on the right of the header. */
+  stats?: { label: string; value: React.ReactNode; tone?: "warn" | "hot" }[];
   children?: React.ReactNode;
 }) {
   // Folder tabs only when the page really has parts to switch between;
@@ -49,6 +51,16 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
           <Radar markers={radarMarkers} />
           {stack && <GlassStack items={stack} />}
         </div> : ring !== undefined && <ClockCard used={ring} label={ringLabel} />}
+        {!big && stats && stats.length > 0 && (
+          <dl className="hub-glass hub-stats">
+            {stats.map((st) => (
+              <div key={st.label} className={st.tone}>
+                <dd>{st.value}</dd>
+                <dt>{st.label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
         {children && <div className="actions">{children}</div>}
       </div>
     </div>
