@@ -96,7 +96,18 @@
   background: radial-gradient(ellipse 60% 70% at 78% 30%, color-mix(in srgb, var(--nebula-1) 60%, transparent), transparent 60%),
               radial-gradient(ellipse 50% 60% at 55% 90%, color-mix(in srgb, var(--nebula-2) 50%, transparent), transparent 65%),
               radial-gradient(ellipse 40% 50% at 15% 5%, color-mix(in srgb, var(--nebula-1) 30%, transparent), transparent 70%), var(--space); }
-.hub-band::after { content: ""; position: absolute; inset: auto 0 0; height: var(--sheet-top); z-index: 2; border-radius: 28px 28px 0 0; background: var(--sheet-glow); } /* the light sheet's rounded top */
+/* The light sheet's rounded top: the sky is cut away at the bottom (two rounded
+   corners plus the strip between them), so the sheet behind, with its glow,
+   shows through as one continuous surface. */
+.hub-band {
+  --cap: linear-gradient(#000 0 0);
+  -webkit-mask: var(--cap) top / 100% calc(100% - var(--sheet-top)) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--sheet-top) - .5px), #000 var(--sheet-top)) left bottom / var(--sheet-top) var(--sheet-top) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--sheet-top) - .5px), #000 var(--sheet-top)) right bottom / var(--sheet-top) var(--sheet-top) no-repeat;
+  mask: var(--cap) top / 100% calc(100% - var(--sheet-top)) no-repeat,
+    radial-gradient(circle at 100% 100%, transparent calc(var(--sheet-top) - .5px), #000 var(--sheet-top)) left bottom / var(--sheet-top) var(--sheet-top) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--sheet-top) - .5px), #000 var(--sheet-top)) right bottom / var(--sheet-top) var(--sheet-top) no-repeat;
+}
 .hub-hero { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 30px 40px 34px 56px; } /* starts left of the first folder tab, so the two do not line up */
 .hub-hero-text { max-width: 760px; min-width: 0; }
 .hub-hero small { font-size: 13px; color: var(--on-space-2); }
