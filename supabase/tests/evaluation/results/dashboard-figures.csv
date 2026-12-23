@@ -10,7 +10,11 @@ Home,Compliance Officer,Says that a task is overdue,true,true,PASS
 Home,Compliance Officer,Overdue tasks,12,12,PASS
 Home,Compliance Officer,Does not call an overdue breach finished,false,false,PASS
 Home,Compliance Officer,Commissioner notices sent on time,246,246,PASS
-Home,Compliance Officer,Commissioner notices sent on time (large figure),246,246,PASS
+Home,Compliance Officer,Commissioner notices on time (large figure),80% on time · 246 of 309,80% on time · 246 of 309,PASS
+Home,Compliance Officer,"Hours to tell the Commissioner, one mark for each notice sent",263,263,PASS
+Home,Compliance Officer,Marks shown as late,17,17,PASS
+Home,Compliance Officer,Usual hours to tell the Commissioner (the middle value),27,27,PASS
+Home,Compliance Officer,"Data sets listed: most sensitive fields first, then most records",Staff records 100 records | Leave records 100 records | Payroll records 100 records,Staff records 100 records | Leave records 100 records | Payroll records 100 records,PASS
 Home,Compliance Officer,Commissioner notices sent late,17,17,PASS
 Home,Compliance Officer,Commissioner notices overdue now,46,46,PASS
 Home,Compliance Officer,Incidents not assessed yet,14,14,PASS
