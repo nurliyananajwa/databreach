@@ -5,8 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { BREACH_STEPS } from "@/lib/steps";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
-import DeadlineTimeline, { barsFor, Legend, rangeText, type Row } from "@/components/app/hub/DeadlineTimeline";
 import Icon from "@/components/app/hub/icons";
+import type { RingTone } from "@/components/app/hub/ClockRing";
 import {
   CRITERIA, CRITERION_ORDER, RESULT_LABEL, STATUS_LABEL, TYPE_LABEL,
   decisionText, isOutOfDate, klDateTime, lowerFirst, timeLeft,
@@ -117,14 +117,19 @@ export default async function Page({ params, searchParams }: {
   const c72 = find("commissioner_72h");
   const c72Left = c72?.status === "open" && !closed ? timeLeft(c72.due_at, now) : null;
   const hoursUsed = Math.max(0, (now - new Date(incident.aware_at).getTime()) / 3.6e6);
-  const ring = c72Left ? Math.min(72, hoursUsed) : null;
   const lateH = c72Left?.overdue ? (now - new Date(c72!.due_at).getTime()) / 3.6e6 : 0;
-  const ringLabel = c72Left ? (c72Left.overdue ? (lateH >= 24 ? `${Math.floor(lateH / 24)} ${lateH < 48 ? "day" : "days"} overdue` : `${Math.max(1, Math.floor(lateH))} h overdue`) : undefined)
-    : closed ? "Closed"
-    : outOfDate ? "Check the decision"
-    : c72?.status === "met" ? "Notified in time"
-    : c72?.status === "missed" ? "Notified late"
-    : c72?.status === "not_required" ? "Not required" : "No clock";
+  const leftH = c72Left && !c72Left.overdue ? (new Date(c72!.due_at).getTime() - now) / 3.6e6 : 0;
+  const clockOf = (tone: RingTone, big: string, small: string) => ({ tone, used: Math.min(72, hoursUsed), big, small, label: `72-hour clock: ${big} ${small}` });
+  const clock = c72Left
+    ? c72Left.overdue
+      ? clockOf("late", lateH >= 24 ? `${Math.floor(lateH / 24)} ${lateH < 48 ? "day" : "days"}` : `${Math.max(1, Math.floor(lateH))} h`, "overdue")
+      : clockOf(leftH < 24 ? "warn" : "run", `${Math.max(1, Math.floor(leftH))} h`, "left of 72")
+    : closed ? clockOf("idle", "Closed", "no clock running")
+    : outOfDate ? clockOf("warn", "Check", "the decision")
+    : c72?.status === "met" ? clockOf("done", "Sent", "in time")
+    : c72?.status === "missed" ? clockOf("late", "Sent", "late")
+    : c72?.status === "not_required" ? clockOf("idle", "Not needed", "no notice")
+    : clockOf("idle", "No clock", "not started");
 
   const next = !canEdit ? null
     : !confirmed ? { anchor: "exposed", label: "Confirm what was exposed" }
@@ -288,15 +293,14 @@ export default async function Page({ params, searchParams }: {
         title={incident.title}
         meta={<>
           <span><b>{STATUS_LABEL[incident.status] ?? incident.status}</b></span>
-          {c72Left && !c72Left.overdue && <span className={hoursUsed >= 48 ? "warn" : undefined}>Commissioner notice due: {c72Left.text}</span>}
+          {incident.individuals_affected !== null && <span>{incident.individuals_affected.toLocaleString("en-MY")} {incident.individuals_affected === 1 ? "person" : "people"} affected</span>}
           {outOfDate && <span className="warn">Decision out of date</span>}
           {decision && !outOfDate && <span>{decisionText(decision)}</span>}
         </>}
         action={next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
           : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
           : undefined}
-        ring={ring}
-        ringLabel={ringLabel}
+        clock={clock}
       />
       <main id="main" className="hub-main">
         {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? (
@@ -340,28 +344,6 @@ export default async function Page({ params, searchParams }: {
           </div>
         ) : (
           <>
-          {deadlines.length > 0 && (() => {
-            // From two days before the business became aware to a little past the next
-            // running deadline (at most ten days ahead), so done deadlines stay in view.
-            const DAY = 864e5, aware = new Date(incident.aware_at).getTime();
-            const lastOpen = Math.max(now, ...deadlines.filter((d) => d.status === "open" && !d.provisional).map((d) => new Date(d.due_at).getTime()));
-            const end = Math.max(now + 4 * DAY, Math.min(lastOpen, now + 10 * DAY) + 2 * DAY);
-            const start = Math.max(aware - 2 * DAY, end - 35 * DAY);
-            const days = Math.max(21, Math.ceil((end - start) / DAY));
-            const head = (t: string, sub: string) => <span><span><b>{t}</b><small>{sub}</small></span></span>;
-            const row = (key: string, t: string, sub: string, d?: Deadline): Row => ({ key, head: head(t, sub), bars: d ? barsFor(d, now, { long: true }) : [] });
-            return (
-              <section className="hub-card inc-tl" aria-labelledby="tl-h">
-                <div className="inc-tl-head"><h2 id="tl-h">Deadlines</h2><span className="hub-pill" aria-hidden="true"><Icon name="clock" />{rangeText(start, days)}</span></div>
-                <Legend />
-                <DeadlineTimeline start={start} days={days} now={now} labelWidth={230} rows={[
-                  row("c", "Commissioner, 72 hours", `Found out ${kl(incident.aware_at)}`, c72),
-                  row("s", "People affected, 7 days", find("subjects_7d")?.provisional ? "Starts once the notice is sent" : "Only if harm is likely", find("subjects_7d")),
-                  row("f", "Extra information, 30 days", find("followup_30d")?.provisional ? "Starts once the notice is sent" : "If the Commissioner asks", find("followup_30d")),
-                ]} />
-              </section>
-            );
-          })()}
           <div className="inv-detail">
             <div className="inv-main inc-main">
               {!closed && (
@@ -374,6 +356,22 @@ export default async function Page({ params, searchParams }: {
                     ))}
                   </ol>
                   <p className="inc-guide-next"><b>{guide.title}</b> {guide.body}</p>
+                  {deadlines.length > 0 && (
+                    <dl className="inc-dls" aria-label="Deadlines">
+                      {([["commissioner_72h", "Commissioner", "72 hours"], ["subjects_7d", "People affected", "7 days"], ["followup_30d", "Further information", "30 days"]] as const).map(([t, who, span]) => {
+                        const dl = find(t);
+                        const left = dl?.status === "open" && !dl.provisional ? timeLeft(dl.due_at, now) : null;
+                        const state = !dl ? { t: "Not set", c: "" } : dl.status === "not_required" ? { t: "Not required", c: "" }
+                          : dl.status === "met" ? { t: "Done", c: "ok" } : dl.status === "missed" ? { t: "Done late", c: "late" }
+                          : dl.provisional ? { t: "Not started", c: "" } : left!.overdue ? { t: t === "commissioner_72h" ? "Overdue" : left!.text, c: "late" }
+                          : { t: t === "commissioner_72h" ? "Running" : left!.text, c: new Date(dl.due_at).getTime() - now < 864e5 ? "warn" : "run" };
+                        const line = !dl ? "" : dl.status === "met" ? `Sent ${kl(dl.met_at!)}` : dl.status === "missed" ? `Sent ${kl(dl.met_at!)}`
+                          : dl.status === "not_required" ? "The decision says no notice" : dl.provisional ? "Starts when the Commissioner notice is sent"
+                          : `${left!.overdue ? "Was due" : "Due"} ${kl(dl.due_at)}`;
+                        return <div key={t} className={state.c}><dt>{who} <small>{span}</small></dt><dd><b>{state.t}</b><small>{line}</small></dd></div>;
+                      })}
+                    </dl>
+                  )}
                 </section>
               )}
               {outOfDate && (
@@ -397,7 +395,7 @@ export default async function Page({ params, searchParams }: {
               {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
             </div>
             <aside className="inv-side inc-side">
-              {deadlinesCard}
+              {(closed || deadlines.length === 0) && deadlinesCard}
               <section className="hub-card" aria-labelledby="rep-h">
                 <h2 id="rep-h" className="inv-h"><Icon name="inbox" />The report</h2>
                 <dl className="inc-dl">

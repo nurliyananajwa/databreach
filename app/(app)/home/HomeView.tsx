@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import Icon from "@/components/app/hub/icons";
-import { Bars, Empty } from "@/components/app/hub/ui";
-import DeadlineTimeline, { barsFor, Legend, rangeText, type Row } from "@/components/app/hub/DeadlineTimeline";
+import { Empty } from "@/components/app/hub/ui";
+import ClockRing, { type RingTone } from "@/components/app/hub/ClockRing";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { describeChange } from "@/lib/activity";
 import Pending from "@/components/app/hub/Pending";
@@ -12,9 +12,9 @@ import { alertLabel, klDateTime, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import "./home.css";
 
-// Home: the deadline timeline first (how long is left on every open incident),
-// then the hours of the most urgent clock, then three cards: the next steps,
-// who has to act, and a greeting with the latest alerts.
+// Home has one main thing: the console at the top, which shows the most urgent
+// incident and its 72-hour clock (or that all is clear), with the one thing to
+// do. Under it, the other open incidents, and what is waiting on whom.
 
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -92,188 +92,157 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
     );
   }
 
-  // ---- the timeline: 9 days back, 12 ahead ----
-  const start = now - 9 * DAY, days = 21;
-  const shown = ranked.slice(0, 6);
-  const rows: Row[] = shown.map((i) => {
-    const k = stepOf(i.status, i.noNotice);
-    const r = runningDeadline(i.deadlines);
-    const late = r && timeLeft(r.due_at, now).overdue;
-    const bars = i.deadlines.filter((dl) => !dl.provisional).flatMap((dl) => barsFor(dl, now)) // not-started ones are on the incident page;
-    return {
-      key: i.id, href: `/incidents/${i.id}`, bars,
-      head: <><span className={`tl-n ${k >= 4 ? "done" : late ? "late" : "run"}`}>{k >= 4 ? <Icon name="check" /> : k + 1}</span>
-        <span><b>{i.code}</b><small>{k < 4 ? `Step ${k + 1} of 4 · ${BREACH_STEPS[k].short}` : "Done · follow-up"}</small></span></>,
-    };
-  });
+  // ---- the console: the most urgent clock, said once ----
+  const tone: RingTone = !d.deadline ? "idle" : overdueH > 0 ? "late" : hoursLeft! < 24 ? "warn" : "run";
+  const lateText = overdueH > 0 ? timeLeft(d.deadline!.due_at, now).text : "";
+  const ring = d.deadline
+    ? overdueH > 0
+      ? { big: lateText.replace(/ overdue$/, ""), small: "overdue" }
+      : { big: hoursLeft! >= 1 ? `${Math.floor(hoursLeft!)} h` : `${Math.max(1, Math.floor(hoursLeft! * 60))} min`, small: "left of 72" }
+    : { big: "All clear", small: "no clock running" };
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice) === k).length }));
+  const others = ranked.filter((i) => i.id !== focus?.id).slice(0, 6);
+
+  const timeText = (i: Inc) => {
+    const r = runningDeadline(i.deadlines);
+    if (!r) return { t: stepOf(i.status, i.noNotice) >= 4 ? "Steps done" : "No clock", c: "" };
+    const left = timeLeft(r.due_at, now);
+    const kind = r.type === "commissioner_72h" ? "Commissioner" : r.type === "subjects_7d" ? "People affected" : "Further information";
+    return { t: `${kind} · ${left.text}`, c: left.overdue ? "late" : (new Date(r.due_at).getTime() - now) / H < 24 ? "warn" : "" };
+  };
+  const Steps = ({ at, light }: { at: number; light?: boolean }) => (
+    <ol className={`home-steps${light ? " light" : ""}`} aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>
+      {BREACH_STEPS.map((st, k) => <li key={st.short} className={k < at ? "done" : k === at ? "now" : undefined}><i />{light && st.short}</li>)}
+    </ol>
+  );
 
   return (
     <main id="main" className="hub-main home">
-      {lead ? (
-        <section className="hub-card home-tl obs-deadline" aria-labelledby="tl-h" data-tour="clock">
-          <div className="home-tl-head">
-            <div>
-              <h1 id="tl-h">Deadlines</h1>
-              <p className="sub">{broke("deadlines") ? "Couldn't load the most urgent deadline" : d.deadline?.incidents
-                ? <>Most urgent: <b>{d.deadline.incidents.code}</b> · Commissioner notice {overdueH > 0 ? "was due" : "due"} {klDateTime.format(new Date(d.deadline.due_at))}</>
-                : "No 72-hour clock running"}</p>
+      <section className={`home-console${lead ? " obs-deadline" : ""}`} aria-labelledby="con-h" data-tour="clock">
+        <div className="home-console-text">
+          {lead ? (focus ? <>
+            <p className="eyebrow"><span className={`lamp ${tone}`} />Most urgent</p>
+            <h1 id="con-h">{focus.title}</h1>
+            <p className="sub"><b>{focus.code}</b> · Commissioner notice {overdueH > 0 ? "was due" : "due"} {klDateTime.format(new Date(d.deadline!.due_at))}</p>
+            <Steps at={focusStep} light />
+            <p className="note">{overdueH > 0 ? lateAdvice(focus.status, me.role) : greeting.p}</p>
+            <div className="row">
+              {action && <Link href={action.href} className="con-btn">{action.label}<Icon name="chev" /><Pending /></Link>}
+              <Link href="/report" className="con-btn ghost" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
             </div>
-            <div className="obs-bystep" aria-label="Open incidents by step">
-              {byStep.map((s, k) => <div key={s.label} className={s.n ? (k === 4 ? "on done" : "on") : undefined}><b>{s.n}</b><small>{s.label}</small></div>)}
+          </> : <>
+            <p className="eyebrow"><span className="lamp idle" />{broke("deadlines") ? "Couldn't load the deadlines" : "No 72-hour clock running"}</p>
+            <h1 id="con-h">{greeting.t}</h1>
+            <p className="sub">{greeting.p}</p>
+            <div className="row">
+              <Link href="/report" className="con-btn" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
+              <Link href={me.role === "dp_lead" ? "/inventory" : "/incidents"} className="con-btn ghost">{me.role === "dp_lead" ? "Data inventory" : "All incidents"}<Pending /></Link>
             </div>
-            <span className="hub-pill" aria-hidden="true"><Icon name="clock" />{rangeText(start, days)}</span>
-            <Link className="hub-pill" href="/incidents"><Icon name="arrow" />See all {open.length} open incidents<Pending /></Link>
-          </div>
-          <Legend />
-          {broke("incidents") ? <Failed /> : rows.length ? (
-            <DeadlineTimeline rows={rows} start={start} days={days} now={now} />
-          ) : (
-            <div className="obs-noclock">
-              <p className="obs-noclock-h"><b>No open incidents</b>When a breach is reported, its deadlines appear here as bars, counted from when the business became aware.</p>
-              <ol>
-                <li><b>72 hours</b><span>Notify the Commissioner</span></li>
-                <li><b>7 days</b><span>Tell the people affected, if harm is likely</span></li>
-                <li><b>30 days</b><span>Send any further information</span></li>
-              </ol>
-            </div>
-          )}
-        </section>
-      ) : (
-        <section className="hub-card home-hello" aria-labelledby="hello-h">
-          <div className="orb" aria-hidden="true"><Icon name="shield" /></div>
-          <div><h1 id="hello-h">{greeting.t}</h1><p>{greeting.p}</p></div>
-          <Link href="/report" className="hub-pill blue big" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
-        </section>
-      )}
+          </>) : <>
+            <p className="eyebrow"><span className="lamp idle" />Data Breach System</p>
+            <h1 id="con-h">{greeting.t}</h1>
+            <p className="sub">{greeting.p}</p>
+            <div className="row"><Link href="/report" className="con-btn" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link></div>
+          </>}
+        </div>
+        {lead
+          ? <ClockRing tone={tone} used={hoursUsed} big={ring.big} small={ring.small} label={d.deadline ? `72-hour clock: ${ring.big} ${ring.small}` : "No 72-hour clock running"} />
+          : <ClockRing tone="idle" used={0} big="72 h" small="to tell the Commissioner" label="Breaches must reach the Commissioner within 72 hours" />}
+      </section>
 
-      {lead && d.deadline && (
-        <section className="hub-card home-hours" aria-label="The 72-hour clock">
-          <div className="home-hours-big">
-            <small>{d.deadline.incidents?.code} · 72-hour clock</small>
-            <b className={overdueH > 0 ? "hot" : hoursLeft! < 24 ? "warn" : undefined}>{overdueH > 0 ? timeLeft(d.deadline.due_at, now).text : `${Math.floor(hoursLeft!)} h left`}</b>
-          </div>
-          <div className="home-hours-dots">
-            <Bars n={72} on={overdueH > 0 ? 72 : Math.floor(hoursUsed)} tone={overdueH > 0 ? "hot" : "on"} hotFrom={48} />
-            <div className="hub-legend"><span>Found out {d.deadline.incidents ? klDateTime.format(new Date(d.deadline.incidents.aware_at)) : ""}</span><span>24 h and 6 h reminders</span><span>Due {klDateTime.format(new Date(d.deadline.due_at))}</span></div>
-          </div>
-          {overdueH > 0 && <p className="home-hours-advice">{lateAdvice(focus?.status, me.role)}</p>}
-        </section>
-      )}
-
-      <div className={`home-cards${lead ? "" : " staff"}`}>
+      <div className={`home-grid${lead ? "" : " staff"}`}>
+        <div className="home-col">
         {lead ? (
-          <section className="hub-card" aria-labelledby="next-h" data-tour="progress">
-            <div className="hub-ch"><div><h2 id="next-h">Next steps</h2></div><Link className="hub-open" href="/incidents" data-tip="All incidents"><Icon name="arrow" /><Pending /></Link></div>
-            {broke("incidents") ? <Failed /> : todo.length ? (
-              <ul className="home-next">
-                {todo.slice(0, 3).map((i, n) => {
+          <section className="hub-card home-list" aria-labelledby="list-h" data-tour="progress">
+            <div className="home-list-head">
+              <h2 id="list-h">{focus ? "Also open" : "Open incidents"}</h2>
+              <div className="obs-bystep" aria-label="Open incidents by step">
+                {byStep.map((s) => <div key={s.label} className={s.n ? "on" : undefined}><small>{s.label}</small><b>{s.n}</b></div>)}
+              </div>
+            </div>
+            {broke("incidents") ? <Failed /> : others.length ? (
+              <ul className="home-rows">
+                {others.map((i) => {
                   const k = stepOf(i.status, i.noNotice);
-                  const r = runningDeadline(i.deadlines);
-                  const left = r ? timeLeft(r.due_at, now) : null;
+                  const t = timeText(i);
                   return (
-                    <li key={i.id} className={n === 0 ? "hot" : undefined}>
-                      <div className="top"><div><h3>{BREACH_STEPS[k].label}</h3><p>{i.code} · {i.title}</p></div>
-                        {left && <span className={`hub-badge-pill ${left.overdue ? "hot" : "run"}`}>{left.text}</span>}</div>
-                      <div className="row"><span className="chip"><Icon name="person" />{me.role === "dp_lead" && k < 4 ? "You · " : ""}{who(k)}</span><span className="chip">Step {k + 1} of 4</span>
-                        {n === 0 && <Link href={`/incidents/${i.id}`} className="hub-pill solid">Open<Icon name="chev" /><Pending /></Link>}</div>
-                    </li>
+                    <li key={i.id}><Link href={`/incidents/${i.id}`}>
+                      <span className="who"><span className="code">{i.code}</span><b>{i.title}</b><small>{k < 4 ? `Step ${k + 1} of 4 · ${BREACH_STEPS[k].label}` : "All four steps done"}{k < 4 ? ` · ${who(k)}` : ""}</small></span>
+                      <Steps at={k} />
+                      <span className={`when ${t.c}`}>{t.t}</span>
+                      <Pending />
+                    </Link></li>
                   );
                 })}
               </ul>
-            ) : <Empty icon="check" title="Nothing to do" body="Every open incident has finished its four steps." href="/report" cta="Report a breach" />}
-            {/* With only one or two steps, the rules fill the space under them. */}
-            {todo.length < 3 && (
-              <><p className="home-rules-h">The three time limits</p>
-              <ol className="home-rules" aria-label="The three deadlines">
-                <li><b>72 h</b><span>Notify the Commissioner, from when the business became aware</span></li>
-                <li><b>7 days</b><span>Tell the people affected, if harm is likely</span></li>
-                <li><b>30 days</b><span>Send any further information</span></li>
-              </ol></>
-            )}
+            ) : <p className="home-quiet">{open.length ? "Nothing else is open." : "No open incidents. When a breach is reported it appears here, with its step and the time left."}</p>}
+            <Link href="/incidents" className="home-more">See all {open.length} open incidents<Icon name="arrow" /><Pending /></Link>
           </section>
         ) : (
-          <section className="hub-card" aria-labelledby="mine-h">
-            <div className="hub-ch"><div><h2 id="mine-h">My reports</h2><p className="sub">What happened after you reported</p></div><Link className="hub-open" href="/my-reports" data-tip="View all"><Icon name="arrow" /><Pending /></Link></div>
+          <section className="hub-card home-list" aria-labelledby="mine-h">
+            <div className="home-list-head"><h2 id="mine-h">My reports</h2></div>
             {broke("incidents") ? <Failed /> : open.length ? (
-              <ul className="hub-myrep">
-                {open.slice(0, 4).map((i) => {
-                  const at = stepOf(i.status, i.noNotice);
+              <ul className="home-rows">
+                {open.slice(0, 5).map((i) => {
+                  const k = stepOf(i.status, i.noNotice);
                   return (
-                    <li key={i.id}>
-                      <p><span className="code">{i.code}</span> {i.title}</p>
-                      <ol aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>{BREACH_STEPS.map((st, k) => <li key={st.short} className={k < at ? "done" : k === at ? "now" : undefined}>{st.short}</li>)}</ol>
-                    </li>
+                    <li key={i.id}><Link href="/my-reports">
+                      <span className="who"><span className="code">{i.code}</span><b>{i.title}</b><small>{k < 4 ? `Step ${k + 1} of 4 · ${BREACH_STEPS[k].label}` : "All four steps done"}</small></span>
+                      <Steps at={k} />
+                    </Link></li>
                   );
                 })}
               </ul>
-            ) : <Empty icon="inbox" title="Nothing reported" body="Reports you make will show their progress here." />}
+            ) : <p className="home-quiet">Nothing reported yet. Reports you make show their progress here.</p>}
+            <Link href="/my-reports" className="home-more">All my reports<Icon name="arrow" /><Pending /></Link>
           </section>
         )}
-
-        <section className="hub-card" aria-labelledby="who-h" data-tour={me.role === "dp_lead" ? "inventory" : "approve"}>
-          <div className="hub-ch"><div><h2 id="who-h">{lead ? "Who acts" : "My tasks"}</h2></div><Link className="hub-open" href="/tasks" data-tip="Tasks"><Icon name="arrow" /><Pending /></Link></div>
-          {lead ? (
-            <div className="home-people">
-              <Link href="/incidents" className="person">
-                <span className="av co">CO</span><b>{me.role === "dp_lead" ? "You" : "Compliance Officer"}</b><small>{me.role === "dp_lead" ? "Compliance Officer" : "Handles every breach"}</small>
-                <span className={`chip${unassessed ? " warn" : ""}`}>{todo.length ? `${todo.length} incident${todo.length === 1 ? "" : "s"} to move` : "Nothing to move"}</span>
-                {me.role === "dp_lead" && unassessed > 0 && <span className="chip warn">{unassessed} incident{unassessed === 1 ? "" : "s"} not assessed yet</span>}
-              </Link>
-              <Link href="/approvals" className="person">
-                <span className="av mg">MG</span><b>{me.role === "manager" ? "You" : "Manager"}</b><small>Approves the Commissioner notice</small>
-                {me.role === "manager"
-                  ? broke("approvals") ? <span className="chip">Couldn&apos;t load</span> : <span className={`chip${d.approvals ? " warn" : ""}`}>{d.approvals} to approve</span>
-                  : <span className="chip">Approval needed to send</span>}
-              </Link>
-              <Link href="/tasks" className="person">
-                <span className="av tk"><Icon name="check" /></span><b>Tasks</b><small>Follow-up work during a breach</small>
-                {broke("tasks") ? <span className="chip">Couldn&apos;t load</span> : <span className={`chip${lateTasks ? " warn" : ""}`}>{lateTasks ? "A task is overdue" : `${d.tasks.length} open`}</span>}
-              </Link>
-              {me.role === "dp_lead" ? (
-                <Link href="/inventory" className="person">
-                  <span className="av inv"><Icon name="db" /></span><b>Data inventory</b>
-                  {broke("sets", "fields") ? <small>Couldn&apos;t load this</small> : <>
-                    <small>{d.sets} data set{d.sets === 1 ? "" : "s"} · Sensitive fields: {d.fieldSensitive} · All fields: {d.fieldTotal}</small>
-                    <span className={`chip${d.noOwner ? " warn" : ""}`}>{d.noOwner} without an owner</span>
-                  </>}
-                </Link>
-              ) : (
-                <Link href="/users" className="person">
-                  <span className="av inv"><Icon name="users" /></span><b>Team</b>
-                  {broke("people", "invites") ? <small>Couldn&apos;t load this</small> : <>
-                    <small>{d.people} active member{d.people === 1 ? "" : "s"}</small>
-                    <span className={`chip${d.leads === 0 ? " warn" : ""}`}>{d.leads === 0 ? "No active Compliance Officer" : `${d.invites} invite${d.invites === 1 ? "" : "s"} pending`}</span>
-                  </>}
-                </Link>
-              )}
-            </div>
-          ) : broke("tasks") ? <Failed /> : d.tasks.length ? (
-            <ul className="home-tasks">
-              {d.tasks.map((t) => {
-                const late = t.due_at && new Date(t.due_at).getTime() < now;
-                return <li key={t.id}><span><b>{t.title}</b><small>{t.incidents?.code}{t.due_at ? ` · due ${kl.format(new Date(t.due_at))}` : ""}</small></span><span className={`hub-status ${late ? "late" : "prog"}`}>{late ? "Overdue" : "Open"}</span></li>;
-              })}
-            </ul>
-          ) : <Empty icon="check" title="No tasks" body="Nothing has been given to you. You're all clear." />}
-          {!lead && lateTasks > 0 && <p className="hub-msg-err" style={{ marginTop: 12 }}>A task is overdue</p>}
+        <section className="hub-card" aria-labelledby="feed-h2" data-tour="side">
+            <h2 id="feed-h2" className="home-h">{me.role === "manager" ? "Latest activity" : "Latest alerts"}</h2>
+            {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(3) ? <ul className="home-feed">{feed(3)}</ul>
+              : <p className="home-quiet">{me.role === "manager" ? "No changes yet. Every change is logged and can never be edited." : "No alerts. You'll be reminded 24 hours and 6 hours before a deadline."}</p>}
+            <Link href="/home?panel=feed" className="home-more">See all {lower(feedTitle)}<Icon name="arrow" /></Link>
         </section>
+        </div>
 
-        <section className="hub-card home-orb" aria-labelledby="orb-h" data-tour="side">
-          {lead && <>
-            <div className="orb" aria-hidden="true"><Icon name="shield" /></div>
-            <h2 id="orb-h">{greeting.t}</h2>
-            <p>{greeting.p}</p>
-            <div className="row">
-              {action && <Link href={action.href} className={`hub-pill blue${me.role === "dp_lead" && (overdueH > 0 || (hoursLeft ?? 99) < 24) ? " coral" : ""}`}>{action.label}<Pending /></Link>}
-              <Link href="/report" className="hub-pill" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
-            </div>
-          </>}
-          {!lead && <h2 id="orb-h" className="orb-title">{feedTitle}</h2>}
-          {broke(me.role === "manager" ? "audit" : "alerts") ? <Failed /> : feed(3) ? <ul className="home-feed">{feed(3)}</ul>
-            : <p className="home-quiet">{me.role === "manager" ? "No changes yet. Every change anyone makes is logged and can never be edited." : "No alerts. You'll be reminded 24 hours and 6 hours before a deadline."}</p>}
-          <Link href="/home?panel=feed" className="hub-back">See all {lower(feedTitle)}</Link>
-        </section>
+        <div className="home-side">
+          <section className="hub-card" aria-labelledby="who-h" data-tour={me.role === "dp_lead" ? "inventory" : "approve"}>
+            <h2 id="who-h" className="home-h">{lead ? "Waiting on" : "My tasks"}</h2>
+            {lead ? (
+              <ul className="home-who">
+                <li><Link href="/incidents"><span className="ic"><Icon name="person" /></span><span><b>{me.role === "dp_lead" ? "You, Compliance Officer" : "Compliance Officer"}</b>
+                  <small>{todo.length ? `${todo.length} incident${todo.length === 1 ? "" : "s"} to move` : "Nothing to move"}</small>
+                  {me.role === "dp_lead" && unassessed > 0 && <small className="late">{unassessed} incident{unassessed === 1 ? "" : "s"} not assessed yet</small>}</span></Link></li>
+                <li><Link href="/approvals"><span className="ic"><Icon name="stamp" /></span><span><b>{me.role === "manager" ? "You, Manager" : "Manager"}</b>
+                  {me.role === "manager"
+                    ? <small className={d.approvals ? "late" : undefined}>{broke("approvals") ? "Couldn't load" : `${d.approvals} to approve`}</small>
+                    : <small>Approves the Commissioner notice</small>}</span></Link></li>
+                <li><Link href="/tasks"><span className="ic"><Icon name="check" /></span><span><b>Tasks</b>
+                  <small className={lateTasks ? "late" : undefined}>{broke("tasks") ? "Couldn't load" : lateTasks ? "A task is overdue" : `${d.tasks.length} open`}</small></span></Link></li>
+                {me.role === "dp_lead" ? (
+                  <li><Link href="/inventory"><span className="ic"><Icon name="db" /></span><span><b>Data inventory</b>
+                    {broke("sets", "fields") ? <small>Couldn&apos;t load</small> : <>
+                      <small>{d.sets} data set{d.sets === 1 ? "" : "s"} · Sensitive fields: {d.fieldSensitive} · All fields: {d.fieldTotal}</small>
+                      <small className={d.noOwner ? "late" : undefined}>{d.noOwner} without an owner</small></>}</span></Link></li>
+                ) : (
+                  <li><Link href="/users"><span className="ic"><Icon name="users" /></span><span><b>Team</b>
+                    {broke("people", "invites") ? <small>Couldn&apos;t load</small> : <>
+                      <small>{d.people} active member{d.people === 1 ? "" : "s"}{d.invites ? ` · ${d.invites} invite${d.invites === 1 ? "" : "s"} pending` : ""}</small>
+                      {d.leads === 0 && <small className="late">No active Compliance Officer</small>}</>}</span></Link></li>
+                )}
+              </ul>
+            ) : broke("tasks") ? <Failed /> : d.tasks.length ? (
+              <ul className="home-who">
+                {d.tasks.map((t) => {
+                  const late = t.due_at && new Date(t.due_at).getTime() < now;
+                  return <li key={t.id}><Link href="/tasks"><span className="ic"><Icon name="check" /></span><span><b>{t.title}</b><small className={late ? "late" : undefined}>{t.incidents?.code}{t.due_at ? ` · ${late ? "was due" : "due"} ${kl.format(new Date(t.due_at))}` : ""}</small></span></Link></li>;
+                })}
+              </ul>
+            ) : <p className="home-quiet">Nothing has been given to you.</p>}
+            {!lead && lateTasks > 0 && <p className="home-quiet late">A task is overdue</p>}
+          </section>
+
+        </div>
       </div>
     </main>
   );
