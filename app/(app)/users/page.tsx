@@ -98,7 +98,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                     <td className="px-4 py-3">{ROLE_LABEL[u.role as Role]}</td>
                     <td className="px-4 py-3">
                       {u.is_active ? (
-                        <span className="text-met">Active</span>
+                        <span className="text-ok-text">Active</span>
                       ) : (
                         <span className="text-stamp">Deactivated</span>
                       )}

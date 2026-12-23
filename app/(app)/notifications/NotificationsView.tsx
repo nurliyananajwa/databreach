@@ -22,7 +22,7 @@ export default function NotificationsView({ alerts }: { alerts: Alert[] }) {
         )}
       </PageHeader>
       <main id="main" className="hub-main">
-        <div className="hub-card" style={{ maxWidth: 760 }}>
+        <div className="hub-card ntf-card">
           {alerts.length ? (
             <div className="hub-feed" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
               {alerts.map((a) => (

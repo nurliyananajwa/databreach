@@ -60,7 +60,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
             ? { t: "A notice is waiting for your approval", p: `${focus.code}: the Compliance Officer has drafted it. It can't go out until you approve it.` }
             : { t: `${focus.code} is with the Compliance Officer`, p: focusStep < 4 ? `They are on step ${focusStep + 1} of 4: ${BREACH_STEPS[focusStep].label.toLowerCase()}. You'll be alerted when the Commissioner notice needs your approval.` : "Nothing is needed from you yet." }
           : { t: `Good to see you, ${first}`, p: `Next for ${focus.code}: ${BREACH_STEPS[Math.min(focusStep, 3)].label.toLowerCase()}. ${overdueH > 0 ? "Its Commissioner notice is overdue." : `The Commissioner notice is due in ${timeLeft(d.deadline!.due_at, now).text.replace(" left", "")}.`}` }
-        : { t: `Hello, ${first}`, p: open.length ? `No 72-hour clock is running. ${open.length} incident${open.length > 1 ? "s are" : " is"} still open; the next deadlines are on the right.` : "No open incidents. A good time to keep your data inventory up to date." };
+        : { t: `Hello, ${first}`, p: open.length ? `${open.length} incident${open.length > 1 ? "s are" : " is"} still open. ${open.length > 1 ? "Their" : "Its"} next deadlines are on the right.` : "No open incidents. A good time to keep your data inventory up to date." };
   const action =
     me.role === "staff" ? { href: "/report", label: "Report a breach" }
     : me.role === "manager" && d.approvals > 0 ? { href: "/approvals", label: "Review the notice" }
@@ -141,7 +141,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
           {lead ? (focus ? <>
             <p className="eyebrow"><span className={`lamp ${tone}`} />Most urgent</p>
             <h1 id="con-h">{focus.title}</h1>
-            <p className="sub"><b>{focus.code}</b> · Commissioner notice {overdueH > 0 ? "was due" : "due"} {klDateTime.format(new Date(d.deadline!.due_at))}</p>
+            <p className="sub"><b>{focus.code}</b> · business became aware {klDateTime.format(new Date(focus.aware_at))}</p>
             <Steps at={focusStep} light />
             <p className="note">{overdueH > 0 ? lateAdvice(focus.status, me.role) : greeting.p}</p>
             <div className="row">
@@ -149,7 +149,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               <Link href="/report" className="con-btn ghost" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
             </div>
           </> : <>
-            <p className="eyebrow"><span className="lamp idle" />{broke("deadlines") ? "Couldn't load the deadlines" : "No 72-hour clock running"}</p>
+            <p className="eyebrow"><span className="lamp idle" />{broke("deadlines") ? "Couldn't load the deadlines" : "Today"}</p>
             <h1 id="con-h">{greeting.t}</h1>
             <p className="sub">{greeting.p}</p>
             <div className="row">

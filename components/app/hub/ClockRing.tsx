@@ -1,4 +1,5 @@
 import Icon from "./icons";
+import "./clock-ring.css";
 
 // The 72-hour clock as a ring: the arc is the share of the 72 hours used.
 // run = time left, warn = under a day left, late = past due (full ring),

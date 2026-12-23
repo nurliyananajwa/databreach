@@ -961,19 +961,6 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
 .inc-dl dd .inc-link { margin-left: 8px; }
 
 /* ---------- The 72-hour ring (Home console, incident header) ---------- */
-.cring { position: relative; flex: none; display: grid; place-items: center; }
-.cring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cring .track { fill: none; stroke: #ffffff17; stroke-width: 6; }
-.cring .tick { stroke: #ffffff40; stroke-width: 1.2; stroke-linecap: round; }
-.cring .arc { fill: none; stroke: #8fb0ff; stroke-width: 6; stroke-linecap: round; transition: stroke-dasharray .8s var(--ease); }
-.cring.warn .arc { stroke: #ffb547; }
-.cring.late .arc { stroke: #ff6b5e; }
-.cring.done .arc { stroke: #5fd49b; }
-.cring-c { position: relative; display: grid; justify-items: center; gap: 2px; text-align: center; }
-.cring-c svg { width: 26px; height: 26px; margin-bottom: 4px; color: #5fd49b; }
-.cring-c b { font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.cring-c small { font-size: 13px; color: #ffffffa6; }
-.cring.idle .cring-c b { font-size: 22px; letter-spacing: -.01em; }
 
 /* ---------- The console header (a page with a 72-hour clock) ---------- */
 .hub-band.console { color: #fff; border-radius: 28px; background: var(--navy); box-shadow: none; }
@@ -1006,4 +993,81 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .hub-band.console .hub-hero { padding: 22px 18px; }
   .cpanel { grid-template-columns: 1fr; justify-items: center; padding: 18px; }
   .cpanel-rows { width: 100%; }
+}
+
+/* ===========================================================================
+   Inner pages ("response console", 23 Dec). A page with no clock gets a
+   small header on the page itself, not a banner: the title, one action on
+   the right, and its few figures as plain numbers between hairlines. Views
+   are an underline row. Cards are flat white; tables are ledgers.
+   =========================================================================== */
+.hub-band:not(.console) { margin-bottom: 6px; border-radius: 0; background: none; box-shadow: none; }
+.hub-band:not(.console) .hub-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 40px; padding: 10px 4px 22px; }
+.hub-band:not(.console) .hub-hero small { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hub-band:not(.console) .hub-hero h1 { margin-top: 6px; font-size: clamp(30px, 2.8vw, 38px); font-weight: 600; letter-spacing: -.025em; }
+.hub-band:not(.console) .hub-hero p { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.hub-band:not(.console) .hub-cta { margin-top: 18px; }
+/* figures: number over label, divided by hairlines, colour only for a problem */
+.hub-band:not(.console) .hub-stats { gap: 0; align-self: end; }
+.hub-band:not(.console) .hub-stats > div { min-width: 0; padding: 2px 26px; border-radius: 0; background: none; border-left: 1px solid #d5dbe6; }
+.hub-band:not(.console) .hub-stats > div:first-child { border-left: 0; padding-left: 0; }
+.hub-band:not(.console) .hub-stats > div:last-child { padding-right: 0; }
+.hub-band:not(.console) .hub-stats dd { font-family: var(--font-mono); font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.hub-band:not(.console) .hub-stats dt { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.hub-band:not(.console) .hub-stats .warn, .hub-band:not(.console) .hub-stats .hot { background: none; }
+.hub-band:not(.console) .hub-stats .hot dd { color: var(--coral-text); }
+.hub-band:not(.console) .hub-stats .warn dd { color: var(--warn-text); }
+.hub-band:not(.console) .actions { align-self: end; }
+
+/* views: an underline row on the page */
+.hub-tabs { gap: 26px; margin: 0 0 18px; padding: 0 4px; border-bottom: 1px solid #d5dbe6; overflow-y: hidden; }
+.hub-tab { height: 44px; padding: 0; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.hub-tab:hover { color: var(--ink); }
+.hub-tab[aria-current] { color: var(--ink); border-bottom-color: var(--navy); }
+.hub-tab .n { font-family: var(--font-mono); background: #e2e7f0; }
+.hub-tab[aria-current] .n { background: var(--navy); color: #fff; }
+
+/* cards: flat white, a little tighter, quiet icons */
+.hub-card { border-radius: 20px; box-shadow: 0 1px 2px #17213b0d; }
+.hub-ch h2, .inv-h { font-size: 19px; font-weight: 600; }
+.hub-ch h2 svg, .inv-h svg { color: var(--muted); }
+.hub-open { border-color: transparent; background: var(--sheet); }
+.hub-open:hover { background: var(--navy); border-color: var(--navy); }
+.hub-btn.soft { box-shadow: inset 0 0 0 1px #d5dbe6; }
+
+/* ledgers: small uppercase heads, hairlines, codes in mono */
+.inv-table thead th { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom-color: #d5dbe6; }
+.inv-table tbody tr { transition: background .15s; }
+.inv-table tbody tr:hover { background: #f6f8fc; }
+.inv-table td, .inv-table th { font-size: 14px; }
+.inv-code, .reg-code, .inc-code, .aud-time { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+
+/* chips: neutral unless they mean a problem */
+.inc-chip { background: var(--sheet); color: var(--ink-2); }
+.hub-meta span { background: #fff; }
+
+/* notifications: a quiet list; a coral dot marks an unread deadline, nothing louder */
+.ntf-card { max-width: 900px; }
+.ntf-card .hub-msg { padding: 14px 0; align-items: baseline; }
+.ntf-card .hub-msg .hub-av { width: 8px; height: 8px; font-size: 0; background: #c3cad8; transform: translateY(-1px); }
+.ntf-card .hub-msg.alert { box-shadow: none; padding-left: 0; }
+.ntf-card .hub-msg.alert .hub-av { background: var(--coral); box-shadow: 0 0 0 4px var(--coral-soft); }
+.ntf-card .hub-msg .meta b { font-size: 14px; color: var(--ink); }
+.ntf-card .hub-msg.alert .meta b { color: var(--ink); }
+.ntf-card .hub-msg time { font-family: var(--font-mono); font-size: 11px; }
+.ntf-card .hub-msg p { font-size: 14px; }
+.hub-pill-light { border: 1px solid #d5dbe6; font-weight: 600; }
+/* the "names only" reminder on the inventory form: plain text with a lock */
+.inv-reminder { background: var(--sheet); color: var(--ink-2); }
+/* summary figures (Reports, Audit): mono numbers, smaller */
+.hub-big { font-family: var(--font-mono); font-size: 38px; font-weight: 600; letter-spacing: -.03em; margin: 16px 0 14px; }
+.hub-big small { font-family: var(--font-body); }
+.hub-av { background: var(--navy); }
+@media (max-width: 900px) {
+  .hub-band:not(.console) .hub-hero { grid-template-columns: 1fr; align-items: start; padding: 6px 2px 18px; }
+  .hub-band:not(.console) .hub-stats { flex-wrap: wrap; row-gap: 14px; }
+  .hub-band:not(.console) .hub-stats > div { padding: 2px 16px; }
+  .hub-band:not(.console) .hub-stats dd { font-size: 24px; }
+  .hub-band:not(.console) .actions { justify-content: flex-start; }
+  .hub-tabs { gap: 20px; }
 }

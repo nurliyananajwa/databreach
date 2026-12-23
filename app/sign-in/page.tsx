@@ -1,9 +1,11 @@
 import Icon from "@/components/app/hub/icons";
+import ClockRing from "@/components/app/hub/ClockRing";
 import { devLoginEnabled, emailPasswordEnabled, googleEnabled } from "@/lib/dev-login";
 import { googleSignIn } from "./actions";
 import EmailSignIn from "./EmailSignIn";
 import SignInCards from "./SignInCards";
 import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./sign-in.css";
 
 const ERRORS: Record<string, string> = {
@@ -28,17 +30,19 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         {!google && !email && <p role="status" className="auth-help-text">Sign-in is not switched on yet. Please contact your manager.</p>}
       </SignInCards>
       </div>
-      {/* What the system is for, shown beside the form: the three PDPA time limits. */}
+      {/* What the system is for, beside the form: the clock and the three PDPA time limits. */}
       <aside className="auth-show" aria-label="What this system tracks">
-        <p className="auth-show-k">Personal data breach response</p>
+        <p className="auth-show-k"><Icon name="shield" />Data Breach System</p>
         <h2>Every breach, every deadline, in one place.</h2>
-        <div className="auth-dots" aria-hidden="true">{Array.from({ length: 72 }, (_, n) => <i key={n} className={n < 30 ? "on" : undefined} />)}</div>
-        <p className="auth-dots-cap">The 72-hour clock starts when the business becomes aware.</p>
-        <ol className="auth-rules">
-          <li><span className="run"><Icon name="clock" /></span><b>72 hours</b><small>Notify the Commissioner</small></li>
-          <li><span className="seven"><Icon name="users" /></span><b>7 days</b><small>Tell the people affected, if harm is likely</small></li>
-          <li><span className="thirty"><Icon name="mail" /></span><b>30 days</b><small>Send any further information</small></li>
-        </ol>
+        <div className="auth-clock">
+          <ClockRing used={0} tone="idle" big="72 h" small="the legal limit" label="72 hours to tell the Commissioner" size={150} />
+          <dl className="auth-rules">
+            <div><dt><span>72 h</span>The Commissioner</dt><dd>From when the business becomes aware</dd></div>
+            <div><dt><span>7 days</span>The people affected</dt><dd>If the breach is likely to cause them harm</dd></div>
+            <div><dt><span>30 days</span>Further information</dt><dd>If the Commissioner asks for more</dd></div>
+          </dl>
+        </div>
+        <p className="auth-show-foot">Report a breach straight away, even if you are not sure. The clock starts when the business finds out, not when you sign in.</p>
       </aside>
       </div>
     </main>

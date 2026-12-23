@@ -244,7 +244,7 @@ export default async function Page({ params, searchParams }: {
         {canEdit && sentC && current?.notify_commissioner && !openUpdate && f30?.status === "open" && <NothingMore incidentId={id} />}
       </div>
       <aside className="inv-side inc-side">
-        {deadlinesCard}
+        {deadlines.length === 0 && deadlinesCard}
         <section className="hub-card" aria-labelledby="who-h">
           <h2 id="who-h" className="inv-h"><Icon name="stamp" />Who approves</h2>
           <p className="inv-sub">A Manager approves the Commissioner notice before it is sent; nobody approves a draft they wrote. With under 6 hours left it may go out without approval, with a reason. The notice to the people affected and extra information need no approval. The system never sends a notice itself.</p>
@@ -281,7 +281,7 @@ export default async function Page({ params, searchParams }: {
           { ok: openTasks.length === 0, text: openTasks.length ? `${openTasks.length} task${openTasks.length === 1 ? " is" : "s are"} still open` : "Every task is done" },
           { ok: !deadlines.some((d) => d.status === "open"), text: deadlines.some((d) => d.status === "open") ? "Some deadlines are still open" : "Every deadline is met or not needed" },
         ]} />
-        {deadlinesCard}
+        {deadlines.length === 0 && deadlinesCard}
       </aside>
     </div>
   );
