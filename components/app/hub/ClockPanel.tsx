@@ -1,9 +1,7 @@
-import ClockRing, { type RingTone } from "./ClockRing";
 import { klDateTime, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "./ClockExplorer";
 
-// The right-hand side of a console: the 72-hour ring and, beside it, the
-// deadlines that go with it, each said once. Home and the incident page share it.
+// An incident's deadlines as rows, each said once. Home and the incident page share them.
 export type DlRow = { key: string; span: string; name: string; state: string; tone?: "late" | "warn" | "ok" | ""; line: string };
 
 const kl = (iso: string) => klDateTime.format(new Date(iso));
@@ -25,26 +23,4 @@ export function deadlineRows(ds: Deadline[], now: number): DlRow[] {
     const state = t === "commissioner_72h" ? (left.overdue ? "Overdue" : "Running") : left.text;
     return { ...base, state, tone: left.overdue ? "late" : soon ? "warn" : "", line: `${left.overdue ? "Was due" : "Due"} ${kl(d.due_at)}` };
   });
-}
-
-export default function ClockPanel({ clock, title, rows }: {
-  clock: { tone: RingTone; used: number; big: string; small: string; label: string };
-  title: string; rows: DlRow[];
-}) {
-  return (
-    <div className="cpanel">
-      <ClockRing {...clock} size={164} />
-      <div className="cpanel-rows">
-        <p className="cpanel-h">{title}</p>
-        <dl>
-          {rows.map((r) => (
-            <div key={r.key} className={r.tone || undefined}>
-              <dt><span className="mono">{r.span}</span>{r.name}</dt>
-              <dd>{r.state && <b>{r.state}</b>}{r.line && <small>{r.line}</small>}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  );
 }

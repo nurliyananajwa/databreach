@@ -1,0 +1,60 @@
+/* Home for staff (see dash.css for panels, pills, the clock bead and rows). */
+.sh { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
+.sh-hero { grid-column: 1 / 9; padding: 24px 26px; }
+.sh-after { grid-column: 9 / 13; }
+.sh-mine { grid-column: 1 / 9; }
+.sh-tasks { grid-column: 9 / 13; }
+.sh-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.sh-eyebrow .lamp { width: 8px; height: 8px; border-radius: 50%; background: #15894f; box-shadow: 0 0 0 4px #15894f22; }
+.sh-hero h1 { margin-top: 10px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; }
+.sh-lead { margin-top: 8px; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.sh-cta { align-self: flex-start; margin-top: 18px; height: 46px; padding: 0 22px; font-size: 15.5px; }
+.sh-cta svg { width: 17px; height: 17px; }
+.sh-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 20px; }
+.sh-kinds li { display: grid; gap: 4px; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.sh-kinds b { margin-top: 6px; font-size: 14.5px; font-weight: 600; }
+.sh-kinds small { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.sh-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; }
+.sh-ic svg { width: 18px; height: 18px; }
+.sh-ic.a { background: linear-gradient(180deg, #3172f2, #2563eb); }
+.sh-ic.b { background: linear-gradient(180deg, #8650ef, #7c3aed); }
+.sh-ic.c { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
+.sh-clock .sub { font-size: 14px; }
+.sh-reports { display: grid; gap: 8px; }
+.sh-reports a { display: grid; grid-template-columns: 110px minmax(0, 1fr) 260px; align-items: center; gap: 16px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; transition: transform .2s; }
+.sh-reports a:hover { transform: translateY(-1px); }
+.sh-code { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; }
+.sh-code small { font-family: var(--font-body); font-size: 11.5px; font-weight: 400; }
+.done .sh-code { background: linear-gradient(180deg, #15894f, #14864f); }
+.sh-what { display: grid; gap: 2px; min-width: 0; }
+.sh-what b { font-size: 15px; font-weight: 600; }
+.sh-what small { font-size: 13px; color: var(--muted); }
+.sh-reports .dash-steps { margin: 0; }
+.sh-tasklist { display: grid; gap: 8px; }
+.sh-tasklist a { display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; }
+.sh-tasklist b { font-size: 14.5px; font-weight: 600; }
+.sh-tasklist small { font-size: 13px; color: var(--muted); }
+.sh-tasklist .late a { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; box-shadow: 0 10px 20px -14px #e11d4888; }
+.sh-tasklist .late small { color: #fff; }
+.sh-late { margin-top: auto; padding-top: 10px; font-size: 13.5px; font-weight: 600; color: #c8173f; }
+.sh-quiet { font-size: 14px; color: var(--muted); }
+.sh-empty { display: grid; justify-items: center; gap: 6px; padding: 24px; text-align: center; }
+.sh-empty p { font-size: 14px; color: var(--muted); }
+.sh-feedpage { grid-template-rows: none; height: auto; min-height: max(640px, calc(100svh - 106px)); }
+.sh-feedpage > .dash-panel { grid-column: 1 / -1; }
+.sh-feed li { grid-template-columns: auto minmax(0, 1fr) auto; }
+.sh-feed .dot { width: 8px; height: 8px; margin: 0 11px; border-radius: 50%; background: #c3cad8; }
+.sh-feed .urgent .dot { background: #e11d48; box-shadow: 0 0 0 4px #e11d4822; }
+@media (max-width: 1180px) {
+  .sh { height: auto; grid-template-rows: none; }
+  .sh-hero, .sh-after, .sh-mine, .sh-tasks { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .sh-kinds { grid-template-columns: 1fr; }
+  .sh-reports a { grid-template-columns: 1fr; }
+  .sh-hero h1 { font-size: 32px; }
+}
+.sh-clock { display: flex; align-items: center; gap: 16px; }
+.sh-clock .sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.sh-reports a { padding: 8px 14px 8px 8px; grid-template-columns: 96px minmax(0, 1fr) 250px; }
+.sh-code { padding: 7px 10px; }
