@@ -4,7 +4,7 @@ import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import Icon from "@/components/app/hub/icons";
 import { klDateTime } from "@/lib/incidents";
-import { NOTICE_NAME, type Notice } from "@/lib/notices";
+import { NOTICE_NAME, needsApproval, type Notice } from "@/lib/notices";
 import NoticeCard from "../incidents/NoticeCard";
 import { periodLong } from "@/lib/saved-reports";
 import "./approvals.css";
@@ -32,8 +32,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const reports = (reportsQ.data ?? []).filter((r) => r.prepared_by !== me.id);
   const all = (noticesQ.data ?? []) as Notice[];
   const waiting = all.filter((n) => n.status === "pending_approval");
-  // Done: everything a Manager has already handled, newest first.
-  const done = all.filter((n) => n.status !== "pending_approval" && n.status !== "draft")
+  // Done: what a Manager has handled, newest first. Only the Commissioner notice
+  // goes through approval; one sent without approval (under 6 hours left) was
+  // never handled here, so it is left out too.
+  const done = all.filter((n) => needsApproval(n.recipient) && n.status !== "pending_approval" && n.status !== "draft" && (n.approved_by || n.status === "returned"))
     .sort((a, b) => (b.approved_at ?? b.created_at).localeCompare(a.approved_at ?? a.created_at));
   const returned = done.filter((n) => n.status === "returned").length;
   const doneView = sp.view === "done";

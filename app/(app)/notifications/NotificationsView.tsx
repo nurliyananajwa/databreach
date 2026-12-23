@@ -23,9 +23,24 @@ const GROUPS: { label: string; kinds: AlertKind[] }[] = [
   { label: "Notices to approve or approved", kinds: ["approval", "approved", "returned"] },
   { label: "Saved reports", kinds: ["report_approval", "report_approved", "report_returned"] },
 ];
-// the same promise the page made before, in short lines
-const TOLD_LEAD = ["A breach is reported", "A notice needs approval", "A task is given to you", "24 and 6 hours before a deadline"];
-const TOLD: Record<Role, string[]> = { dp_lead: TOLD_LEAD, manager: TOLD_LEAD, staff: ["A task is given to you"] };
+// Who gets which alert, as the database triggers send them (migrations 16 to 18).
+const TOLD: Record<Role, string[]> = {
+  dp_lead: [
+    "Someone reports a breach",
+    "A notice you sent for approval is approved or sent back",
+    "A saved report is approved or sent back",
+    "24 hours and 6 hours before each deadline, and when it passes",
+    "A task is given to you, or a task you gave is done",
+  ],
+  manager: [
+    "A notice or a saved report is waiting for your approval",
+    "A Commissioner notice is sent without approval",
+    "A deadline passes, or a notice waiting for you is due within 24 hours",
+    "A breach is reported and no Compliance Officer can take it",
+    "A task is given to you",
+  ],
+  staff: ["A task is given to you"],
+};
 
 // Draws the Notifications page. Kept apart from page.tsx (which loads the
 // data) so it can also be checked with sample alerts.

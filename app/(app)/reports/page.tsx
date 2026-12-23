@@ -66,7 +66,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <dt>Commissioner told in time</dt>
               {s.needed ? <><dd>{s.onTime}</dd><small>of {s.needed} required{s.late ? ` · ${s.late} late` : ""}{s.notYet ? ` · ${s.notYet} not yet` : ""}</small></> : <><dd>0</dd><small>none required yet</small></>}
             </div>
-            <div><dt>People affected</dt>{s.allPending ? <><dd>–</dd><small>awaiting estimate</small></> : <><dd>{s.people.toLocaleString("en-MY")}</dd><small>{s.pendingLabel || "best estimates"}</small></>}</div>
+            <div className="stack"><dt>People affected</dt>{s.allPending ? <><dd>–</dd><small>awaiting estimate</small></> : <><dd>{s.people.toLocaleString("en-MY")}</dd><small>{s.pendingLabel || "best estimates"}</small></>}</div>
             <div className={s.sensitive ? "sens" : undefined}><dt>Sensitive data</dt><dd>{s.sensitive}</dd><small>of {s.total} incidents</small></div>
           </dl>
 

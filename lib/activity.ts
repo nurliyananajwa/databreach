@@ -4,6 +4,7 @@ const WORDS: Record<string, string> = {
   organisations: "organisation setting", data_sets: "data set", data_fields: "data field", incidents: "incident",
   decisions: "decision", notifications: "notice", tasks: "task", profiles: "user", invitations: "invitation",
   assessments: "assessment", deadlines: "deadline", incident_data_sets: "linked data set", exposed_fields: "exposed field",
+  reports: "saved report", alerts: "notification",
 };
 const ACTION: Record<string, string> = { insert: "added", update: "changed", delete: "removed" };
 

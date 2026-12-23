@@ -9,7 +9,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "databreach-unit-"));
 execFileSync(process.execPath, [
-  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts",
+  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts", "lib/activity.ts",
   "--module", "commonjs", "--moduleResolution", "node", "--target", "ES2022",
   "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
 ], { cwd: root, stdio: "inherit" });
@@ -165,4 +165,15 @@ test("record validation is visible until a successful draft save", () => {
   assert.deepEqual(recordMessageForDraft(error, corrected.draftRevision), {});
   const newError = {error:"Choose how it was sent", draftRevision:corrected.draftRevision};
   assert.equal(recordMessageForDraft(newError, corrected.draftRevision).error, newError.error);
+});
+
+const { describeChange } = require(path.join(out, "activity.js"));
+test("every audited table reads as a plain noun, never its table name", () => {
+  const tables = ["organisations", "data_sets", "data_fields", "incidents", "decisions", "notifications", "tasks", "profiles", "invitations",
+    "assessments", "deadlines", "incident_data_sets", "exposed_fields", "reports", "alerts"];
+  for (const t of tables) for (const a of ["insert", "update", "delete"]) {
+    const line = describeChange(t, a);
+    assert.ok(!line.includes(t), `${t}:${a} reads "${line}"`);
+  }
+  assert.equal(describeChange("reports", "update"), "Changed a saved report");
 });

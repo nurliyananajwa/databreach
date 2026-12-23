@@ -759,8 +759,8 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .reg-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .reg-table tbody tr.has-extra { border-bottom: 0; padding-bottom: 0; }
   .reg-table tbody tr.reg-extra { padding-top: 0; }
-  .reg-table tbody tr.reg-extra > td { padding: 4px 0; box-shadow: none; }
-  .reg-table td, .reg-table tbody th { border: 0; padding: 4px 0; }
+  .reg-table tbody tr.reg-extra > td { padding: 4px 16px; box-shadow: none; }
+  .reg-table td, .reg-table tbody th { border: 0; padding: 4px 16px; }
   .reg-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); }
   .ntc-steps li { font-size: 11px; }
   .tsk-list li { flex-wrap: wrap; }
