@@ -17,6 +17,10 @@ type Incident = {
   deadlines: Deadline[]; decisions: Decision[]; assessments: { run_no: number }[];
 };
 
+// Made once: a formatter is slow to create, and the month strip reads every incident.
+const MONTH_KEY = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" });
+const MONTH_LABEL = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
+
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const db = await createClient();
   const [, sp, incidents, people] = await Promise.all([
@@ -74,10 +78,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   };
 
   // Reported per month, last 6 months (open and closed), for the foot of the list.
-  const monthKey = (d: Date) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(d);
+  const perMonth = all.reduce((m, x) => { const k = MONTH_KEY.format(new Date(x.row.reported)); return m.set(k, (m.get(k) ?? 0) + 1); }, new Map<string, number>());
   const months = Array.from({ length: 6 }, (_, k) => { const d = new Date(now); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - 5 + k); return d; })
-    .map((d) => ({ label: new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" }).format(d),
-      n: all.filter((x) => monthKey(new Date(x.row.reported)) === monthKey(d)).length }));
+    .map((d) => ({ label: MONTH_LABEL.format(d), n: perMonth.get(MONTH_KEY.format(d)) ?? 0 }));
 
   return (
     <main id="main" className="dash il">

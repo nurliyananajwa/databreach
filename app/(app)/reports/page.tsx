@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import Icon from "@/components/app/hub/icons";
 import BarChart from "@/components/app/BarChart";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
-import { decisionShort, toldLate, type RegisterRow } from "@/lib/register";
+import { decisionShort, isUndecided, toldLate, type RegisterRow } from "@/lib/register";
 import { STAGES, filterText, inReport, monthLabel, readReportFilters, reportQuery, summarise } from "@/lib/reports";
 import "./reports.css";
 
@@ -31,8 +31,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const q = reportQuery(f);
   const many = s.months.length > 12;
   const lead = me.role === "dp_lead";
-  const decisions = (["Commissioner and people", "Commissioner only", "Register only", "Not decided yet"] as const)
-    .map((label, i) => ({ label, n: rows.filter((r) => decisionShort(r) === label).length, tone: ["run2", "run", "", "warn"][i] }));
+  // An out-of-date decision no longer stands, so it counts as not decided.
+  const kindOf = (r: RegisterRow) => (isUndecided(r) ? "Not decided or out of date" : decisionShort(r));
+  const decisions = (["Commissioner and people", "Commissioner only", "Register only", "Not decided or out of date"] as const)
+    .map((label, i) => ({ label, n: rows.filter((r) => kindOf(r) === label).length, tone: ["run2", "run", "", "warn"][i] }));
   const types = s.byType.filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
   const hit = rows.filter((r) => r.individuals_affected !== null).sort((a, b) => b.individuals_affected! - a.individuals_affected!).slice(0, 6);
   const most = Math.max(1, ...hit.map((r) => r.individuals_affected!));
@@ -62,7 +64,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <div><dt>Incidents</dt><dd>{s.total}</dd><small>{s.open} open · {s.total - s.open} closed</small></div>
             <div className={s.late ? "late" : s.needed && s.onTime === s.needed ? "done" : undefined}>
               <dt>Commissioner told in time</dt>
-              {s.needed ? <><dd>{s.onTime}</dd><small>of {s.needed} required{s.late ? ` · ${s.late} late` : ""}</small></> : <><dd>0</dd><small>none required yet</small></>}
+              {s.needed ? <><dd>{s.onTime}</dd><small>of {s.needed} required{s.late ? ` · ${s.late} late` : ""}{s.notYet ? ` · ${s.notYet} not yet` : ""}</small></> : <><dd>0</dd><small>none required yet</small></>}
             </div>
             <div><dt>People affected</dt>{s.allPending ? <><dd>–</dd><small>awaiting estimate</small></> : <><dd>{s.people.toLocaleString("en-MY")}</dd><small>{s.pendingLabel || "best estimates"}</small></>}</div>
             <div className={s.sensitive ? "sens" : undefined}><dt>Sensitive data</dt><dd>{s.sensitive}</dd><small>of {s.total} incidents</small></div>

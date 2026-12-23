@@ -41,8 +41,9 @@ async function load(me: CurrentUser) {
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
     // Staff can't read decisions; this says, for their own reports, whether a notice is needed.
     lead ? Promise.resolve({ data: [], error: null }) : db.rpc("my_report_steps"),
-    // For the data map: which data sets each incident involves.
-    lead ? db.from("incident_data_sets").select("incident_id, data_set_id") : Promise.resolve({ data: [] }),
+    // For the data map: which data sets each open incident involves (only open
+    // ones, so the 1,000-row limit of one request is not reached by old breaches).
+    lead ? db.from("incident_data_sets").select("incident_id, data_set_id, incidents!inner(status)").neq("incidents.status", "closed") : Promise.resolve({ data: [] }),
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
   ]);
