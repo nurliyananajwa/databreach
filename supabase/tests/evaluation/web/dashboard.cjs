@@ -9,7 +9,7 @@ const role = { dp_lead: "Compliance Officer", manager: "Manager" };
 async function person(browser, r) { const p = await (await browser.newContext({ viewport: { width: 1366, height: 900 }, timezoneId: "Asia/Kuala_Lumpur" })).newPage(); p.setDefaultTimeout(15000);
   await p.goto(BASE + "/sign-in"); await p.getByRole("button", { name: /Use a demo account/ }).click(); await p.getByLabel("Demo account").selectOption(r); await p.getByRole("button", { name: "Sign in", exact: true }).click(); await p.waitForURL("**/home"); return p; }
 const go = async (p, u) => { await p.goto(BASE + u, { waitUntil: "networkidle" }); };
-const stats = async (p) => Object.fromEntries(await Promise.all((await p.locator(".hub-stats > div").all()).map(async (d) => [await d.locator("dt").innerText(), await d.locator("dd").innerText()])));
+const stats = async (p) => Object.fromEntries(await Promise.all((await p.locator(".hub-stats > div").all()).map(async (d) => [(await d.locator("dt").innerText()).toLowerCase(), (await d.locator("dd, small").allInnerTexts()).join(" ")])));
 
 // ---- the same figures, straight from the tables
 const I = "public.incidents i", OPEN = "i.status<>'closed'";
@@ -39,7 +39,7 @@ async function compare(p, r) {
   const late = one("select count(*) from public.tasks where completed_at is null and due_at<now()"); check("Home", who, "Says that a task is overdue", late > 0, r === "manager" ? /Overdue|A task is overdue/.test(body) : body.includes("A task is overdue"));
   if (r === "dp_lead") {
     const un = body.match(/(\d+) incidents? not assessed yet/); check("Home", who, "Incidents not assessed yet", one(`select count(*) from ${I} where i.status='reported'`), un ? num(un[1]) : "not shown");
-    const inv = body.slice(body.indexOf("Data inventory")); check("Home", who, "Active data sets", one("select count(*) from public.data_sets where status='active'"), num(inv.match(/([\d,]+) ?data sets/)[1]));
+    const inv = body; check("Home", who, "Active data sets", one("select count(*) from public.data_sets where status='active'"), num(inv.match(/([\d,]+) ?data sets/)[1]));
     check("Home", who, "Data sets without an owner", one("select count(*) from public.data_sets where status='active' and owner_id is null"), num(inv.match(/(\d+) without an owner/)[1]));
     check("Home", who, "Sensitive fields", one("select count(*) from public.data_fields where is_sensitive"), num(inv.match(/Sensitive fields: (\d+)/)[1])); check("Home", who, "All fields", one("select count(*) from public.data_fields"), num(inv.match(/All fields: (\d+)/)[1]));
   } else {
@@ -49,10 +49,10 @@ async function compare(p, r) {
   await go(p, "/incidents"); let s = await stats(p); await p.screenshot({ path: `${SHOTS}/dash-incidents-${r}.png` });
   check("Incidents", who, "Open", one(`select count(*) from ${I} where ${OPEN}`), num(s.open)); check("Incidents", who, "Overdue", one(`select count(*) from ${I} where ${OPEN} and ${RUN}<now()`), num(s.overdue));
   check("Incidents", who, "Not assessed", one(`select count(*) from ${I} where status='reported'`), num(s["not assessed"])); check("Incidents", who, "Decided", one(`select count(*) from ${I} where status in ('decided','notified','follow_up')`), num(s.decided));
-  const list = await p.locator(".inc-list li").allInnerTexts(); check("Incidents", who, "Decision out of date (marked in the list, where no deadline has passed)", v("count(*)", `status<>'closed' and d_id is not null and not cur and not coalesce((select min(d.due_at) from public.deadlines d where d.incident_id=v.id and d.status='open' and not d.provisional)<now(),false)`), list.filter((x) => x.includes("Decision out of date")).length);
+  const list = await p.locator(".inc-list > li").allInnerTexts(); check("Incidents", who, "Decision out of date (marked in the list, where no deadline has passed)", v("count(*)", `status<>'closed' and d_id is not null and not cur and not coalesce((select min(d.due_at) from public.deadlines d where d.incident_id=v.id and d.status='open' and not d.provisional)<now(),false)`), list.filter((x) => x.includes("Decision out of date")).length);
   check("Incidents", who, "Rows that say \"No deadline\"", v("count(*)", `status<>'closed' and d_id is null and not exists(select 1 from public.deadlines d where d.incident_id=v.id and d.status='open' and not d.provisional)`), list.filter((x) => x.includes("No deadline")).length);
   for (const [t, l] of Object.entries(TYPES)) { const row = p.locator(".inc-types > div", { has: p.getByText(l, { exact: true }) }); check("Incidents", who, `Open, ${l}`, one(`select count(*) from ${I} where ${OPEN} and incident_type='${t}'`), (await row.count()) ? num(await row.locator("dd").innerText()) : 0); }
-  await go(p, "/incidents?view=closed"); check("Incidents", who, "Closed", one(`select count(*) from ${I} where status='closed'`), await p.locator(".inc-list li").count());
+  await go(p, "/incidents?view=closed"); check("Incidents", who, "Closed", one(`select count(*) from ${I} where status='closed'`), await p.locator(".inc-list > li").count());
   // Register
   await go(p, "/register"); s = await stats(p); await p.screenshot({ path: `${SHOTS}/dash-register-${r}.png` });
   check("Register", who, "Breaches recorded", one(`select count(*) from ${I}`), num(s["breaches recorded"])); check("Register", who, "Rows in the register", one(`select count(*) from ${I}`), await p.locator(".reg-table tbody tr:not(.reg-extra)").count());
@@ -61,26 +61,28 @@ async function compare(p, r) {
   for (const [view, label, w] of [["notified", "Notified", "csent is not null or ssent is not null"], ["register", "Register only", "cur and not nc and not ns"]]) { await go(p, `/register?view=${view}`); check("Register", who, `${label} (view)`, v("count(*)", w), await p.locator(".reg-table tbody tr:not(.reg-extra)").count()); }
   // Audit log (Manager only)
   if (r === "manager") {
-    await go(p, "/audit"); const a = (await p.locator("main").innerText()).replace(/\s+/g, " "), month = "org_id='00000000-0000-0000-0000-0000000000a1' and table_name<>'deadlines' and created_at>now()-interval '30 days'";
-    check("Audit log", who, "Changes in the last 30 days", one(`select count(*) from public.audit_log where ${month}`), num((a.match(/of \d+ people ([\d,]+) changes/i) ?? [])[1]));
-    check("Audit log", who, "People who made changes in the last 30 days", one(`select count(distinct actor_id) from public.audit_log where ${month}`), num((a.match(/([\d,]+) ?of \d+ people/i) ?? [])[1]));
-    check("Audit log", who, "Changes in the last 24 hours", one("select count(*) from public.audit_log where org_id='00000000-0000-0000-0000-0000000000a1' and table_name<>'deadlines' and created_at>now()-interval '1 day'"), num((a.match(/([\d,]+) ?changes/i) ?? [])[1]));
+    await go(p, "/audit"); s = await stats(p); const org = "org_id='00000000-0000-0000-0000-0000000000a1' and table_name<>'deadlines'", month = `${org} and created_at>now()-interval '30 days'`;
+    check("Audit log", who, "Changes in the last 30 days", one(`select count(*) from public.audit_log where ${month}`), num(s["last 30 days"]));
+    check("Audit log", who, "People who made changes in the last 30 days", one(`select count(distinct actor_id) from public.audit_log where ${month}`), num(s["people who changed things"]));
+    check("Audit log", who, "Changes in the last 24 hours", one(`select count(*) from public.audit_log where ${org} and created_at>now()-interval '1 day'`), num(s["last 24 hours"]));
   }
   // Tasks
-  await go(p, "/tasks"); check("Tasks", who, "Open tasks", one("select count(*) from public.tasks where completed_at is null"), num(await p.locator(".hub-tabs-note").innerText()));
-  await go(p, "/tasks?view=overdue"); check("Tasks", who, "Overdue tasks", late, num(await p.locator(".hub-tabs-note").innerText())); await go(p, "/tasks?view=done"); check("Tasks", who, "Finished tasks", one("select count(*) from public.tasks where completed_at is not null"), num(await p.locator(".hub-tabs-note").innerText()));
+  await go(p, "/tasks"); s = await stats(p); check("Tasks", who, "Open tasks", one("select count(*) from public.tasks where completed_at is null"), num(s.open));
+  check("Tasks", who, "Overdue tasks", late, num(s.overdue)); check("Tasks", who, "Finished tasks", one("select count(*) from public.tasks where completed_at is not null"), num(s.done));
   // Reports: this year (what it opens with), then the last 36 months
   const y = sql("select to_char(now() at time zone 'Asia/Kuala_Lumpur','YYYY')"), thisM = sql("select to_char(now() at time zone 'Asia/Kuala_Lumpur','YYYY-MM')");
   for (const [name, url, from] of [["Reports, this year", "/reports", `${y}-01`], ["Reports, three years", `/reports?from=${y - 2}-01&to=${thisM}`, `${y - 2}-01`]]) {
     await go(p, url); const w = `m between '${from}' and '${thisM}'`, m = (await p.locator("main").innerText()).replace(/\s+/g, " "); if (url === "/reports") await p.screenshot({ path: `${SHOTS}/dash-reports-${r}.png`, fullPage: true });
-    const card = (t) => p.locator("section.hub-card, article.hub-card, .hub-card").filter({ has: p.getByRole("heading", { name: t, exact: true }) }).first(); const big = async (t) => num(await card(t).locator(".hub-big").innerText()); const g = (re) => num((m.match(re) ?? [])[1]);
-    check(name, who, "Incidents", v("count(*)", w), await big("Incidents")); check(name, who, "Open", v("count(*)", `${w} and status<>'closed'`), g(/Open: ([\d,]+)/)); check(name, who, "Closed", v("count(*)", `${w} and status='closed'`), g(/Closed: ([\d,]+)/));
-    check(name, who, "Commissioner told in time", v("count(*)", `${w} and csent<=aware_at+interval '72 hours'`), await big("Commissioner told in time")); check(name, who, "Commissioner notice required", v("count(*)", `${w} and cur and nc`), g(/of ([\d,]+) required/));
-    check(name, who, "Told late", v("count(*)", `${w} and csent>aware_at+interval '72 hours'`), g(/Late: ([\d,]+)/)); check(name, who, "Not told yet", v("count(*)", `${w} and cur and nc and csent is null`), g(/Not yet: ([\d,]+)/)); check(name, who, "Decision pending or out of date", v("count(*)", `${w} and not coalesce(cur,false)`), g(/pending or out of date: ([\d,]+)/));
-    check(name, who, "People affected", v("sum(individuals_affected)", w), await big("People affected")); check(name, who, "Sensitive data", v("count(*)", `${w} and sens`), g(/Sensitive data: ([\d,]+)/)); check(name, who, "Register only", v("count(*)", `${w} and cur and not nc and not ns`), g(/Register only: ([\d,]+)/));
+    s = await stats(p); const g = (t, re) => num((t.match(re) ?? [])[1]), told = s["commissioner told in time"];
+    const kinds = Object.fromEntries(await p.locator(".reg-kinds li").evaluateAll((x) => x.map((e) => [e.textContent.replace(/^[\d,]+/, ""), e.querySelector("b").textContent])));
+    check(name, who, "Incidents", v("count(*)", w), num(s.incidents)); check(name, who, "Open", v("count(*)", `${w} and status<>'closed'`), g(s.incidents, /([\d,]+) open/)); check(name, who, "Closed", v("count(*)", `${w} and status='closed'`), g(s.incidents, /([\d,]+) closed/));
+    check(name, who, "Commissioner told in time", v("count(*)", `${w} and csent<=aware_at+interval '72 hours'`), num(told)); check(name, who, "Commissioner notice required", v("count(*)", `${w} and cur and nc`), g(told, /of ([\d,]+) required/));
+    check(name, who, "Told late", v("count(*)", `${w} and csent>aware_at+interval '72 hours'`), g(told, /([\d,]+) late/)); check(name, who, "Not told yet", v("count(*)", `${w} and cur and nc and csent is null`), (m.match(/([\d,]+) not (?:told )?yet|Not yet: ([\d,]+)/i) ?? []).slice(1).find(Boolean) ?? "not shown");
+    check(name, who, "Decision pending or out of date", v("count(*)", `${w} and not coalesce(cur,false)`), num(Object.entries(kinds).find(([k]) => /not decided|pending|out of date/i.test(k))?.[1])); check(name, who, "Register only", v("count(*)", `${w} and cur and not nc and not ns`), num(kinds["Register only"]));
+    check(name, who, "People affected", v("sum(individuals_affected)", w), num(s["people affected"])); check(name, who, "Sensitive data", v("count(*)", `${w} and sens`), num(s["sensitive data"]));
     const table = async (cap) => Object.fromEntries(await p.locator("figure table", { hasText: cap }).locator("tr").evaluateAll((x) => x.map((e) => [e.children[0].textContent, e.children[1].textContent])));
     const months = Object.values(await table("Incidents by month")).map(Number), want = sql(`${V}, c as (select to_char(g,'YYYY-MM') m from generate_series('${from}-01'::date,'${thisM}-01'::date,'1 month') g) select string_agg((select count(*) from v where v.m=c.m)::text, ',' order by c.m) from c`); check(name, who, "Every month in the chart", want, months.join(","));
-    const types = await table("Incidents by type"); for (const [t, l] of Object.entries(TYPES)) check(name, who, `Type: ${l}`, v("count(*)", `${w} and incident_type='${t}'`), num(types[l]));
+    const types = Object.fromEntries(await p.locator(".rpt-bars > div").evaluateAll((x) => x.map((e) => [e.querySelector("dt").textContent, e.querySelector("dd").textContent]))); for (const [t, l] of Object.entries(TYPES)) check(name, who, `Type: ${l}`, v("count(*)", `${w} and incident_type='${t}'`), num(types[l] ?? 0));
     const cells = await p.locator(".rpt-matrix tbody tr").evaluateAll((x) => x.map((e) => [...e.querySelectorAll("td")].map((c) => c.textContent).join(","))); for (const [k, t] of Object.keys(TYPES).entries()) check(name, who, `Type and stage row: ${TYPES[t]}`, [...Object.keys(STAGES).map((st) => v("count(*)", `${w} and incident_type='${t}' and status='${st}'`)), v("count(*)", `${w} and incident_type='${t}'`)].join(","), cells[k]);
     for (const [st, l] of Object.entries(STAGES)) check(name, who, `Stage: ${l}`, v("count(*)", `${w} and status='${st}'`), num(await p.locator(".rpt-stages li", { hasText: l }).locator("b").innerText()));
   }
