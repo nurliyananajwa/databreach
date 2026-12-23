@@ -81,13 +81,12 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const ftasks = focus ? d.tasksBy[focus.code] : undefined;
 
   // ---- what else waits for this person (not about a breach's step) ----
-  const lateList = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now);
-  const unread = d.alerts.length;
+  // overdue tasks of the breach above are in its fact strip, so only the others here
+  const lateList = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now && t.incidents?.code !== focus?.code);
   type Item = { key: string; tone: "late" | "warn" | "plain"; title: string; sub: string; href: string; who?: string | null; tag: string };
   const items: Item[] = [
     ...(lateList.length ? [{ key: "tk", tone: "late" as const, title: lateList.length === 1 ? "A task is overdue" : `${lateList.length} tasks are overdue`, sub: `${lateList[0].title} · ${lateList[0].incidents?.code}${lateList[0].assignee ? ` · ${firstName(lateList[0].assignee)}` : ""}`, href: "/tasks", who: lateList[0].assignee, tag: "Tasks" }] : []),
-    ...(d.noOwner ? [{ key: "ow", tone: "plain" as const, title: `${d.noOwner} without an owner`, sub: `${d.noOwner === 1 ? "A data set has" : "Data sets have"} nobody responsible for ${d.noOwner === 1 ? "it" : "them"}`, href: "/inventory", tag: "Inventory" }] : []),
-    ...(unread ? [{ key: "al", tone: "plain" as const, title: `${unread >= 20 ? "20+" : unread} unread ${unread === 1 ? "notification" : "notifications"}`, sub: "Reminders and replies", href: "/notifications", tag: "Read" }] : []),
+    ...(d.noOwner ? [{ key: "ow", tone: "plain" as const, title: `${plural(d.noOwner, "data set")} without an owner`, sub: "Every data set needs someone responsible for it", href: "/inventory", tag: "Inventory" }] : []),
   ];
 
   // ---- figures ----
@@ -120,7 +119,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
                 </ol>
                 {step < 4 ? (
                   <div className="lh-next">
-                    <div><small>Next step</small><b>{BREACH_STEPS[step].label}</b><p>{NEXT[step]}</p></div>
+                    <div><small>Next step · {step + 1} of 4</small><p>{NEXT[step]}</p></div>
                     <Link href={`/incidents/${focus.id}`} className="dash-cta">{BREACH_STEPS[step].label}<Icon name="chev" /><Pending /></Link>
                   </div>
                 ) : (
@@ -134,7 +133,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
               {deadlineRows(focus.deadlines, now).filter((r) => r.key !== run?.type).map((r) => (
                 <div key={r.key}><dt>{r.key === "subjects_7d" ? "People affected told" : r.key === "followup_30d" ? "Further information" : "Commissioner told"}</dt><dd><b className={r.tone || undefined}>{r.state}</b><small>{r.state === "Not started" ? "After the Commissioner is told" : r.line || "\u00a0"}</small></dd></div>
               ))}
-              <div><dt>Tasks</dt><dd><b>{ftasks ? `${ftasks.open} open` : "None"}</b><small className={ftasks?.late ? "late" : undefined}>{ftasks?.late ? `${ftasks.late} overdue` : "\u00a0"}</small></dd></div>
+              <div><dt>Tasks</dt><dd><b>{ftasks ? `${ftasks.open} open` : "None"}</b><small className={ftasks?.late ? "late" : undefined}>{ftasks?.late ? (ftasks.late === 1 ? "A task is overdue" : `${ftasks.late} tasks are overdue`) : "\u00a0"}</small></dd></div>
             </dl>
           </>
         ) : (
@@ -179,7 +178,14 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
               </Link></li>
             ))}
           </ul>
-        ) : <p className="lh-quiet">Nothing else. No task is late and every data set has an owner.</p>}
+        ) : <p className="lh-quiet">Nothing else. No other task is late and every data set has an owner.</p>}
+        <div className="lh-do">
+          <h3>Quick actions</h3>
+          <div><Link href="/inventory/new" className="dash-pill sm"><Icon name="db" />Add a data set<Pending /></Link>
+            <Link href="/reports" className="dash-pill sm"><Icon name="chart" />Make a report<Pending /></Link>
+            <Link href="/register" className="dash-pill sm"><Icon name="book" />Breach register<Pending /></Link>
+            <Link href="/tasks" className="dash-pill sm"><Icon name="check" />All tasks<Pending /></Link></div>
+        </div>
         <div className="lh-limits">
           <h3>The time limits</h3>
           <dl>{LIMITS.map((l) => <div key={l.a}><dt>{l.a}</dt><dd><b>{l.b}</b><small>{l.c}</small></dd></div>)}</dl>
