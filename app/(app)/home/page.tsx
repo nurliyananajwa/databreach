@@ -26,8 +26,9 @@ async function load(me: CurrentUser) {
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
+    // Every open incident, not only the newest: Home counts them (total, by step, not assessed).
     // Step dates and figures for the progress card come along in the same request.
-    db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }).limit(10),
+    db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }),
     lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first

@@ -14,37 +14,37 @@ export const generateMetadata = titleFor("/incidents", "Incidents");
 type Incident = {
   id: string; code: string; title: string; status: string; incident_type: IncidentType;
   reported_by: string; reported_at: string; needs_reassessment: boolean;
+  deadlines: Deadline[]; decisions: Decision[]; assessments: { run_no: number }[];
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const db = await createClient();
-  const [, sp, incidents, deadlines, decisions, runs, people] = await Promise.all([
+  const [, sp, incidents, people] = await Promise.all([
     requirePage("/incidents"),
     searchParams,
-    db.from("incidents").select("id, code, title, status, incident_type, reported_by, reported_at, needs_reassessment").order("reported_at", { ascending: false }),
-    db.from("deadlines").select("incident_id, type, due_at, provisional, met_at, status"),
-    db.from("decisions").select("incident_id, notify_commissioner, notify_subjects, assessment_run, decided_at").order("decided_at", { ascending: false }),
-    db.from("assessments").select("incident_id, run_no").order("assessed_at", { ascending: false }), // newest first: the API caps rows
+    // Deadlines, decisions and assessments come inside their incident. Read as separate
+    // lists they pass the API's 1,000-row limit at a few hundred incidents and get cut short.
+    db.from("incidents").select(`id, code, title, status, incident_type, reported_by, reported_at, needs_reassessment,
+      deadlines(type, due_at, provisional, met_at, status),
+      decisions(notify_commissioner, notify_subjects, assessment_run, decided_at),
+      assessments(run_no)`)
+      .order("reported_at", { ascending: false }).order("decided_at", { referencedTable: "decisions", ascending: false }),
     db.from("profiles").select("id, full_name"),
   ]);
   // Never show an empty list when a request failed: it would read as "no breaches".
-  const failed = [incidents, deadlines, decisions, runs].some((r) => r.error);
+  const failed = Boolean(incidents.error);
 
   const now = Date.now();
   const who = new Map((people.data ?? []).map((p) => [p.id as string, firstName(p.full_name as string)]));
-  const dls = (deadlines.data ?? []) as (Deadline & { incident_id: string })[];
-  const decs = (decisions.data ?? []) as (Decision & { incident_id: string })[];
-  const lastRun = new Map<string, number>();
-  for (const a of runs.data ?? []) lastRun.set(a.incident_id, Math.max(a.run_no, lastRun.get(a.incident_id) ?? 0));
 
-  const all = ((incidents.data ?? []) as Incident[]).map((i) => {
+  const all = ((incidents.data ?? []) as unknown as Incident[]).map((i) => {
     const closed = i.status === "closed";
-    const running = closed ? undefined : runningDeadline(dls.filter((d) => d.incident_id === i.id));
-    const decision = decs.find((d) => d.incident_id === i.id); // newest first
-    const outOfDate = !closed && isOutOfDate(decision, lastRun.get(i.id) ?? 0, i.needs_reassessment);
+    const running = closed ? undefined : runningDeadline(i.deadlines);
+    const decision = i.decisions[0] as Decision | undefined; // newest first
+    const outOfDate = !closed && isOutOfDate(decision, Math.max(0, ...i.assessments.map((a) => a.run_no)), i.needs_reassessment);
     const left = running ? timeLeft(running.due_at, now) : null;
     // "Register only" switches the clocks off; if the facts changed since, rank it by its 72 hours again.
-    const rank = running ?? (outOfDate ? dls.find((d) => d.incident_id === i.id && d.type === "commissioner_72h") : undefined);
+    const rank = running ?? (outOfDate ? i.deadlines.find((d) => d.type === "commissioner_72h") : undefined);
     // A passed deadline is the most urgent thing to say, then an out-of-date decision.
     const chip = outOfDate && !left?.overdue ? { text: "Decision out of date", hot: true }
       : left ? { text: left.text, hot: left.overdue || new Date(running!.due_at).getTime() - now < 24 * 3.6e6 }

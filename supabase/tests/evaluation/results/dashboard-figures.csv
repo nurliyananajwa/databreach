@@ -1,0 +1,213 @@
+page,who,figure,sql,screen,result
+Home,Compliance Officer,Open incidents,93,93,PASS
+Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
+Home,Compliance Officer,Open incidents at step Assess,10,10,PASS
+Home,Compliance Officer,Open incidents at step Decide,0,0,PASS
+Home,Compliance Officer,Open incidents at step Notify,22,22,PASS
+Home,Compliance Officer,Open incidents at step Done,47,47,PASS
+Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
+Home,Compliance Officer,Says that a task is overdue,true,true,PASS
+Home,Compliance Officer,Incidents not assessed yet,14,14,PASS
+Home,Compliance Officer,Active data sets,8,8,PASS
+Home,Compliance Officer,Data sets without an owner,2,2,PASS
+Home,Compliance Officer,Sensitive fields,2,2,PASS
+Home,Compliance Officer,All fields,23,23,PASS
+Incidents,Compliance Officer,Open,93,93,PASS
+Incidents,Compliance Officer,Overdue,46,46,PASS
+Incidents,Compliance Officer,Not assessed,14,14,PASS
+Incidents,Compliance Officer,Decided,69,69,PASS
+Incidents,Compliance Officer,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
+Incidents,Compliance Officer,"Rows that say ""No deadline""",0,0,PASS
+Incidents,Compliance Officer,"Open, Hacking or unauthorised access",12,12,PASS
+Incidents,Compliance Officer,"Open, Lost or stolen device or paper",17,17,PASS
+Incidents,Compliance Officer,"Open, Sent to the wrong person",7,7,PASS
+Incidents,Compliance Officer,"Open, Accidentally shared or published",15,15,PASS
+Incidents,Compliance Officer,"Open, Ransomware or malware",18,18,PASS
+Incidents,Compliance Officer,"Open, Misuse by an insider",14,14,PASS
+Incidents,Compliance Officer,"Open, Other",10,10,PASS
+Incidents,Compliance Officer,Closed,407,407,PASS
+Register,Compliance Officer,Breaches recorded,500,500,PASS
+Register,Compliance Officer,Rows in the register,500,500,PASS
+Register,Compliance Officer,Told in time,246,246,PASS
+Register,Compliance Officer,"Told in time, out of",279,279,PASS
+Register,Compliance Officer,Told late,17,17,PASS
+Register,Compliance Officer,People affected,556598,556598,PASS
+Register,Compliance Officer,Notified (view),263,263,PASS
+Register,Compliance Officer,Register only (view),185,185,PASS
+Tasks,Compliance Officer,Open tasks,19,19,PASS
+Tasks,Compliance Officer,Overdue tasks,12,12,PASS
+Tasks,Compliance Officer,Finished tasks,468,468,PASS
+"Reports, this year",Compliance Officer,Incidents,289,289,PASS
+"Reports, this year",Compliance Officer,Open,71,71,PASS
+"Reports, this year",Compliance Officer,Closed,218,218,PASS
+"Reports, this year",Compliance Officer,Commissioner told in time,143,143,PASS
+"Reports, this year",Compliance Officer,Commissioner notice required,159,159,PASS
+"Reports, this year",Compliance Officer,Told late,4,4,PASS
+"Reports, this year",Compliance Officer,Not told yet,12,12,PASS
+"Reports, this year",Compliance Officer,Decision pending or out of date,21,21,PASS
+"Reports, this year",Compliance Officer,People affected,328101,328101,PASS
+"Reports, this year",Compliance Officer,Sensitive data,38,38,PASS
+"Reports, this year",Compliance Officer,Register only,109,109,PASS
+"Reports, this year",Compliance Officer,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, this year",Compliance Officer,Type: Hacking or unauthorised access,49,49,PASS
+"Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,44,44,PASS
+"Reports, this year",Compliance Officer,Type: Sent to the wrong person,39,39,PASS
+"Reports, this year",Compliance Officer,Type: Accidentally shared or published,32,32,PASS
+"Reports, this year",Compliance Officer,Type: Ransomware or malware,43,43,PASS
+"Reports, this year",Compliance Officer,Type: Misuse by an insider,48,48,PASS
+"Reports, this year",Compliance Officer,Type: Other,34,34,PASS
+"Reports, this year",Compliance Officer,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,33,44","1,2,8,0,0,33,44",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
+"Reports, this year",Compliance Officer,Stage: Reported,5,5,PASS
+"Reports, this year",Compliance Officer,Stage: Assessing,6,6,PASS
+"Reports, this year",Compliance Officer,Stage: Decided,44,44,PASS
+"Reports, this year",Compliance Officer,Stage: Notified,6,6,PASS
+"Reports, this year",Compliance Officer,Stage: Follow-up,10,10,PASS
+"Reports, this year",Compliance Officer,Stage: Closed,218,218,PASS
+"Reports, three years",Compliance Officer,Incidents,500,500,PASS
+"Reports, three years",Compliance Officer,Open,93,93,PASS
+"Reports, three years",Compliance Officer,Closed,407,407,PASS
+"Reports, three years",Compliance Officer,Commissioner told in time,246,246,PASS
+"Reports, three years",Compliance Officer,Commissioner notice required,279,279,PASS
+"Reports, three years",Compliance Officer,Told late,17,17,PASS
+"Reports, three years",Compliance Officer,Not told yet,16,16,PASS
+"Reports, three years",Compliance Officer,Decision pending or out of date,36,36,PASS
+"Reports, three years",Compliance Officer,People affected,556598,556598,PASS
+"Reports, three years",Compliance Officer,Sensitive data,63,63,PASS
+"Reports, three years",Compliance Officer,Register only,185,185,PASS
+"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Compliance Officer,Type: Hacking or unauthorised access,76,76,PASS
+"Reports, three years",Compliance Officer,Type: Lost or stolen device or paper,80,80,PASS
+"Reports, three years",Compliance Officer,Type: Sent to the wrong person,68,68,PASS
+"Reports, three years",Compliance Officer,Type: Accidentally shared or published,61,61,PASS
+"Reports, three years",Compliance Officer,Type: Ransomware or malware,73,73,PASS
+"Reports, three years",Compliance Officer,Type: Misuse by an insider,86,86,PASS
+"Reports, three years",Compliance Officer,Type: Other,56,56,PASS
+"Reports, three years",Compliance Officer,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
+"Reports, three years",Compliance Officer,Stage: Reported,14,14,PASS
+"Reports, three years",Compliance Officer,Stage: Assessing,10,10,PASS
+"Reports, three years",Compliance Officer,Stage: Decided,53,53,PASS
+"Reports, three years",Compliance Officer,Stage: Notified,6,6,PASS
+"Reports, three years",Compliance Officer,Stage: Follow-up,10,10,PASS
+"Reports, three years",Compliance Officer,Stage: Closed,407,407,PASS
+Inventory,Compliance Officer,Active data sets,8,8,PASS
+Inventory,Compliance Officer,With sensitive data,2,2,PASS
+Inventory,Compliance Officer,Without an owner,2,2,PASS
+Inventory,Compliance Officer,Fields listed,23,23,PASS
+Home,Manager,Open incidents,93,93,PASS
+Home,Manager,Open incidents at step Confirm,14,14,PASS
+Home,Manager,Open incidents at step Assess,10,10,PASS
+Home,Manager,Open incidents at step Decide,0,0,PASS
+Home,Manager,Open incidents at step Notify,22,22,PASS
+Home,Manager,Open incidents at step Done,47,47,PASS
+Home,Manager,Most urgent Commissioner deadline,INC-007,INC-007,PASS
+Home,Manager,Says that a task is overdue,true,true,PASS
+Home,Manager,Notices to approve,14,14,PASS
+Home,Manager,Active members,4,4,PASS
+Incidents,Manager,Open,93,93,PASS
+Incidents,Manager,Overdue,46,46,PASS
+Incidents,Manager,Not assessed,14,14,PASS
+Incidents,Manager,Decided,69,69,PASS
+Incidents,Manager,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
+Incidents,Manager,"Rows that say ""No deadline""",0,0,PASS
+Incidents,Manager,"Open, Hacking or unauthorised access",12,12,PASS
+Incidents,Manager,"Open, Lost or stolen device or paper",17,17,PASS
+Incidents,Manager,"Open, Sent to the wrong person",7,7,PASS
+Incidents,Manager,"Open, Accidentally shared or published",15,15,PASS
+Incidents,Manager,"Open, Ransomware or malware",18,18,PASS
+Incidents,Manager,"Open, Misuse by an insider",14,14,PASS
+Incidents,Manager,"Open, Other",10,10,PASS
+Incidents,Manager,Closed,407,407,PASS
+Register,Manager,Breaches recorded,500,500,PASS
+Register,Manager,Rows in the register,500,500,PASS
+Register,Manager,Told in time,246,246,PASS
+Register,Manager,"Told in time, out of",279,279,PASS
+Register,Manager,Told late,17,17,PASS
+Register,Manager,People affected,556598,556598,PASS
+Register,Manager,Notified (view),263,263,PASS
+Register,Manager,Register only (view),185,185,PASS
+Audit log,Manager,Changes in the last 30 days,2456,2456,PASS
+Audit log,Manager,People who made changes in the last 30 days,4,4,PASS
+Audit log,Manager,Changes in the last 24 hours,162,162,PASS
+Tasks,Manager,Open tasks,19,19,PASS
+Tasks,Manager,Overdue tasks,12,12,PASS
+Tasks,Manager,Finished tasks,468,468,PASS
+"Reports, this year",Manager,Incidents,289,289,PASS
+"Reports, this year",Manager,Open,71,71,PASS
+"Reports, this year",Manager,Closed,218,218,PASS
+"Reports, this year",Manager,Commissioner told in time,143,143,PASS
+"Reports, this year",Manager,Commissioner notice required,159,159,PASS
+"Reports, this year",Manager,Told late,4,4,PASS
+"Reports, this year",Manager,Not told yet,12,12,PASS
+"Reports, this year",Manager,Decision pending or out of date,21,21,PASS
+"Reports, this year",Manager,People affected,328101,328101,PASS
+"Reports, this year",Manager,Sensitive data,38,38,PASS
+"Reports, this year",Manager,Register only,109,109,PASS
+"Reports, this year",Manager,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, this year",Manager,Type: Hacking or unauthorised access,49,49,PASS
+"Reports, this year",Manager,Type: Lost or stolen device or paper,44,44,PASS
+"Reports, this year",Manager,Type: Sent to the wrong person,39,39,PASS
+"Reports, this year",Manager,Type: Accidentally shared or published,32,32,PASS
+"Reports, this year",Manager,Type: Ransomware or malware,43,43,PASS
+"Reports, this year",Manager,Type: Misuse by an insider,48,48,PASS
+"Reports, this year",Manager,Type: Other,34,34,PASS
+"Reports, this year",Manager,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
+"Reports, this year",Manager,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,33,44","1,2,8,0,0,33,44",PASS
+"Reports, this year",Manager,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
+"Reports, this year",Manager,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
+"Reports, this year",Manager,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
+"Reports, this year",Manager,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
+"Reports, this year",Manager,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
+"Reports, this year",Manager,Stage: Reported,5,5,PASS
+"Reports, this year",Manager,Stage: Assessing,6,6,PASS
+"Reports, this year",Manager,Stage: Decided,44,44,PASS
+"Reports, this year",Manager,Stage: Notified,6,6,PASS
+"Reports, this year",Manager,Stage: Follow-up,10,10,PASS
+"Reports, this year",Manager,Stage: Closed,218,218,PASS
+"Reports, three years",Manager,Incidents,500,500,PASS
+"Reports, three years",Manager,Open,93,93,PASS
+"Reports, three years",Manager,Closed,407,407,PASS
+"Reports, three years",Manager,Commissioner told in time,246,246,PASS
+"Reports, three years",Manager,Commissioner notice required,279,279,PASS
+"Reports, three years",Manager,Told late,17,17,PASS
+"Reports, three years",Manager,Not told yet,16,16,PASS
+"Reports, three years",Manager,Decision pending or out of date,36,36,PASS
+"Reports, three years",Manager,People affected,556598,556598,PASS
+"Reports, three years",Manager,Sensitive data,63,63,PASS
+"Reports, three years",Manager,Register only,185,185,PASS
+"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Manager,Type: Hacking or unauthorised access,76,76,PASS
+"Reports, three years",Manager,Type: Lost or stolen device or paper,80,80,PASS
+"Reports, three years",Manager,Type: Sent to the wrong person,68,68,PASS
+"Reports, three years",Manager,Type: Accidentally shared or published,61,61,PASS
+"Reports, three years",Manager,Type: Ransomware or malware,73,73,PASS
+"Reports, three years",Manager,Type: Misuse by an insider,86,86,PASS
+"Reports, three years",Manager,Type: Other,56,56,PASS
+"Reports, three years",Manager,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
+"Reports, three years",Manager,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
+"Reports, three years",Manager,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
+"Reports, three years",Manager,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
+"Reports, three years",Manager,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
+"Reports, three years",Manager,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
+"Reports, three years",Manager,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
+"Reports, three years",Manager,Stage: Reported,14,14,PASS
+"Reports, three years",Manager,Stage: Assessing,10,10,PASS
+"Reports, three years",Manager,Stage: Decided,53,53,PASS
+"Reports, three years",Manager,Stage: Notified,6,6,PASS
+"Reports, three years",Manager,Stage: Follow-up,10,10,PASS
+"Reports, three years",Manager,Stage: Closed,407,407,PASS
+Inventory,Manager,Active data sets,8,8,PASS
+Inventory,Manager,With sensitive data,2,2,PASS
+Inventory,Manager,Without an owner,2,2,PASS
+Inventory,Manager,Fields listed,23,23,PASS

@@ -8,7 +8,7 @@ const secret = "local-evaluation-only-secret-000000000000";
 const b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
 const jwt = (role) => { const h = `${b({ alg: "HS256", typ: "JWT" })}.${b({ role, iss: "local", iat: 1700000000, exp: 2200000000 })}`; return `${h}.${crypto.createHmac("sha256", secret).update(h).digest("base64url")}`; };
 fs.rmSync(DIR, { recursive: true, force: true }); fs.mkdirSync(DIR); execFileSync("chown", ["postgres", DIR]);
-fs.writeFileSync("/tmp/pdpa-web/clock", "+0\n");
+fs.writeFileSync("/tmp/pdpa-web/clock", "+0\n"); fs.writeFileSync("/tmp/pdpa-web/delay", "0\n");
 const su = (c) => { const r = spawnSync("su", ["postgres", "-c", c], { stdio: ["ignore", "ignore", "pipe"], encoding: "utf8" }); if (r.status) throw Error(r.stderr); };
 const psql = (db, a) => execFileSync("psql", ["-h", DIR, "-p", PORT, "-U", "postgres", "-d", db, "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", ...a], { encoding: "utf8" });
 su(`${PG}/initdb -D ${DIR}/data -A trust -U postgres`);
@@ -22,22 +22,25 @@ const env = { PATH: process.env.PATH, GOTRUE_DB_DRIVER: "postgres", DATABASE_URL
 execFileSync(auth, ["migrate"], { env, stdio: ["ignore", "ignore", "inherit"], cwd: DIR });
 psql("pdpa", ["-c", `create schema vault; create table vault.secrets (name text primary key, secret text not null);
 create view vault.decrypted_secrets as select name, secret as decrypted_secret from vault.secrets; insert into vault.secrets values ('pdpa_enc_key','local-only'); create schema extensions;
-grant usage on schema auth to anon, authenticated, service_role; grant execute on all functions in schema auth to anon, authenticated, service_role;`]);
+grant usage on schema auth to anon, authenticated, service_role; grant execute on all functions in schema auth to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`]); // Supabase's default
 for (const f of fs.readdirSync(`${ROOT}/supabase/migrations`).filter((f) => f.endsWith(".sql")).sort()) psql("pdpa", ["-f", `${ROOT}/supabase/migrations/${f}`]);
-psql("pdpa", ["-c", `insert into public.organisations (id, name) values ('00000000-0000-0000-0000-0000000000a1','Teras Payroll Solutions Sdn Bhd');
-insert into public.invitations (org_id, email, role) values ('00000000-0000-0000-0000-0000000000a1','manager@test.local','manager'),('00000000-0000-0000-0000-0000000000a1','lead@test.local','dp_lead'),('00000000-0000-0000-0000-0000000000a1','staff@test.local','staff')`]);
-fs.writeFileSync(`${DIR}/rest.conf`, `db-uri = "postgres://authenticator@127.0.0.1:${PORT}/pdpa"\ndb-schemas = "public"\ndb-anon-role = "anon"\njwt-secret = "${secret}"\nserver-port = 3001\nserver-host = "127.0.0.1"\n`);
+psql("pdpa", ["-c", `insert into public.organisations (id, name) values ('00000000-0000-0000-0000-0000000000a1','Teras Payroll Solutions Sdn Bhd'),('00000000-0000-0000-0000-0000000000b2','Harbour Logistics Sdn Bhd');
+insert into public.invitations (org_id, email, role) values ('00000000-0000-0000-0000-0000000000a1','manager@test.local','manager'),('00000000-0000-0000-0000-0000000000a1','lead@test.local','dp_lead'),('00000000-0000-0000-0000-0000000000a1','staff@test.local','staff'),('00000000-0000-0000-0000-0000000000a1','staff2@test.local','staff'),('00000000-0000-0000-0000-0000000000b2','other@test.local','manager'),('00000000-0000-0000-0000-0000000000b2','otherlead@test.local','dp_lead')`]);
+fs.writeFileSync(`${DIR}/rest.conf`, `db-uri = "postgres://authenticator@127.0.0.1:${PORT}/pdpa"\ndb-schemas = "public"\ndb-anon-role = "anon"\njwt-secret = "${secret}"\ndb-max-rows = 1000\nserver-port = 3001\nserver-host = "127.0.0.1"\n`);
 const log = (n) => { const f = fs.openSync(`${DIR}/${n}.log`, "a"); return ["ignore", f, f]; };
 const kids = [spawn(auth, ["serve"], { env, stdio: log("auth"), cwd: DIR }), spawn(nix("-postgrest-16.4-bin") + "/bin/postgrest", [`${DIR}/rest.conf`], { stdio: log("rest") })];
 const gw = http.createServer((q, s) => {
   const m = q.url.match(/^\/(auth|rest)\/v1(\/.*|\?.*|$)/); if (!m) { s.writeHead(404).end(); return; }
   const h = { ...q.headers }; if (!h.authorization && h.apikey) h.authorization = `Bearer ${h.apikey}`;
+  setTimeout(() => {
   const p = http.request({ host: "127.0.0.1", port: m[1] === "auth" ? 9999 : 3001, path: m[2] || "/", method: q.method, headers: h }, (r) => { s.writeHead(r.statusCode, r.headers); r.pipe(s); });
   p.on("error", (e) => s.writeHead(502).end(String(e))); q.pipe(p);
+  }, Number(fs.readFileSync("/tmp/pdpa-web/delay", "utf8")) || 0);
 }).listen(54321, "127.0.0.1");
 (async () => {
   for (let i = 0; i < 60; i++) { try { if ((await fetch("http://127.0.0.1:9999/health")).ok && (await fetch("http://127.0.0.1:3001/")).status < 500) break; } catch {} await new Promise((r) => setTimeout(r, 500)); }
-  for (const [email, full_name] of [["manager@test.local", "Najwa"], ["lead@test.local", "Farid"], ["staff@test.local", "Siti"]]) {
+  for (const [email, full_name] of [["manager@test.local", "Najwa"], ["lead@test.local", "Farid"], ["staff@test.local", "Siti"], ["staff2@test.local", "Ahmad"], ["other@test.local", "Mei"], ["otherlead@test.local", "Ravi"]]) {
     const r = await fetch("http://127.0.0.1:54321/auth/v1/admin/users", { method: "POST", headers: { authorization: `Bearer ${jwt("service_role")}`, "content-type": "application/json" }, body: JSON.stringify({ email, password: "local-test-only-1", email_confirm: true, user_metadata: { full_name } }) });
     if (!r.ok) throw Error(await r.text());
   }

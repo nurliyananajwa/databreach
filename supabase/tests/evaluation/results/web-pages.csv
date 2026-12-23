@@ -13,7 +13,7 @@ A,1,Illegal misuse,No,No,PASS
 A,1,Illegal misuse: reason shown,true,true,PASS
 A,1,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,1,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,1,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:30 · 70 h left",PASS
+A,1,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:04 · 70 h left",PASS
 A,1,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 A,1,Whole response completed: incident closed,closed,closed,PASS
 A,2,"More than 1,000 people",Met,Met,PASS
@@ -30,7 +30,7 @@ A,2,Illegal misuse,No,No,PASS
 A,2,Illegal misuse: reason shown,true,true,PASS
 A,2,Suggestion on screen,Suggested: notify the Commissioner only.,Suggested: notify the Commissioner only.,PASS
 A,2,Decision recorded on screen,notify the commissioner only,notify the commissioner only,PASS
-A,2,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,2,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:05 · 70 h left",PASS
 A,2,7-day deadline on screen,Not required,Not required,PASS
 A,3,"More than 1,000 people",Not met,Not met,PASS
 A,3,"More than 1,000 people: reason shown",true,true,PASS
@@ -56,7 +56,7 @@ Assess
 Decide
 Notify
 
-Decided: nobody needs to be told. Reported 22 Dec 2026, 22:31
+Decided: nobody needs to be told. Reported 23 Dec 2026, 17:05
 
 INC-002
 Newsletter sent with every client address visible
@@ -66,8 +66,8 @@ Assess
 Decide
 Notify
 
-A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31",PASS
-extra,3,Reporter's page after the decision went out of date,(rule),"Contact list shared with the wrong supplier, exactly 1,000 people / Sent to the wrong person / Confirm / Assess / Decide / Notify /  / A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31 /  / INC",PASS
+A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05",PASS
+extra,3,Reporter's page after the decision went out of date,(rule),"Contact list shared with the wrong supplier, exactly 1,000 people / Sent to the wrong person / Confirm / Assess / Decide / Notify /  / A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05 /  / INC",PASS
 A,4,"More than 1,000 people",Met,Met,PASS
 A,4,"More than 1,000 people: reason shown",true,true,PASS
 A,4,Sensitive data,Not met,Not met,PASS
@@ -82,7 +82,7 @@ A,4,Illegal misuse,No,No,PASS
 A,4,Illegal misuse: reason shown,true,true,PASS
 A,4,Suggestion on screen,Suggested: notify the Commissioner only.,Suggested: notify the Commissioner only.,PASS
 A,4,Decision recorded on screen,notify the commissioner only,notify the commissioner only,PASS
-A,4,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,4,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:05 · 70 h left",PASS
 A,4,7-day deadline on screen,Not required,Not required,PASS
 A,5,"More than 1,000 people",Not met,Not met,PASS
 A,5,"More than 1,000 people: reason shown",true,true,PASS
@@ -98,7 +98,7 @@ A,5,Illegal misuse,No,No,PASS
 A,5,Illegal misuse: reason shown,true,true,PASS
 A,5,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,5,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,5,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,5,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:05 · 70 h left",PASS
 A,5,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 A,6,"More than 1,000 people",Not met,Not met,PASS
 A,6,"More than 1,000 people: reason shown",true,true,PASS
@@ -124,7 +124,7 @@ Assess
 Decide
 Notify
 
-Decided: nobody needs to be told. Reported 22 Dec 2026, 22:31
+Decided: nobody needs to be told. Reported 23 Dec 2026, 17:05
 
 INC-005
 HR laptop with medical certificates stolen
@@ -134,7 +134,7 @@ Assess
 Decide
 Notify
 
-A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31
+A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05
 
 INC-004
 Mailing account opened by an outsider, 1,001 people
@@ -144,7 +144,7 @@ Assess
 Decide
 Notify
 
-A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31
+A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05
 
 INC-003
 Contact list shared with the wrong supplier, exactly 1,000 people
@@ -154,7 +154,7 @@ Assess
 Decide
 Notify
 
-A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31
+A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05
 
 INC-002
 Newsletter sent with every client address visible
@@ -164,7 +164,7 @@ Assess
 Decide
 Notify
 
-A decision is recorded. Anyone who must be told is being notified. Reported 22 Dec 2026, 22:31",PASS
+A decision is recorded. Anyone who must be told is being notified. Reported 23 Dec 2026, 17:05",PASS
 A,7,"More than 1,000 people",Not met,Not met,PASS
 A,7,"More than 1,000 people: reason shown",true,true,PASS
 A,7,Sensitive data,Not met,Not met,PASS
@@ -179,7 +179,7 @@ A,7,Illegal misuse,No,No,PASS
 A,7,Illegal misuse: reason shown,true,true,PASS
 A,7,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,7,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,7,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,7,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:05 · 70 h left",PASS
 A,7,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 A,8,"More than 1,000 people",Not met,Not met,PASS
 A,8,"More than 1,000 people: reason shown",true,true,PASS
@@ -195,7 +195,7 @@ A,8,Illegal misuse,Yes,Yes,PASS
 A,8,Illegal misuse: reason shown,true,true,PASS
 A,8,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,8,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,8,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,8,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:06 · 70 h left",PASS
 A,8,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 A,9,"More than 1,000 people",Not met,Not met,PASS
 A,9,"More than 1,000 people: reason shown",true,true,PASS
@@ -211,7 +211,7 @@ A,9,Illegal misuse,No,No,PASS
 A,9,Illegal misuse: reason shown,true,true,PASS
 A,9,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,9,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,9,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:31 · 70 h left",PASS
+A,9,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:06 · 70 h left",PASS
 A,9,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 A,10,"More than 1,000 people",Met,Met,PASS
 A,10,"More than 1,000 people: reason shown",true,true,PASS
@@ -227,7 +227,7 @@ A,10,Illegal misuse,Yes,Yes,PASS
 A,10,Illegal misuse: reason shown,true,true,PASS
 A,10,Suggestion on screen,Suggested: notify the Commissioner and the people affected.,Suggested: notify the Commissioner and the people affected.,PASS
 A,10,Decision recorded on screen,notify the commissioner and the people affected,notify the commissioner and the people affected,PASS
-A,10,72-hour deadline on screen,(rule),"Due 25 Dec 2026, 21:32 · 70 h left",PASS
+A,10,72-hour deadline on screen,(rule),"Due 26 Dec 2026, 16:06 · 70 h left",PASS
 A,10,7-day deadline on screen,(rule),Starts after the Commissioner notice is recorded as sent.,PASS
 access,0,Staff opening /incidents,(rule),"skip to content
 data breach system
@@ -236,7 +236,7 @@ report a breach
 my reports
 tasks
 s
-tuesday, 22 dec 2026
+wednesday, 23 dec 2026
 page not found
 
 this page does not exist, or it is not part of your role.
@@ -253,7 +253,7 @@ report a breach
 my reports
 tasks
 s
-tuesday, 22 dec 2026
+wednesday, 23 dec 2026
 page not found
 
 this page does not exist, or it is not part of your role.
@@ -270,7 +270,7 @@ report a breach
 my reports
 tasks
 s
-tuesday, 22 dec 2026
+wednesday, 23 dec 2026
 page not found
 
 this page does not exist, or it is not part of your role.
@@ -287,7 +287,7 @@ report a breach
 my reports
 tasks
 s
-tuesday, 22 dec 2026
+wednesday, 23 dec 2026
 page not found
 
 this page does not exist, or it is not part of your role.
@@ -304,7 +304,7 @@ report a breach
 my reports
 tasks
 s
-tuesday, 22 dec 2026
+wednesday, 23 dec 2026
 page not found
 
 this page does not exist, or it is not part of your role.
@@ -317,37 +317,40 @@ go to home",PASS
 access,0,"Signed out, opening /home",/sign-in,/sign-in,PASS
 access,0,"Signed out, opening /incidents",/sign-in,/sign-in,PASS
 access,0,"Signed out, opening /register",/sign-in,/sign-in,PASS
-B,1,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 10:00. The Commissioner must be told by Fri, 20 Nov 2026, 10:00.",PASS
 B,2,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 23:59. The Commissioner must be told by Fri, 20 Nov 2026, 23:59.",PASS
 B,3,Form reads back the due date,(rule),"Found out Wed, 18 Nov 2026, 00:00. The Commissioner must be told by Sat, 21 Nov 2026, 00:00.",PASS
-B,1,72-hour date on the incident page,"Was due 20 Nov 2026, 10:00","Was due 20 Nov 2026, 10:00",PASS
-B,2,72-hour date on the incident page,"Was due 20 Nov 2026, 23:59","Was due 20 Nov 2026, 23:59",PASS
+B,1,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 10:00. The Commissioner must be told by Fri, 20 Nov 2026, 10:00.",PASS
 B,4,Form reads back the due date,(rule),"Found out Tue, 29 Dec 2026, 09:00. The Commissioner must be told by Fri, 1 Jan 2027, 09:00.",PASS
-B,3,72-hour date on the incident page,"Was due 21 Nov 2026, 00:00","Was due 21 Nov 2026, 00:00",PASS
+B,2,72-hour date on the incident page,"Was due 20 Nov 2026, 23:59","Was due 20 Nov 2026, 23:59",PASS
+B,1,72-hour date on the incident page,"Was due 20 Nov 2026, 10:00","Was due 20 Nov 2026, 10:00",PASS
 B,4,72-hour date on the incident page,"Was due 1 Jan 2027, 09:00","Was due 1 Jan 2027, 09:00",PASS
-B,2,Commissioner notice shown as on time,"Done 20 Nov 2026, 23:59","Done 20 Nov 2026, 23:59",PASS
-B,2,7-day date on the incident page,"Was due 27 Nov 2026, 23:59","Was due 27 Nov 2026, 23:59",PASS
-B,2,30-day date on the incident page,(rule),"Was due 20 Dec 2026, 23:59",PASS
-B,3,Commissioner notice shown as on time,"Done 20 Nov 2026, 23:45","Done 20 Nov 2026, 23:45",PASS
-B,3,7-day date on the incident page,"Was due 27 Nov 2026, 23:45","Was due 27 Nov 2026, 23:45",PASS
-B,3,30-day date on the incident page,(rule),"Was due 20 Dec 2026, 23:45",PASS
-B,1,Commissioner notice shown as on time,"Done 18 Nov 2026, 15:30","Done 18 Nov 2026, 15:30",PASS
-B,1,7-day date on the incident page,"Was due 25 Nov 2026, 15:30","Was due 25 Nov 2026, 15:30",PASS
-B,1,30-day date on the incident page,(rule),"Was due 18 Dec 2026, 15:30",PASS
-B,5,Form reads back the due date,(rule),"Found out Thu, 31 Dec 2026, 23:30. The Commissioner must be told by Sun, 3 Jan 2027, 23:30.",PASS
+B,3,72-hour date on the incident page,"Was due 21 Nov 2026, 00:00","Was due 21 Nov 2026, 00:00",PASS
 B,4,Commissioner notice shown as on time,"Done 31 Dec 2026, 18:00","Done 31 Dec 2026, 18:00",PASS
 B,4,7-day date on the incident page,"Was due 7 Jan 2027, 18:00","Was due 7 Jan 2027, 18:00",PASS
 B,4,30-day date on the incident page,(rule),"Was due 30 Jan 2027, 18:00",PASS
+B,1,Commissioner notice shown as on time,"Done 18 Nov 2026, 15:30","Done 18 Nov 2026, 15:30",PASS
+B,1,7-day date on the incident page,"Was due 25 Nov 2026, 15:30","Was due 25 Nov 2026, 15:30",PASS
+B,1,30-day date on the incident page,(rule),"Was due 18 Dec 2026, 15:30",PASS
+B,2,Commissioner notice shown as on time,"Done 20 Nov 2026, 23:59","Done 20 Nov 2026, 23:59",PASS
+B,2,7-day date on the incident page,"Was due 27 Nov 2026, 23:59","Was due 27 Nov 2026, 23:59",PASS
+B,2,30-day date on the incident page,(rule),"Was due 20 Dec 2026, 23:59",PASS
+B,5,Form reads back the due date,(rule),"Found out Thu, 31 Dec 2026, 23:30. The Commissioner must be told by Sun, 3 Jan 2027, 23:30.",PASS
 B,6,Form reads back the due date,(rule),"Found out Fri, 1 Jan 2027, 00:01. The Commissioner must be told by Mon, 4 Jan 2027, 00:01.",PASS
 B,5,72-hour date on the incident page,"Was due 3 Jan 2027, 23:30","Was due 3 Jan 2027, 23:30",PASS
-B,7,Form reads back the due date,(rule),"Found out Fri, 20 Nov 2026, 17:00. The Commissioner must be told by Mon, 23 Nov 2026, 17:00.",PASS
-B,8,Form reads back the due date,(rule),"Found out Sat, 21 Nov 2026, 08:00. The Commissioner must be told by Tue, 24 Nov 2026, 08:00.",PASS
 B,6,72-hour date on the incident page,"Was due 4 Jan 2027, 00:01","Was due 4 Jan 2027, 00:01",PASS
+B,3,Commissioner notice shown as on time,"Done 20 Nov 2026, 23:45","Done 20 Nov 2026, 23:45",PASS
+B,3,7-day date on the incident page,"Was due 27 Nov 2026, 23:45","Was due 27 Nov 2026, 23:45",PASS
+B,3,30-day date on the incident page,(rule),"Was due 20 Dec 2026, 23:45",PASS
+B,7,Form reads back the due date,(rule),"Found out Fri, 20 Nov 2026, 17:00. The Commissioner must be told by Mon, 23 Nov 2026, 17:00.",PASS
 B,7,72-hour date on the incident page,"Was due 23 Nov 2026, 17:00","Was due 23 Nov 2026, 17:00",PASS
+B,8,Form reads back the due date,(rule),"Found out Sat, 21 Nov 2026, 08:00. The Commissioner must be told by Tue, 24 Nov 2026, 08:00.",PASS
 B,8,72-hour date on the incident page,"Was due 24 Nov 2026, 08:00","Was due 24 Nov 2026, 08:00",PASS
 B,5,Commissioner notice shown as on time,"Done 1 Jan 2027, 00:00","Done 1 Jan 2027, 00:00",PASS
 B,5,7-day date on the incident page,"Was due 8 Jan 2027, 00:00","Was due 8 Jan 2027, 00:00",PASS
 B,5,30-day date on the incident page,(rule),"Was due 31 Jan 2027, 00:00",PASS
+B,8,Commissioner notice shown as on time,"Done 22 Nov 2026, 20:00","Done 22 Nov 2026, 20:00",PASS
+B,8,7-day date on the incident page,"Was due 29 Nov 2026, 20:00","Was due 29 Nov 2026, 20:00",PASS
+B,8,30-day date on the incident page,(rule),"Was due 22 Dec 2026, 20:00",PASS
 B,6,Commissioner notice shown as on time,"Done 2 Jan 2027, 09:00","Done 2 Jan 2027, 09:00",PASS
 B,6,7-day date on the incident page,"Was due 9 Jan 2027, 09:00","Was due 9 Jan 2027, 09:00",PASS
 B,6,30-day date on the incident page,(rule),"Was due 1 Feb 2027, 09:00",PASS
@@ -357,52 +360,49 @@ B,7,7-day date on the incident page,"Was due 30 Nov 2026, 09:15","Was due 30 Nov
 B,7,30-day date on the incident page,(rule),"Was due 23 Dec 2026, 09:15",PASS
 B,9,72-hour date on the incident page,"Was due 25 Nov 2026, 22:15","Was due 25 Nov 2026, 22:15",PASS
 B,10,Form reads back the due date,(rule),"Found out Sun, 27 Feb 2028, 12:00. The Commissioner must be told by Wed, 1 Mar 2028, 12:00.",PASS
-B,10,72-hour date on the incident page,"Was due 1 Mar 2028, 12:00","Was due 1 Mar 2028, 12:00",PASS
 B,11,Form reads back the due date,(rule),"Found out Mon, 28 Feb 2028, 06:00. The Commissioner must be told by Thu, 2 Mar 2028, 06:00.",PASS
-B,8,Commissioner notice shown as on time,"Done 22 Nov 2026, 20:00","Done 22 Nov 2026, 20:00",PASS
-B,8,7-day date on the incident page,"Was due 29 Nov 2026, 20:00","Was due 29 Nov 2026, 20:00",PASS
-B,8,30-day date on the incident page,(rule),"Was due 22 Dec 2026, 20:00",PASS
-B,11,72-hour date on the incident page,"Was due 2 Mar 2028, 06:00","Was due 2 Mar 2028, 06:00",PASS
 B,12,Form reads back the due date,(rule),"Found out Fri, 26 Feb 2027, 12:00. The Commissioner must be told by Mon, 1 Mar 2027, 12:00.",PASS
+B,10,72-hour date on the incident page,"Was due 1 Mar 2028, 12:00","Was due 1 Mar 2028, 12:00",PASS
 B,12,72-hour date on the incident page,"Was due 1 Mar 2027, 12:00","Was due 1 Mar 2027, 12:00",PASS
-B,9,Commissioner notice shown as on time,"Done 24 Nov 2026, 11:00","Done 24 Nov 2026, 11:00",PASS
-B,9,7-day date on the incident page,"Was due 1 Dec 2026, 11:00","Was due 1 Dec 2026, 11:00",PASS
-B,9,30-day date on the incident page,(rule),"Was due 24 Dec 2026, 11:00",PASS
+B,11,72-hour date on the incident page,"Was due 2 Mar 2028, 06:00","Was due 2 Mar 2028, 06:00",PASS
 B,10,Commissioner notice shown as on time,"Done 28 Feb 2028, 10:00","Done 28 Feb 2028, 10:00",PASS
 B,10,7-day date on the incident page,"Was due 6 Mar 2028, 10:00","Was due 6 Mar 2028, 10:00",PASS
 B,10,30-day date on the incident page,(rule),"Was due 29 Mar 2028, 10:00",PASS
+B,9,Commissioner notice shown as on time,"Done 24 Nov 2026, 11:00","Done 24 Nov 2026, 11:00",PASS
+B,9,7-day date on the incident page,"Was due 1 Dec 2026, 11:00","Was due 1 Dec 2026, 11:00",PASS
+B,9,30-day date on the incident page,(rule),"Was due 24 Dec 2026, 11:00",PASS
 B,13,Form reads back the due date,(rule),"Found out Fri, 27 Feb 2026, 00:00. The Commissioner must be told by Mon, 2 Mar 2026, 00:00.",PASS
-B,13,72-hour date on the incident page,"Was due 2 Mar 2026, 00:00","Was due 2 Mar 2026, 00:00",PASS
-B,14,Form reads back the due date,(rule),"Found out Tue, 30 Jun 2026, 16:00. The Commissioner must be told by Fri, 3 Jul 2026, 16:00.",PASS
 B,11,Commissioner notice shown as on time,"Done 29 Feb 2028, 14:00","Done 29 Feb 2028, 14:00",PASS
 B,11,7-day date on the incident page,"Was due 7 Mar 2028, 14:00","Was due 7 Mar 2028, 14:00",PASS
 B,11,30-day date on the incident page,(rule),"Was due 30 Mar 2028, 14:00",PASS
-B,14,72-hour date on the incident page,"Was due 3 Jul 2026, 16:00","Was due 3 Jul 2026, 16:00",PASS
-B,15,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 07:59. The Commissioner must be told by Fri, 20 Nov 2026, 07:59.",PASS
-B,15,72-hour date on the incident page,"Was due 20 Nov 2026, 07:59","Was due 20 Nov 2026, 07:59",PASS
 B,12,Commissioner notice shown as on time,"Done 28 Feb 2027, 16:00","Done 28 Feb 2027, 16:00",PASS
 B,12,7-day date on the incident page,"Was due 7 Mar 2027, 16:00","Was due 7 Mar 2027, 16:00",PASS
 B,12,30-day date on the incident page,(rule),"Was due 30 Mar 2027, 16:00",PASS
+B,13,72-hour date on the incident page,"Was due 2 Mar 2026, 00:00","Was due 2 Mar 2026, 00:00",PASS
+B,15,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 07:59. The Commissioner must be told by Fri, 20 Nov 2026, 07:59.",PASS
+B,14,Form reads back the due date,(rule),"Found out Tue, 30 Jun 2026, 16:00. The Commissioner must be told by Fri, 3 Jul 2026, 16:00.",PASS
+B,15,72-hour date on the incident page,"Was due 20 Nov 2026, 07:59","Was due 20 Nov 2026, 07:59",PASS
+B,14,72-hour date on the incident page,"Was due 3 Jul 2026, 16:00","Was due 3 Jul 2026, 16:00",PASS
 B,16,Form reads back the due date,(rule),"Found out Tue, 17 Nov 2026, 08:00. The Commissioner must be told by Fri, 20 Nov 2026, 08:00.",PASS
 B,16,72-hour date on the incident page,"Was due 20 Nov 2026, 08:00","Was due 20 Nov 2026, 08:00",PASS
 B,13,Commissioner notice shown as on time,"Done 27 Feb 2026, 08:30","Done 27 Feb 2026, 08:30",PASS
 B,13,7-day date on the incident page,"Was due 6 Mar 2026, 08:30","Was due 6 Mar 2026, 08:30",PASS
 B,13,30-day date on the incident page,(rule),"Was due 29 Mar 2026, 08:30",PASS
-B,17,Form reads back the due date,(rule),"Found out Sun, 29 Mar 2026, 02:30. The Commissioner must be told by Wed, 1 Apr 2026, 02:30.",PASS
 B,14,Commissioner notice shown as on time,"Done 1 Jul 2026, 10:00","Done 1 Jul 2026, 10:00",PASS
 B,14,7-day date on the incident page,"Was due 8 Jul 2026, 10:00","Was due 8 Jul 2026, 10:00",PASS
 B,14,30-day date on the incident page,(rule),"Was due 31 Jul 2026, 10:00",PASS
-B,17,72-hour date on the incident page,"Was due 1 Apr 2026, 02:30","Was due 1 Apr 2026, 02:30",PASS
+B,17,Form reads back the due date,(rule),"Found out Sun, 29 Mar 2026, 02:30. The Commissioner must be told by Wed, 1 Apr 2026, 02:30.",PASS
 B,15,Commissioner notice shown as on time,"Done 19 Nov 2026, 07:59","Done 19 Nov 2026, 07:59",PASS
 B,15,7-day date on the incident page,"Was due 26 Nov 2026, 07:59","Was due 26 Nov 2026, 07:59",PASS
 B,15,30-day date on the incident page,(rule),"Was due 19 Dec 2026, 07:59",PASS
-B,18,Form reads back the due date,(rule),"Found out Sat, 31 Oct 2026, 23:00. The Commissioner must be told by Tue, 3 Nov 2026, 23:00.",PASS
-B,19,Form reads back the due date,(rule),"Found out Thu, 30 Apr 2026, 22:00. The Commissioner must be told by Sun, 3 May 2026, 22:00.",PASS
-B,18,72-hour date on the incident page,"Was due 3 Nov 2026, 23:00","Was due 3 Nov 2026, 23:00",PASS
-B,19,72-hour date on the incident page,"Was due 3 May 2026, 22:00","Was due 3 May 2026, 22:00",PASS
+B,17,72-hour date on the incident page,"Was due 1 Apr 2026, 02:30","Was due 1 Apr 2026, 02:30",PASS
 B,16,Commissioner notice shown as on time,"Done 19 Nov 2026, 08:00","Done 19 Nov 2026, 08:00",PASS
 B,16,7-day date on the incident page,"Was due 26 Nov 2026, 08:00","Was due 26 Nov 2026, 08:00",PASS
 B,16,30-day date on the incident page,(rule),"Was due 19 Dec 2026, 08:00",PASS
+B,19,Form reads back the due date,(rule),"Found out Thu, 30 Apr 2026, 22:00. The Commissioner must be told by Sun, 3 May 2026, 22:00.",PASS
+B,18,Form reads back the due date,(rule),"Found out Sat, 31 Oct 2026, 23:00. The Commissioner must be told by Tue, 3 Nov 2026, 23:00.",PASS
+B,19,72-hour date on the incident page,"Was due 3 May 2026, 22:00","Was due 3 May 2026, 22:00",PASS
+B,18,72-hour date on the incident page,"Was due 3 Nov 2026, 23:00","Was due 3 Nov 2026, 23:00",PASS
 B,20,Form reads back the due date,(rule),"Found out Wed, 30 Sept 2026, 21:00. The Commissioner must be told by Sat, 3 Oct 2026, 21:00.",PASS
 B,20,72-hour date on the incident page,"Was due 3 Oct 2026, 21:00","Was due 3 Oct 2026, 21:00",PASS
 B,17,Commissioner notice shown as on time,"Done 31 Mar 2026, 12:00","Done 31 Mar 2026, 12:00",PASS

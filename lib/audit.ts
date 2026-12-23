@@ -67,6 +67,11 @@ function changes(table: string, before: Record<string, unknown>, after: Record<s
   if (changed("aware_change_reason") && after.aware_change_reason) out.push(`reason: “${after.aware_change_reason}”`);
   if (changed("incident_type")) out.push("type changed");
   if (changed("individuals_affected")) out.push(`people affected: ${after.individuals_affected ?? "not known"}`);
+  // Encrypted text: the log says which text was saved, never what it says (migration 23).
+  const text = Array.isArray(after.text_saved) ? (after.text_saved as string[]) : [];
+  if (text.includes("description")) out.push("description saved");
+  if (text.includes("containment")) out.push("containment text saved");
+  if (text.includes("draft")) out.push("notice text saved");
   if (changed("register_at")) out.push("register details saved");
   if (changed("needs_reassessment") && after.needs_reassessment) out.push("needs a new assessment");
   if (changed("owner_id")) out.push("owner changed");

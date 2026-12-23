@@ -30,3 +30,6 @@ create view vault.decrypted_secrets as select name, secret as decrypted_secret f
 insert into vault.secrets values ('pdpa_enc_key', 'local-test-key-not-secret');
 
 create schema extensions;
+
+-- Supabase's default: every new table in public is granted to these roles.
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;

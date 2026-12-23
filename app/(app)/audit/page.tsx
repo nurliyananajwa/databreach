@@ -38,7 +38,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     db.from("data_sets").select("id, code"),
     db.from("reports").select("id, ref_no"),
     db.from("audit_log").select("id", { count: "exact", head: true }).neq("table_name", "deadlines").gte("created_at", day),
-    db.from("audit_log").select("actor_id").neq("table_name", "deadlines").gte("created_at", month).limit(5000),
+    // The API returns at most 1,000 rows at a time, so the total is counted in the database
+    // and the people are read from the newest 5,000 changes, 1,000 per request.
+    Promise.all([0, 1, 2, 3, 4].map((k) => db.from("audit_log").select("actor_id", k ? {} : { count: "exact" })
+      .neq("table_name", "deadlines").gte("created_at", month).order("id", { ascending: false }).range(k * 1000, k * 1000 + 999))),
     db.from("audit_log").select("id, actor_id, table_name, record_id, action, details, created_at").in("table_name", ACCESS)
       .neq("action", "insert").order("id", { ascending: false }).limit(3),
     // An update of a notice or task stores only what changed, so look up its incident.
@@ -63,8 +66,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   ]);
   const skipped = ((sentQ.data ?? []) as { id: string; incident_id: string; sent_at: string; sent_without_approval: string | null }[])
     .filter((n) => n.sent_without_approval);
-  const monthActors = new Set(((monthQ.data ?? []) as { actor_id: string | null }[]).map((r) => r.actor_id).filter(Boolean));
-  const monthCount = (monthQ.data ?? []).length;
+  const monthActors = new Set(monthQ.flatMap((r) => (r.data ?? []) as { actor_id: string | null }[]).map((r) => r.actor_id).filter(Boolean));
+  const monthCount = monthQ[0].count ?? 0;
   const access = (accessQ.data ?? []) as AuditRow[];
   const filtered = Boolean(f.who || f.area || f.period !== "30");
 
