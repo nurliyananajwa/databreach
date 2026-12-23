@@ -22,14 +22,15 @@ async function load(me: CurrentUser) {
   const db = await createClient();
   const lead = me.role !== "staff";
   const names = me.role === "manager" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps] = await Promise.all([
+  const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
     // Every open incident, not only the newest: Home counts them (total, by step, not assessed).
     // Step dates and figures for the progress card come along in the same request.
     db.from("incidents").select("id, code, title, status, reported_by, reported_at, aware_at, deadlines(type, due_at, status, provisional, met_at), individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }),
-    lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
+    lead ? db.from("data_sets").select("id, code, name, storage_location, approx_records, owner:profiles!data_sets_owner_id_fkey(is_active), data_fields(is_sensitive)").eq("status", "active").order("code") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
     me.role === "manager" ? db.from("notifications").select("created_at, incident_id", { count: "exact" }).eq("status", "pending_approval").order("created_at").limit(1) : Promise.resolve({ count: 0, data: [] }),
@@ -39,18 +40,25 @@ async function load(me: CurrentUser) {
     me.role === "manager" ? db.from("audit_log").select("id, table_name, action, created_at, actor_id").order("created_at", { ascending: false }).limit(20) : Promise.resolve({ data: [] }),
     // Staff can't read decisions; this says, for their own reports, whether a notice is needed.
     lead ? Promise.resolve({ data: [], error: null }) : db.rpc("my_report_steps"),
+    // For the data map: which data sets each incident involves.
+    lead ? db.from("incident_data_sets").select("incident_id, data_set_id") : Promise.resolve({ data: [] }),
+    // For the small chart: when each breach of the last six months began (closed ones too).
+    lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
-  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit })) {
+  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months })) {
     const err = (r as { error?: { message: string } | null }).error;
     if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
   const people_ = ((await names).data ?? []) as { id: string; full_name: string }[];
   const fieldRows = (fields.data ?? []) as { is_sensitive: boolean }[];
-  const setRows = (sets.data ?? []) as unknown as { owner: { is_active: boolean } | null }[];
+  const setRows = (sets.data ?? []) as unknown as { id: string; code: string; name: string; storage_location: string; approx_records: number | null; owner: { is_active: boolean } | null; data_fields: { is_sensitive: boolean }[] | null }[];
+  // Breaches begun in each of the last six months, oldest first.
+  const monthStarts = Array.from({ length: 6 }, (_, k) => { const m = new Date(since); m.setUTCMonth(since.getUTCMonth() + k); return m; });
+  const awareDates = ((months.data ?? []) as { aware_at: string | null }[]).map((r) => r.aware_at).filter((x): x is string => !!x).map((x) => new Date(x));
   return {
     failed,
     deadline: ((deadlines.data ?? []) as unknown as Deadline[])[0] ?? null,
@@ -69,6 +77,9 @@ async function load(me: CurrentUser) {
       noNotice: staffNoNotice.has(i.id) || (() => { const d = [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0]; return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
     })),
     sets: setRows.length,
+    dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),
+    links: (links.data ?? []) as { incident_id: string; data_set_id: string }[],
+    byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
     fieldTotal: fieldRows.length,

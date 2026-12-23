@@ -12,6 +12,7 @@ import { firstName } from "@/lib/names";
 import { alertLabel, klDateTime, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import "./home.css";
+import Dashboard from "./Dashboard";
 
 // Home has one main thing: the console at the top, which shows the most urgent
 // incident and its 72-hour clock (or that all is clear), with the one thing to
@@ -30,6 +31,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   const open = d.incidents;
   const now = Date.now();
   const lead = me.role !== "staff";
+  if (lead && panel !== "feed") return <Dashboard me={me} d={d} />;
 
   // Which cards could not load their data (see load() in page.tsx).
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);

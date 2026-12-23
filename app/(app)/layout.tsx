@@ -1,13 +1,15 @@
 import { BellLink } from "@/components/app/BellLink";
 import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/outfit/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./hub.css";
+import "./shell.css";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { MENU, menuFor, ROLE_LABEL } from "@/lib/roles";
 import { signOut } from "@/app/sign-in/actions";
-import HubNav from "@/components/app/HubNav";
+import Rail, { PageName } from "@/components/app/Rail";
 import Icon from "@/components/app/hub/icons";
 import AccountMenu from "@/components/app/AccountMenu";
 import SearchButton, { type Action } from "@/components/app/SearchButton";
@@ -38,22 +40,26 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="hub">
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-      <div className="hub-frame">
-      {/* The menu bar: a white panel at the top of the page frame. */}
-      <div className="hub-top">
-        <header className="hub-bar">
-          <Link href="/home" className="hub-logo">
-            <i><Icon name="shield" className="size-5" /></i>Data Breach System
-          </Link>
-          <HubNav items={items} />
-          <div className="hub-me">
+      {/* The frame: a slim icon rail on the left, a bar of pills on top, the page below. */}
+      <div className="dash-shell">
+        <aside className="rail">
+          <Link href="/home" className="rail-logo" aria-label="Data Breach System, Home"><Icon name="shield" /></Link>
+          <Rail items={items} />
+          <Link href="/settings" className="rail-foot" aria-label="Settings" data-tip="Settings"><Icon name="gear" /></Link>
+        </aside>
+        <div className="dash-col">
+          <header className="dash-top">
+            <PageName items={searchable} />
             <SearchButton items={searchable} actions={actions} markRead={markAllRead} />
-            <BellLink unread={unread ?? 0} />
-            <AccountMenu name={me.fullName} email={me.email} role={ROLE_LABEL[me.role]} signOut={signOut} />
-          </div>
-        </header>
-      </div>
-      {children}
+            <span className="dash-brand">Data Breach System</span>
+            <div className="dash-me">
+              <Link href="/report" className="dash-add"><Icon name="plus" />Report a breach</Link>
+              <BellLink unread={unread ?? 0} />
+              <AccountMenu name={me.fullName} email={me.email} role={ROLE_LABEL[me.role]} signOut={signOut} />
+            </div>
+          </header>
+          {children}
+        </div>
       </div>
       <LiveUpdates userId={me.id} role={me.role} />
       {/* useSearchParams needs a Suspense boundary; the tour renders nothing until started */}
