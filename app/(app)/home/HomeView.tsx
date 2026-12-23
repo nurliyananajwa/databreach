@@ -10,6 +10,7 @@ import type { HomeData } from "./page";
 import { firstName } from "@/lib/names";
 import { alertLabel } from "@/lib/incidents";
 import Dashboard from "./Dashboard";
+import LeadHome from "./LeadHome";
 import "./staff.css";
 
 // Home. The Compliance Officer and the Manager get the dashboard; ?panel=feed
@@ -27,6 +28,7 @@ const AFTER = [
 
 export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeData; panel?: string }) {
   const lead = me.role !== "staff";
+  if (me.role === "dp_lead" && panel !== "feed") return <LeadHome me={me} d={d} />;
   if (lead && panel !== "feed") return <Dashboard me={me} d={d} />;
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
   const now = Date.now();

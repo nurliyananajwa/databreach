@@ -87,6 +87,10 @@ async function load(me: CurrentUser) {
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
     fieldTotal: fieldRows.length,
     fieldSensitive: fieldRows.filter((f) => f.is_sensitive).length,
+    // Open and overdue tasks for each incident, from every open task (the list below keeps five).
+    tasksBy: ((tasks.data ?? []) as { due_at: string | null; incident_code: string; completed_at: string | null }[]).filter((t) => !t.completed_at).reduce<Record<string, { open: number; late: number }>>((m, t) => {
+      const c = (m[t.incident_code] ??= { open: 0, late: 0 }); c.open++; if (t.due_at && new Date(t.due_at).getTime() < Date.now()) c.late++; return m;
+    }, {}),
     tasks: ((tasks.data ?? []) as { id: string; title: string; due_at: string | null; assignee_id: string | null; incident_code: string; completed_at: string | null }[])
       .filter((t) => !t.completed_at).slice(0, 5)
       .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, assignee: people_.find((p) => p.id === t.assignee_id)?.full_name ?? null, incidents: { code: t.incident_code } })),
