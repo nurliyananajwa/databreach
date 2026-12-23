@@ -118,7 +118,9 @@
 .dash-feedl .hot b { color: #c8173f; }
 
 @media (max-width: 1180px) {
-  .dash { grid-template-rows: none; min-height: 0; }
+  .dash { grid-template-rows: none; min-height: 0; height: auto; }
+  .dash > .dash-panel { overflow: visible; min-height: auto; }
+  .dash-feed, .dash-needs, .dash-figs { min-height: 320px; }
   .dash-map { grid-column: 1 / -1; min-height: 440px; }
   .dash-clock { grid-column: 1 / 7; } .dash-figs { grid-column: 7 / 13; }
   .dash-needs { grid-column: 1 / 7; } .dash-feed { grid-column: 7 / 13; }
@@ -127,7 +129,9 @@
   .dash > * { grid-column: 1 / -1 !important; }
   .dash-map { min-height: 380px; }
   .dash-ph h1 { font-size: 24px; }
-  .dash-pills { display: none; }
+  .dash-pills:not(nav) { display: none; }
+  .dboard { --cols: 2 !important; }
+  .dash-clock-top { flex-wrap: wrap; }
 }
 .dash-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .dash-more a { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink-2); font-size: 12px; font-weight: 500; text-decoration: none; }

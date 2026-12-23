@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Avatar from "@/components/app/Avatar";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
@@ -48,7 +49,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
             <ul className="rpt-list">
               {reports.map((r) => (
                 <li key={r.id}><Link href={`/reports/${r.id}`}><b>{r.ref_no}</b><span>{periodLong(r)}</span></Link>
-                  <small>Prepared by {names[r.prepared_by ?? ""] ?? "someone"}</small><span className="inc-chip blue">Open to approve</span></li>
+                  <small className="usr-who sm"><Avatar name={names[r.prepared_by ?? ""]} />Prepared by {names[r.prepared_by ?? ""] ?? "someone"}</small><span className="inc-chip blue">Open to approve</span></li>
               ))}
             </ul>
           </section>

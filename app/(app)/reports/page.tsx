@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Avatar from "@/components/app/Avatar";
 import { requirePage, titleFor } from "@/lib/auth";
 import SaveReport from "./SaveReport";
 import { REPORT_STATUS, periodLong, type SavedReport } from "@/lib/saved-reports";
@@ -61,7 +62,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                 {saved.map((r) => (
                   <li key={r.id}>
                     <Link href={`/reports/${r.id}`}><b>{r.ref_no}</b><span>{periodLong(r)}</span></Link>
-                    <small>Prepared by {names[r.prepared_by ?? ""] ?? "someone"} on {kl.format(new Date(r.prepared_at))}{r.approved_at && ` · approved ${kl.format(new Date(r.approved_at))}`}</small>
+                    <small className="usr-who sm"><Avatar name={names[r.prepared_by ?? ""]} />Prepared by {names[r.prepared_by ?? ""] ?? "someone"} on {kl.format(new Date(r.prepared_at))}{r.approved_at && ` · approved ${kl.format(new Date(r.approved_at))}`}</small>
                     <span className={`inc-chip ${REPORT_STATUS[r.status].tone}`}>{REPORT_STATUS[r.status].label}</span>
                   </li>
                 ))}

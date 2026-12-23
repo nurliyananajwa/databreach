@@ -4,7 +4,7 @@ import { devLoginEnabled, emailPasswordEnabled, googleEnabled } from "@/lib/dev-
 import { googleSignIn } from "./actions";
 import EmailSignIn from "./EmailSignIn";
 import SignInCards from "./SignInCards";
-import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/outfit/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./sign-in.css";
 
@@ -36,12 +36,13 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <h2>Every breach, every deadline, in one place.</h2>
         <div className="auth-clock">
           <ClockRing used={0} tone="idle" big="72 h" small="the legal limit" label="72 hours to tell the Commissioner" size={150} />
-          <dl className="auth-rules">
-            <div><dt><span>72 h</span>The Commissioner</dt><dd>From when the business becomes aware</dd></div>
-            <div><dt><span>7 days</span>The people affected</dt><dd>If the breach is likely to cause them harm</dd></div>
-            <div><dt><span>30 days</span>Further information</dt><dd>Anything not known at first, within 30 days of the Commissioner notice</dd></div>
-          </dl>
+          <p className="auth-clock-t">The 72 hours count from when the business found out, so a quick report gives the most time.</p>
         </div>
+        <dl className="auth-rules">
+          <div className="a"><dt><span>72 h</span>The Commissioner</dt><dd>From when the business becomes aware</dd></div>
+          <div className="b"><dt><span>7 days</span>The people affected</dt><dd>If the breach is likely to cause them harm</dd></div>
+          <div className="c"><dt><span>30 days</span>Further information</dt><dd>Anything not known at first</dd></div>
+        </dl>
         <p className="auth-show-foot">Report a breach straight away, even if you are not sure. The clock starts when the business finds out, not when you sign in.</p>
       </aside>
       </div>

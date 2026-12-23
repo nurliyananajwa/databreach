@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Avatar from "@/components/app/Avatar";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import PageHeader from "@/components/app/PageHeader";
@@ -176,7 +177,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                       out.push(
                         <tr key={r.id}>
                           <td className="aud-time">{klTime.format(new Date(r.created_at))}</td>
-                          <td>{r.table_name === "deadlines" ? "System" : name(r.actor_id)}</td>
+                          <td><span className="usr-who"><Avatar name={r.table_name === "deadlines" || !r.actor_id ? undefined : name(r.actor_id)} />{r.table_name === "deadlines" ? "System" : name(r.actor_id)}</span></td>
                           <td><b>{plural(t.what, r.times)}</b>{t.extra && <small>{t.extra}</small>}</td>
                           <td>{about(r)}</td>
                         </tr>,

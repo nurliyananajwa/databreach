@@ -1,4 +1,5 @@
 import { requirePage, titleFor } from "@/lib/auth";
+import Avatar from "@/components/app/Avatar";
 import { createClient } from "@/lib/supabase/server";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
 import PageHeader from "@/components/app/PageHeader";
@@ -91,11 +92,13 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                 return (
                   <tr key={u.id} className="border-b border-rule last:border-0 align-top">
                     <td className="px-4 py-3">
-                      <span className="font-bold">{u.full_name}</span>
-                      {isMe && <span className="ml-2 text-sm text-muted">(you)</span>}
-                      <span className="block text-sm text-muted">{u.email}</span>
+                      <span className="usr-who"><Avatar name={u.full_name} /><span>
+                        <span className="font-bold">{u.full_name}</span>
+                        {isMe && <span className="ml-2 text-sm text-muted">(you)</span>}
+                        <span className="block text-sm text-muted">{u.email}</span>
+                      </span></span>
                     </td>
-                    <td className="px-4 py-3">{ROLE_LABEL[u.role as Role]}</td>
+                    <td className="px-4 py-3"><span className={`pg-tag usr-role ${u.role}`}>{ROLE_LABEL[u.role as Role]}</span></td>
                     <td className="px-4 py-3">
                       {u.is_active ? (
                         <span className="text-ok-text">Active</span>
