@@ -44,9 +44,9 @@ async function compare(p, r) {
     const rec = p.locator(".lh-fig", { hasText: "Commissioner notices" }), row = async (l) => num(await rec.locator(".lh-rows li", { hasText: l }).locator("b").innerText());
     check("Home", who, "Commissioner notices sent on time", v("count(*)", "csent<=aware_at+interval '72 hours'"), await row("Sent on time")); 
     const IN = "csent<=aware_at+interval '72 hours'", OVER = "status<>'closed' and csent is null and aware_at+interval '72 hours'<now() and (d_id is null or not cur or nc)", big = (await rec.locator(".lh-num").innerText()).replace(/\s+/g, " ");
-    check("Home", who, "Commissioner notices on time (large figure)", sql(`${V} select round(100.0*count(*) filter (where ${IN})/count(*) filter (where csent is not null or ${OVER}))||'% on time · '||count(*) filter (where ${IN})||' of '||count(*) filter (where csent is not null or ${OVER}) from v`), big);
+    check("Home", who, "Commissioner notices on time (large figure)", sql(`${V} select floor(100.0*count(*) filter (where ${IN})/count(*) filter (where csent is not null or ${OVER}))||'% on time · '||count(*) filter (where ${IN})||' of '||count(*) filter (where csent is not null or ${OVER}) from v`), big);
     check("Home", who, "Hours to tell the Commissioner, one mark for each notice sent", v("count(*)", "csent is not null"), await rec.locator(".lh-took-plot > i").count()); check("Home", who, "Marks shown as late", v("count(*)", "csent>aware_at+interval '72 hours'"), await rec.locator(".lh-took-plot > i.late").count());
-    check("Home", who, "Usual hours to tell the Commissioner (the middle value)", v("round(percentile_disc(0.5) within group (order by extract(epoch from csent-aware_at)/3600))", "csent is not null"), num((await rec.locator("figcaption").innerText()).match(/usually (\d+) h/)?.[1]));
+    check("Home", who, "Usual hours to tell the Commissioner (the middle value)", v("(select case when h>72 then ceil(h) else round(h) end from (select percentile_disc(0.5) within group (order by extract(epoch from csent-aware_at)/3600) h from v where csent is not null) x)", "true limit 1"), num((await rec.locator("figcaption").innerText()).match(/usually (\d+) h/)?.[1]));
     const top = (await p.locator(".lh-sets li").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()).join(" | "); check("Home", who, "Data sets listed: most sensitive fields first, then most records", sql("select string_agg(name||' '||approx_records||' records', ' | ' order by s desc, approx_records desc, code) from (select d.name, d.code, d.approx_records, (select count(*) from public.data_fields f where f.data_set_id=d.id and f.is_sensitive) s from public.data_sets d where d.status='active' order by 4 desc, 3 desc, 2 limit 3) t"), top);
     check("Home", who, "Commissioner notices sent late", v("count(*)", "csent>aware_at+interval '72 hours'"), await row("Sent late")); check("Home", who, "Commissioner notices overdue now", v("count(*)", OVER), await row("Overdue now"));
     const un = body.match(/(\d+) incidents? not assessed yet/); check("Home", who, "Incidents not assessed yet", one(`select count(*) from ${I} where i.status='reported'`), un ? num(un[1]) : "not shown");
@@ -102,6 +102,20 @@ async function compare(p, r) {
   check("Inventory", who, "Without an owner", one("select count(*) from public.data_sets where status='active' and owner_id is null"), num(s["without an owner"])); check("Inventory", who, "Fields listed", one("select count(*) from public.data_fields"), num(s["fields listed"]));
 }
 
+// Notices that sit right at a limit. The deadline rows of the temporary copy are set by hand for this, then put back.
+async function limits(p) {
+  const who = role.dp_lead, set = (rows) => sql(`set session_replication_role=replica; update public.deadlines d set status=coalesce(x.st,'not_required'), met_at=d.due_at-interval '72 hours'+x.took from (select d2.id, y.st, y.took from (select id, row_number() over (order by id) k from public.deadlines where type='commissioner_72h') d2 left join (values ${rows.map(([from, to, st, took]) => `(${from},${to},'${st}',interval '${took}')`).join(",")}) y(a,b,st,took) on d2.k between y.a and y.b) x where d.id=x.id`);
+  const read = async () => { await go(p, "/home"); const t = p.locator(".lh-fig", { hasText: "Commissioner notices" }), c = async (l) => (await t.locator(l).innerText()).replace(/\s+/g, " ").trim(); return { big: await c(".lh-num"), took: (await c("figcaption")).split("· ")[1], late: await t.locator(".lh-took-plot > i.late").count() }; };
+  sql("drop table if exists private.deadlines_before; create table private.deadlines_before as select id, status, met_at from public.deadlines where type='commissioner_72h'");
+  try {
+    set([[1, 299, "met", "40 hours"], [300, 300, "missed", "72 hours 20 minutes"]]); let h = await read(); check("Home", who, "299 of 300 notices on time is not called 100%", "99% on time · 299 of 300", h.big); check("Home", who, "299 of 300: one mark is late", 1, h.late);
+    set([[1, 1, "missed", "72 hours 20 minutes"]]); h = await read(); check("Home", who, "One notice, sent at 72 h 20 min", "took 73 h", h.took); check("Home", who, "One late notice: on time", "0% on time · 0 of 1", h.big);
+    set([[1, 1, "met", "71 hours 50 minutes"]]); h = await read(); check("Home", who, "One notice, sent at 71 h 50 min", "took 72 h", h.took); check("Home", who, "Sent at 71 h 50 min is not marked late", 0, h.late);
+    set([[1, 1, "met", "71 hours 50 minutes"], [2, 2, "missed", "72 hours 20 minutes"]]); h = await read(); check("Home", who, "Two notices, one either side of the limit", "took 72 h and 73 h", h.took);
+    set([[1, 1, "met", "20 hours"], [2, 3, "missed", "72 hours 20 minutes"]]); h = await read(); check("Home", who, "Three notices, the middle one at 72 h 20 min", "usually 73 h", h.took);
+  } finally { sql("set session_replication_role=replica; update public.deadlines d set status=b.status, met_at=b.met_at from private.deadlines_before b where b.id=d.id; drop table private.deadlines_before"); }
+}
+
 // Time from asking for the page to the page being fully loaded, as a first visit (empty browser cache) and as a return visit.
 async function time(browser) {
   const rows = [], med = (a) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
@@ -117,7 +131,7 @@ async function time(browser) {
 }
 (async () => {
   const browser = await chromium.launch(), what = process.argv[2] ?? "all";
-  if (what !== "time") { const p = await Promise.all(["dp_lead", "manager"].map((r) => person(browser, r))); await compare(p[0], "dp_lead"); await compare(p[1], "manager"); fs.writeFileSync(`${DIR}/${process.argv[3] ?? "out-figures"}.json`, JSON.stringify(out, null, 1)); console.log("figures", out.filter((x) => x.result === "PASS").length, "of", out.length); for (const x of out.filter((x) => x.result === "FAIL")) console.log("FAIL", x.page, "|", x.who, "|", x.figure, "| SQL", x.sql, "| screen", x.screen); }
+  if (what !== "time") { const p = await Promise.all(["dp_lead", "manager"].map((r) => person(browser, r))); await compare(p[0], "dp_lead"); await compare(p[1], "manager"); await limits(p[0]); fs.writeFileSync(`${DIR}/${process.argv[3] ?? "out-figures"}.json`, JSON.stringify(out, null, 1)); console.log("figures", out.filter((x) => x.result === "PASS").length, "of", out.length); for (const x of out.filter((x) => x.result === "FAIL")) console.log("FAIL", x.page, "|", x.who, "|", x.figure, "| SQL", x.sql, "| screen", x.screen); }
   if (what !== "figures") { const rows = await time(browser); fs.writeFileSync(`${DIR}/out-times.json`, JSON.stringify(rows, null, 1)); console.table(rows); }
   await browser.close();
 })();

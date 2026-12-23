@@ -10,7 +10,7 @@ Home,Compliance Officer,Says that a task is overdue,true,true,PASS
 Home,Compliance Officer,Overdue tasks,12,12,PASS
 Home,Compliance Officer,Does not call an overdue breach finished,false,false,PASS
 Home,Compliance Officer,Commissioner notices sent on time,246,246,PASS
-Home,Compliance Officer,Commissioner notices on time (large figure),80% on time · 246 of 309,80% on time · 246 of 309,PASS
+Home,Compliance Officer,Commissioner notices on time (large figure),79% on time · 246 of 309,79% on time · 246 of 309,PASS
 Home,Compliance Officer,"Hours to tell the Commissioner, one mark for each notice sent",263,263,PASS
 Home,Compliance Officer,Marks shown as late,17,17,PASS
 Home,Compliance Officer,Usual hours to tell the Commissioner (the middle value),27,27,PASS
@@ -222,3 +222,11 @@ Inventory,Manager,Active data sets,8,8,PASS
 Inventory,Manager,With sensitive data,2,2,PASS
 Inventory,Manager,Without an owner,2,2,PASS
 Inventory,Manager,Fields listed,23,23,PASS
+Home,Compliance Officer,299 of 300 notices on time is not called 100%,99% on time · 299 of 300,99% on time · 299 of 300,PASS
+Home,Compliance Officer,299 of 300: one mark is late,1,1,PASS
+Home,Compliance Officer,"One notice, sent at 72 h 20 min",took 73 h,took 73 h,PASS
+Home,Compliance Officer,One late notice: on time,0% on time · 0 of 1,0% on time · 0 of 1,PASS
+Home,Compliance Officer,"One notice, sent at 71 h 50 min",took 72 h,took 72 h,PASS
+Home,Compliance Officer,Sent at 71 h 50 min is not marked late,0,0,PASS
+Home,Compliance Officer,"Two notices, one either side of the limit",took 72 h and 73 h,took 72 h and 73 h,PASS
+Home,Compliance Officer,"Three notices, the middle one at 72 h 20 min",usually 73 h,usually 73 h,PASS
