@@ -4,9 +4,10 @@ import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { BREACH_STEPS } from "@/lib/steps";
 import PageHeader from "@/components/app/PageHeader";
-import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
-import type { RingTone } from "@/components/app/hub/ClockRing";
+import ClockRing, { type RingTone } from "@/components/app/hub/ClockRing";
+import Avatar from "@/components/app/Avatar";
+import Pending from "@/components/app/hub/Pending";
 import { deadlineRows } from "@/components/app/hub/ClockPanel";
 import {
   CRITERIA, CRITERION_ORDER, RESULT_LABEL, STATUS_LABEL, TYPE_LABEL,
@@ -19,6 +20,8 @@ import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, RegisterCard, Ty
 import { readDetails } from "@/lib/register";
 import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
 import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
+import "../../home/dash.css";
+import "./incident.css";
 
 export const generateMetadata = titleFor("/incidents", "Incident");
 
@@ -182,12 +185,11 @@ export default async function Page({ params, searchParams }: {
   const tab = sp.tab === "history" || sp.tab === "notices" || sp.tab === "tasks" ? sp.tab : "response";
   const history = tab === "history";
   const runNumbers = [...new Set(runs.map((r) => r.run_no))];
-  const tabs: Tab[] = [
-    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: "", current: tab === "response" }, // the status is already in the header
-    { href: `/incidents/${id}?tab=notices`, icon: "mail", title: "Notices", sub: noticeSub, current: tab === "notices",
-      warn: Boolean(current?.notify_commissioner && !sentC && c72Left?.overdue) },
+  const tabs = [
+    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: stepAt === -1 ? "All steps done" : `Step ${stepAt + 1} of 4`, current: tab === "response" },
+    { href: `/incidents/${id}?tab=notices`, icon: "mail", title: "Notices", sub: noticeSub, current: tab === "notices", warn: Boolean(current?.notify_commissioner && !sentC && c72Left?.overdue) },
     { href: `/incidents/${id}?tab=tasks`, icon: "check", title: "Tasks", sub: tasks.length ? `${openTasks.length} open${lateTasks.length ? ` · ${lateTasks.length} overdue` : ""}` : "None yet", current: tab === "tasks", warn: lateTasks.length > 0 },
-    { href: `/incidents/${id}?tab=history`, icon: "clock", title: "History", sub: `${decisions.length} decision${decisions.length === 1 ? "" : "s"}`, current: history },
+    { href: `/incidents/${id}?tab=history`, icon: "clock", title: "History", sub: `${decisions.length} decision${decisions.length === 1 ? "" : "s"}`, current: history, warn: false },
   ];
 
   const [description, containment] = (() => {
@@ -195,210 +197,257 @@ export default async function Page({ params, searchParams }: {
     return [t?.description ?? null, t?.containment ?? null];
   })();
 
-  const deadlineRow = (title: string, d: Deadline | undefined, waiting: string) => {
-    let line: React.ReactNode = <span className="inv-muted">Not set</span>;
-    if (d?.status === "not_required") line = <span className="inv-muted">Not required</span>;
-    else if (d?.status === "met") line = <span className="inc-good">Done {kl(d.met_at!)}</span>;
-    else if (d?.status === "missed") line = <span className="inc-hot">Done late, {kl(d.met_at!)}</span>;
-    else if (d?.provisional) line = <span className="inv-muted">{waiting}</span>;
-    else if (d && closed) line = <span className="inv-muted">Was due {kl(d.due_at)}</span>;
-    else if (d) {
-      const left = timeLeft(d.due_at, now);
-      line = left.overdue ? <span className="inc-hot">Was due {kl(d.due_at)}</span> : <>Due {kl(d.due_at)} <b>· {left.text}</b></>;
-    }
-    return <div><dt>{title}</dt><dd>{line}</dd></div>;
-  };
-
-  const deadlinesCard = (
-    <section className="hub-card" aria-labelledby="dl-h">
-      <h2 id="dl-h" className="inv-h"><Icon name="clock" />Deadlines</h2>
-      <dl className="inc-dl">
-        {deadlineRow("Commissioner, 72 hours", c72, "Not started")}
-        {deadlineRow("People affected, 7 days", find("subjects_7d"), "Starts after the Commissioner notice is recorded as sent.")}
-        {deadlineRow("Extra information, 30 days", find("followup_30d"), "Starts after the Commissioner notice is recorded as sent.")}
-      </dl>
-    </section>
-  );
-
   const updates = notices.filter((n) => n.recipient === "commissioner_update");
   const openUpdate = updates.find((n) => n.status !== "sent") ?? null;
   const f30 = find("followup_30d");
+  // ---- who is involved, for the faces in the header
+  const reporter = name(incident.reported_by);
+  const taskPeople = [...new Set(openTasks.map((t) => t.assignee_name).filter((n): n is string => Boolean(n)))];
+  const lateClock = Boolean(c72Left?.overdue);
+  const statusTone = closed ? "calm" : clock.tone === "idle" ? "run" : clock.tone;
+  const action = next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
+    : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
+    : null;
+  const metCount = rules.filter((r) => r.result === "met").length;
+  const sensitiveCount = exposed.filter((e) => e.sensitive_snapshot).length;
+  const rows = deadlineRows(deadlines, now);
+
   const noticesTab = (
-    <div className="inv-detail">
-      <div className="inv-main">
-        {!current && (
-          <p role="status" className="inc-warn"><Icon name="alert" className="size-4" />
-            <span>{outOfDate ? "The decision is out of date." : "No decision yet."} {canEdit ? <>Record {decision ? "a new" : "the"} decision on the <Link href={`/incidents/${id}#decision`}>Response tab</Link> first.</> : "A current decision is needed before notices can be drafted."}</span>
-          </p>
-        )}
-        {current && !current.notify_commissioner && !notices.length && (
-          <section className="hub-card"><h2 className="inv-h"><Icon name="mail" />No notices needed</h2>
-            <p className="inv-sub">The decision is to record this breach in the register only. Nothing is sent.</p></section>
-        )}
-        {(current?.notify_commissioner || latest("commissioner")) && <NoticeCard {...view("commissioner", latest("commissioner"), Boolean(current?.notify_commissioner))} />}
-        {(current?.notify_subjects || latest("data_subjects")) && <NoticeCard {...view("data_subjects", latest("data_subjects"), Boolean(current?.notify_subjects))} />}
-        {updates.filter((n) => n.status === "sent").map((n) => <NoticeCard key={n.id} {...view("commissioner_update", n, true)} />)}
-        {sentC && current?.notify_commissioner && (openUpdate || (!incident.followup_done_at && f30?.status === "open")) && (
-          <NoticeCard {...view("commissioner_update", openUpdate, true)} />
-        )}
-        {canEdit && sentC && current?.notify_commissioner && !openUpdate && f30?.status === "open" && <NothingMore incidentId={id} />}
-      </div>
-      <aside className="inv-side inc-side">
-        {deadlines.length === 0 && deadlinesCard}
-        <section className="hub-card" aria-labelledby="who-h">
-          <h2 id="who-h" className="inv-h"><Icon name="stamp" />Who approves</h2>
-          <p className="inv-sub">A Manager approves the Commissioner notice before it is sent; nobody approves a draft they wrote. With under 6 hours left it may go out without approval, with a reason. The notice to the people affected and extra information need no approval. The system never sends a notice itself.</p>
+    <>
+      <section className="dash-panel ip-main" aria-labelledby="ntc-h">
+        <div className="dash-ph"><div><h2 id="ntc-h">Notices</h2><p>{noticeSub || "What goes to the Commissioner and the people affected"}</p></div></div>
+        <div className="ip-stack">
+          {!current && (
+            <p role="status" className="inc-warn"><Icon name="alert" className="size-4" />
+              <span>{outOfDate ? "The decision is out of date." : "No decision yet."} {canEdit ? <>Record {decision ? "a new" : "the"} decision on the <Link href={`/incidents/${id}#decision`}>Response tab</Link> first.</> : "A current decision is needed before notices can be drafted."}</span>
+            </p>
+          )}
+          {current && !current.notify_commissioner && !notices.length && (
+            <section className="hub-card"><h3 className="inv-h"><Icon name="mail" />No notices needed</h3>
+              <p className="inv-sub">The decision is to record this breach in the register only. Nothing is sent.</p></section>
+          )}
+          {(current?.notify_commissioner || latest("commissioner")) && <NoticeCard {...view("commissioner", latest("commissioner"), Boolean(current?.notify_commissioner))} />}
+          {(current?.notify_subjects || latest("data_subjects")) && <NoticeCard {...view("data_subjects", latest("data_subjects"), Boolean(current?.notify_subjects))} />}
+          {updates.filter((n) => n.status === "sent").map((n) => <NoticeCard key={n.id} {...view("commissioner_update", n, true)} />)}
+          {sentC && current?.notify_commissioner && (openUpdate || (!incident.followup_done_at && f30?.status === "open")) && (
+            <NoticeCard {...view("commissioner_update", openUpdate, true)} />
+          )}
+          {canEdit && sentC && current?.notify_commissioner && !openUpdate && f30?.status === "open" && <NothingMore incidentId={id} />}
+        </div>
+      </section>
+      <div className="ip-side">
+        <section className="dash-panel" aria-labelledby="who-h">
+          <div className="dash-ph"><h2 id="who-h">Who approves</h2></div>
+          <p className="ip-p">A Manager approves the Commissioner notice before it is sent; nobody approves a draft they wrote. With under 6 hours left it may go out without approval, with a reason. The notice to the people affected and extra information need no approval. The system never sends a notice itself.</p>
           {notices.length > 0 && (
-            <ol className="inc-log">
+            <ol className="ip-feed">
               {notices.flatMap((n) => [
                 { at: n.created_at, text: `${NOTICE_NAME[n.recipient]} drafted`, by: n.created_by },
                 ...(n.approved_at ? [{ at: n.approved_at, text: "Approved", by: n.approved_by }] : []),
                 ...(n.sent_at ? [{ at: n.sent_at, text: `${NOTICE_NAME[n.recipient]} sent`, by: n.sent_by }] : []),
               ]).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6).map((e, i) => (
-                <li key={i}><b>{e.text}</b><small>{name(e.by)} · {kl(e.at)}</small></li>
+                <li key={i}><Avatar name={e.by ? name(e.by) : undefined} /><span><b>{e.text}</b><small>{name(e.by)} · {kl(e.at)}</small></span></li>
               ))}
             </ol>
           )}
         </section>
-      </aside>
-    </div>
+      </div>
+    </>
   );
 
   const decisionOk = Boolean(current);
   const tasksTab = (
-    <div className="inv-detail">
-      <div className="inv-main">
-        <section className="hub-card" aria-labelledby="tsk-h">
-          <h2 id="tsk-h" className="inv-h"><Icon name="check" />Tasks for this incident{tasks.length > 0 && <span className="inc-chip">{openTasks.length} open · {tasks.length - openTasks.length} done</span>}</h2>
-          {canEdit && <AddTask incidentId={id} people={people} />}
-          <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} now={now} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
-          {canEdit && <p className="inv-note">The person given a task is told in their bell. Staff see only the tasks given to them, never the rest of the incident.</p>}
+    <>
+      <section className="dash-panel ip-main" aria-labelledby="tsk-h">
+        <div className="dash-ph"><div><h2 id="tsk-h">Tasks for this incident</h2>
+          <p>{tasks.length ? <><b>{openTasks.length} open</b> · {tasks.length - openTasks.length} done{lateTasks.length ? ` · ${lateTasks.length} overdue` : ""}</> : "The follow-up work, each with one person"}</p></div></div>
+        <div className="ip-stack">
+          <section className="hub-card">
+            {canEdit && <AddTask incidentId={id} people={people} />}
+            <TaskList tasks={tasks} people={people} meId={me.id} canManage={canEdit} now={now} empty={canEdit ? "No tasks yet. Add the follow-up work above." : "No tasks yet."} />
+            {canEdit && <p className="inv-note">The person given a task is told in their bell. Staff see only the tasks given to them, never the rest of the incident.</p>}
+          </section>
+        </div>
+      </section>
+      <div className="ip-side">
+        <section className="dash-panel ip-close">
+          <CloseCard incidentId={id} closed={closed} canClose={canEdit} checks={[
+            { ok: decisionOk, text: decisionOk ? "A current decision is recorded" : "Record a current decision" },
+            { ok: openTasks.length === 0, text: openTasks.length ? `${openTasks.length} task${openTasks.length === 1 ? " is" : "s are"} still open` : "Every task is done" },
+            { ok: !deadlines.some((d) => d.status === "open"), text: deadlines.some((d) => d.status === "open") ? "Some deadlines are still open" : "Every deadline is met or not needed" },
+          ]} />
         </section>
       </div>
-      <aside className="inv-side inc-side">
-        <CloseCard incidentId={id} closed={closed} canClose={canEdit} checks={[
-          { ok: decisionOk, text: decisionOk ? "A current decision is recorded" : "Record a current decision" },
-          { ok: openTasks.length === 0, text: openTasks.length ? `${openTasks.length} task${openTasks.length === 1 ? " is" : "s are"} still open` : "Every task is done" },
-          { ok: !deadlines.some((d) => d.status === "open"), text: deadlines.some((d) => d.status === "open") ? "Some deadlines are still open" : "Every deadline is met or not needed" },
-        ]} />
-        {deadlines.length === 0 && deadlinesCard}
-      </aside>
-    </div>
+    </>
+  );
+
+  const historyTab = (
+    <>
+      <section className="dash-panel ip-hist-a" aria-labelledby="h-dec">
+        <div className="dash-ph"><div><h2 id="h-dec">Decisions</h2><p>Every decision is kept and cannot be edited. The newest one counts.</p></div></div>
+        {decisions.length === 0 ? <p className="ip-p">No decision yet.</p> : (
+          <ol className="ip-decisions">
+            {decisions.map((d, n) => (
+              <li key={d.id} className={n === 0 && !outOfDate ? "now" : undefined}>
+                <Avatar name={name(d.decided_by)} />
+                <div>
+                  <b>{decisionText(d)}</b>
+                  {n === 0 && <span className="inc-chip">{outOfDate ? "Newest, out of date" : "Current"}</span>}
+                  <p>{d.reason}</p>
+                  <small>{name(d.decided_by)} · {kl(d.decided_at)} · assessment {d.assessment_run} · suggested: {lowerFirst(decisionText({ notify_commissioner: d.suggested_commissioner, notify_subjects: d.suggested_subjects }))}</small>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+      <section className="dash-panel ip-hist-b" aria-labelledby="h-run">
+        <div className="dash-ph"><div><h2 id="h-run">Assessments</h2><p>What each run found</p></div></div>
+        {runNumbers.length === 0 ? <p className="ip-p">Not assessed yet.</p> : runNumbers.map((n) => {
+          const first = runs.find((r) => r.run_no === n)!;
+          return (
+            <details key={n} className="ip-run" open={n === latestRun}>
+              <summary><b>Assessment {n}</b> <small>{kl(first.assessed_at)} · {rulesOf(n).filter((r) => r.result === "met").length} met</small></summary>
+              <ul className="inc-rules">
+                {rulesOf(n).map((r) => (
+                  <li key={r.code}>
+                    <span><b>{CRITERIA[r.code]}</b><small>{r.reason}</small></span>
+                    <span className={`inc-chip${r.result === "met" ? " hot" : ""}`}>{RESULT_LABEL[r.result] ?? r.result}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </section>
+    </>
+  );
+
+  const responseTab = (
+    <>
+      <section className="dash-panel ip-main" aria-labelledby="rsp-h">
+        <div className="dash-ph"><div><h2 id="rsp-h">Response</h2><p>{closed ? "This incident is closed. The record stays as it was." : "Work through the steps in order. Each one unlocks the next."}</p></div></div>
+        <div className="ip-stack">
+          {outOfDate && (
+            <p role="status" className="inc-warn">
+              <Icon name="alert" className="size-4" />
+              <span>The facts or the assessment changed after the last decision. {canEdit ? "Record a new decision." : "A new decision is needed."} Until then all deadlines are back on, counted from when the business became aware.</span>
+            </p>
+          )}
+          <ExposureCard incidentId={id} canEdit={canEdit} linked={linked} linkable={linkable} saved={savedIds}
+            gone={gone} people={incident.individuals_affected} confirmed={confirmed}
+            exposed={exposed.map((e) => ({ name: e.field_name_snapshot, category: e.category_snapshot, sensitive: e.sensitive_snapshot }))} />
+          <AssessmentCard incidentId={id} canEdit={canEdit} confirmed={confirmed} run={latestRun} stale={stale} rules={rules} />
+          <DecisionCard incidentId={id} canEdit={canEdit} ready={ready} run={latestRun} outOfDate={outOfDate}
+            suggestion={ready ? { commissioner: s!.notify_commissioner, subjects: s!.notify_subjects, because: met,
+              idOnly: rules.some((r) => r.code === "IDENTITY_FRAUD" && r.result === "not_met" && r.reason.startsWith("An ID number was exposed")) } : null}
+            current={decision ? {
+              id: decision.id, text: decisionText(decision), commissioner: decision.notify_commissioner, subjects: decision.notify_subjects,
+              reason: decision.reason, by: name(decision.decided_by), at: kl(decision.decided_at),
+            } : null} />
+          {/* Also open after closing: the register is kept for 2 years and must be complete. */}
+          {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
+        </div>
+      </section>
+      <div className="ip-side">
+        <section className="dash-panel ip-figs" aria-label="Figures">
+          <div className="dash-tile">
+            <span className="dash-tile-h"><Icon name="users" />People affected</span>
+            {incident.individuals_affected !== null
+              ? <><b className="dash-num">{incident.individuals_affected.toLocaleString("en-MY")}</b><span className="dash-tile-s">best estimate</span></>
+              : <span className="ip-none">Not confirmed yet</span>}
+          </div>
+          <div className="dash-tile">
+            <span className="dash-tile-h"><Icon name="db" />Fields exposed</span>
+            {exposed.length ? <>
+              <b className="dash-num">{exposed.length}</b><span className="dash-tile-s">{sensitiveCount} sensitive · from {linked.length} data {linked.length === 1 ? "set" : "sets"}</span>
+              <span className="dash-meter" aria-hidden="true"><i style={{ width: `${(sensitiveCount / exposed.length) * 100}%` }} className="ip-sens" /></span>
+            </> : <span className="ip-none">{linked.length ? `${linked.length} data ${linked.length === 1 ? "set" : "sets"} linked, no fields ticked` : "No data set linked"}</span>}
+          </div>
+          <div className="dash-tile">
+            <span className="dash-tile-h"><Icon name="list" />Harm rules met</span>
+            {latestRun ? <>
+              <b className="dash-num">{metCount}<small> of {rules.length}</small></b>
+              <ul className="ip-squares" aria-label={rules.map((r) => `${CRITERIA[r.code]}: ${RESULT_LABEL[r.result] ?? r.result}`).join(", ")}>
+                {rules.map((r) => <li key={r.code} className={r.result === "met" ? "met" : r.result === "needs_judgement" ? "ask" : undefined} title={CRITERIA[r.code]} />)}
+              </ul>
+            </> : <span className="ip-none">Not assessed yet</span>}
+          </div>
+        </section>
+        <section className="dash-panel" aria-labelledby="rep-h">
+          <div className="dash-ph"><h2 id="rep-h">The report</h2></div>
+          <dl className="ip-dl">
+            <div><dt>Incident type</dt><dd>{canEdit
+              ? <TypeForm incidentId={id} type={incident.incident_type as IncidentType} />
+              : TYPE_LABEL[incident.incident_type as IncidentType]}</dd></div>
+            <div><dt>Business became aware</dt><dd><AwareForm incidentId={id} awareAt={incident.aware_at} reportedAt={incident.reported_at}
+              shown={kl(incident.aware_at)} reason={incident.aware_change_reason} canChange={canEdit && decisions.length === 0} /></dd></div>
+            <div><dt>What happened</dt><dd className="inc-text">{description ?? "Not recorded"}</dd></div>
+            {containment && <div><dt>Containment</dt><dd className="inc-text">{containment}</dd></div>}
+          </dl>
+        </section>
+      </div>
+    </>
   );
 
   return (
-    <>
-      <PageHeader
-        tabs={tabs}
-        eyebrow={<><Link href="/incidents" className="inc-crumb">All incidents</Link> / {incident.code}</>}
-        title={incident.title}
-        meta={<>
-          <span><b>{STATUS_LABEL[incident.status] ?? incident.status}</b></span>
-          {incident.individuals_affected !== null && <span>{incident.individuals_affected.toLocaleString("en-MY")} {incident.individuals_affected === 1 ? "person" : "people"} affected</span>}
-          {outOfDate && <span className="warn">Decision out of date</span>}
-          {decision && !outOfDate && <span>{decisionText(decision)}</span>}
-        </>}
-        action={next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
-          : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
-          : undefined}
-        clock={clock}
-      />
-      <main id="main" className="hub-main">
-        {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? (
-          <div className="inc-history">
-            <section className="hub-card" aria-labelledby="h-dec">
-              <h2 id="h-dec" className="inv-h"><Icon name="stamp" />Decisions</h2>
-              <p className="inv-sub">Every decision is kept and cannot be edited. The newest one counts.</p>
-              {decisions.length === 0 ? <p className="inv-sub">No decision yet.</p> : (
-                <ol className="inc-log">
-                  {decisions.map((d, n) => (
-                    <li key={d.id}>
-                      <b>{decisionText(d)}</b>
-                      {n === 0 && <span className="inc-chip">{outOfDate ? "Newest, out of date" : "Current"}</span>}
-                      <p>{d.reason}</p>
-                      <small>{name(d.decided_by)} · {kl(d.decided_at)} · assessment {d.assessment_run} · suggested: {lowerFirst(decisionText({ notify_commissioner: d.suggested_commissioner, notify_subjects: d.suggested_subjects }))}</small>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </section>
-            <section className="hub-card" aria-labelledby="h-run">
-              <h2 id="h-run" className="inv-h"><Icon name="list" />Assessments</h2>
-              <p className="inv-sub">What each run found.</p>
-              {runNumbers.length === 0 ? <p className="inv-sub">Not assessed yet.</p> : runNumbers.map((n) => {
-                const first = runs.find((r) => r.run_no === n)!;
-                return (
-                  <details key={n} className="inc-run" open={n === latestRun}>
-                    <summary><b>Assessment {n}</b> <small>{kl(first.assessed_at)} · {rulesOf(n).filter((r) => r.result === "met").length} met</small></summary>
-                    <ul className="inc-rules">
-                      {rulesOf(n).map((r) => (
-                        <li key={r.code}>
-                          <span><b>{CRITERIA[r.code]}</b><small>{r.reason}</small></span>
-                          <span className={`inc-chip${r.result === "met" ? " hot" : ""}`}>{RESULT_LABEL[r.result] ?? r.result}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                );
-              })}
-            </section>
-          </div>
-        ) : (
-          <>
-          <div className="inv-detail">
-            <div className="inv-main inc-main">
-              {!closed && (
-                <section className="hub-card inc-guide" aria-label="Where this incident is">
-                  <ol className="inc-steps">
-                    {steps.map((st, n) => (
-                      <li key={st.label} className={st.done ? "done" : n === stepAt ? "now" : undefined} aria-current={n === stepAt ? "step" : undefined}>
-                        <span className="inc-step-n">{st.done ? <Icon name="check" className="size-3" /> : n + 1}</span>{st.label}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="inc-guide-next"><b>{guide.title}</b> {guide.body}</p>
-                </section>
-              )}
-              {outOfDate && (
-                <p role="status" className="inc-warn">
-                  <Icon name="alert" className="size-4" />
-                  <span>The facts or the assessment changed after the last decision. {canEdit ? "Record a new decision." : "A new decision is needed."} Until then all deadlines are back on, counted from when the business became aware.</span>
-                </p>
-              )}
-              <ExposureCard incidentId={id} canEdit={canEdit} linked={linked} linkable={linkable} saved={savedIds}
-                gone={gone} people={incident.individuals_affected} confirmed={confirmed}
-                exposed={exposed.map((e) => ({ name: e.field_name_snapshot, category: e.category_snapshot, sensitive: e.sensitive_snapshot }))} />
-              <AssessmentCard incidentId={id} canEdit={canEdit} confirmed={confirmed} run={latestRun} stale={stale} rules={rules} />
-              <DecisionCard incidentId={id} canEdit={canEdit} ready={ready} run={latestRun} outOfDate={outOfDate}
-                suggestion={ready ? { commissioner: s!.notify_commissioner, subjects: s!.notify_subjects, because: met,
-                  idOnly: rules.some((r) => r.code === "IDENTITY_FRAUD" && r.result === "not_met" && r.reason.startsWith("An ID number was exposed")) } : null}
-                current={decision ? {
-                  id: decision.id, text: decisionText(decision), commissioner: decision.notify_commissioner, subjects: decision.notify_subjects,
-                  reason: decision.reason, by: name(decision.decided_by), at: kl(decision.decided_at),
-                } : null} />
-              {/* Also open after closing: the register is kept for 2 years and must be complete. */}
-              {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
-            </div>
-            <aside className="inv-side inc-side">
-              {deadlines.length === 0 && deadlinesCard}
-              <section className="hub-card" aria-labelledby="rep-h">
-                <h2 id="rep-h" className="inv-h"><Icon name="inbox" />The report</h2>
-                <dl className="inc-dl">
-                  <div><dt>Incident type</dt><dd>{canEdit
-                    ? <TypeForm incidentId={id} type={incident.incident_type as IncidentType} />
-                    : TYPE_LABEL[incident.incident_type as IncidentType]}</dd></div>
-                  <div><dt>Reported by</dt><dd>{name(incident.reported_by)} · {kl(incident.reported_at)}</dd></div>
-                  <div><dt>Business became aware</dt><dd><AwareForm incidentId={id} awareAt={incident.aware_at} reportedAt={incident.reported_at}
-                    shown={kl(incident.aware_at)} reason={incident.aware_change_reason} canChange={canEdit && decisions.length === 0} /></dd></div>
-                  <div><dt>What happened</dt><dd className="inc-text">{description ?? "Not recorded"}</dd></div>
-                  {containment && <div><dt>Containment</dt><dd className="inc-text">{containment}</dd></div>}
-                </dl>
-              </section>
-            </aside>
-          </div>
-          </>
+    <main id="main" className="dash ip">
+      {/* 1  What this incident is, who is on it, and where it stands */}
+      <section className="dash-panel ip-hero" aria-labelledby="ip-h">
+        <div className="ip-top">
+          <Link href="/incidents" className="dash-pill sm ip-back"><Icon name="chev" />All incidents</Link>
+          <span className="ip-code">{incident.code}</span>
+          <span className={`ip-status ${statusTone}`}>{STATUS_LABEL[incident.status] ?? incident.status}</span>
+          <span className="ip-kind"><Icon name="alert" />{TYPE_LABEL[incident.incident_type as IncidentType]}</span>
+        </div>
+        <h1 id="ip-h">{incident.title}</h1>
+        <ul className="ip-people">
+          <li><Avatar name={incident.reported_by ? reporter : undefined} /><span><small>Reported by</small><b>{reporter}</b><small>{kl(incident.reported_at)}</small></span></li>
+          {decision && <li><Avatar name={name(decision.decided_by)} /><span><small>Decided by</small><b>{name(decision.decided_by)}</b><small>{decisionText(decision)}</small></span></li>}
+          {taskPeople.length > 0 && <li><span className="dash-stack">{taskPeople.slice(0, 3).map((n) => <Avatar key={n} name={n} />)}</span><span><small>Open tasks with</small><b>{taskPeople.length === 1 ? taskPeople[0] : `${taskPeople.length} people`}</b><small>{openTasks.length} open{lateTasks.length ? `, ${lateTasks.length} overdue` : ""}</small></span></li>}
+        </ul>
+        {!closed && (
+          <ol className="ip-steps" aria-label="Where this incident is">
+            {steps.map((st, n) => (
+              <li key={st.label} className={st.done ? "done" : n === stepAt ? `now${lateClock ? " late" : ""}` : undefined} aria-current={n === stepAt ? "step" : undefined}>
+                <span className="ip-step-n">{st.done ? <Icon name="check" /> : n + 1}</span>
+                <b>{st.label}</b>
+                <small>{st.done ? "Done" : n === stepAt ? (canEdit ? "Your turn" : "In progress") : "Waiting"}</small>
+              </li>
+            ))}
+          </ol>
         )}
-      </main>
-    </>
+        <div className="ip-next">
+          <p><b>{closed ? "Closed." : guide.title}</b> {closed ? "Nothing more to do. The register keeps this record for two years." : guide.body}</p>
+          {action && <Link href={action.href} className={`dash-cta${lateClock ? " late" : ""}`}>{action.label}<Icon name="chev" /><Pending /></Link>}
+        </div>
+      </section>
+
+      {/* 2  The clock and the three deadlines */}
+      <section className="dash-panel ip-clock obs-deadline" aria-labelledby="ipc-h">
+        <div className="dash-ph"><h2 id="ipc-h">Deadlines</h2></div>
+        <div className="ip-clock-top">
+          <ClockRing tone={clock.tone} used={clock.used} big={clock.big} small={clock.small} label={clock.label} size={128} />
+          <p className="sub">{c72Left ? (c72Left.overdue ? <><b>{incident.code}</b>The Commissioner notice is late. Send it as soon as possible.</> : <><b>{incident.code}</b>The Commissioner must hear within 72 hours of the business becoming aware.</>)
+            : closed ? <>This incident is closed.</> : c72?.status === "met" ? <>The Commissioner was told in time.</> : c72?.status === "missed" ? <>The Commissioner was told after the 72 hours.</> : c72?.status === "not_required" ? <>The decision says no notice is needed.</> : <>No 72-hour clock is running.</>}</p>
+        </div>
+        <dl className="dash-dl">
+          {rows.map((r) => (
+            <div key={r.key}><dt><span>{r.span}</span>{r.name}</dt><dd><b className={r.tone ?? ""}>{r.state}</b>{r.line && <small>{r.line}</small>}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      {/* 3  The views of this incident */}
+      <nav className="ip-tabs" aria-label="Views of this incident">
+        {tabs.map((t) => (
+          <Link key={t.href} href={t.href} aria-current={t.current ? "page" : undefined} className={t.warn ? "warn" : undefined}>
+            <Icon name={t.icon as "alert"} /><span><b>{t.title}</b><small>{t.sub}</small></span>
+          </Link>
+        ))}
+      </nav>
+
+      {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? historyTab : responseTab}
+    </main>
   );
 }

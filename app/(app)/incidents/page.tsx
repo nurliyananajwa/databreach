@@ -1,13 +1,14 @@
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
-import type { Tab } from "@/components/app/PageTabs";
-import { firstName } from "@/lib/names";
+import Link from "next/link";
+import { stepOf } from "@/lib/steps";
 import {
   decisionText, isOutOfDate, runningDeadline, timeLeft, STATUS_LABEL,
   type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
 import IncidentList, { type Row } from "./IncidentList";
+import "../home/dash.css";
+import "./list.css";
 
 export const generateMetadata = titleFor("/incidents", "Incidents");
 
@@ -35,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const failed = Boolean(incidents.error);
 
   const now = Date.now();
-  const who = new Map((people.data ?? []).map((p) => [p.id as string, firstName(p.full_name as string)]));
+  const who = new Map((people.data ?? []).map((p) => [p.id as string, p.full_name as string]));
 
   const all = ((incidents.data ?? []) as unknown as Incident[]).map((i) => {
     const closed = i.status === "closed";
@@ -50,10 +51,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       : left ? { text: left.text, hot: left.overdue || new Date(running!.due_at).getTime() - now < 24 * 3.6e6 }
       : decision ? { text: decisionText(decision), hot: false }
       : { text: closed ? "Closed" : "No deadline", hot: false };
+    const soon = Boolean(left && !left.overdue && new Date(running!.due_at).getTime() - now < 24 * 3.6e6);
+    const tone: Row["tone"] = closed ? "calm" : left?.overdue || outOfDate ? "late" : soon ? "warn" : left ? "run" : decision ? "done" : "calm";
     return {
       row: {
         id: i.id, code: i.code, title: i.title, type: i.incident_type, status: STATUS_LABEL[i.status] ?? i.status,
-        by: who.get(i.reported_by) ?? "a former user", chip,
+        by: who.get(i.reported_by) ?? "A former user", chip, tone,
+        step: stepOf(i.status, Boolean(decision && !decision.notify_commissioner)), reported: i.reported_at,
       } satisfies Row,
       closed, stage: i.status, overdue: Boolean(left?.overdue),
       sort: rank ? new Date(rank.due_at).getTime() : Number.MAX_SAFE_INTEGER,
@@ -70,29 +74,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     decided: open.filter((x) => ["decided", "notified", "follow_up"].includes(x.stage)).length,
   };
 
-  const tabs: Tab[] = [
-    { href: "/incidents", icon: "alert", title: "Open", sub: `${open.length} in progress`, current: !closedView },
-    { href: "/incidents?view=closed", icon: "check", title: "Closed", sub: `${closed.length} finished`, current: closedView },
-  ];
-
   return (
-    <>
-      <PageHeader tabs={tabs} title="Incidents" intro="Every reported breach and where it is in the response."
-        stats={failed ? undefined : [
-          { label: "open", value: open.length },
-          { label: "overdue", value: n.overdue, tone: n.overdue ? "hot" : undefined },
-          { label: "not assessed", value: n.unassessed, tone: n.unassessed ? "warn" : undefined },
-          { label: "decided", value: n.decided },
-        ]} />
-      <main id="main" className="hub-main">
-        {failed ? (
-          <p role="alert" className="hub-card">The incidents could not be loaded. Please refresh the page.</p>
-        ) : (
-          <div className="hub-grid">
-            <IncidentList rows={shown.map((x) => x.row)} closedView={closedView} />
-          </div>
-        )}
-      </main>
-    </>
+    <main id="main" className="dash il">
+      {failed ? (
+        <section className="dash-panel il-main"><p role="alert">The incidents could not be loaded. Please refresh the page.</p></section>
+      ) : (
+        <IncidentList rows={shown.map((x) => x.row)} closedView={closedView}
+          head={<>
+            <div className="dash-ph">
+              <div><h1 id="inc-h">Incidents</h1><p>Every reported breach and where it is in the response. {closedView ? "Kept for at least two years." : "Most urgent first."}</p></div>
+              <nav className="dash-pills il-views" aria-label="Views of this page">
+                <Link href="/incidents" className="dash-pill" aria-current={!closedView ? "page" : undefined}>Open <b>{open.length}</b></Link>
+                <Link href="/incidents?view=closed" className="dash-pill" aria-current={closedView ? "page" : undefined}>Closed <b>{closed.length}</b></Link>
+              </nav>
+            </div>
+            <dl className="hub-stats il-stats">
+              <div><dt>Open</dt><dd>{open.length}</dd><small>in progress</small></div>
+              <div className={n.overdue ? "late" : undefined}><dt>Overdue</dt><dd>{n.overdue}</dd><small>past a deadline</small></div>
+              <div className={n.unassessed ? "warn" : undefined}><dt>Not assessed</dt><dd>{n.unassessed}</dd><small>still on step 1</small></div>
+              <div><dt>Decided</dt><dd>{n.decided}</dd><small>notices next or sent</small></div>
+            </dl>
+          </>} />
+      )}
+    </main>
   );
 }

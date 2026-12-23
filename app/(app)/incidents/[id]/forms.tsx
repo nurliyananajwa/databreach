@@ -19,7 +19,7 @@ const label = (category: string) => CATEGORY[category as Category]?.label ?? cat
 export function Step({ n, id, title, tag, children }: { n: number; id: string; title: string; tag?: string; children: React.ReactNode }) {
   return (
     <section className="hub-card inc-step" id={id} aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h2>
+      <h3 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h3>
       {children}
     </section>
   );
@@ -354,7 +354,7 @@ export function RegisterCard({ incidentId, canEdit, details }: { incidentId: str
   ));
   return (
     <section className="hub-card" id="register" aria-labelledby="register-h">
-      <h2 id="register-h" className="inv-h"><Icon name="book" />Details for the breach register<span className="inc-chip">{typed.filter((d) => details[d.key]).length} of {typed.length} filled in</span></h2>
+      <h3 id="register-h" className="inv-h"><Icon name="book" />Details for the breach register<span className="inc-chip">{typed.filter((d) => details[d.key]).length} of {typed.length} filled in</span></h3>
       <p className="inv-sub">The register needs these for every breach, notified or not. A sent Commissioner notice fills in {typed.some((d) => d.key === "root_cause") ? "all but the root cause" : "all of them"}.</p>
       {canEdit ? (
         <form onSubmit={onSubmit} className="ntc-form">

@@ -1,0 +1,76 @@
+/* The Incidents list in the dashboard look (panels, pills, tiles: home/dash.css).
+   The list is the main panel (8 columns); type and step counts sit beside it. */
+.il { grid-template-rows: none; height: auto; align-items: start; }
+.il-main { grid-column: 1 / 9; overflow: visible; padding: 20px 22px 22px; }
+.il-side { grid-column: 9 / 13; display: grid; gap: 14px; min-width: 0; }
+.il-views .dash-pill b { font-weight: 600; color: var(--muted); }
+.il-views .dash-pill[aria-current="page"] { background: var(--ink); color: #fff; }
+.il-views .dash-pill[aria-current="page"] b { color: #d5d9e0; }
+
+.il .il-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 8px 0 0; }
+.il .il-stats > div { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 2px 10px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.il .il-stats dt { grid-column: 1 / -1; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.il .il-stats dd { font-family: var(--font-display); font-size: 36px; font-weight: 500; line-height: 1; }
+.il .il-stats small { font-size: 12.5px; color: var(--muted); padding-bottom: 3px; }
+.il .il-stats .late { background: linear-gradient(180deg, #d63c33, #b82a24); color: #fff; }
+.il .il-stats .warn { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
+.il .il-stats .late dt, .il-stats .late small { color: #fff; }
+.il .il-stats .warn dt, .il-stats .warn small { color: #3d2600; }
+
+.il-listh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }
+.il-listh h2 { font-size: 22px; font-weight: 500; }
+.il-listh h2 span { font-size: 15px; color: var(--muted); margin-left: 6px; }
+
+/* each incident is a white tile; its time block carries the status colour */
+.il .inc-list { display: grid; gap: 8px; margin: 0; }
+.il .inc-list > li + li { border: 0; }
+.il .inc-list a { display: grid; grid-template-columns: 132px minmax(0, 1fr) 112px 190px; align-items: center; gap: 16px; padding: 8px 14px 8px 8px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); transition: transform .2s; }
+.il .inc-list a:hover { transform: translateY(-1px); }
+.il .inc-list a:hover .what b { color: var(--accent); text-decoration: none; }
+.il .inc-list .what b { font-size: 15.5px; }
+.il .inc-list .what small { font-size: 13px; }
+.il-when { display: grid; align-content: center; gap: 2px; min-height: 58px; padding: 8px 12px; border-radius: 11px; background: #eef0f4; color: var(--ink); }
+.il-when b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+.il-when small { font-family: var(--font-mono); font-size: 11.5px; color: inherit; opacity: .9; }
+.late .il-when { background: linear-gradient(180deg, #d63c33, #b82a24); color: #fff; }
+.warn .il-when { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
+.run .il-when { background: linear-gradient(180deg, #3c6cf0, #1f55e6); color: #fff; }
+.done .il-when { background: linear-gradient(180deg, #14864f, #11793f); color: #fff; }
+.il-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.il-steps li { height: 6px; border-radius: 3px; background: #e1e4ea; }
+.il-steps .done { background: var(--ink-2); }
+.il-steps .now { background: var(--accent); }
+.late .il-steps .now { background: #c13a33; }
+.il-by { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 14px; font-weight: 500; }
+.il-by > span:last-child { display: grid; line-height: 1.3; min-width: 0; }
+.il-by small { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+
+.il-empty { display: grid; justify-items: center; gap: 8px; padding: 40px 20px; text-align: center; }
+.il-empty p, .il-p { font-size: 14px; color: var(--muted); }
+
+/* side: type counts with bars (each one filters), and the steps */
+.il-select { width: 100%; font: inherit; font-size: 14px; padding: 9px 11px; border: 1px solid #d5dbe6; border-radius: 10px; background: #fff; }
+.il .inc-types { margin-top: 10px; }
+.il .inc-types div { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 10px 0; border-top: 1px solid #e3e6eb; font-size: 14px; }
+.il .inc-types div:first-child { border-top: 0; }
+.il .inc-types button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.il .inc-types button:hover { color: var(--accent); }
+.il .inc-types dd { font-weight: 600; }
+.il .inc-types i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #e3e6ec; overflow: hidden; }
+.il .inc-types i b { display: block; height: 100%; border-radius: inherit; background: var(--ink-2); }
+.il .inc-types .on i b { background: var(--accent); }
+.il .inc-types .on button { font-weight: 600; }
+.il-bars { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 8px; height: 130px; }
+.il-bars > div { display: grid; justify-items: center; gap: 6px; }
+.il-bars i { width: 100%; max-width: 34px; border-radius: 8px; background: #e1e5ec; }
+.il-bars .on i { background: linear-gradient(180deg, #3c6cf0, #1f55e6); }
+.il-bars b { font-size: 15px; font-weight: 600; }
+.il-bars small { font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 1180px) { .il-main, .il-side { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  .il-stats { grid-template-columns: 1fr 1fr; }
+  .il .inc-list a { grid-template-columns: 1fr; }
+}
+.il .il-stats dt { order: 0; white-space: normal; }
+.il .il-stats dd { color: inherit; font-size: 36px; font-weight: 500; }

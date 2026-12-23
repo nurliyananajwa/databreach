@@ -548,27 +548,12 @@
 .inc-list small { font-size: 12px; color: var(--muted); }
 .inc-list a:hover b { color: var(--accent); text-decoration: underline; }
 .inc-crumb { color: inherit; font-weight: 600; display: inline-block; min-height: 24px; }
-.inc-side { position: static; align-self: stretch; grid-template-rows: auto 1fr; align-content: stretch; }
 .inc-step { scroll-margin-top: 16px; }
 .inc-step .inv-sub { margin: 8px 0 0; }
 .inc-step .inv-sub a { color: var(--accent); text-decoration: underline; }
-.inc-main { align-self: start; }
 /* Guided steps at the top of an incident: where it is, and what happens next. */
-.inc-guide { padding: 22px 24px; }
 /* The four steps as one connected line: done ones filled, the current one ringed */
-.inc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: s; }
-.inc-steps li { position: relative; display: grid; justify-items: start; gap: 10px; padding-right: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.inc-steps li::before { content: ""; position: absolute; left: 30px; right: 0; top: 14px; height: 2px; background: var(--line); }
-.inc-steps li:last-child::before { display: none; }
-.inc-steps li.done::before { background: var(--ink-2); }
-.inc-steps li.done, .inc-steps li.now { color: var(--ink); }
-.inc-step-n { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--line); font-size: 12px; font-weight: 700; color: var(--muted); }
-.inc-step-n svg { width: 14px; height: 14px; }
-.inc-steps li.done .inc-step-n { background: var(--ink-2); box-shadow: none; color: #fff; }
-.inc-steps li.now .inc-step-n { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); color: #fff; }
-.inc-guide-next { margin: 18px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
-.inc-guide-next b { font-weight: 700; color: var(--ink); }
-@media (max-width: 720px) { .inc-steps { grid-template-columns: 1fr 1fr; row-gap: 16px; } .inc-steps li::before { display: none; } .inc-dls { grid-template-columns: 1fr; } .inc-dls > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 720px) { .inc-dls { grid-template-columns: 1fr; } .inc-dls > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
 .inc-step > .hub-btn { align-self: start; }
 .inc-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
 .inc-step .inv-h .inc-chip { margin-left: auto; }
@@ -623,7 +608,6 @@
 .inc-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .inc-type { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .inc-type select { width: 100%; }
-.inc-history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: stretch; }
 .inc-log { list-style: none; margin: 0; padding: 0; }
 .inc-log li { border-top: 1px solid var(--line); padding: 12px 0; }
 .inc-log b { font-weight: 600; font-size: 14px; margin-right: 8px; }
@@ -865,8 +849,6 @@ span.tsk-box:not(.on) { cursor: default; background: var(--sheet); }
   .inv-side { position: static; }
   .rep-grid { grid-template-columns: 1fr; }
   .rep-side { position: static; }
-  .inc-side { grid-template-rows: none; }
-  .inc-history { grid-template-columns: minmax(0, 1fr); }
   .tsk-add { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tsk-add .tsk-what { grid-column: 1 / -1; }
 }
