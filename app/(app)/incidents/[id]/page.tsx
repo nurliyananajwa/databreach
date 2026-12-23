@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { BREACH_STEPS } from "@/lib/steps";
 import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
+import DeadlineTimeline, { barsFor, Legend, rangeText, type Row } from "@/components/app/hub/DeadlineTimeline";
 import Icon from "@/components/app/hub/icons";
 import {
   CRITERIA, CRITERION_ORDER, RESULT_LABEL, STATUS_LABEL, TYPE_LABEL,
@@ -338,6 +339,29 @@ export default async function Page({ params, searchParams }: {
             </section>
           </div>
         ) : (
+          <>
+          {deadlines.length > 0 && (() => {
+            // From two days before the business became aware to a little past the next
+            // running deadline (at most ten days ahead), so done deadlines stay in view.
+            const DAY = 864e5, aware = new Date(incident.aware_at).getTime();
+            const lastOpen = Math.max(now, ...deadlines.filter((d) => d.status === "open" && !d.provisional).map((d) => new Date(d.due_at).getTime()));
+            const end = Math.max(now + 4 * DAY, Math.min(lastOpen, now + 10 * DAY) + 2 * DAY);
+            const start = Math.max(aware - 2 * DAY, end - 35 * DAY);
+            const days = Math.max(21, Math.ceil((end - start) / DAY));
+            const head = (t: string, sub: string) => <span><span><b>{t}</b><small>{sub}</small></span></span>;
+            const row = (key: string, t: string, sub: string, d?: Deadline): Row => ({ key, head: head(t, sub), bars: d ? barsFor(d, now, { long: true }) : [] });
+            return (
+              <section className="hub-card inc-tl" aria-labelledby="tl-h">
+                <div className="inc-tl-head"><h2 id="tl-h">Deadlines</h2><span className="hub-pill" aria-hidden="true"><Icon name="clock" />{rangeText(start, days)}</span></div>
+                <Legend />
+                <DeadlineTimeline start={start} days={days} now={now} labelWidth={230} rows={[
+                  row("c", "Commissioner, 72 hours", `Found out ${kl(incident.aware_at)}`, c72),
+                  row("s", "People affected, 7 days", find("subjects_7d")?.provisional ? "Starts once the notice is sent" : "Only if harm is likely", find("subjects_7d")),
+                  row("f", "Extra information, 30 days", find("followup_30d")?.provisional ? "Starts once the notice is sent" : "If the Commissioner asks", find("followup_30d")),
+                ]} />
+              </section>
+            );
+          })()}
           <div className="inv-detail">
             <div className="inv-main inc-main">
               {!closed && (
@@ -389,6 +413,7 @@ export default async function Page({ params, searchParams }: {
               </section>
             </aside>
           </div>
+          </>
         )}
       </main>
     </>

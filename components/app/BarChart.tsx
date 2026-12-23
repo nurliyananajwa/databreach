@@ -39,10 +39,10 @@ export default function BarChart({ labels, values, title, horizontal = false, he
           const a = c.chart.chartArea;
           if (!a) return accent;
           const g = horizontal ? c.chart.ctx.createLinearGradient(a.left, 0, a.right, 0) : c.chart.ctx.createLinearGradient(0, a.bottom, 0, a.top);
-          g.addColorStop(0, accent); g.addColorStop(1, "#97abff");
+          g.addColorStop(0, accent); g.addColorStop(1, "#8fb0ff");
           return g;
         },
-        hoverBackgroundColor: "#1d44d6", borderRadius: 999, borderSkipped: false, maxBarThickness: 26,
+        hoverBackgroundColor: "#1f55e6", borderRadius: 999, borderSkipped: false, maxBarThickness: 26,
       }] },
       options: {
         indexAxis: horizontal ? "y" : "x",
@@ -50,12 +50,12 @@ export default function BarChart({ labels, values, title, horizontal = false, he
         animation: still ? false : { duration: 700, easing: "easeOutQuart" },
         plugins: { legend: { display: false }, tooltip: {
           backgroundColor: "#0a0d12e6", padding: 10, cornerRadius: 10, displayColors: false,
-          titleFont: { family: "Geist Variable", weight: 600 }, bodyFont: { family: "Geist Variable" },
+          titleFont: { family: "Manrope Variable", weight: 600 }, bodyFont: { family: "Manrope Variable" },
           callbacks: { label: (c) => `${c.parsed[horizontal ? "x" : "y"]} ${unit}` } } },
         scales: {
-          [horizontal ? "x" : "y"]: { beginAtZero: true, ticks: { precision: 0, color: muted, font: { family: "Geist Variable" } }, grid: { color: line + "99" }, border: { display: false, dash: [3, 4] } },
+          [horizontal ? "x" : "y"]: { beginAtZero: true, ticks: { precision: 0, color: muted, font: { family: "Manrope Variable" } }, grid: { color: line + "99" }, border: { display: false, dash: [3, 4] } },
           [horizontal ? "y" : "x"]: {
-            ticks: { color: muted, font: { family: "Geist Variable", size: 12 },
+            ticks: { color: muted, font: { family: "Manrope Variable", size: 12 },
               ...(horizontal ? { autoSkip: false, callback: (value) => wrapLabel(labels[Number(value)] ?? String(value)) } : {}) },
             grid: { display: false }, border: { display: false },
           },

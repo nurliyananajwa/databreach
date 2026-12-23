@@ -10,7 +10,7 @@ import type { AlertKind } from "@/lib/incidents";
 export const metadata = { title: "Home | Data Breach System" };
 
 type RawIncident = {
-  id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; individuals_affected: number | null;
+  id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; aware_at: string | null; deadlines: ClockDeadline[] | null; individuals_affected: number | null;
   assessments: { assessed_at: string }[] | null; notifications: { sent_at: string | null }[] | null; incident_data_sets: { count: number }[] | null;
   decisions: { notify_commissioner: boolean; notify_subjects: boolean; decided_at: string }[] | null;
 };
@@ -28,7 +28,7 @@ async function load(me: CurrentUser) {
       : Promise.resolve({ data: [] }),
     // Every open incident, not only the newest: Home counts them (total, by step, not assessed).
     // Step dates and figures for the progress card come along in the same request.
-    db.from("incidents").select("id, code, title, status, reported_by, reported_at, individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }),
+    db.from("incidents").select("id, code, title, status, reported_by, reported_at, aware_at, deadlines(type, due_at, status, provisional, met_at), individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }),
     lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
@@ -57,6 +57,9 @@ async function load(me: CurrentUser) {
     incidents: ((incidents.data ?? []) as unknown as RawIncident[]).map((i) => ({
       id: i.id, code: i.code, title: i.title, status: i.status, reported_by: i.reported_by,
       reportedAt: i.reported_at,
+      awareAt: i.aware_at,
+      // Staff can't read deadlines (RLS), so theirs come back empty.
+      deadlines: i.deadlines ?? [],
       assessedAt: earliest(i.assessments?.map((a) => a.assessed_at)),
       notifiedAt: earliest(i.notifications?.map((n) => n.sent_at)),
       people: i.individuals_affected,

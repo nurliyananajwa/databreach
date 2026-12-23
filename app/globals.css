@@ -1,73 +1,68 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Theme: the ONE place for colours and fonts ("galaxy glass", 6 Dec 2026).
+   Theme: the ONE place for colours and fonts ("deadline timeline", 23 Dec 2026).
    The sign-in page and the signed-in app read these variables; nothing
-   redefines them elsewhere. Rule: coral is only for deadlines, breaches
-   and errors.
+   redefines them elsewhere. Strong colours only where something matters:
+   blue = act, coral = late or a breach, yellow = the next step, green = done.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* light gradient behind the sign-in page, left to right */
-  --brand-1: #dfe5ff;
-  --brand-2: #e7e3ff;
-  --brand-3: #eef2ff;
-  --brand-gradient: linear-gradient(90deg, var(--brand-1) 0%, var(--brand-2) 50%, var(--brand-3) 100%);
-
-  /* the night sky in the page headers */
-  --space: #02040f;
-  --nebula-1: #2a1d6b;          /* purple glow */
-  --nebula-2: #0d2a8a;          /* blue glow */
-  --on-space: #ffffff;          /* text on the sky */
-  --on-space-2: #c3cbe6;        /* secondary text on the sky (11:1) */
-
-  /* accent: links, buttons, the current item (white text on it: 5.1:1) */
-  --accent: #2e5bff;
-  --accent-hover: #1d44d6;
-  --accent-light: #6f8bff;      /* the radar's rings, dots */
-  --accent-line: #b7c6ff;       /* underlines, faint outlines */
-  --accent-soft: #eef2ff;       /* tinted backgrounds */
-
-  /* the light sheet under the header, and its cards */
-  --sheet: #f3f5fb;
-  --sheet-glow: #e9edfb;        /* top of the sheet, just under the header */
+  /* around the app, the grey frame, and the white panels on it */
+  --page: #dfe2e8;
+  --sheet: #f3f4f7;
   --card: #ffffff;
-  --line: #e6e9ef;
+  --line: #eceef2;
+
+  /* accent: links, buttons, the current item (white text on it: 4.6:1) */
+  --accent: #2f6bff;
+  --accent-hover: #1f55e6;
+  --accent-light: #8fb0ff;
+  --accent-line: #c7d6ff;       /* underlines, faint outlines */
+  --accent-soft: #eef3ff;       /* tinted backgrounds */
 
   /* text */
-  --ink: #0a0d12;               /* main text */
-  --ink-2: #414857;             /* secondary text (9:1) */
-  --muted: #5d6576;             /* labels and hints (5.5:1 on the sheet) */
+  --ink: #17181c;               /* main text */
+  --ink-2: #4c515c;             /* secondary text (8:1) */
+  --muted: #646a76;             /* labels and hints (5:1 on the frame) */
 
   /* deadlines, breaches, errors */
-  --coral: #ff7a5c;
-  --coral-strong: #d2401f;      /* buttons with white text (4.7:1) */
+  --coral: #ff5d4a;
+  --coral-strong: #d23b28;      /* buttons with white text (4.6:1) */
   --coral-text: #b42318;        /* coral text on light backgrounds */
-  --coral-soft: #fde8e4;
+  --coral-soft: #ffe9e5;
   --coral-line: #ffc9bb;
+
+  /* the next step (yellow card), done (green) */
+  --next: #ffd84a;
+  --next-ink: #3d340c;
+  --ok: #22b36b;
+  --ok-text: #137a47;
+  --ok-soft: #e5f6ed;
 
   /* warnings that are not deadlines ("no owner") and sensitive data */
   --warn-text: #7a4b00;
   --warn-soft: #fff3d6;
   --sens-text: #5a2fc0;
 
-  --font-body: "Geist Variable", system-ui, sans-serif;
-  --font-display: "Geist Variable", system-ui, sans-serif;
+  --brand-gradient: linear-gradient(90deg, #eef3ff, #f3f4f7);
+  --font-body: "Manrope Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", system-ui, sans-serif;
 }
 
 /* Tailwind colour names (bg-sheet, text-muted, text-met…) for the pages
    built with utility classes: Users and Not invited. */
 @theme {
-  --color-paper: #f3f5fb;
+  --color-paper: #f3f4f7;
   --color-sheet: #ffffff;
-  --color-ink: #0a0d12;
-  --color-muted: #5d6576;
-  --color-rule: #e6e9ef;
+  --color-ink: #17181c;
+  --color-muted: #646a76;
+  --color-rule: #eceef2;
   --color-stamp: #b42318; /* errors, deactivated */
-  --color-met: #2e5bff;   /* success, active: same as --accent */
+  --color-met: #2f6bff;   /* success, active: same as --accent */
 
-  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {

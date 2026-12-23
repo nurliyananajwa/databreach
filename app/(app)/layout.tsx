@@ -1,5 +1,5 @@
 import { BellLink } from "@/components/app/BellLink";
-import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/manrope/wght.css";
 import "./hub.css";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
@@ -38,7 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="hub">
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
       <div className="hub-frame">
-      {/* The menu bar floats over the top of each page's night-sky header. */}
+      {/* The menu bar: a white panel at the top of the page frame. */}
       <div className="hub-top">
         <header className="hub-bar">
           <Link href="/home" className="hub-logo">

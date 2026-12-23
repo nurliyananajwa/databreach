@@ -1,44 +1,32 @@
 import Link from "next/link";
 import { TabStrip, type Tab } from "@/components/app/PageTabs";
-import Sky from "@/components/app/Sky";
-import Radar, { type RadarMarker } from "@/components/app/Radar";
-import GlassStack, { type StackItem } from "@/components/app/GlassStack";
 
-// The top of every signed-in page: the night-sky band with the title, then the
-// folder tabs (the current page's tab joins the light sheet below).
-// Home (big) adds the radar and glass attention strips; other pages with a
-// running deadline show the 72-hour clock as a glass card.
+// The top of every signed-in page: a white panel with the title, one action,
+// and (when the page has them) its key figures or the 72-hour clock on the right.
+// The page's views follow as a row of pills.
 const today = new Intl.DateTimeFormat("en-MY", { weekday: "long", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
-export default function PageHeader({ title, intro, eyebrow, big = false, ring, ringLabel, meta, action, tabs, radarMarkers, stack, variant, stats, children }: {
-  title: string; intro?: string; eyebrow?: React.ReactNode; big?: boolean;
+export default function PageHeader({ title, intro, eyebrow, ring, ringLabel, meta, action, tabs, stats, children }: {
+  title: string; intro?: string; eyebrow?: React.ReactNode;
   /** The views inside this page (Inventory: All, Sensitive...). Shown only when there are two or more. */
   tabs?: Tab[];
-  /** Hours used on the 72-hour clock, or null when no clock is running. Leave out for no clock. Not shown on Home (the radar shows it). */
+  /** Hours used on the 72-hour clock, or null when no clock is running. Leave out for no clock. */
   ring?: number | null;
-  /** Replaces the hours on the clock card ("3 days overdue", "Notified in time"). */
+  /** Replaces the hours on the clock tile ("3 days overdue", "Notified in time"). */
   ringLabel?: string;
-  /** Small status line under the intro (Home: role and status). */
+  /** Small status pills under the intro. */
   meta?: React.ReactNode;
   /** The one thing to do now: a button under the intro. */
   action?: { href: string; label: string; urgent?: boolean; tour?: string };
-  /** Home only: genuine role-scoped incident markers, prioritising the active deadline. */
-  radarMarkers?: RadarMarker[];
-  /** Home only: attention strips below the scan surface. */
-  stack?: StackItem[];
-  /** Optional Home-only layout experiment. The default header is unchanged. */
-  variant?: "observatory";
-  /** The page's few key figures, shown as one glass panel on the right of the header. */
+  /** The page's few key figures, as small tiles on the right of the header. */
   stats?: { label: string; value: React.ReactNode; tone?: "warn" | "hot" }[];
   children?: React.ReactNode;
 }) {
-  // Folder tabs only when the page really has parts to switch between;
-  // a lone tab looks like something is missing.
+  // Views only when the page really has parts to switch between.
   const tabbed = Boolean(tabs && tabs.length > 1);
   return (
     <>
-    <div className={`hub-band${big ? " big" : ""}${variant === "observatory" ? " home-observatory" : ""}`}>
-      <Sky />
+    <div className="hub-band">
       <div className="hub-hero">
         <div className="hub-hero-text">
           <small>{eyebrow ?? today.format(new Date())}</small>
@@ -47,12 +35,9 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
           {meta && <div className="hub-meta">{meta}</div>}
           {action && <Link href={action.href} className={`hub-cta${action.urgent ? " urgent" : ""}`} data-tour={action.tour}>{action.label}</Link>}
         </div>
-        {big ? <div className="hub-radar-panel">
-          <Radar markers={radarMarkers} />
-          {stack && <GlassStack items={stack} />}
-        </div> : ring !== undefined && <ClockCard used={ring} label={ringLabel} />}
-        {!big && stats && stats.length > 0 && (
-          <dl className="hub-glass hub-stats">
+        {ring !== undefined && <ClockCard used={ring} label={ringLabel} />}
+        {stats && stats.length > 0 && (
+          <dl className="hub-stats">
             {stats.map((st) => (
               <div key={st.label} className={st.tone}>
                 <dd>{st.value}</dd>
@@ -69,12 +54,12 @@ export default function PageHeader({ title, intro, eyebrow, big = false, ring, r
   );
 }
 
-// The 72-hour clock as a glass card: hours used and a thin bar that fills
+// The 72-hour clock as a tile: hours used and a thin bar that fills
 // (coral in the last day). With no clock running it just says so.
 function ClockCard({ used, label }: { used: number | null; label?: string }) {
   const h = used === null ? 0 : Math.max(0, Math.min(72, used));
   return (
-    <div className="hub-glass hub-clock" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : `${label ? label + ", " : ""}${Math.floor(h)} of 72 hours used`}>
+    <div className="hub-clock" role="img" aria-label={used === null ? (label ?? "No deadline clock running") : `${label ? label + ", " : ""}${Math.floor(h)} of 72 hours used`}>
       <small>72-hour clock</small>
       <b>{used === null || (h >= 72 && label) ? label ?? "All clear" : `${Math.floor(h)} of 72 h`}</b>
       {used !== null && <i className={h >= 48 ? "hot" : undefined}><i style={{ width: `${(h / 72) * 100}%` }} /></i>}
