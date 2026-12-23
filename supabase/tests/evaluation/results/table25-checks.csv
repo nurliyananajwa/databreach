@@ -116,154 +116,154 @@ Inventory,"""Customer accounts"" is on the inventory page","contains ""Customer 
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Loyalty programme"" is on the inventory page","contains ""Loyalty programme""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Card payments"" is on the inventory page","contains ""Card payments""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Staff records"" is on the inventory page","contains ""Staff records""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Payroll"" is on the inventory page","contains ""Payroll""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""CCTV recordings"" is on the inventory page","contains ""CCTV recordings""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Job applications"" is on the inventory page","contains ""Job applications""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,"""Delivery drivers"" is on the inventory page","contains ""Delivery drivers""","Recently changed
 
 Every save is kept as a new version
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-008 Delivery drivers, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-007 Job applications, version 1 by Farid
 
-23 Dec, 17:09
+23 Dec, 17:38
 
 DS-006 CCTV recordings, versio",PASS
 Inventory,Rename the data set (Customer accounts): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Rename the data set: saved in the database,Customer accounts and orders,Customer accounts and orders,PASS
 Inventory,Rename the data set: exactly one new version,2,2,PASS
-Inventory,Rename the data set: version 1 is unchanged,adb9156c77383637120da702aaa921c4,adb9156c77383637120da702aaa921c4,PASS
+Inventory,Rename the data set: version 1 is unchanged,06d13ae62dffc1bb5aa2eff0509f155b,06d13ae62dffc1bb5aa2eff0509f155b,PASS
 Inventory,Give it an owner (Loyalty programme): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Give it an owner: saved in the database,t,t,PASS
 Inventory,Give it an owner: exactly one new version,2,2,PASS
-Inventory,Give it an owner: version 1 is unchanged,eb18556acfe7f0b2a50bac1f8e455716,eb18556acfe7f0b2a50bac1f8e455716,PASS
+Inventory,Give it an owner: version 1 is unchanged,32a718d5cb678cff9b27f9f24e3e1760,32a718d5cb678cff9b27f9f24e3e1760,PASS
 Inventory,Add a field (Card payments): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Add a field: saved in the database,3,3,PASS
 Inventory,Add a field: exactly one new version,2,2,PASS
-Inventory,Add a field: version 1 is unchanged,d597b458821c5c3e05ef43910ed01595,d597b458821c5c3e05ef43910ed01595,PASS
+Inventory,Add a field: version 1 is unchanged,7c99480e4c5dacbfd95b435c34fd0d42,7c99480e4c5dacbfd95b435c34fd0d42,PASS
 Inventory,Rename a field (Staff records): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Rename a field: saved in the database,1,1,PASS
 Inventory,Rename a field: exactly one new version,2,2,PASS
-Inventory,Rename a field: version 1 is unchanged,d4892dcb28d6f5a9a7ca039105150370,d4892dcb28d6f5a9a7ca039105150370,PASS
+Inventory,Rename a field: version 1 is unchanged,f9017855db139f0dee6d37a4352439fc,f9017855db139f0dee6d37a4352439fc,PASS
 Inventory,Remove a field (Payroll): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Remove a field: saved in the database,Bank account number,Bank account number,PASS
 Inventory,Remove a field: exactly one new version,2,2,PASS
-Inventory,Remove a field: version 1 is unchanged,2abf93ad73db87f60bfc9a1cdf4f2273,2abf93ad73db87f60bfc9a1cdf4f2273,PASS
+Inventory,Remove a field: version 1 is unchanged,20b0c6a53ff0ef1333bf178115d47905,20b0c6a53ff0ef1333bf178115d47905,PASS
 Inventory,Mark a field as sensitive (CCTV recordings): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Mark a field as sensitive: saved in the database,t,t,PASS
 Inventory,Mark a field as sensitive: exactly one new version,2,2,PASS
-Inventory,Mark a field as sensitive: version 1 is unchanged,8f83133312e465d98bc75b8530ff2004,8f83133312e465d98bc75b8530ff2004,PASS
+Inventory,Mark a field as sensitive: version 1 is unchanged,6701032a68c0741e2aa1399490d19a8e,6701032a68c0741e2aa1399490d19a8e,PASS
 Inventory,Change where it is kept and for how long (Job applications): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Change where it is kept and for how long: saved in the database,"Recruitment system, 1 year","Recruitment system, 1 year",PASS
 Inventory,Change where it is kept and for how long: exactly one new version,2,2,PASS
-Inventory,Change where it is kept and for how long: version 1 is unchanged,6050a4b2d5b8e51bf0a2d46f37fd5c7c,6050a4b2d5b8e51bf0a2d46f37fd5c7c,PASS
+Inventory,Change where it is kept and for how long: version 1 is unchanged,bf462eaeae957c47f7283af2e345a404,bf462eaeae957c47f7283af2e345a404,PASS
 Inventory,Change a field's category (Delivery drivers): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Change a field's category: saved in the database,other,other,PASS
 Inventory,Change a field's category: exactly one new version,2,2,PASS
-Inventory,Change a field's category: version 1 is unchanged,b095d4c927ae693fef6290310b384285,b095d4c927ae693fef6290310b384285,PASS
+Inventory,Change a field's category: version 1 is unchanged,d1ed9dca405628607731f7acdced037c,d1ed9dca405628607731f7acdced037c,PASS
 Inventory,Save without changing anything,"contains ""no new version was made""","Nothing changed, so no new version was made.",PASS
 Inventory,Save without changing anything: still 2 versions,2,2,PASS
 Inventory,Open version 1: it shows the old name and can't be changed,"contains ""You are looking at version 1""","Skip to content
@@ -279,7 +279,7 @@ F
 Data inventory · DS-001
 Customer accounts and orders
 
-You are looking at version 1, saved 23 Dec 2026, 17:0",PASS
+You are looking at version 1, saved 23 Dec 2026, 17:3",PASS
 Inventory,Open version 1: no form to change it,0,0,PASS
 Inventory,The old name is kept in version 1,Customer accounts,Customer accounts,PASS
 Inventory,Archive a data set: status saved,archived,archived,PASS
@@ -308,7 +308,11 @@ Inventory limits,An IC number typed in the Purpose box,refused,accepted,FAIL
 Inventory limits,A phone number typed as the data set's name,refused,accepted,FAIL
 Notification,"INC-001: ""What happened"" starts from the report",MARKER-DESC-0 what happened,MARKER-DESC-0 what happened,PASS
 Notification,"INC-001: ""What has been done"" starts from the incident",MARKER-CONT-0 what was done,MARKER-CONT-0 what was done,PASS
-Notification,INC-001: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Order of events"" before sending it for approval.",PASS
+Notification,"INC-001: ""How the data was affected"" starts from the breach type",Data was disclosed to unintended parties,Data was disclosed to unintended parties,PASS
+Notification,"INC-001: ""Actual or suspected cause"" starts from the breach type",Human error,Human error,PASS
+Notification,"INC-001: ""Sent within 72 hours"" starts from the clock",Yes,Yes,PASS
+Notification,"INC-001: ""People affected have been told"" starts from the decision","No, but we intend to notify them","No, but we intend to notify them",PASS
+Notification,INC-001: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Address of the organisation"" before sending it for approval.",PASS
 Notification,INC-001: the Compliance Officer has no Approve button,0,0,PASS
 Notification,INC-001: Signed out tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-001: Staff tries to approve,"refused, still waiting","refused, still waiting",PASS
@@ -317,7 +321,7 @@ Notification,INC-001: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-001: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-001: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-001: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-001: time the business became aware,"23 Dec 2026, 12:09","23 Dec 2026, 12:09",PASS
+Notification,INC-001: time the business became aware,"23 Dec 2026, 12:38","23 Dec 2026, 12:38",PASS
 Notification,INC-001: types of data,"Email address, Full name","Email address, Full name",PASS
 Notification,INC-001: number of people,"2,400","2,400",PASS
 Notification,INC-001: sensitive data,No,No,PASS
@@ -329,38 +333,55 @@ Notification,"INC-001: ""What has been done"" is shown as typed",Access closed t
 Notification,"INC-001: ""What is being done"" is shown as typed",A letter and a help line,A letter and a help line,PASS
 Notification,"INC-001: ""Number of data records"" is shown as typed",5000,5000,PASS
 Notification,"INC-001: ""Who the Commissioner can contact"" is shown as typed","Fictional officer, office line","Fictional officer, office line",PASS
-Official form,Organisation's name,has a place in the notice,"yes: ""Organisation""",PASS
-Official form,Organisation's address,has a place in the notice,no,FAIL
-Official form,"Contact person: name, designation, telephone, email",has a place in the notice,"yes: ""Who the Commissioner can contact"" (one free-text box, not four)",PASS
-Official form,Date of the notification and signature,has a place in the notice,no: the date is recorded after sending,FAIL
-Official form,"1. New notification or update, with reference number",has a place in the notice,no: the update is a separate notice; the reference is recorded after sending,FAIL
-Official form,"2. Within 72 hours, or the reason for the delay",has a place in the notice,"no: asked when the notice is recorded as sent, not in the draft",FAIL
-Official form,3. When the organisation became aware,has a place in the notice,"yes: ""Business became aware""",PASS
-Official form,4. How it became aware,has a place in the notice,"yes: ""What happened"" (asked in the hint of this box)",PASS
-Official form,"5. How the data was affected (lost, disclosed, stolen, ...)",has a place in the notice,"no: the incident has a breach type, but the notice doesn't show it",FAIL
-Official form,6. Cause of the breach,has a place in the notice,"no: kept in the register, not in the notice",FAIL
-Official form,7. How the cause was identified,has a place in the notice,no,FAIL
-Official form,8. System affected,has a place in the notice,"yes: ""Where the data was kept""",PASS
-Official form,9. Stored in Malaysia or elsewhere,has a place in the notice,no,FAIL
-Official form,10. Breach contained or still in progress,has a place in the notice,no,FAIL
-Official form,"11. Other parties affected (controllers, processors)",has a place in the notice,no,FAIL
-Official form,12. Types of personal data,has a place in the notice,"yes: ""Personal data involved""",PASS
-Official form,13. Number of people affected,has a place in the notice,"yes: ""People affected""",PASS
-Official form,14. Whether only Malaysian citizens are affected,has a place in the notice,no,FAIL
-Official form,15. Possible harm,has a place in the notice,"yes: ""What it could mean for the people affected""",PASS
-Official form,16. What was done to contain it,has a place in the notice,"yes: ""What has been done to contain it""",PASS
-Official form,17. What is being done for the people affected,has a place in the notice,"yes: ""What is being done for the people affected""",PASS
-Official form,18. Contact with the person behind the attack,has a place in the notice,no,FAIL
-Official form,19. Other regulators told,has a place in the notice,no,FAIL
-Official form,20. Whether the people were told,has a place in the notice,"no: the system records it, but the notice doesn't show it",FAIL
-Official form,21. How the people were told,has a place in the notice,"no: the system records it, but the notice doesn't show it",FAIL
-Official form,22. Any other information,has a place in the notice,no,FAIL
+Notification,"INC-001: ""Address of the organisation"" is shown as typed","1 Fictional Road, Kuala Lumpur","1 Fictional Road, Kuala Lumpur",PASS
+Notification,"INC-001: ""Who signs the notice"" is shown as typed","Fictional officer, Compliance Officer","Fictional officer, Compliance Officer",PASS
+Notification,"INC-001: ""How the cause was identified"" is shown as typed",Found in the system's own records,Found in the system's own records,PASS
+Notification,"INC-001: ""Sent within 72 hours of finding out"" is shown as chosen",No: Fictional reason for the delay,No: Fictional reason for the delay,PASS
+Notification,"INC-001: ""Status of the breach"" is shown as chosen",In progress,In progress,PASS
+Notification,"INC-001: ""Other organisations affected"" is shown as chosen",Yes: Fictional Hosting Sdn Bhd,Yes: Fictional Hosting Sdn Bhd,PASS
+Notification,"INC-001: ""Only Malaysian citizens affected"" is shown as chosen",No: Singapore,No: Singapore,PASS
+Notification,"INC-001: ""Contact with the person behind the breach"" is shown as chosen","Not applicable, nobody is behind it","Not applicable, nobody is behind it",PASS
+Notification,"INC-001: ""Other authorities told, or to be told"" is shown as chosen",Yes: Royal Malaysia Police,Yes: Royal Malaysia Police,PASS
+Notification,"INC-001: ""People affected have been told"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-001: ""How they were told"" is shown as chosen",Public announcement,Public announcement,PASS
+Notification,INC-001: where the data is stored,Malaysia,Malaysia,PASS
+Notification,INC-001: type of notification,New notification,New notification,PASS
+Official form,Organisation's name,"has a place in the notice, filled in",Organisation: Corner Lane Retail Sdn Bhd,PASS
+Official form,Organisation's address,"has a place in the notice, filled in","Address of the organisation: 1 Fictional Road, Kuala Lumpur",PASS
+Official form,"Contact person: name, designation, telephone, email","has a place in the notice, filled in","Who the Commissioner can contact: Fictional officer, office line",PASS
+Official form,Date and signature,"has a place in the notice, filled in","Who signs the notice: Fictional officer, Compliance Officer | Date on the notice: 23 Dec 2026",PASS
+Official form,1. New notification or update,"has a place in the notice, filled in",Type of notification: New notification,PASS
+Official form,"2. Within 72 hours, or the reason for the delay","has a place in the notice, filled in",Sent within 72 hours of finding out: No: Fictional reason for the delay,PASS
+Official form,3. When the organisation became aware,"has a place in the notice, filled in","Business became aware: 23 Dec 2026, 12:38",PASS
+Official form,4. How it became aware,"has a place in the notice, filled in",What happened: MARKER-NOTE what happened and how it was found,PASS
+Official form,5. How the data was affected,"has a place in the notice, filled in",How the data was affected: Data was disclosed to unintended parties,PASS
+Official form,6. Cause of the breach,"has a place in the notice, filled in",Actual or suspected cause: Human error,PASS
+Official form,7. How the cause was identified,"has a place in the notice, filled in",How the cause was identified: Found in the system's own records,PASS
+Official form,8. System affected,"has a place in the notice, filled in",Where the data was kept: Customer accounts and orders (Online shop system),PASS
+Official form,9. Where the data is stored,"has a place in the notice, filled in",Countries where the data is stored: Malaysia,PASS
+Official form,10. In progress or contained,"has a place in the notice, filled in",Status of the breach: In progress,PASS
+Official form,11. Other parties affected,"has a place in the notice, filled in",Other organisations affected: Yes: Fictional Hosting Sdn Bhd,PASS
+Official form,12. Types of personal data,"has a place in the notice, filled in","Personal data involved: Email address, Full name",PASS
+Official form,13. Number of people affected,"has a place in the notice, filled in","People affected: 2,400",PASS
+Official form,14. Whether only Malaysian citizens are affected,"has a place in the notice, filled in",Only Malaysian citizens affected: No: Singapore,PASS
+Official form,15. Possible harm,"has a place in the notice, filled in",What it could mean for the people affected: People could be contacted by strangers,PASS
+Official form,16. What was done to contain it,"has a place in the notice, filled in",What has been done to contain it: Access closed the same day,PASS
+Official form,17. What is being done for the people affected,"has a place in the notice, filled in",What is being done for the people affected: A letter and a help line,PASS
+Official form,18. Contact with the threat actor,"has a place in the notice, filled in","Contact with the person behind the breach: Not applicable, nobody is behind it",PASS
+Official form,19. Other regulators told,"has a place in the notice, filled in","Other authorities told, or to be told: Yes: Royal Malaysia Police",PASS
+Official form,20. Whether the people were told,"has a place in the notice, filled in",People affected have been told: Yes,PASS
+Official form,21. How the people were told,"has a place in the notice, filled in",How they were told: Public announcement,PASS
+Official form,22. Any other information,"has a place in the notice, filled in",Additional information: Nothing more at this time,PASS
 Notification,INC-001: the Manager approves,approved,approved,PASS
-Notification,INC-001: the approval is recorded under the Manager,942cc500-b3fc-4596-a9bb-3b348af97f05,942cc500-b3fc-4596-a9bb-3b348af97f05,PASS
+Notification,INC-001: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
 Notification,INC-001: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-002: ""What happened"" starts from the report",MARKER-DESC-1 what happened,MARKER-DESC-1 what happened,PASS
 Notification,"INC-002: ""What has been done"" starts from the incident",MARKER-CONT-1 what was done,MARKER-CONT-1 what was done,PASS
-Notification,INC-002: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Order of events"" before sending it for approval.",PASS
+Notification,"INC-002: ""How the data was affected"" starts from the breach type",Data was disclosed to unintended parties,Data was disclosed to unintended parties,PASS
+Notification,"INC-002: ""Actual or suspected cause"" starts from the breach type",Human error,Human error,PASS
+Notification,"INC-002: ""Sent within 72 hours"" starts from the clock",Yes,Yes,PASS
+Notification,"INC-002: ""People affected have been told"" starts from the decision","No, but we intend to notify them","No, but we intend to notify them",PASS
+Notification,INC-002: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Address of the organisation"" before sending it for approval.",PASS
 Notification,INC-002: the Compliance Officer has no Approve button,0,0,PASS
 Notification,INC-002: Signed out tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-002: Staff tries to approve,"refused, still waiting","refused, still waiting",PASS
@@ -369,7 +390,7 @@ Notification,INC-002: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-002: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-002: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-002: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-002: time the business became aware,"23 Dec 2026, 11:09","23 Dec 2026, 11:09",PASS
+Notification,INC-002: time the business became aware,"23 Dec 2026, 11:38","23 Dec 2026, 11:38",PASS
 Notification,INC-002: types of data,Bank account number,Bank account number,PASS
 Notification,INC-002: number of people,36,36,PASS
 Notification,INC-002: sensitive data,No,No,PASS
@@ -381,12 +402,28 @@ Notification,"INC-002: ""What has been done"" is shown as typed",Access closed t
 Notification,"INC-002: ""What is being done"" is shown as typed",A letter and a help line,A letter and a help line,PASS
 Notification,"INC-002: ""Number of data records"" is shown as typed",5000,5000,PASS
 Notification,"INC-002: ""Who the Commissioner can contact"" is shown as typed","Fictional officer, office line","Fictional officer, office line",PASS
+Notification,"INC-002: ""Address of the organisation"" is shown as typed","1 Fictional Road, Kuala Lumpur","1 Fictional Road, Kuala Lumpur",PASS
+Notification,"INC-002: ""Who signs the notice"" is shown as typed","Fictional officer, Compliance Officer","Fictional officer, Compliance Officer",PASS
+Notification,"INC-002: ""How the cause was identified"" is shown as typed",Found in the system's own records,Found in the system's own records,PASS
+Notification,"INC-002: ""Status of the breach"" is shown as chosen",Rectified or contained,Rectified or contained,PASS
+Notification,"INC-002: ""Other organisations affected"" is shown as chosen",No,No,PASS
+Notification,"INC-002: ""Only Malaysian citizens affected"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-002: ""Contact with the person behind the breach"" is shown as chosen",No,No,PASS
+Notification,"INC-002: ""Other authorities told, or to be told"" is shown as chosen",No,No,PASS
+Notification,"INC-002: ""People affected have been told"" is shown as chosen","No, and we do not intend to notify them: Fictional reason","No, and we do not intend to notify them: Fictional reason",PASS
+Notification,INC-002: where the data is stored,Malaysia,Malaysia,PASS
+Notification,INC-002: type of notification,New notification,New notification,PASS
+Notification,"INC-002: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-002: the Manager approves,approved,approved,PASS
-Notification,INC-002: the approval is recorded under the Manager,942cc500-b3fc-4596-a9bb-3b348af97f05,942cc500-b3fc-4596-a9bb-3b348af97f05,PASS
+Notification,INC-002: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
 Notification,INC-002: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-003: ""What happened"" starts from the report",MARKER-DESC-2 what happened,MARKER-DESC-2 what happened,PASS
 Notification,"INC-003: ""What has been done"" starts from the incident",MARKER-CONT-2 what was done,MARKER-CONT-2 what was done,PASS
-Notification,INC-003: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Order of events"" before sending it for approval.",PASS
+Notification,"INC-003: ""How the data was affected"" starts from the breach type",Data was lost,Data was lost,PASS
+Notification,"INC-003: ""Actual or suspected cause"" starts from the breach type",,,PASS
+Notification,"INC-003: ""Sent within 72 hours"" starts from the clock",Yes,Yes,PASS
+Notification,"INC-003: ""People affected have been told"" starts from the decision","No, but we intend to notify them","No, but we intend to notify them",PASS
+Notification,INC-003: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Address of the organisation"" before sending it for approval.",PASS
 Notification,INC-003: the Compliance Officer has no Approve button,0,0,PASS
 Notification,INC-003: Signed out tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-003: Staff tries to approve,"refused, still waiting","refused, still waiting",PASS
@@ -395,7 +432,7 @@ Notification,INC-003: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-003: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-003: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-003: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-003: time the business became aware,"23 Dec 2026, 10:09","23 Dec 2026, 10:09",PASS
+Notification,INC-003: time the business became aware,"23 Dec 2026, 10:38","23 Dec 2026, 10:38",PASS
 Notification,INC-003: types of data,"IC number, Medical leave reason","IC number, Medical leave reason",PASS
 Notification,INC-003: number of people,36,36,PASS
 Notification,INC-003: sensitive data,Yes,Yes,PASS
@@ -407,12 +444,29 @@ Notification,"INC-003: ""What has been done"" is shown as typed",Access closed t
 Notification,"INC-003: ""What is being done"" is shown as typed",A letter and a help line,A letter and a help line,PASS
 Notification,"INC-003: ""Number of data records"" is shown as typed",5000,5000,PASS
 Notification,"INC-003: ""Who the Commissioner can contact"" is shown as typed","Fictional officer, office line","Fictional officer, office line",PASS
+Notification,"INC-003: ""Address of the organisation"" is shown as typed","1 Fictional Road, Kuala Lumpur","1 Fictional Road, Kuala Lumpur",PASS
+Notification,"INC-003: ""Who signs the notice"" is shown as typed","Fictional officer, Compliance Officer","Fictional officer, Compliance Officer",PASS
+Notification,"INC-003: ""How the cause was identified"" is shown as typed",Found in the system's own records,Found in the system's own records,PASS
+Notification,"INC-003: ""Actual or suspected cause"" is shown as chosen",Others: Theft from a car,Others: Theft from a car,PASS
+Notification,"INC-003: ""Status of the breach"" is shown as chosen",In progress,In progress,PASS
+Notification,"INC-003: ""Other organisations affected"" is shown as chosen",Not known yet,Not known yet,PASS
+Notification,"INC-003: ""Only Malaysian citizens affected"" is shown as chosen",Not known yet,Not known yet,PASS
+Notification,"INC-003: ""Contact with the person behind the breach"" is shown as chosen",Not known yet,Not known yet,PASS
+Notification,"INC-003: ""Other authorities told, or to be told"" is shown as chosen",Not known yet,Not known yet,PASS
+Notification,INC-003: where the data is stored,Malaysia,Malaysia,PASS
+Notification,INC-003: type of notification,New notification,New notification,PASS
+Notification,"INC-003: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-003: the Manager approves,approved,approved,PASS
-Notification,INC-003: the approval is recorded under the Manager,942cc500-b3fc-4596-a9bb-3b348af97f05,942cc500-b3fc-4596-a9bb-3b348af97f05,PASS
+Notification,INC-003: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
 Notification,INC-003: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-004: ""What happened"" starts from the report",MARKER-DESC-3 what happened,MARKER-DESC-3 what happened,PASS
 Notification,"INC-004: ""What has been done"" starts from the incident",MARKER-CONT-3 what was done,MARKER-CONT-3 what was done,PASS
-Notification,INC-004: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Order of events"" before sending it for approval.",PASS
+Notification,"INC-004: ""How the data was affected"" starts from the breach type",Data was temporarily unavailable,Data was temporarily unavailable,PASS
+Notification,"INC-004: ""Actual or suspected cause"" starts from the breach type",Cyber incident,Cyber incident,PASS
+Notification,"INC-004: ""Sent within 72 hours"" starts from the clock",Yes,Yes,PASS
+Notification,"INC-004: ""People affected have been told"" starts from the decision","No, but we intend to notify them","No, but we intend to notify them",PASS
+Notification,INC-004: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Address of the organisation"" before sending it for approval.",PASS
+Notification,"INC-004: ""Other countries"" with no country named can't be sent for approval",draft,draft,PASS
 Notification,INC-004: the Compliance Officer has no Approve button,0,0,PASS
 Notification,INC-004: Signed out tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-004: Staff tries to approve,"refused, still waiting","refused, still waiting",PASS
@@ -421,7 +475,7 @@ Notification,INC-004: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-004: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-004: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-004: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-004: time the business became aware,"23 Dec 2026, 09:09","23 Dec 2026, 09:09",PASS
+Notification,INC-004: time the business became aware,"23 Dec 2026, 09:38","23 Dec 2026, 09:38",PASS
 Notification,INC-004: types of data,"Date of birth, Full name, Phone number","Date of birth, Full name, Phone number",PASS
 Notification,INC-004: number of people,"4,200","4,200",PASS
 Notification,INC-004: sensitive data,No,No,PASS
@@ -434,12 +488,27 @@ Notification,"INC-004: ""What has been done"" is shown as typed",Access closed t
 Notification,"INC-004: ""What is being done"" is shown as typed",A letter and a help line,A letter and a help line,PASS
 Notification,"INC-004: ""Number of data records"" is shown as typed",5000,5000,PASS
 Notification,"INC-004: ""Who the Commissioner can contact"" is shown as typed","Fictional officer, office line","Fictional officer, office line",PASS
+Notification,"INC-004: ""Address of the organisation"" is shown as typed","1 Fictional Road, Kuala Lumpur","1 Fictional Road, Kuala Lumpur",PASS
+Notification,"INC-004: ""Who signs the notice"" is shown as typed","Fictional officer, Compliance Officer","Fictional officer, Compliance Officer",PASS
+Notification,"INC-004: ""How the cause was identified"" is shown as typed",Found in the system's own records,Found in the system's own records,PASS
+Notification,"INC-004: ""Status of the breach"" is shown as chosen",In progress,In progress,PASS
+Notification,"INC-004: ""Other organisations affected"" is shown as chosen",No,No,PASS
+Notification,"INC-004: ""Only Malaysian citizens affected"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-004: ""Contact with the person behind the breach"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-004: ""Other authorities told, or to be told"" is shown as chosen",Yes: NACSA,Yes: NACSA,PASS
+Notification,INC-004: where the data is stored,Other countries: Singapore,Other countries: Singapore,PASS
+Notification,INC-004: type of notification,New notification,New notification,PASS
+Notification,"INC-004: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-004: the Manager approves,approved,approved,PASS
-Notification,INC-004: the approval is recorded under the Manager,942cc500-b3fc-4596-a9bb-3b348af97f05,942cc500-b3fc-4596-a9bb-3b348af97f05,PASS
+Notification,INC-004: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
 Notification,INC-004: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-005: ""What happened"" starts from the report",MARKER-DESC-4 what happened,MARKER-DESC-4 what happened,PASS
 Notification,"INC-005: ""What has been done"" starts from the incident",MARKER-CONT-4 what was done,MARKER-CONT-4 what was done,PASS
-Notification,INC-005: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Order of events"" before sending it for approval.",PASS
+Notification,"INC-005: ""How the data was affected"" starts from the breach type",Unauthorised access of personal data,Unauthorised access of personal data,PASS
+Notification,"INC-005: ""Actual or suspected cause"" starts from the breach type",Theft or misuse of information by malicious actors,Theft or misuse of information by malicious actors,PASS
+Notification,"INC-005: ""Sent within 72 hours"" starts from the clock",Yes,Yes,PASS
+Notification,"INC-005: ""People affected have been told"" starts from the decision","No, but we intend to notify them","No, but we intend to notify them",PASS
+Notification,INC-005: with empty parts it can't be sent for approval,"contains ""Fill in""","Fill in ""Address of the organisation"" before sending it for approval.",PASS
 Notification,INC-005: the Compliance Officer has no Approve button,0,0,PASS
 Notification,INC-005: Signed out tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-005: Staff tries to approve,"refused, still waiting","refused, still waiting",PASS
@@ -448,7 +517,7 @@ Notification,INC-005: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-005: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-005: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-005: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-005: time the business became aware,"23 Dec 2026, 08:09","23 Dec 2026, 08:09",PASS
+Notification,INC-005: time the business became aware,"23 Dec 2026, 08:38","23 Dec 2026, 08:38",PASS
 Notification,INC-005: types of data,"Card holder name, Card number (last 4 digits)","Card holder name, Card number (last 4 digits)",PASS
 Notification,INC-005: number of people,"5,000","5,000",PASS
 Notification,INC-005: sensitive data,No,No,PASS
@@ -460,8 +529,19 @@ Notification,"INC-005: ""What has been done"" is shown as typed",Access closed t
 Notification,"INC-005: ""What is being done"" is shown as typed",A letter and a help line,A letter and a help line,PASS
 Notification,"INC-005: ""Number of data records"" is shown as typed",5000,5000,PASS
 Notification,"INC-005: ""Who the Commissioner can contact"" is shown as typed","Fictional officer, office line","Fictional officer, office line",PASS
+Notification,"INC-005: ""Address of the organisation"" is shown as typed","1 Fictional Road, Kuala Lumpur","1 Fictional Road, Kuala Lumpur",PASS
+Notification,"INC-005: ""Who signs the notice"" is shown as typed","Fictional officer, Compliance Officer","Fictional officer, Compliance Officer",PASS
+Notification,"INC-005: ""How the cause was identified"" is shown as typed",Found in the system's own records,Found in the system's own records,PASS
+Notification,"INC-005: ""Status of the breach"" is shown as chosen",Rectified or contained,Rectified or contained,PASS
+Notification,"INC-005: ""Other organisations affected"" is shown as chosen",No,No,PASS
+Notification,"INC-005: ""Only Malaysian citizens affected"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-005: ""Contact with the person behind the breach"" is shown as chosen",Yes,Yes,PASS
+Notification,"INC-005: ""Other authorities told, or to be told"" is shown as chosen",No,No,PASS
+Notification,INC-005: where the data is stored,Malaysia,Malaysia,PASS
+Notification,INC-005: type of notification,New notification,New notification,PASS
+Notification,"INC-005: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-005: the Manager approves,approved,approved,PASS
-Notification,INC-005: the approval is recorded under the Manager,942cc500-b3fc-4596-a9bb-3b348af97f05,942cc500-b3fc-4596-a9bb-3b348af97f05,PASS
+Notification,INC-005: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
 Notification,INC-005: the approved text can't be changed afterwards,refused,refused,PASS
 Access,Signed out opens /home,sign-in page,sign-in page,PASS
 Access,Signed out opens /report,sign-in page,sign-in page,PASS
@@ -623,9 +703,9 @@ Access,Database: Compliance Officer of another organisation reads our data_set_v
 Access,Database: Staff reads data_set_versions,0,0,PASS
 Access,Control: the Compliance Officer does read all the data sets this way,8,8,PASS
 Access,Control: the Manager does read all the incidents this way,5,5,PASS
-Access,Database: a staff member sees only reports they made,12745a97-4d49-4690-975e-caa0fa75baba,12745a97-4d49-4690-975e-caa0fa75baba,PASS
+Access,Database: a staff member sees only reports they made,130521d5-900f-4341-b98f-bf2dba916ed0,130521d5-900f-4341-b98f-bf2dba916ed0,PASS
 Access,Database: another staff member sees none of those reports,0,0,PASS
-Access,Database: staff see only their own profile,12745a97-4d49-4690-975e-caa0fa75baba,12745a97-4d49-4690-975e-caa0fa75baba,PASS
+Access,Database: staff see only their own profile,130521d5-900f-4341-b98f-bf2dba916ed0,130521d5-900f-4341-b98f-bf2dba916ed0,PASS
 Access,Database: another staff member sees no links to data sets,0,0,PASS
 Access,My reports: another staff member's page shows none of them,false,false,PASS
 Access,The names of data sets in the report form are all that staff get: name and id,"id,name","id,name",PASS
@@ -681,19 +761,19 @@ Encryption,"incidents.description_enc holds something, encrypted",filled,filled,
 Encryption,"incidents.containment_enc holds something, encrypted",filled,filled,PASS
 Encryption,"incidents.register_enc holds something, encrypted",filled,filled,PASS
 Encryption,"notifications.draft_enc holds something, encrypted",filled,filled,PASS
-Encryption,"Control: signed in, the Compliance Officer reads the same words","contains ""MARKER-REG cause""","[{""incident_id"":""ebd80813-3157-4269-b476-18155f0e1a2e"",""data_records"":""5000"",""chronology"":""MARKER-REG order"",""likely_consequences"":""MARKER-REG harm"",""root_cause"":""MARKER-REG cause"",""containment_measures"":""MARKER-REG done",PASS
+Encryption,"Control: signed in, the Compliance Officer reads the same words","contains ""MARKER-REG cause""","[{""incident_id"":""4093f7fb-d333-432a-a686-d3258da89968"",""data_records"":""5000"",""chronology"":""MARKER-REG order"",""likely_consequences"":""MARKER-REG harm"",""root_cause"":""MARKER-REG cause"",""containment_measures"":""MARKER-REG done",PASS
 Report form,One form with three required fields,3 required fields,"5 required (title, description, date, time, type) in 4 numbered steps",FAIL
-Audit trail,"Report a breach appears in the audit log, with who did it",incidents insert by the Staff,deadlines insert by Staff; incident_data_sets insert by 12745a97-4d49-4690-975e-caa0fa75baba; incidents insert by 12745a97-4d49-4690-975e-caa0fa75baba,PASS
-Audit trail,"Correct the time the business found out appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
+Audit trail,"Report a breach appears in the audit log, with who did it",incidents insert by the Staff,deadlines insert by Staff; incident_data_sets insert by 130521d5-900f-4341-b98f-bf2dba916ed0; incidents insert by 130521d5-900f-4341-b98f-bf2dba916ed0,PASS
+Audit trail,"Correct the time the business found out appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
 Audit trail,"Change the breach type appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
 Audit trail,"Change the description appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
 Audit trail,"The log says which text was saved, not what it says","[""containment"", ""description""]","[""containment"", ""description""]",PASS
 Audit trail,Saving the same text again adds nothing,195,195,PASS
 Audit trail,"Link another data set appears in the audit log, with who did it",incident_data_sets insert by the Compliance Officer,incident_data_sets insert by Compliance Officer,PASS
 Audit trail,"Unlink a data set appears in the audit log, with who did it",incident_data_sets delete by the Compliance Officer,incident_data_sets delete by Compliance Officer,PASS
-Audit trail,"Confirm the exposed data appears in the audit log, with who did it",exposed_fields insert by the Compliance Officer,exposed_fields insert by Compliance Officer; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
-Audit trail,"Run the assessment appears in the audit log, with who did it",assessments insert by the Compliance Officer,assessments insert by Compliance Officer; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
-Audit trail,"Record a decision appears in the audit log, with who did it",decisions insert by the Compliance Officer,deadlines update by Compliance Officer; decisions insert by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
+Audit trail,"Confirm the exposed data appears in the audit log, with who did it",exposed_fields insert by the Compliance Officer,exposed_fields insert by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Run the assessment appears in the audit log, with who did it",assessments insert by the Compliance Officer,assessments insert by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Record a decision appears in the audit log, with who did it",decisions insert by the Compliance Officer,deadlines update by Compliance Officer; decisions insert by dc162d23-c2fb-41f6-9cc2-09304891026c; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
 Audit trail,"Give a task appears in the audit log, with who did it",tasks insert by the Compliance Officer,tasks insert by Compliance Officer,PASS
 Audit trail,"Change a task appears in the audit log, with who did it",tasks update by the Compliance Officer,tasks update by Compliance Officer,PASS
 Audit trail,"Finish a task appears in the audit log, with who did it",tasks update by the Staff,tasks update by Staff,PASS
@@ -702,12 +782,12 @@ Audit trail,"Edit the text of a notice draft appears in the audit log, with who 
 Audit trail,"Send a notice for approval appears in the audit log, with who did it",notifications update by the Compliance Officer,notifications update by Compliance Officer,PASS
 Audit trail,"Send a notice back appears in the audit log, with who did it",notifications update by the Manager,notifications update by Manager,PASS
 Audit trail,"Approve a notice appears in the audit log, with who did it",notifications update by the Manager,notifications update by Manager,PASS
-Audit trail,"Record a notice as sent appears in the audit log, with who did it",notifications update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01; notifications update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
+Audit trail,"Record a notice as sent appears in the audit log, with who did it",notifications update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c; notifications update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
 Audit trail,"Save register details appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
-Audit trail,"Say nothing more has to be sent appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
+Audit trail,"Say nothing more has to be sent appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
 Audit trail,"Close the incident appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
-Audit trail,"Create a data set appears in the audit log, with who did it",data_sets insert by the Compliance Officer,data_fields insert by Compliance Officer; data_sets insert by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
-Audit trail,"Edit a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_fields delete by Compliance Officer; data_fields insert by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01; data_sets update by 6322ddbe-1f83-499a-8f3c-1bc5811e0b01,PASS
+Audit trail,"Create a data set appears in the audit log, with who did it",data_sets insert by the Compliance Officer,data_fields insert by Compliance Officer; data_sets insert by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Edit a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_fields delete by Compliance Officer; data_fields insert by dc162d23-c2fb-41f6-9cc2-09304891026c; data_sets update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
 Audit trail,"Archive a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_sets update by Compliance Officer,PASS
 Audit trail,"Invite someone appears in the audit log, with who did it",invitations insert by the Manager,invitations insert by Manager,PASS
 Audit trail,"Cancel an invitation appears in the audit log, with who did it",invitations update by the Manager,invitations update by Manager,PASS

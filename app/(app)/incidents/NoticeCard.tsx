@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import { Message, useAction } from "@/components/app/FormAction";
 import { klDateTime } from "@/lib/incidents";
 import { recordMessageForDraft } from "@/lib/action-state";
-import { FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, addedLater, needsApproval, stepOf, toKlInput, type Notice, type Recipient } from "@/lib/notices";
+import { DETAIL_MAX, FACTS, FALLBACK_HOURS, METHODS, NOTICE_NAME, STEPS, WRITTEN, addedLater, isAsked, maxLength, needsApproval, needsDetail, stepOf, toKlInput, writtenText, type Field, type Notice, type Recipient } from "@/lib/notices";
 import { approveNotice, markFollowupDone, recordSent, saveNotice, startNotice } from "./notice-actions";
 
 const kl = (iso: string) => klDateTime.format(new Date(iso));
@@ -48,21 +48,61 @@ function factText(key: string, v: unknown): string {
 /** The notice as it stands, read-only. */
 function Body({ notice }: { notice: Notice }) {
   const { recipient, draft } = notice;
+  const asked = WRITTEN[recipient].filter((f) => isAsked(f, draft));
+  const later = asked.filter((f) => addedLater(notice, f.key));
   return (
-    <dl className="ntc-dl">
-      {recipient === "commissioner" && FACTS.map((f) => (
-        <div key={f.key}><dt>{f.label}</dt><dd>{factText(f.key, draft[f.key])}</dd></div>
-      ))}
-      {WRITTEN[recipient].map((f) => (
-        <div key={f.key} className="wide"><dt>{f.label}</dt><dd className="inc-text">{String(draft[f.key] ?? "") || <span className="inv-muted">{addedLater(notice, f.key) ? "Not in this notice. It was written before this part was added." : "Not written yet"}</span>}</dd></div>
-      ))}
-    </dl>
+    <>
+      <dl className="ntc-dl">
+        {recipient === "commissioner" && FACTS.filter((f) => f.key in draft).map((f) => (
+          <div key={f.key}><dt>{f.label}</dt><dd>{factText(f.key, draft[f.key])}</dd></div>
+        ))}
+        {asked.filter((f) => !later.includes(f)).map((f) => (
+          <div key={f.key} className={f.options || f.date ? undefined : "wide"}><dt>{f.label}</dt><dd className="inc-text">{writtenText(f, draft) || <span className="inv-muted">{f.optional ? "None" : "Not written yet"}</span>}</dd></div>
+        ))}
+      </dl>
+      {later.length > 0 && <p className="inv-note">Not in this notice, because the form got these parts after it was written: {later.map((f) => f.label).join("; ")}.</p>}
+    </>
+  );
+}
+
+/** A part answered from a list, with a box for the few words some answers need. */
+function Choice({ id, f, value, detail, onChange }: { id: string; f: Field; value: unknown; detail: string; onChange: (value: string | string[]) => void }) {
+  const chosen = Array.isArray(value) ? value.map(String) : value ? [String(value)] : [];
+  const more = needsDetail(f, chosen);
+  return (
+    <div className={`inv-field${f.wide ? " wide" : ""}`}>
+      {f.many ? (
+        <fieldset className="ntc-ticklist">
+          <legend>{f.label}{f.hint && <span> ({f.hint})</span>}</legend>
+          {f.options!.map((o) => (
+            <label key={o} className="inv-check"><input type="checkbox" name={f.key} value={o} checked={chosen.includes(o)}
+              onChange={(e) => onChange(f.options!.filter((x) => (x === o ? e.target.checked : chosen.includes(x))))} />{o}</label>
+          ))}
+        </fieldset>
+      ) : (
+        <>
+          <label htmlFor={id}>{f.label}{f.hint && <span> ({f.hint})</span>}</label>
+          <select id={id} name={f.key} value={chosen[0] ?? ""} onChange={(e) => onChange(e.target.value)}>
+            <option value="">Choose…</option>
+            {f.options!.map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </>
+      )}
+      {more && (
+        <>
+          <label htmlFor={`${id}-detail`}>{f.detailLabel}</label>
+          <input id={`${id}-detail`} name={`${f.key}_detail`} defaultValue={detail} maxLength={f.max ?? DETAIL_MAX} />
+        </>
+      )}
+    </div>
   );
 }
 
 function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnType<typeof useAction> }) {
   const { state, pending, onSubmit } = save;
   const n = v.notice;
+  // The chosen answers decide which other boxes are shown.
+  const [answers, setAnswers] = useState<Record<string, unknown>>(n.draft);
   return (
     <form onSubmit={onSubmit} className="ntc-form">
       <input type="hidden" name="incident" value={v.incidentId} />
@@ -76,17 +116,24 @@ function Editor({ v, save }: { v: NoticeView & { notice: Notice }; save: ReturnT
       )}
       {n.recipient === "data_subjects" && <p className="inv-sub">The law asks this notice to cover these five things. Write in plain words: the people reading it are not lawyers.</p>}
       <div className="ntc-grid">
-        {WRITTEN[n.recipient].map((f) => (
-          <div key={f.key} className={`inv-field${f.wide ? " wide" : ""}`}>
-            <label htmlFor={`${n.id}-${f.key}`}>{f.label}{f.hint && <span> ({f.hint})</span>}</label>
-            {f.rows === 1
-              ? <input id={`${n.id}-${f.key}`} name={f.key} defaultValue={String(n.draft[f.key] ?? "")} maxLength={2000} />
-              : <textarea id={`${n.id}-${f.key}`} name={f.key} rows={f.rows} defaultValue={String(n.draft[f.key] ?? "")} maxLength={2000} />}
-          </div>
+        {WRITTEN[n.recipient].filter((f) => isAsked(f, answers)).map((f) => (
+          <Fragment key={f.key}>
+            {f.section && <h3 className="ntc-sec">{f.section}</h3>}
+            {f.options ? <Choice id={`${n.id}-${f.key}`} f={f} value={answers[f.key]} detail={String(n.draft[`${f.key}_detail`] ?? "")}
+                onChange={(value) => setAnswers((o) => ({ ...o, [f.key]: value }))} />
+              : (
+              <div className={`inv-field${f.wide ? " wide" : ""}`}>
+                <label htmlFor={`${n.id}-${f.key}`}>{f.label}{f.hint && <span> ({f.hint})</span>}{f.optional && <span> (if any)</span>}</label>
+                {f.rows === 1
+                  ? <input id={`${n.id}-${f.key}`} name={f.key} type={f.date ? "date" : "text"} defaultValue={String(n.draft[f.key] ?? "")} maxLength={f.date ? undefined : maxLength(f)} />
+                  : <textarea id={`${n.id}-${f.key}`} name={f.key} rows={f.rows} defaultValue={String(n.draft[f.key] ?? "")} maxLength={maxLength(f)} />}
+              </div>
+            )}
+          </Fragment>
         ))}
       </div>
-      {n.recipient === "commissioner" && <p className="inv-note">If something is not known yet, write &ldquo;Not known yet&rdquo;. You can send it later as extra information, within 30 days.</p>}
-      <p className="inv-note">Never paste real personal data (names, IC numbers, phone numbers) into a notice here.</p>
+      {n.recipient === "commissioner" && <p className="inv-note">If something is not known yet, write or choose &ldquo;Not known yet&rdquo;. You can send it later as extra information, within 30 days.</p>}
+      <p className="inv-note">{n.recipient === "commissioner" ? "Apart from the contact person and the signer, never" : "Never"} paste real personal data (names, IC numbers, phone numbers) into a notice here.</p>
       <div className="inc-row">
         {needsApproval(n.recipient)
           ? <><button type="submit" name="intent" value="submit" className="hub-btn" disabled={pending}>{pending ? "Saving…" : "Send for approval"}</button>
@@ -166,7 +213,8 @@ function RecordSent({ v, without, draftRevision = 0 }: { v: NoticeView & { notic
       {late && (
         <div className="inv-field">
           <label htmlFor={`${n.id}-why`}>Reason for the delay <span className="inc-hot">needed: sent after the 72 hours</span></label>
-          <textarea id={`${n.id}-why`} name="delay_reason" rows={2} minLength={10} maxLength={1000} required />
+          <textarea id={`${n.id}-why`} name="delay_reason" rows={2} minLength={10} maxLength={1000} defaultValue={String(n.draft.within_72h_detail ?? "")} required />
+          {n.draft.within_72h === "Yes" && <p className="inv-note">This notice says it is sent within 72 hours. Correct that on what you send.</p>}
         </div>
       )}
       <div className="inc-row"><button type="submit" className="hub-btn" disabled={pending}>{pending ? "Recording…" : without ? "Record as sent without approval" : "Record as sent"}</button></div>

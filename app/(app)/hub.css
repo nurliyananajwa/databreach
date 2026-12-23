@@ -887,6 +887,12 @@
 .ntc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .ntc-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ntc-grid .wide, .ntc-dl .wide { grid-column: 1 / -1; }
+.ntc-sec { grid-column: 1 / -1; margin: 10px 0 0; font-size: 14px; font-weight: 600; }
+.ntc-ticklist { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.ntc-ticklist legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.ntc-ticklist legend span { font-weight: 400; color: var(--muted); }
+.ntc-ticklist .inv-check { font-weight: 400; padding: 0; }
+.ntc-ticklist .inv-check input { padding: 0; }
 .ntc-facts { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 14px; }
 .ntc-form .ntc-facts { margin-top: 0; }
 .ntc-facts summary { cursor: pointer; font-size: 14px; font-weight: 600; }

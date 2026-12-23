@@ -15,7 +15,7 @@ execFileSync(process.execPath, [
 ], { cwd: root, stdio: "inherit" });
 after(() => fs.rmSync(out, { recursive: true, force: true }));
 const { suggestReport } = require(path.join(out, "report-helper.js"));
-const { noticeSummary, needsApproval, WRITTEN, missingPart, addedLater } = require(path.join(out, "notices.js"));
+const { noticeSummary, needsApproval, WRITTEN, missingPart, addedLater, isAsked, readWritten, writtenText } = require(path.join(out, "notices.js"));
 const sets = [
   { id: "payroll", name: "Payroll records" },
   { id: "staff", name: "Staff records" },
@@ -63,18 +63,33 @@ test("notices summary preserves approval workflow statuses", () => {
   assert.equal(needsApproval("data_subjects"), false);
   assert.equal(needsApproval("commissioner_update"), false);
 });
-test("Commissioner notice asks for the parts in guideline 7.4", () => {
-  const keys = WRITTEN.commissioner.map((f) => f.key);
-  for (const k of ["data_records", "chronology", "measures_for_people"]) assert.ok(keys.includes(k), k);
-  const full = Object.fromEntries(keys.map((k) => [k, "Fictional text"]));
-  const missing = (draft) => missingPart("commissioner", (k) => draft[k] ?? "")?.key;
-  assert.equal(missing(full), undefined);
-  for (const k of keys) assert.equal(missing({ ...full, [k]: " " }), k);
-  assert.equal(missing({ ...full, data_records: "36" }), undefined);
-  assert.equal(missing({ ...full, data_records: "Not known yet" }), undefined);
-  assert.equal(missing({ ...full, data_records: "?" }), "data_records");
-  assert.equal(missing({ ...full, chronology: "36" }), "chronology");
+test("Commissioner notice asks for every part of the official form", () => {
+  const fields = WRITTEN.commissioner, draft = {};
+  // Filled in one part at a time: each empty part is named in turn, and nothing is left at the end.
+  for (const f of fields) {
+    if (f.optional || !isAsked(f, draft)) continue;
+    assert.equal(missingPart("commissioner", draft), f.label);
+    draft[f.key] = f.many ? [f.options[0]] : f.options ? f.options[0] : f.date ? "2026-12-23" : f.count ? "36" : "Known text";
+  }
+  assert.equal(missingPart("commissioner", draft), undefined);
+  assert.equal(missingPart("commissioner", { ...draft, data_records: "None" }), "Number of data records");
+  assert.equal(missingPart("commissioner", { ...draft, within_72h: "No" }), "Reason for the delay");
+  assert.equal(missingPart("commissioner", { ...draft, within_72h: "No", within_72h_detail: "Public holiday" }), undefined);
+  assert.equal(missingPart("commissioner", { ...draft, people_told: "No, but we intend to notify them", people_told_how: "" }), undefined);
 });
+
+test("notice answers: only listed choices and asked parts are kept", () => {
+  const form = { cause: ["Made up"], stored_in: ["Malaysia", "Other countries"], stored_in_detail: ["Singapore"], within_72h: ["Yes"], within_72h_detail: ["left over"], people_told: ["No, but we intend to notify them"], people_told_how: ["Public announcement"] };
+  const d = readWritten("commissioner", (k) => form[k]?.[0] ?? "", (k) => form[k] ?? []);
+  assert.equal(d.cause, ""); assert.deepEqual(d.stored_in, ["Malaysia", "Other countries"]); assert.equal(d.within_72h_detail, ""); assert.equal(d.people_told_how, "");
+  assert.equal(writtenText(WRITTEN.commissioner.find((f) => f.key === "stored_in"), d), "Malaysia; Other countries: Singapore");
+});
+
+test("the longest possible Commissioner notice fits the database's 20,000 characters", () => {
+  const d = readWritten("commissioner", () => "x".repeat(5000), (k) => { const f = WRITTEN.commissioner.find((x) => x.key === k); return f.many ? [...f.options] : [f.detailFor?.[0] ?? f.options[0]]; });
+  assert.ok(JSON.stringify(d).length < 17000, `${JSON.stringify(d).length}`);
+});
+
 test("a finished notice from before a part was added is not called unwritten", () => {
   const old = { description: "Fictional text" };
   for (const status of ["pending_approval", "approved", "sent"]) assert.equal(addedLater({ status, draft: old }, "chronology"), true);

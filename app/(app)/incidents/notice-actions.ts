@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { UUID, failWith, afterDraftSave, type ActionState } from "@/lib/action-state";
 import type { RegisterDetails } from "@/lib/register";
-import { METHODS, WRITTEN, fromKlInput, missingPart, needsApproval, type Notice, type Recipient } from "@/lib/notices";
+import { METHODS, fromKlInput, missingPart, needsApproval, readWritten, suggestedAnswers, type Notice, type Recipient } from "@/lib/notices";
 
 // Notices: the Compliance Officer drafts and records them as sent; the Manager
 // approves or sends back the Commissioner notice. The database checks every
@@ -27,12 +27,11 @@ async function buildDraft(db: Awaited<ReturnType<typeof createClient>>, incident
   const facts = recipient === "commissioner" ? await db.rpc("prefill_notification", { p_incident: incident }) : null;
   if (facts?.error) return null;
   const base = (facts?.data ?? {}) as Record<string, unknown>;
-  const written = Object.fromEntries(WRITTEN[recipient].map((f) => {
-    // A new draft starts from what the incident already says.
-    const start = !form && f.key === "description" ? base.description
-      : !form && f.key === "containment_measures" ? base.containment_measures : "";
-    return [f.key, (form ? read(form, f.key) : String(start ?? "")).slice(0, 2000)];
-  }));
+  if (recipient === "commissioner") base.notification_type = "New notification";
+  // A new draft starts from what the incident already says.
+  const written = form
+    ? readWritten(recipient, (k) => read(form, k), (k) => form.getAll(k).map(String))
+    : readWritten(recipient, (k) => (k === "description" || k === "containment_measures" ? String(base[k] ?? "") : ""), () => []);
   return { ...base, ...written };
 }
 
@@ -46,11 +45,23 @@ export async function startNotice(_prev: ActionState, form: FormData): Promise<A
   let draft = await buildDraft(db, incident, recipient, null);
   if (!draft) return { error: "The draft could not be started. Please try again." };
   if (recipient === "commissioner") {
-    // What the register already says about this breach, if anything.
-    const { data } = await db.rpc("register_details", { p_incident: incident });
+    const [{ data }, inc, dec, notices] = await Promise.all([
+      db.rpc("register_details", { p_incident: incident }),   // what the register already says about this breach
+      db.from("incidents").select("incident_type, aware_at").eq("id", incident).maybeSingle(),
+      db.from("decisions").select("notify_subjects").eq("incident_id", incident).order("decided_at", { ascending: false }).limit(1),
+      db.rpc("list_notices", { p_incident: incident }),
+    ]);
+    if (inc.data) draft = { ...draft, ...suggestedAnswers({
+      type: inc.data.incident_type, awareAt: inc.data.aware_at, now: Date.now(), tellPeople: Boolean(dec.data?.[0]?.notify_subjects),
+      peopleToldBy: ((notices.data ?? []) as Notice[]).find((n) => n.recipient === "data_subjects" && n.status === "sent")?.method ?? null,
+    }) };
     const d = (data as RegisterDetails[] | null)?.[0];
     if (d) draft = { ...draft, data_records: d.data_records ?? "", chronology: d.chronology ?? "", likely_consequences: d.likely_consequences ?? "",
       ...(d.containment_measures && { containment_measures: d.containment_measures }) };
+  }
+  if (recipient === "commissioner_update") {
+    const { data } = await db.rpc("list_notices", { p_incident: incident });
+    draft = { ...draft, original_reference: ((data ?? []) as Notice[]).find((n) => n.recipient === "commissioner" && n.status === "sent")?.reference_no ?? "" };
   }
   if (recipient === "data_subjects") {
     const { data } = await db.rpc("list_notices", { p_incident: incident });
@@ -75,8 +86,8 @@ async function saveNoticeDraft(form: FormData): Promise<ActionState> {
   if (!UUID.test(incident) || !UUID.test(notice) || !RECIPIENTS.includes(recipient)) return GONE;
   const send = form.get("intent") === "submit" && needsApproval(recipient);
   if (send) {
-    const empty = missingPart(recipient, (k) => read(form, k));
-    if (empty) return { error: `Fill in "${empty.label}" before sending it for approval.` };
+    const empty = missingPart(recipient, readWritten(recipient, (k) => read(form, k), (k) => form.getAll(k).map(String)));
+    if (empty) return { error: `Fill in "${empty}" before sending it for approval.` };
   }
   const db = await createClient();
   const draft = await buildDraft(db, incident, recipient, form);
@@ -134,8 +145,8 @@ async function recordSentNotice(form: FormData): Promise<ActionState> {
   // One waiting for approval was checked when it was sent for approval, and can
   // no longer be edited, so a part added to the form since then must not block it.
   if (n.status === "draft" || n.status === "returned") {
-    const empty = missingPart(n.recipient, (k) => String(n.draft[k] ?? ""));
-    if (empty) return { error: `Fill in "${empty.label}" and save the draft before recording it as sent.` };
+    const empty = missingPart(n.recipient, n.draft);
+    if (empty) return { error: `Fill in "${empty}" and save the draft before recording it as sent.` };
   }
   const without = read(form, "without_approval");
   const { error } = await db.rpc("record_notification_sent", {
