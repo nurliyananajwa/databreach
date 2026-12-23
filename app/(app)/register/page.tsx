@@ -160,7 +160,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                               </details>
                             ) : <span className="inv-muted">Details of the breach: not recorded yet.</span>}
                             {me.role === "dp_lead" && detailsMissing(d) > 0 &&
-                              <Link href={`/incidents/${r.incident_id}#register`} className="inc-link">Fill in<span className="sr-only"> the missing details of {r.code}</span></Link>}
+                              <Link href={`/incidents/${r.incident_id}#register`} className="inc-link reg-fill">Fill in<span className="sr-only"> the missing details of {r.code}</span></Link>}
                           </td>
                         </tr>
                       )}

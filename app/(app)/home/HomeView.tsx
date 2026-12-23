@@ -51,19 +51,20 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   const lateTasks = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now).length;
   const who = (k: number) => (k < 3 ? "Compliance Officer" : "Compliance Officer, then the Manager approves");
 
+  const waitingCode = open.find((i) => i.id === d.approvalIncident)?.code ?? null;
   const greeting =
     me.role === "staff"
       ? { t: `Hello, ${first}`, p: "Something wrong with personal data? Report it straight away, even if you are not sure. The Compliance Officer takes it from there." }
       : focus
         ? me.role === "manager"
           ? d.approvals > 0
-            ? { t: "A notice is waiting for your approval", p: `${focus.code}: the Compliance Officer has drafted it. It can't go out until you approve it.` }
+            ? { t: `${d.approvals === 1 ? "A notice is" : `${d.approvals} notices are`} waiting for your approval`, p: `${waitingCode ? `${waitingCode}: the` : "The"} Compliance Officer has drafted ${d.approvals === 1 ? "it" : "them"}. ${d.approvals === 1 ? "It" : "They"} can't go out until you approve.` }
             : { t: `${focus.code} is with the Compliance Officer`, p: focusStep < 4 ? `They are on step ${focusStep + 1} of 4: ${BREACH_STEPS[focusStep].label.toLowerCase()}. You'll be alerted when the Commissioner notice needs your approval.` : "Nothing is needed from you yet." }
           : { t: `Good to see you, ${first}`, p: `Next for ${focus.code}: ${BREACH_STEPS[Math.min(focusStep, 3)].label.toLowerCase()}. ${overdueH > 0 ? "Its Commissioner notice is overdue." : `The Commissioner notice is due in ${timeLeft(d.deadline!.due_at, now).text.replace(" left", "")}.`}` }
         : { t: `Hello, ${first}`, p: open.length ? `${open.length} incident${open.length > 1 ? "s are" : " is"} still open. ${open.length > 1 ? "Their" : "Its"} next deadlines are on the right.` : "No open incidents. A good time to keep your data inventory up to date." };
   const action =
     me.role === "staff" ? { href: "/report", label: "Report a breach" }
-    : me.role === "manager" && d.approvals > 0 ? { href: "/approvals", label: "Review the notice" }
+    : me.role === "manager" && d.approvals > 0 ? { href: "/approvals", label: d.approvals === 1 ? "Review the notice" : "Review the notices" }
     : focus ? { href: `/incidents/${focus.id}`, label: `Open ${focus.code}` } : null;
 
   // The console already says the focus incident's clock, so its deadline alerts are left out here.
@@ -116,7 +117,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
     : { title: "After you report", rows: [
         { key: "a", span: "72 h", name: "The Commissioner is told", state: "", line: "If the breach is likely to cause harm" },
         { key: "b", span: "7 days", name: "The people affected are told", state: "", line: "If significant harm is likely" },
-        { key: "c", span: "30 days", name: "Any further information", state: "", line: "If the Commissioner asks for more" },
+        { key: "c", span: "30 days", name: "Any further information", state: "", line: "Anything not known at first, within 30 days of the Commissioner notice" },
       ] as DlRow[] };
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice) === k).length }));
   const others = ranked.filter((i) => i.id !== focus?.id).slice(0, 6);

@@ -39,7 +39,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           <dl className="auth-rules">
             <div><dt><span>72 h</span>The Commissioner</dt><dd>From when the business becomes aware</dd></div>
             <div><dt><span>7 days</span>The people affected</dt><dd>If the breach is likely to cause them harm</dd></div>
-            <div><dt><span>30 days</span>Further information</dt><dd>If the Commissioner asks for more</dd></div>
+            <div><dt><span>30 days</span>Further information</dt><dd>Anything not known at first, within 30 days of the Commissioner notice</dd></div>
           </dl>
         </div>
         <p className="auth-show-foot">Report a breach straight away, even if you are not sure. The clock starts when the business finds out, not when you sign in.</p>

@@ -158,14 +158,15 @@
 
 /* ---------- 8  Cards and shared pieces ---------- */
 /* Attention strip: what still needs someone, above the work (Home, Register). */
-.obs-attn { display: flex; width: fit-content; max-width: 100%; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 10px 12px 10px 18px; border-radius: 20px; background: var(--warn-soft); }
-.obs-attn h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 700; color: var(--warn-text); }
-.obs-attn h2 svg { width: 16px; height: 16px; }
+.obs-attn { display: flex; width: 100%; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 12px 14px 12px 18px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px #d5dbe6; }
+.obs-attn h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
+.obs-attn h2 svg { width: 16px; height: 16px; color: var(--warn-text); }
 .obs-attn ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.obs-attn a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--warn-text); font-size: 13px; font-weight: 600; text-decoration: none; }
+.obs-attn a { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--sheet); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 .obs-attn a svg { width: 14px; height: 14px; }
-.obs-attn a:hover { box-shadow: 0 2px 8px #6b3f0024; }
-.obs-attn .reg-more { margin: 0; font-size: 13px; color: var(--warn-text); }
+.obs-attn a:hover { background: #e2e7f0; }
+.reg-fill { margin-left: 6px; }
+.obs-attn .reg-more { margin: 0; font-size: 13px; color: var(--muted); }
 .hub-grid > .obs-attn { grid-column: 1 / -1; }
 .hub-bars i[data-hover] { transform: scale(1.5); background: var(--ink); }
 .hub-card .sub svg { display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 3px; }
@@ -359,12 +360,12 @@
 /* ---------- 11  Settings ---------- */
 .hub-set { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; align-items: start; }
 .hub-id { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 24px 24px; }
-.hub-id-av { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 44px; color: #fff; background: radial-gradient(circle at 30% 25%, var(--accent-light), var(--accent) 55%, var(--accent-hover)); box-shadow: 0 0 0 6px var(--accent-soft), 0 14px 30px color-mix(in srgb, var(--accent) 25%, transparent); }
+.hub-id-av { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 32px; font-weight: 600; color: #fff; background: var(--navy); }
 .hub-id .name { font-family: var(--font-display); font-size: 30px; line-height: 1.1; margin-top: 18px; }
 .hub-id .mail { font-size: 13px; color: var(--muted); margin-top: 4px; word-break: break-all; }
 .hub-id .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
 .hub-id .chips span { font-size: 12px; padding: 5px 10px; border-radius: 20px; background: #f1f3f9; color: var(--ink-2); }
-.hub-id .chips span:first-child { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.hub-id .chips span:first-child { background: var(--navy); color: #fff; font-weight: 600; }
 .hub-id .note { display: flex; gap: 6px; align-items: flex-start; text-align: left; font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .hub-id .note svg { flex: none; margin-top: 3px; }
 .hub-set-list { margin-top: 10px; }

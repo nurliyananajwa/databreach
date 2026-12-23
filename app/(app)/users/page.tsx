@@ -108,7 +108,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                       {isMe ? (
                         <span className="text-sm text-muted">You cannot change your own role or access.</span>
                       ) : (
-                        <div className="grid gap-2">
+                        <div className="flex flex-wrap items-start gap-2">
                           <RoleForm userId={u.id} role={u.role as Role} />
                           <ActiveForm userId={u.id} active={u.is_active} />
                         </div>

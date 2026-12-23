@@ -32,7 +32,7 @@ async function load(me: CurrentUser) {
     lead ? db.from("data_sets").select("id, owner:profiles!data_sets_owner_id_fkey(is_active)").eq("status", "active") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
-    me.role === "manager" ? db.from("notifications").select("created_at", { count: "exact" }).eq("status", "pending_approval").order("created_at").limit(1) : Promise.resolve({ count: 0, data: [] }),
+    me.role === "manager" ? db.from("notifications").select("created_at, incident_id", { count: "exact" }).eq("status", "pending_approval").order("created_at").limit(1) : Promise.resolve({ count: 0, data: [] }),
     me.role === "manager" ? db.from("profiles").select("role").eq("is_active", true) : Promise.resolve({ data: [] }),
     me.role === "manager" ? db.from("invitations").select("id", { count: "exact", head: true }).is("accepted_at", null).is("revoked_at", null) : Promise.resolve({ count: 0 }),
     db.from("alerts").select("id, message, level, kind, created_at").is("read_at", null).order("created_at", { ascending: false }).limit(20),
@@ -77,7 +77,8 @@ async function load(me: CurrentUser) {
       .filter((t) => !t.completed_at).slice(0, 5)
       .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, incidents: { code: t.incident_code } })),
     approvals: approvals.count ?? 0,
-    oldestDraft: ((approvals as { data?: { created_at: string }[] }).data ?? [])[0]?.created_at ?? null,
+    // the incident of the oldest notice waiting for approval, so Home can name it
+    approvalIncident: ((approvals as { data?: { incident_id: string }[] }).data ?? [])[0]?.incident_id ?? null,
     people: (people.data ?? []).length,
     // Nobody can handle a breach without an active Compliance Officer.
     leads: ((people.data ?? []) as { role: string }[]).filter((p) => p.role === "dp_lead").length,
