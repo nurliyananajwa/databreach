@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Icon from "@/components/app/hub/icons";
+import Avatar from "@/components/app/Avatar";
 import { Message, useAction } from "@/components/app/FormAction";
 import { klDateTime, timeLeft } from "@/lib/incidents";
 import { toKlInput } from "@/lib/notices";
@@ -117,12 +118,13 @@ export function TaskList({ tasks, people, meId, canManage, showIncident, empty, 
   return (
     <ul className="tsk-list">
       {tasks.map((t) => (
-        <li key={t.id} className={t.completed_at ? "is-done" : undefined}>
+        <li key={t.id} className={t.completed_at ? "is-done" : t.due_at && new Date(t.due_at).getTime() < now ? "is-late" : undefined}>
           {editing === t.id ? <Edit t={t} people={people} onClose={() => setEditing(null)} /> : (
             <>
               {t.completed_at
                 ? <span className="tsk-box on" aria-hidden="true"><Icon name="check" /></span>
                 : canManage || t.assignee_id === meId ? <Done key={t.id} t={t} /> : <span className="tsk-box" aria-hidden="true" />}
+              <Avatar name={t.assignee_id ? (t.assignee_name ?? undefined) : undefined} />
               <span className="tsk-text">
                 <b>{t.title}</b>
                 <small>

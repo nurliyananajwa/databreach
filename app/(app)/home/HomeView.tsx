@@ -10,7 +10,6 @@ import type { HomeData } from "./page";
 import { firstName } from "@/lib/names";
 import { alertLabel } from "@/lib/incidents";
 import Dashboard from "./Dashboard";
-import "./dash.css";
 import "./staff.css";
 
 // Home. The Compliance Officer and the Manager get the dashboard; ?panel=feed

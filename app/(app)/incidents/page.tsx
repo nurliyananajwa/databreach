@@ -7,7 +7,6 @@ import {
   type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
 import IncidentList, { type Row } from "./IncidentList";
-import "../home/dash.css";
 import "./list.css";
 
 export const generateMetadata = titleFor("/incidents", "Incidents");

@@ -12,7 +12,6 @@ import { firstName } from "@/lib/names";
 import Avatar from "@/components/app/Avatar";
 import DataMap, { type MapIncident, type Tone } from "./DataMap";
 import type { HomeData } from "./page";
-import "./dash.css";
 
 // Home for the Compliance Officer and the Manager: one screen that fills the
 // window. The data map is the main panel (where personal data is kept, and

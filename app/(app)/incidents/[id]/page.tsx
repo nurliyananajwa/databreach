@@ -20,7 +20,6 @@ import { AssessmentCard, AwareForm, DecisionCard, ExposureCard, RegisterCard, Ty
 import { readDetails } from "@/lib/register";
 import NoticeCard, { NothingMore, type NoticeView } from "../NoticeCard";
 import { AddTask, CloseCard, TaskList, type Task } from "../TaskList";
-import "../../home/dash.css";
 import "./incident.css";
 
 export const generateMetadata = titleFor("/incidents", "Incident");

@@ -4,6 +4,8 @@ import "@fontsource-variable/outfit/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./hub.css";
 import "./shell.css";
+import "./home/dash.css";
+import "./pages.css";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";

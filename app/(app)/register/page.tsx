@@ -2,8 +2,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
-import type { Tab } from "@/components/app/PageTabs";
+import { TabStrip, type Tab } from "@/components/app/PageTabs";
+import "./register.css";
 import Icon from "@/components/app/hub/icons";
 import { Empty } from "@/components/app/hub/ui";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
@@ -48,45 +48,49 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const attention = all.filter((r) => r.status !== "closed" && (!r.decision_current || owes(r))).slice(0, 3);
   const tone = (r: RegisterRow) => r.status === "closed" ? "done" : owes(r) || toldLate(r) ? "hot" : !r.decision_current ? "wait" : "ok";
 
+  // Decisions, for the side panel: how the breaches were handled.
+  const decided = all.filter((r) => r.decision_current);
+  const kinds = [
+    { k: "both", label: "Commissioner and people affected", n: decided.filter((r) => r.decision?.startsWith("Notify the Commissioner and")).length, c: "run" },
+    { k: "c", label: "Commissioner only", n: decided.filter((r) => r.decision !== "Register only" && !r.decision?.startsWith("Notify the Commissioner and")).length, c: "run2" },
+    { k: "reg", label: "Register only", n: decided.filter((r) => r.decision === "Register only").length, c: "calm" },
+    { k: "none", label: "No current decision", n: all.length - decided.length, c: "warn" },
+  ];
+  const keepSoonest = all.map((r) => r.retain_until).filter((x): x is string => Boolean(x)).sort()[0];
+
   return (
-    <>
-      <PageHeader tabs={tabs} title="Breach register" intro="Every breach, notified or not. The law asks you to keep this for at least 2 years."
-        stats={[
-          { label: "breaches recorded", value: all.length },
-          { label: "told in time", value: <>{onTime}<small> of {neededC.length}</small></> },
-          { label: "told late", value: late, tone: late ? "hot" : undefined },
-          { label: "people affected", value: people },
-        ]} />
-      <main id="main" className="hub-main">
-        <div className="hub-grid">
-          {/* What is still owed, as one strip above the register (only when something is). */}
-          {owedAll > 0 && (
-            <section className="obs-attn reg-attn" aria-labelledby="att-h">
-              <h2 id="att-h"><Icon name="alert" />Still needs someone</h2>
-              <ul>
-                {attention.map((r) => (
-                  <li key={r.incident_id}>
-                    <Link href={`/incidents/${r.incident_id}${r.decision_current ? "?tab=notices" : "#decision"}`}>
-                      <b>{r.code}</b>{" "}
-                      {!r.decision_current ? (r.decision ? "decision out of date" : "waiting for a decision")
-                        : !r.commissioner_sent_at && r.decision !== "Register only" ? "Commissioner not told yet" : "people affected not told yet"}
-                      <Icon name="chev" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {owedAll > attention.length && <p className="reg-more">and {owedAll - attention.length} more below</p>}
-            </section>
-          )}
-
-        <section className="hub-card reg-wide" style={{ animationDelay: ".25s" }} aria-labelledby="reg-h">
-          <div className="hub-ch"><div>
-            <h2 id="reg-h"><Icon name="book" />{f.view === "notified" ? "Notified breaches" : f.view === "register" ? "Recorded, not notified" : "Every breach"}</h2>
-            <p className="sub">Newest first · times in Malaysian time</p>
-          </div>
-            <a href={`/register/csv${query(f)}`} className="hub-btn" download title="Includes the reasons for each decision. Keep the file safe.">Download CSV</a>
-          </div>
-
+    <main id="main" className="dash pg reg-pg">
+      <section className="dash-panel reg-main" aria-labelledby="reg-top">
+        <div className="dash-ph">
+          <div><h1 id="reg-top">Breach register</h1><p>Every breach, notified or not. The law asks you to keep this for at least 2 years.</p></div>
+          <a href={`/register/csv${query(f)}`} className="dash-cta" download title="Includes the reasons for each decision. Keep the file safe."><Icon name="inbox" />Download CSV</a>
+        </div>
+        <dl className="hub-stats il-stats">
+          <div><dt>Breaches recorded</dt><dd>{all.length}</dd><small>all time</small></div>
+          <div className={neededC.length && onTime === neededC.length ? "done" : undefined}><dt>Told in time</dt><dd>{onTime}</dd><small>of {neededC.length} needed</small></div>
+          <div className={late ? "late" : undefined}><dt>Told late</dt><dd>{late}</dd><small>after 72 hours</small></div>
+          <div><dt>People affected</dt><dd>{people.toLocaleString("en-MY")}</dd><small>best estimates</small></div>
+        </dl>
+        <TabStrip tabs={tabs} />
+        {owedAll > 0 && (
+          <section className="obs-attn reg-attn" aria-labelledby="att-h">
+            <h2 id="att-h"><Icon name="alert" />Still needs someone</h2>
+            <ul>
+              {attention.map((r) => (
+                <li key={r.incident_id}>
+                  <Link href={`/incidents/${r.incident_id}${r.decision_current ? "?tab=notices" : "#decision"}`}>
+                    <b>{r.code}</b>{" "}
+                    {!r.decision_current ? (r.decision ? "decision out of date" : "waiting for a decision")
+                      : !r.commissioner_sent_at && r.decision !== "Register only" ? "Commissioner not told yet" : "people affected not told yet"}
+                    <Icon name="chev" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {owedAll > attention.length && <p className="reg-more">and {owedAll - attention.length} more below</p>}
+          </section>
+        )}
+        <div className="inv-listh"><div><h2 id="reg-h">{f.view === "notified" ? "Notified breaches" : f.view === "register" ? "Recorded, not notified" : "Every breach"} <span>{rows.length}</span></h2><p>Newest first · times in Malaysian time</p></div></div>
           <form className="reg-filters" method="get" role="search" aria-label="Filter the register">
             {f.view !== "all" && <input type="hidden" name="view" value={f.view} />}
             <div className="inv-field"><label htmlFor="q">Search</label><input id="q" name="q" defaultValue={f.q} placeholder="Code or title" maxLength={80} /></div>
@@ -99,7 +103,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           </form>
           <p className="reg-note">The CSV includes the reason for each decision{details && " and the details of each breach"}. Keep the file safe. A breach is kept for 2 years after it is closed.</p>
 
-          {regQ.error || failed ? <p role="alert" className="hub-msg-err">The register could not be loaded. Please refresh the page.</p>
+          {regQ.error || failed ? <p role="alert" className="pg-quiet">The register could not be loaded. Please refresh the page.</p>
             : rows.length === 0 ? (
               <Empty icon="book" title={filtered || f.view !== "all" ? "Nothing matches" : "No breaches yet"}
                 body={filtered ? "Try another search or clear the filters." : "Every reported breach appears here, whether it was notified or not."} />
@@ -122,7 +126,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                       <Fragment key={r.incident_id}>
                       <tr className={`reg-${tone(r)}${d ? " has-extra" : ""}`}>
                         <th scope="row">
-                          <Link href={`/incidents/${r.incident_id}`}>{r.code}</Link>
+                          <Link href={`/incidents/${r.incident_id}`} className={`reg-code-tag ${tone(r)}`}>{r.code}</Link>
                           <span className="reg-title">{r.title}</span>
                           <small>{TYPE_LABEL[r.incident_type] ?? r.incident_type} · aware {kl.format(new Date(r.aware_at))}</small>
                         </th>
@@ -170,9 +174,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                 </tbody>
               </table>
             )}
+      </section>
+
+      <div className="reg-side pg-col">
+        <section className="dash-panel" aria-labelledby="dec-h">
+          <div className="dash-ph"><div><h2 id="dec-h">How each was handled</h2><p>The current decision of each breach</p></div></div>
+          <ul className="reg-kinds">
+            {kinds.map((k) => <li key={k.k} className={k.n ? k.c : "zero"}><b>{k.n}</b><span>{k.label}</span></li>)}
+          </ul>
         </section>
-        </div>
-      </main>
-    </>
+        <section className="dash-panel" aria-labelledby="keep-h">
+          <div className="dash-ph"><div><h2 id="keep-h">Keeping the record</h2></div></div>
+          <p className="pg-quiet">A breach is kept for 2 years after it is closed, and cannot be deleted before then.</p>
+          <p className="reg-keep">{keepSoonest ? <><small>The first one may be removed after</small><b>{klDay.format(new Date(keepSoonest))}</b></> : <><small>Nothing is closed yet</small><b>All kept</b></>}</p>
+        </section>
+      </div>
+    </main>
   );
 }

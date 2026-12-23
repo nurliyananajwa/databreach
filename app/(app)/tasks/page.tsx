@@ -1,9 +1,10 @@
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
+import Link from "next/link";
+import Avatar from "@/components/app/Avatar";
+import Pending from "@/components/app/hub/Pending";
 import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
-import { Empty } from "@/components/app/hub/ui";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
 import { TaskList, type Task } from "../incidents/TaskList";
 
@@ -39,24 +40,61 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     ? "Tasks the Compliance Officer gave you. Tick each one when it is done."
     : "Follow-up work for every breach. The Compliance Officer adds tasks on each incident's Tasks tab.";
 
+  // Who holds the open tasks, most first (nobody yet counts as its own row).
+  const holders = [...open.reduce((m, t) => { const k = t.assignee_id ? t.assignee_name ?? "A former user" : ""; return m.set(k, (m.get(k) ?? 0) + 1); }, new Map<string, number>())]
+    .sort((a, b) => b[1] - a[1]);
+  const byIncident = [...open.reduce((m, t) => m.set(t.incident_code, (m.get(t.incident_code) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+  const title = view === "done" ? "Done" : view === "overdue" ? "Overdue tasks" : me.role === "staff" ? "Your tasks" : "Open tasks";
+
   return (
-    <>
-      <PageHeader tabs={tabs} title="Tasks" intro={intro} action={me.role === "staff" ? { href: "/report", label: "Report a breach" } : undefined} />
-      <main id="main" className="hub-main">
-        <section className="hub-card hub-view" aria-labelledby="t-h">
-          <div className="hub-ch"><div>
-            <h2 id="t-h"><Icon name={view === "done" ? "check" : view === "overdue" ? "clock" : "list"} />{view === "done" ? "Done" : view === "overdue" ? "Overdue tasks" : me.role === "staff" ? "Your tasks" : "Open tasks"}</h2>
-            <p className="sub">{view === "done" ? "Newest first" : "Due first; tasks with no due date last"}</p>
-          </div></div>
-          {tasksQ.error ? <p role="alert" className="hub-msg-err">The tasks could not be loaded. Please refresh the page.</p>
-            : shown.length === 0 ? (
-              <Empty icon="check" title={view === "done" ? "Nothing finished yet" : view === "overdue" ? "Nothing overdue" : "Nothing to do"}
-                body={view === "open" && me.role === "staff" ? "When the Compliance Officer gives you a task, it appears here and in your bell." : "Tasks appear here as they are added on each incident."} />
-            ) : (
-              <TaskList tasks={shown} people={people} meId={me.id} canManage={lead} now={now} showIncident={me.role === "staff" ? "code" : "link"} empty="" />
-            )}
+    <main id="main" className="dash pg tsk-pg">
+      <section className="dash-panel pg-8" aria-labelledby="tsk-top">
+        <div className="dash-ph">
+          <div><h1 id="tsk-top">Tasks</h1><p>{intro}</p></div>
+          {me.role === "staff" && <Link href="/report" className="dash-cta"><Icon name="plus" />Report a breach<Pending /></Link>}
+        </div>
+        {!tasksQ.error && (
+          <dl className="hub-stats il-stats">
+            <div><dt>Open</dt><dd>{open.length}</dd><small>{lead || me.role === "manager" ? `${mineOpen} yours` : "to do"}</small></div>
+            <div className={overdue.length ? "late" : undefined}><dt>Overdue</dt><dd>{overdue.length}</dd><small>past the due date</small></div>
+            <div><dt>No due date</dt><dd>{open.filter((t) => !t.due_at).length}</dd><small>open, undated</small></div>
+            <div className={done.length ? "done" : undefined}><dt>Done</dt><dd>{done.length}</dd><small>finished</small></div>
+          </dl>
+        )}
+        <nav className="inv-views" aria-label="Views of this page">
+          {tabs.map((t) => <Link key={t.href} href={t.href} scroll={false} className={`dash-pill sm${t.warn ? " warn" : ""}`} aria-current={t.current ? "page" : undefined}>{t.title}<b>{t.sub}</b></Link>)}
+        </nav>
+        <div className="inv-listh"><div><h2 id="t-h">{title} <span>{shown.length}</span></h2><p>{view === "done" ? "Newest first" : "Due first; tasks with no due date last"}</p></div></div>
+        {tasksQ.error ? <p role="alert" className="pg-quiet">The tasks could not be loaded. Please refresh the page.</p>
+          : shown.length === 0 ? (
+            <div className="sh-empty"><span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
+              <b>{view === "done" ? "Nothing finished yet" : view === "overdue" ? "Nothing overdue" : "Nothing to do"}</b>
+              <p>{view === "open" && me.role === "staff" ? "When the Compliance Officer gives you a task, it appears here and in your bell." : "Tasks appear here as they are added on each incident."}</p></div>
+          ) : (
+            <TaskList tasks={shown} people={people} meId={me.id} canManage={lead} now={now} showIncident={me.role === "staff" ? "code" : "link"} empty="" />
+          )}
+      </section>
+      <div className="pg-4 pg-col">
+        <section className="dash-panel" aria-labelledby="who-h">
+          <div className="dash-ph"><div><h2 id="who-h">Who has them</h2><p>Open tasks by person</p></div></div>
+          {holders.length ? (
+            <ul className="pg-feed tsk-who">
+              {holders.map(([name, k]) => (
+                <li key={name || "nobody"}><Avatar name={name || undefined} /><span><b>{name || "Nobody yet"}</b><small>{k} open {k === 1 ? "task" : "tasks"}</small></span>
+                  <i aria-hidden="true"><b style={{ width: `${(k / Math.max(1, open.length)) * 100}%` }} /></i></li>
+              ))}
+            </ul>
+          ) : <p className="pg-quiet">No open tasks.</p>}
         </section>
-      </main>
-    </>
+        <section className="dash-panel" aria-labelledby="byi-h">
+          <div className="dash-ph"><div><h2 id="byi-h">By incident</h2><p>Where the open work is</p></div></div>
+          {byIncident.length ? (
+            <dl className="pg-bars">
+              {byIncident.map(([code, k]) => <div key={code}><dt>{code}</dt><dd>{k}</dd><i aria-hidden="true"><b style={{ width: `${(k / Math.max(1, open.length)) * 100}%` }} /></i></div>)}
+            </dl>
+          ) : <p className="pg-quiet">Nothing open.</p>}
+        </section>
+      </div>
+    </main>
   );
 }

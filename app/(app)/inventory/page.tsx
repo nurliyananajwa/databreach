@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
+import Avatar from "@/components/app/Avatar";
+import Pending from "@/components/app/hub/Pending";
+import "./inventory.css";
 import type { Tab } from "@/components/app/PageTabs";
-import { Empty } from "@/components/app/hub/ui";
 import Icon from "@/components/app/hub/icons";
 import { firstName } from "@/lib/names";
 import InventoryList, { type Row } from "./InventoryList";
@@ -71,7 +72,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     tab("archived", "Archived", String(n.archived), "inbox"),
   ];
 
-  const who = new Map((people ?? []).map((p) => [p.id as string, firstName(p.full_name as string)]));
+  const who = new Map((people ?? []).map((p) => [p.id as string, p.full_name as string]));
   const changes = (recent ?? []) as unknown as Version[];
   const LIST_TITLE: Record<View, [string, string]> = {
     all: ["All data sets", "In use, not archived"],
@@ -80,63 +81,77 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     archived: ["Archived data sets", "Kept for the record, not offered for new reports"],
   };
 
-  return (
-    <>
-      <PageHeader
-        tabs={tabs}
-        stats={error ? undefined : [
-          { label: "active data sets", value: n.active },
-          { label: "with sensitive data", value: n.sensitive },
-          { label: "without an owner", value: n.noOwner, tone: n.noOwner ? "warn" : undefined },
-          { label: "fields listed", value: n.fields },
-        ]}
-        title="Data inventory"
-        intro={lead
-          ? "Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself."
-          : "Every set of personal data your business holds. The Compliance Officer keeps this list up to date; you can view it."}
-      />
-      <main id="main" className="hub-main">
-        {error ? (
-          <p role="alert" className="hub-card">The inventory could not be loaded. Please refresh the page.</p>
-        ) : (
-          <div className="hub-grid">
-            <section className="hub-card inv-side-card" style={{ animationDelay: ".2s" }} aria-labelledby="recent-h">
-              <div className="hub-ch"><div>
-                <h2 id="recent-h"><Icon name="clock" />Recently changed</h2>
-                <p className="sub">Every save is kept as a new version</p>
-              </div></div>
-              <div className="hub-ledger">
-                {changes.length ? changes.map((c) => c.data_sets && (
-                  <Link key={`${c.data_sets.id}-${c.version_no}`} href={`/inventory/${c.data_sets.id}`} className="hub-row inv-row-link">
-                    <time>{kl.format(new Date(c.changed_at))}</time>
-                    <p><b>{c.data_sets.code}</b> {c.data_sets.name}, version {c.version_no}{c.changed_by ? ` by ${who.get(c.changed_by) ?? "a former user"}` : ""}</p>
-                  </Link>
-                )) : <Empty icon="clock" title="No changes yet" body="Each save of a data set shows here." />}
-              </div>
-              {lead && <Link href="/inventory/new" className="hub-btn inv-new">New data set</Link>}
-            </section>
+  // Where the data is kept: data sets per place, most first.
+  const places = [...active.reduce((m, r) => m.set(r.storage, (m.get(r.storage) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+  const records = active.reduce((a, r) => a + (r.records ?? 0), 0);
 
-            {rows.length === 0 ? (
-              <section className="hub-card inv-wide inv-empty" aria-labelledby="inv-empty-h">
-                <div>
-                  <div className="hub-ch"><div><h2 id="inv-empty-h"><Icon name="db" />Start your inventory</h2></div></div>
-                  <p>{lead
-                    ? "List the places personal data is kept every day. When a breach happens, it is reported against this list."
-                    : "Nothing is listed yet. The Compliance Officer adds the places personal data is kept; they will show here."}</p>
-                  {lead && <Link href="/inventory/new" className="hub-btn">Add the first data set</Link>}
-                </div>
-                <ul className="inv-examples" aria-label="Examples">
-                  <li><b>Payroll system</b><span>Salary, bank account number</span></li>
-                  <li><b>Staff records</b><span>IC number, home address</span></li>
-                  <li><b>Client list</b><span>Contact person, phone number</span></li>
-                </ul>
-              </section>
-            ) : (
-              <InventoryList rows={shown} title={LIST_TITLE[view][0]} sub={LIST_TITLE[view][1]} />
-            )}
-          </div>
+  return (
+    <main id="main" className="dash pg inv-pg">
+      <section className="dash-panel pg-8 inv-main" aria-labelledby="inv-top">
+        <div className="dash-ph">
+          <div><h1 id="inv-top">Data inventory</h1><p>{lead
+            ? "Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself."
+            : "Every set of personal data your business holds. The Compliance Officer keeps this list up to date; you can view it."}</p></div>
+          {lead && <Link href="/inventory/new" className="dash-cta"><Icon name="plus" />New data set<Pending /></Link>}
+        </div>
+        {!error && (
+          <dl className="hub-stats il-stats inv-stats">
+            <div><dt>Active data sets</dt><dd>{n.active}</dd><small>{records.toLocaleString("en-MY")} records</small></div>
+            <div className={n.sensitive ? "sens" : undefined}><dt>With sensitive data</dt><dd>{n.sensitive}</dd><small>{n.sensFields} sensitive fields</small></div>
+            <div className={n.noOwner ? "warn" : undefined}><dt>Without an owner</dt><dd>{n.noOwner}</dd><small>{n.noOwner ? "choose someone" : "all looked after"}</small></div>
+            <div><dt>Fields listed</dt><dd>{n.fields}</dd><small>names only</small></div>
+          </dl>
         )}
-      </main>
-    </>
+        <nav className="inv-views" aria-label="Views of this page">
+          {tabs.map((t) => (
+            <Link key={t.href} href={t.href} scroll={false} className={`dash-pill sm${t.warn ? " warn" : ""}`} aria-current={t.current ? "page" : undefined}>{t.title}<b>{t.sub}</b></Link>
+          ))}
+        </nav>
+        {error ? (
+          <p role="alert" className="pg-quiet">The inventory could not be loaded. Please refresh the page.</p>
+        ) : rows.length === 0 ? (
+          <div className="inv-empty">
+            <p>{lead
+              ? "List the places personal data is kept every day. When a breach happens, it is reported against this list."
+              : "Nothing is listed yet. The Compliance Officer adds the places personal data is kept; they will show here."}</p>
+            <ul className="inv-examples" aria-label="Examples">
+              <li><b>Payroll system</b><span>Salary, bank account number</span></li>
+              <li><b>Staff records</b><span>IC number, home address</span></li>
+              <li><b>Client list</b><span>Contact person, phone number</span></li>
+            </ul>
+            {lead && <Link href="/inventory/new" className="dash-cta">Add the first data set</Link>}
+          </div>
+        ) : (
+          <InventoryList rows={shown} title={LIST_TITLE[view][0]} sub={LIST_TITLE[view][1]} />
+        )}
+      </section>
+
+      <div className="pg-4 pg-col">
+        <section className="dash-panel" aria-labelledby="pl-h">
+          <div className="dash-ph"><div><h2 id="pl-h">Where it is kept</h2><p>{places.length} {places.length === 1 ? "place" : "places"} for {n.active} active data {n.active === 1 ? "set" : "sets"}</p></div></div>
+          {places.length ? (
+            <dl className="pg-bars">
+              {places.slice(0, 6).map(([place, k]) => (
+                <div key={place}><dt>{place}</dt><dd>{k}</dd><i aria-hidden="true"><b style={{ width: `${(k / Math.max(1, n.active)) * 100}%` }} /></i></div>
+              ))}
+            </dl>
+          ) : <p className="pg-quiet">No places yet.</p>}
+          {places.length > 6 && <p className="pg-quiet inv-more">and {places.length - 6} more</p>}
+        </section>
+        <section className="dash-panel" aria-labelledby="recent-h">
+          <div className="dash-ph"><div><h2 id="recent-h">Recently changed</h2><p>Every save is kept as a new version</p></div></div>
+          {changes.length ? (
+            <div className="pg-feed">
+              {changes.map((c) => c.data_sets && (
+                <Link key={`${c.data_sets.id}-${c.version_no}`} href={`/inventory/${c.data_sets.id}`}>
+                  <Avatar name={c.changed_by ? who.get(c.changed_by) : undefined} />
+                  <span><b>{c.data_sets.code} {c.data_sets.name}</b><small>Version {c.version_no}{c.changed_by ? ` by ${who.get(c.changed_by) ?? "a former user"}` : ""} · {kl.format(new Date(c.changed_at))}</small></span>
+                </Link>
+              ))}
+            </div>
+          ) : <p className="pg-quiet">No changes yet. Each save of a data set shows here.</p>}
+        </section>
+      </div>
+    </main>
   );
 }

@@ -534,7 +534,7 @@
 .inc-hot { color: var(--coral-text); font-weight: 600; }
 .inc-good { color: #1c6b3a; font-weight: 600; }
 .inc-chip { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.5; border-radius: 20px; padding: 3px 11px; white-space: nowrap; background: var(--sheet); color: var(--ink-2); }
-.inc-chip.hot { background: var(--coral-soft); color: var(--coral-text); }
+.inc-chip.hot { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; }
 .inc-filter { margin-top: 14px; }
 .inc-types { margin: 8px 0 0; }
 .inc-types div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
@@ -615,7 +615,7 @@
 .inc-log small, .inc-run summary small { font-size: 12px; color: var(--muted); }
 .inc-run { border-top: 1px solid var(--line); padding: 10px 0; }
 .inc-run summary { cursor: pointer; font-size: 14px; }
-.inc-chip.good { background: #e7f6ec; color: #1c6b3a; }
+.inc-chip.good { background: linear-gradient(180deg, #15894f, #14864f); color: #fff; }
 .inc-chip.blue { background: var(--accent-soft); color: var(--accent-hover); }
 
 /* Breach register (Sprint 4) */
@@ -775,20 +775,20 @@
 .ntc-ticks { list-style: disc; margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
 
 /* Tasks (incident tab and the Tasks page) */
-.tsk-add { display: grid; grid-template-columns: minmax(0, 1fr) 190px 220px auto; gap: 10px; align-items: end; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--sheet); }
+.tsk-add { display: grid; grid-template-columns: minmax(0, 1fr) 190px 220px auto; gap: 10px; align-items: end; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
 .tsk-add .hub-btn { margin-top: 0; }
 .tsk-add .inc-row { margin-top: 0; }
 .tsk-msg { grid-column: 1 / -1; }
 .tsk-msg:empty { display: none; }
 .tsk-edit { margin: 0; flex: 1; }
-.tsk-list { list-style: none; margin: 10px 0 0; padding: 0; }
-.tsk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-.tsk-list li:first-child { border-top: 0; }
+.tsk-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.tsk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.tsk-list li.is-late { box-shadow: var(--tile-shadow), inset 3px 0 0 #e11d48; }
 .tsk-list li.is-done .tsk-text { opacity: .6; }
 .tsk-list li.is-done .tsk-text b { text-decoration: line-through; }
 .tsk-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.tsk-text b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
-.tsk-text small { font-size: 12px; color: var(--muted); }
+.tsk-text b { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.tsk-text small { font-size: 13px; color: var(--muted); }
 .tsk-text small a { color: var(--accent); font-weight: 600; }
 .tsk-done { display: contents; }
 .tsk-box.half { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
