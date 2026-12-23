@@ -1,5 +1,5 @@
 /* Sign-in: the app's light frame, the form on the left and what the system tracks on the right. */
-.auth-page { min-height: 100svh; display: grid; place-items: center; padding: 18px; background: var(--page); color: var(--ink); font-family: var(--font-sans); }
+.auth-page { min-height: 100svh; display: grid; place-items: center; padding: 18px; background: #e2e4e8; color: var(--ink); font-family: var(--font-sans); }
 .auth-shell { width: min(100%, 1180px); min-height: min(720px, calc(100svh - 36px)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 14px; padding: 14px; border-radius: 32px; background: var(--sheet); box-shadow: 0 1px 0 #fff inset, 0 20px 50px #1b23401a; }
 .auth-side { display: grid; place-items: center; padding: 24px; border-radius: 24px; background: var(--card); }
 .auth-card { position: relative; width: 100%; padding: 8px clamp(4px, 3vw, 22px); text-align: left; background: var(--card); }
@@ -61,7 +61,6 @@
 .auth-rules .c dt span { background: linear-gradient(180deg, #15894f, #14864f); }
 .auth-rules dd { margin: 0; font-size: 13px; line-height: 1.45; color: #646b78; }
 .auth-show-foot { max-width: 56ch; font-size: 14px; line-height: 1.55; color: #646b78; }
-.auth-page { background: #e2e4e8; font-family: "Outfit Variable", system-ui, sans-serif; --font-display: "Outfit Variable", system-ui, sans-serif; }
 .auth-shell { background: transparent; box-shadow: none; padding: 0; }
 .auth-side { border-radius: 20px; box-shadow: 0 1px 0 #fff inset, 0 0 0 1px #d9dce1, 0 12px 28px -18px #14182033; }
 .auth-mark { background: linear-gradient(180deg, #3172f2, #2563eb); box-shadow: 0 1px 0 #ffffff59 inset, 0 8px 16px -8px #2563eb88; }

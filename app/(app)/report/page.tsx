@@ -1,8 +1,7 @@
 import { requirePage } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
 import ReportForm from "./ReportForm";
-import Icon from "@/components/app/hub/icons";
+import "./report.css";
 
 export const metadata = { title: "Report a breach | Data Breach System" };
 
@@ -11,28 +10,28 @@ export default async function Page() {
   // Names only: staff can see which data sets exist, not what is in them.
   const [me, { data }] = await Promise.all([requirePage("/report"), db.rpc("list_data_set_names")]);
   const sets = ((data ?? []) as { id: string; name: string }[]);
+  const staff = me.role === "staff";
   return (
-    <>
-      <PageHeader title="Report a breach" intro="Describe what happened, even if you are unsure. Four short steps." />
-      <main id="main" className="hub-main">
-        <div className="rep-grid">
-          <ReportForm sets={sets} followHref={me.role === "staff" ? "/my-reports" : "/incidents"} />
-          <aside className="rep-side">
-            <section className="hub-card">
-              <div className="hub-ch"><div><h2><Icon name="log" />What happens next</h2></div></div>
-              <ol className="rep-next">
-                <li>The Compliance Officer is told straight away.</li>
-                <li>They check which data actually left your control.</li>
-                <li>They decide if the Commissioner must be told within 72 hours. {me.role === "staff" ? "You can follow it in My reports." : ""}</li>
-              </ol>
-            </section>
-            <section className="hub-card">
-              <div className="hub-ch"><div><h2><Icon name="clock" />Don&apos;t wait to be sure</h2></div></div>
-              <p className="rep-side-p">A report that turns out to be nothing is fine. A late report can break the 72-hour rule.</p>
-            </section>
-          </aside>
+    <main id="main" className="dash pg rep-pg">
+      <section className="dash-panel pg-8" aria-labelledby="rep-top">
+        <div className="dash-ph">
+          <div><h1 id="rep-top">Report a breach</h1><p>Describe what happened, even if you are unsure. Four short steps.</p></div>
         </div>
-      </main>
-    </>
+        <ReportForm sets={sets} followHref={staff ? "/my-reports" : "/incidents"} />
+      </section>
+      <div className="pg-4 pg-col rep-side">
+        <section className="dash-panel" aria-labelledby="nx-h">
+          <div className="dash-ph"><div><h2 id="nx-h">What happens next</h2><p>After you press Send</p></div></div>
+          <ol className="rep-next">
+            <li><b>1</b><span>The Compliance Officer is told straight away.</span></li>
+            <li><b>2</b><span>They check which data actually left your control.</span></li>
+            <li><b>3</b><span>They decide if the Commissioner must be told within 72 hours.{staff && " You can follow it in My reports."}</span></li>
+          </ol>
+        </section>
+        <section className="dash-panel rep-calm" aria-labelledby="dw-h">
+          <div className="dash-ph"><div><h2 id="dw-h">Don&apos;t wait to be sure</h2><p>A report that turns out to be nothing is fine. A late report can break the 72-hour rule.</p></div></div>
+        </section>
+      </div>
+    </main>
   );
 }

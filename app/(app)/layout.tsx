@@ -1,5 +1,4 @@
 import { BellLink } from "@/components/app/BellLink";
-import "@fontsource-variable/manrope/wght.css";
 import "@fontsource-variable/outfit/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./hub.css";
@@ -11,6 +10,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { MENU, menuFor, ROLE_LABEL } from "@/lib/roles";
 import { signOut } from "@/app/sign-in/actions";
+import PhoneMenu from "@/components/app/PhoneMenu";
 import Rail, { PageName } from "@/components/app/Rail";
 import Avatar from "@/components/app/Avatar";
 import Icon from "@/components/app/hub/icons";
@@ -55,6 +55,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </aside>
         <div className="dash-col">
           <header className="dash-top">
+            <PhoneMenu items={items} />
             <span className="dash-name">Data Breach System</span>
             <PageName items={searchable} />
             <SearchButton items={searchable} actions={actions} markRead={markAllRead} />

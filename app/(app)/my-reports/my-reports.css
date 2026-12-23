@@ -1,0 +1,17 @@
+/* My reports: each report a white tile with its four steps; a count per step
+   beside the list. */
+.dash .mr-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dash .mr-stats .mr-date { font-size: 26px; padding-bottom: 4px; }
+.mr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mr-list > li { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.mr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mr-title { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.mr-now { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.mr-list small { font-size: 12.5px; color: var(--muted); }
+.mr-steps-side { display: grid; gap: 8px; }
+.mr-steps-side li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.mr-steps-side li > b { flex: none; display: grid; place-items: center; min-width: 38px; height: 38px; border-radius: 10px; background: #eef0f4; font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+.mr-steps-side li.on > b { background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; }
+.mr-steps-side span { display: grid; gap: 1px; font-size: 14px; }
+.mr-steps-side small { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 760px) { .mr-list { grid-template-columns: minmax(0, 1fr); } .dash .mr-stats { grid-template-columns: 1fr 1fr; } }

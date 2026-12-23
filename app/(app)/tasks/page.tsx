@@ -75,7 +75,22 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
           )}
       </section>
       <div className="pg-4 pg-col">
-        <section className="dash-panel" aria-labelledby="who-h">
+        {me.role === "staff" ? (
+          <section className="dash-panel" aria-labelledby="due-h">
+            <div className="dash-ph"><div><h2 id="due-h">Due next</h2><p>Your open tasks by due date</p></div></div>
+            {open.length ? (
+              <ul className="apv-left tsk-due">
+                {open.map((t) => {
+                  const left = t.due_at ? new Date(t.due_at).getTime() - now : null;
+                  const tone = left === null ? "" : left < 0 ? "late" : left < 864e5 ? "warn" : "run";
+                  const text = left === null ? "No due date" : left < 0 ? "Overdue" : left < 864e5 ? `${Math.max(1, Math.floor(left / 36e5))} h left` : `${Math.floor(left / 864e5)} days left`;
+                  return <li key={t.id}><span><b>{t.incident_code}</b><small>{t.title}</small></span><span className={`pg-tag ${tone}`}>{text}</span></li>;
+                })}
+              </ul>
+            ) : <p className="pg-quiet">Nothing to do.</p>}
+          </section>
+        ) : (
+          <section className="dash-panel" aria-labelledby="who-h">
           <div className="dash-ph"><div><h2 id="who-h">Who has them</h2><p>Open tasks by person</p></div></div>
           {holders.length ? (
             <ul className="pg-feed tsk-who">
@@ -86,6 +101,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
             </ul>
           ) : <p className="pg-quiet">No open tasks.</p>}
         </section>
+        )}
         <section className="dash-panel" aria-labelledby="byi-h">
           <div className="dash-ph"><div><h2 id="byi-h">By incident</h2><p>Where the open work is</p></div></div>
           {byIncident.length ? (

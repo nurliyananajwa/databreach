@@ -87,7 +87,7 @@ export default function DataSetEditor({ values, people }: { values: EditorValues
       {values.id && <input type="hidden" name="id" value={values.id} />}
       <input type="hidden" name="fields" value={JSON.stringify(rows.map(({ key: _k, ...f }) => f))} />
 
-      <section className="hub-card" aria-labelledby="details-h">
+      <section className="pg-card" aria-labelledby="details-h">
         <h2 id="details-h" className="inv-h"><Icon name="db" />Details</h2>
         <p className="inv-sub">These answer the first questions on the official breach notification form.</p>
         <div className="inv-grid">
@@ -109,7 +109,7 @@ export default function DataSetEditor({ values, people }: { values: EditorValues
         </div>
       </section>
 
-      <section className="hub-card" aria-labelledby="fields-h">
+      <section className="pg-card" aria-labelledby="fields-h">
         <h2 id="fields-h" className="inv-h"><Icon name="list" />Personal data fields</h2>
         <p className="inv-reminder" role="note">
           <Icon name="lock" className="size-4" />

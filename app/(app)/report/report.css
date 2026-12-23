@@ -1,0 +1,44 @@
+/* Report a breach: the form first, on one white tile with four numbered
+   steps; what happens next beside it. Calm: blue for choices, no red. */
+.rep-form { display: grid; gap: 22px; margin-top: 8px; padding: 22px 24px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.rep-step { border: 0; margin: 0; padding: 0 0 20px; display: grid; gap: 8px; min-width: 0; border-bottom: 1px solid #eceef2; }
+.rep-step:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.rep-step legend { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; margin-bottom: 6px; padding: 0; }
+.rep-step legend .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; font-size: 13px; font-weight: 600; }
+.rep-step legend .opt { font-size: 13px; font-weight: 400; color: var(--muted); }
+.rep-step input:not([type="radio"]):not([type="checkbox"]), .rep-step textarea { font: inherit; font-size: 14.5px; color: var(--ink); background: #fff; border: 1px solid var(--field-line); border-radius: 12px; padding: 11px 13px; }
+.rep-step > input, .rep-step > textarea { width: 100%; }
+.rep-step textarea { resize: vertical; line-height: 1.5; }
+.rep-step input:focus, .rep-step textarea:focus { outline: 0; border-color: #2563eb; box-shadow: 0 0 0 3px #2563eb26; }
+.rep-label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
+.rep-label-wrap { display: grid; gap: 4px; }
+.rep-hint { margin: 0; font-size: 13px; color: var(--muted); }
+.rep-warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); color: var(--warn-text); font-size: 13.5px; }
+.rep-warn svg { flex: none; margin-top: 2px; }
+.rep-when { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.rep-when .hub-btn { margin-top: 0; }
+.rep-when-read { margin: 0; padding: 10px 12px; border-radius: 12px; background: #eaf0ff; color: var(--ink-2); font-size: 13.5px; }
+.rep-when-read b { color: #1d4fd7; font-weight: 600; }
+.rep-types, .rep-sets { display: flex; flex-wrap: wrap; gap: 8px; }
+.rep-types label, .rep-sets label { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #dde1e7; font-size: 14px; cursor: pointer; transition: background .2s, box-shadow .2s, color .2s, transform .2s; }
+.rep-types input, .rep-sets input { position: absolute; opacity: 0; pointer-events: none; }
+.rep-types label:hover, .rep-sets label:hover { box-shadow: 0 0 0 1px #9db8f5; }
+.rep-types label.on { background: linear-gradient(180deg, #3172f2, #2563eb); box-shadow: none; color: #fff; }
+.rep-sets label.on { background: #eaf0ff; box-shadow: 0 0 0 1px #9db8f5; color: #1d4fd7; font-weight: 600; }
+.rep-types label:has(input:focus-visible), .rep-sets label:has(input:focus-visible) { outline: 2px solid #2563eb; outline-offset: 2px; }
+.rep-types label:active, .rep-sets label:active { transform: scale(.97); }
+.rep-form .hub-btn[type="submit"] { justify-self: start; margin-top: 0; height: 46px; padding: 0 24px; border-radius: 999px; background: linear-gradient(180deg, #3172f2, #2563eb); font-size: 15px; }
+.rep-sent { display: grid; justify-items: start; gap: 8px; margin-top: 8px; padding: 28px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.rep-sent .ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(180deg, #15894f, #14864f); color: #fff; }
+.rep-sent .ic svg { width: 22px; height: 22px; }
+.rep-sent .code { margin: 6px 0 0; font-family: var(--font-mono); font-size: 30px; line-height: 1; }
+.rep-sent h2 { margin: 0; font-size: 22px; font-weight: 500; }
+.rep-sent p { margin: 0; max-width: 56ch; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+.rep-sent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rep-side { position: sticky; top: 92px; align-self: start; }
+.rep-next { display: grid; gap: 8px; }
+.rep-next li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.rep-next b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eaf0ff; color: #1d4fd7; font-size: 13px; }
+.rep-calm .dash-ph { margin: 0; }
+@media (max-width: 1180px) { .rep-side { position: static; } }
+@media (max-width: 760px) { .rep-form { padding: 16px; } }

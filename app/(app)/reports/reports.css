@@ -1,0 +1,55 @@
+/* Reports: filters, figures and charts in the main panel; saved reports and
+   how each incident was decided beside it. Each chart sits on a white tile. */
+.rpt-pg .dash-ph > .dash-pill { flex: none; }
+.rpt-pg .rpt-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 16px 0 0; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.rpt-pg .rpt-filters .inv-field { flex: 1 1 150px; width: auto; }
+.rpt-pg .rpt-filters .hub-btn { margin-top: 0; }
+.rpt-pg .reg-note { margin: 8px 2px 14px; }
+.rpt-tile { margin-top: 12px; padding: 16px 18px 18px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); min-width: 0; }
+.rpt-tile h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 18px; font-weight: 500; }
+.rpt-tile h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.rpt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.rpt-two > .rpt-tile { margin-top: 12px; }
+.rpt-bars { display: grid; gap: 12px; margin-top: 14px; }
+.rpt-bars > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; font-size: 14px; }
+.rpt-bars dd { font-weight: 600; white-space: nowrap; }
+.rpt-bars i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: #e9ecf1; overflow: hidden; }
+.rpt-bars i b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #6f9bff); }
+.rpt-stages { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+.rpt-stages li { display: grid; grid-template-columns: 82px 1fr 24px; align-items: center; gap: 10px; }
+.rpt-stages b { text-align: right; font-weight: 600; }
+.rpt-track { height: 10px; border-radius: 5px; background: #e9ecf1; overflow: hidden; }
+.rpt-track i { display: block; height: 100%; border-radius: inherit; background: #c4cad6; }
+.rpt-stages .wait i { background: linear-gradient(90deg, #f2a516, #ffd660); }
+.rpt-stages .run i { background: linear-gradient(90deg, #2563eb, #6f9bff); }
+.rpt-stages .done i { background: linear-gradient(90deg, #14864f, #4fc58a); }
+.rpt-stages .zero { color: var(--muted); }
+.rpt-scroll { overflow-x: auto; margin-top: 10px; }
+.rpt-matrix { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rpt-matrix th, .rpt-matrix td { padding: 9px 8px; border-bottom: 1px solid #eceef2; text-align: right; font-weight: 400; white-space: nowrap; }
+.rpt-matrix th:first-child { text-align: left; white-space: normal; }
+.rpt-matrix thead th { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rpt-matrix td.zero { color: #c4cad6; }
+.rpt-matrix td.has { font-weight: 600; color: #1d4fd7; }
+.rpt-matrix tfoot th, .rpt-matrix tfoot td { border-top: 1px solid var(--ink); border-bottom: 0; }
+.rpt-matrix b { font-weight: 600; }
+.rpt-chart { position: relative; margin: 12px 0 0; min-width: 0; width: 100%; }
+.rpt-chart canvas { max-width: 100%; }
+.rpt-incs { display: grid; margin-top: 8px; }
+.rpt-incs li { display: grid; grid-template-columns: auto minmax(0, 1fr) 150px auto; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #eceef2; font-size: 14px; }
+.rpt-incs li:first-child { border-top: 0; }
+.rpt-incs li > span { display: grid; gap: 2px; min-width: 0; }
+.rpt-incs small { font-size: 12.5px; color: var(--muted); }
+.rpt-told { justify-items: start; }
+.rpt-told .pg-tag { height: 20px; margin-top: 2px; }
+.rpt-empty { margin-top: 12px; }
+
+.rpt-saved .rpt-save { margin: 0 0 12px; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.rpt-saved > .hub-btn { display: inline-flex; width: auto; margin: 0 0 12px; }
+.rpt-ppl { margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .rpt-two { grid-template-columns: minmax(0, 1fr); }
+  .rpt-incs li { grid-template-columns: auto minmax(0, 1fr); }
+  .rpt-incs li > .rpt-told, .rpt-incs li > .pg-tag { grid-column: 2; justify-self: start; }
+}

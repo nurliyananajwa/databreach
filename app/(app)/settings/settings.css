@@ -1,0 +1,16 @@
+/* Settings: who you are on a tile, your details below; your role and the
+   pages you can open beside it. */
+.set-id { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 8px; padding: 16px 18px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.set-id .dash-av { width: 54px; height: 54px; font-size: 19px; }
+.set-id > span:nth-child(2) { flex: 1; display: grid; gap: 2px; min-width: 180px; }
+.set-id b { font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+.set-id small { font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.set-tile { margin-top: 16px; padding: 18px 20px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.set-tile h2 { font-size: 18px; font-weight: 500; }
+.set-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; padding-top: 14px; border-top: 1px solid #eceef2; font-size: 13px; color: var(--muted); }
+.set-note svg { flex: none; width: 13px; height: 13px; margin-top: 3px; }
+.set-job { padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.set-pages { display: grid; gap: 6px; }
+.set-pages a { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border-radius: 12px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.set-pages a:hover { color: #1d4fd7; }
+.set-pages svg { width: 17px; height: 17px; color: var(--ink-2); }

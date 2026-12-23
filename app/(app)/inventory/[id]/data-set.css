@@ -1,0 +1,9 @@
+/* One data set: figures, then its details and fields on white tiles; what it
+   holds by kind beside them. */
+.dsp-pg .inv-views { margin-bottom: 14px; }
+.dsp-body { gap: 12px; }
+.dash .il-stats .dsp-owner { display: flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 17px; font-weight: 600; line-height: 1.2; padding: 4px 0; }
+.dsp-owner .dash-av { width: 30px; height: 30px; }
+.dsp-versions { margin-top: 12px; }
+.dsp-versions a { color: var(--ink); text-decoration: none; }
+.dsp-versions a:hover b { color: #1d4fd7; }

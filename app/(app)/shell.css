@@ -14,8 +14,6 @@
   --muted: #646b78;
   --panel-shadow: 0 1px 0 #ffffff inset, 0 0 0 1px var(--edge), 0 1px 2px #14182008, 0 12px 28px -18px #14182033;
   --tile-shadow: 0 0 0 1px #ffffff inset, 0 0 0 1px #e3e5e9, 0 1px 2px #1418200d, 0 4px 10px -6px #14182024;
-  --font-display: "Outfit Variable", "Manrope Variable", system-ui, sans-serif;
-  --font-body: "Outfit Variable", "Manrope Variable", system-ui, sans-serif;
   background: var(--frame);
   font-family: var(--font-body);
 }
@@ -59,10 +57,25 @@
 .dash-add svg { width: 15px; height: 15px; }
 .dash-add:hover { color: var(--accent); }
 .dash-col > .hub-main, .dash-col > main { padding-bottom: 0; }
+.dash-top .hub-bell[aria-current="page"] { background: var(--ink); color: #fff; }
+
+/* the phone menu: hidden until the rail is */
+.pm { display: none; position: relative; }
+.pm-btn { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); cursor: pointer; }
+.pm-btn svg { width: 18px; height: 18px; }
+.pm-panel { position: absolute; top: calc(100% + 10px); left: 0; z-index: 30; display: grid; gap: 2px; width: min(280px, calc(100vw - 40px)); padding: 8px; border-radius: 18px; background: var(--tile); box-shadow: var(--tile-shadow), 0 18px 40px -16px #14182055; }
+.pm-panel[hidden] { display: none; }
+.pm-panel a { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; }
+.pm-panel a svg { width: 18px; height: 18px; color: var(--ink-2); }
+.pm-panel a:hover { background: #f0f2f5; }
+.pm-panel a[aria-current="page"] { background: #eaf0ff; color: #1d4fd7; }
+.pm-panel a[aria-current="page"] svg { color: #1d4fd7; }
+
 @media (max-width: 860px) {
-  .dash-shell { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
-  .rail { position: static; height: auto; flex-direction: row; padding: 8px; overflow-x: auto; }
-  .rail-nav { flex-direction: row; margin: 0 auto 0 8px; }
-  .rail-nav a::after, .rail-foot::after { display: none; }
-  .dash-name, .dash-team, .dash-add { display: none; }
+  .dash-shell { grid-template-columns: minmax(0, 1fr); padding: 10px; gap: 10px; }
+  .rail { display: none; }
+  .pm { display: block; }
+  .dash-top { top: 10px; padding: 0 10px; }
+  .dash-name, .dash-team, .dash-add, .dash-top .hub-acct-chev { display: none; }
+  .dash-page { margin-right: auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }

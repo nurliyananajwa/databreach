@@ -6,6 +6,13 @@ export const ROLE_LABEL: Record<Role, string> = {
   manager: "Manager",
 };
 
+/** What each role does, in one line (Users and Settings). */
+export const ROLE_JOB: Record<Role, string> = {
+  dp_lead: "Runs each breach: assesses it, decides who to tell, writes and sends the notices.",
+  manager: "Approves the Commissioner notice and saved reports, and is warned before deadlines.",
+  staff: "Reports a breach and does the tasks they are given.",
+};
+
 export type MenuItem = { href: string; label: string; roles: Role[]; inMenu?: boolean };
 
 // One list drives the menu AND the page guards, so they cannot disagree.

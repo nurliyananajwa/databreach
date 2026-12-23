@@ -46,7 +46,7 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
 
   if (state.sent && sentKey !== state.sent.id) {
     return (
-      <section className="hub-card rep-sent" aria-live="polite">
+      <section className="rep-sent" aria-live="polite">
         <span className="ic"><Icon name="check" /></span>
         <p className="code">{state.sent.code}</p>
         <h2>Report sent</h2>
@@ -60,7 +60,7 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
   }
 
   return (
-    <form onSubmit={submit} className="hub-card rep-form">
+    <form onSubmit={submit} className="rep-form">
       <fieldset className="rep-step">
         <legend><span className="n">1</span>What happened</legend>
         <label className="rep-label" htmlFor="rep-title">One-line summary</label>

@@ -1,4 +1,4 @@
-import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/outfit/wght.css";
 import "../sign-in/sign-in.css";
 import { signOut } from "@/app/sign-in/actions";
 

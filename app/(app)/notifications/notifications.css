@@ -1,0 +1,22 @@
+/* Notifications: unread first, each a white tile. A passed deadline is solid
+   red and one under 24 hours solid amber, as everywhere else. Read ones keep
+   full contrast and only lose their dot. */
+.ntf-list { display: grid; gap: 8px; }
+.ntf { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.ntf:not(.is-read)::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #2563eb; }
+.ntf-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #eef0f4; color: var(--ink-2); }
+.ntf-ic svg { width: 17px; height: 17px; }
+.ntf-body { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.ntf-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.ntf-meta b { font-size: 14.5px; font-weight: 600; }
+.ntf-meta time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.ntf-msg { font-size: 14px; line-height: 1.45; color: var(--ink-2); overflow-wrap: anywhere; }
+.ntf-go { flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: #eef0f4; color: var(--ink); font-size: 13px; font-weight: 500; text-decoration: none; }
+.ntf-go:hover { background: #e3e7ee; }
+.ntf.late { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; box-shadow: 0 10px 20px -14px #e11d4888; }
+.ntf.warn { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
+.ntf.late::before, .ntf.warn::before { background: currentColor; }
+.ntf:is(.late, .warn) .ntf-ic, .ntf:is(.late, .warn) .ntf-go { background: #ffffff33; color: inherit; }
+.ntf:is(.late, .warn) .ntf-msg, .ntf:is(.late, .warn) time { color: inherit; }
+.ntf.is-read .ntf-meta b { font-weight: 500; }
+@media (max-width: 760px) { .ntf { flex-wrap: wrap; } .ntf-body { flex-basis: calc(100% - 52px); } .ntf-go { margin-left: 52px; } }

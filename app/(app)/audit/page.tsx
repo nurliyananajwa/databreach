@@ -2,10 +2,8 @@ import Link from "next/link";
 import Avatar from "@/components/app/Avatar";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import PageHeader from "@/components/app/PageHeader";
 import Icon from "@/components/app/hub/icons";
-import { Card, Empty, Meter } from "@/components/app/hub/ui";
-import CountUp from "@/components/app/hub/CountUp";
+import "./audit.css";
 import { ROLE_LABEL, type Role } from "@/lib/roles";
 import { AREAS, PERIODS, aboutIds, auditQuery, auditText, readAuditFilters, tablesOf, type AuditRow } from "@/lib/audit";
 
@@ -100,102 +98,101 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   }
   const plural = (what: string, n: number) => n === 1 ? what : what.replace(/^(\w+) (an?) (.+)$/, (_m, v, _a, thing) => `${v} ${n} ${thing}s`);
 
+  // changes per person in the last 30 days, for the side panel
+  const perPerson = [...monthQ.flatMap((r) => (r.data ?? []) as { actor_id: string | null }[])
+    .reduce((m, r) => (r.actor_id ? m.set(r.actor_id, (m.get(r.actor_id) ?? 0) + 1) : m), new Map<string, number>())]
+    .sort((a, b) => b[1] - a[1]);
+  const most = Math.max(1, ...perPerson.map(([, n]) => n));
+  const activeCount = people.filter((p) => p.is_active).length;
+
   // Rows come newest first; a day heading starts each new day.
   let lastDay = "";
 
   return (
-    <>
-      <PageHeader title="Audit log" intro="Every change in the system, newest first. Entries are locked: nobody can edit or delete them, not even a Manager." />
-      <main id="main" className="hub-main">
-        <div className="hub-grid">
-          <Card icon="clock" title="Last 24 hours" sub="Changes made by people" delay={0.05}>
-            <p className="hub-big"><CountUp value={todayQ.count ?? 0} /><small>changes</small></p>
-            <div className="hub-legend"><span>Deadline clocks not counted</span><span>Live</span></div>
-            <Meter value={todayQ.count ?? 0} max={Math.max(todayQ.count ?? 0, monthCount / 30 || 1)} label={`${todayQ.count ?? 0} changes in the last day`} />
-          </Card>
-          <Card icon="users" title="Who made changes" sub="Last 30 days" delay={0.1}>
-            <p className="hub-big"><CountUp value={monthActors.size} /><small>of {people.filter((p) => p.is_active).length} people</small></p>
-            <div className="hub-legend"><span>{monthCount} changes</span><span>Active people only</span></div>
-            <Meter value={monthActors.size} max={people.filter((p) => p.is_active).length || 1} label={`${monthActors.size} people made changes`} />
-          </Card>
-          <Card icon="stamp" title="Sent without approval" sub="Commissioner notices, last 30 days" delay={0.15}>
-            <p className={`hub-big${skipped.length ? " hot" : ""}`}><CountUp value={skipped.length} /><small>{skipped.length === 1 ? "notice" : "notices"}</small></p>
-            {skipped.length ? (
-              <p className="aud-lock">Latest: “{skipped[0].sent_without_approval}” · {code.get(skipped[0].incident_id) ?? "incident"}, {kl.format(new Date(skipped[0].sent_at))}</p>
-            ) : (
-              <p className="aud-lock">Every notice sent to the Commissioner was approved first.</p>
-            )}
-          </Card>
-
-          <section className="hub-card reg-side" style={{ animationDelay: ".2s" }} aria-labelledby="acc-h">
-            <div className="hub-ch"><div>
-              <h2 id="acc-h"><Icon name="person" />Access changes</h2>
-              <p className="sub">Roles, access and invitations</p>
-            </div></div>
-            {access.length ? (
-              <ul className="aud-acc">
-                {access.map((r) => {
-                  const t = auditText(r);
-                  const head = r.table_name === "profiles" ? `${name(r.record_id)}: ${t.extra || "details changed"}` : `Invitation ${t.extra || "changed"}`;
-                  return <li key={r.id}><b>{head.charAt(0).toUpperCase() + head.slice(1)}</b><span>by {name(r.actor_id)} · {kl.format(new Date(r.created_at))}</span></li>;
-                })}
-              </ul>
-            ) : <Empty icon="check" title="No changes yet" body="Role changes, access turned off and cancelled invitations show here." />}
-            <Link href={`/audit${auditQuery({ area: "people", period: "all" })}`} className="inc-link">All access changes</Link>
-          </section>
-
-          <section className="hub-card reg-wide" style={{ animationDelay: ".25s" }} aria-labelledby="aud-h">
-            <div className="hub-ch"><div>
-              <h2 id="aud-h"><Icon name="list" />{f.area ? AREAS[f.area].label : "Every change"}</h2>
-              <p className="sub">Newest first · times in Malaysian time</p>
-            </div></div>
-
-            <form className="reg-filters" method="get" role="search" aria-label="Filter the audit log">
-              <div className="inv-field"><label htmlFor="who">Person</label>
-                <select id="who" name="who" defaultValue={f.who}><option value="">Anyone</option>
-                  {people.map((p) => <option key={p.id} value={p.id}>{p.full_name} ({ROLE_LABEL[p.role]}{p.is_active ? "" : ", access off"})</option>)}</select></div>
-              <div className="inv-field"><label htmlFor="area">Area</label>
-                <select id="area" name="area" defaultValue={f.area}><option value="">Everything people did</option>
-                  {Object.entries(AREAS).map(([k, a]) => <option key={k} value={k}>{a.label}</option>)}</select></div>
-              <div className="inv-field"><label htmlFor="period">Period</label>
-                <select id="period" name="period" defaultValue={f.period}>{Object.entries(PERIODS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
-              <button type="submit" className="hub-btn soft">Show</button>
-              {filtered && <Link href="/audit" className="inc-link">Clear</Link>}
-            </form>
-
-            {rowsQ.error ? <p role="alert" className="hub-msg-err">The audit log could not be loaded. Please refresh the page.</p>
-              : rows.length === 0 ? <Empty icon="list" title="Nothing here" body={filtered ? "Nothing matches. Try another person, area or period." : "Changes show here as people use the system."} />
-              : (
-                <table className="aud-table">
-                  <thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">About</th></tr></thead>
-                  <tbody>
-                    {lines.flatMap((r) => {
-                      const d = kl.format(new Date(r.created_at));
-                      const t = auditText(r);
-                      const out = [];
-                      if (d !== lastDay) { lastDay = d; out.push(<tr key={`d${r.id}`} className="aud-day"><th colSpan={4} scope="colgroup">{d}</th></tr>); }
-                      out.push(
-                        <tr key={r.id}>
-                          <td className="aud-time">{klTime.format(new Date(r.created_at))}</td>
-                          <td><span className="usr-who"><Avatar name={r.table_name === "deadlines" || !r.actor_id ? undefined : name(r.actor_id)} />{r.table_name === "deadlines" ? "System" : name(r.actor_id)}</span></td>
-                          <td><b>{plural(t.what, r.times)}</b>{t.extra && <small>{t.extra}</small>}</td>
-                          <td>{about(r)}</td>
-                        </tr>,
-                      );
-                      return out;
-                    })}
-                  </tbody>
-                </table>
-              )}
-            {(older || f.before) && (
-              <div className="aud-more">
-                {f.before && <Link href={`/audit${auditQuery({ ...f, before: null })}`} className="inc-link">Back to the newest</Link>}
-                {older && <Link href={`/audit${auditQuery({ ...f, before: older })}`} className="hub-btn soft">Older entries</Link>}
-              </div>
-            )}
-          </section>
+    <main id="main" className="dash pg aud-pg">
+      <section className="dash-panel pg-8" aria-labelledby="aud-top">
+        <div className="dash-ph">
+          <div><h1 id="aud-top">Audit log</h1><p>Every change in the system, newest first. Entries are locked: nobody can edit or delete them, not even a Manager.</p></div>
         </div>
-      </main>
-    </>
+        <dl className="hub-stats il-stats">
+          <div><dt>Last 24 hours</dt><dd>{todayQ.count ?? 0}</dd><small>changes by people</small></div>
+          <div><dt>Last 30 days</dt><dd>{monthCount}</dd><small>changes</small></div>
+          <div><dt>People who changed things</dt><dd>{monthActors.size}</dd><small>of {activeCount} active</small></div>
+          <div className={skipped.length ? "late" : "done"}><dt>Sent without approval</dt><dd>{skipped.length}</dd><small>{skipped.length ? "Commissioner notices, 30 days" : "every notice approved"}</small></div>
+        </dl>
+        {skipped.length > 0 && <p className="aud-skip">Latest: “{skipped[0].sent_without_approval}” · {code.get(skipped[0].incident_id) ?? "incident"}, {kl.format(new Date(skipped[0].sent_at))}</p>}
+
+        <div className="inv-listh"><div><h2 id="aud-h">{f.area ? AREAS[f.area].label : "Every change"}</h2><p>Newest first · times in Malaysian time</p></div></div>
+        <form className="reg-filters aud-filters" method="get" role="search" aria-label="Filter the audit log">
+          <div className="inv-field"><label htmlFor="who">Person</label>
+            <select id="who" name="who" defaultValue={f.who}><option value="">Anyone</option>
+              {people.map((p) => <option key={p.id} value={p.id}>{p.full_name} ({ROLE_LABEL[p.role]}{p.is_active ? "" : ", access off"})</option>)}</select></div>
+          <div className="inv-field"><label htmlFor="area">Area</label>
+            <select id="area" name="area" defaultValue={f.area}><option value="">Everything people did</option>
+              {Object.entries(AREAS).map(([k, a]) => <option key={k} value={k}>{a.label}</option>)}</select></div>
+          <div className="inv-field"><label htmlFor="period">Period</label>
+            <select id="period" name="period" defaultValue={f.period}>{Object.entries(PERIODS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
+          <button type="submit" className="hub-btn soft">Show</button>
+          {filtered && <Link href="/audit" className="inc-link">Clear</Link>}
+        </form>
+
+        {rowsQ.error ? <p role="alert" className="pg-quiet">The audit log could not be loaded. Please refresh the page.</p>
+          : rows.length === 0 ? <div className="sh-empty"><Icon name="list" /><b>Nothing here</b><p>{filtered ? "Nothing matches. Try another person, area or period." : "Changes show here as people use the system."}</p></div>
+          : (
+            <table className="aud-table">
+              <thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">What happened</th><th scope="col">About</th></tr></thead>
+              <tbody>
+                {lines.flatMap((r) => {
+                  const d = kl.format(new Date(r.created_at));
+                  const t = auditText(r);
+                  const out = [];
+                  if (d !== lastDay) { lastDay = d; out.push(<tr key={`d${r.id}`} className="aud-day"><th colSpan={4} scope="colgroup">{d}</th></tr>); }
+                  out.push(
+                    <tr key={r.id}>
+                      <td className="aud-time">{klTime.format(new Date(r.created_at))}</td>
+                      <td><span className="usr-who sm"><Avatar name={r.table_name === "deadlines" || !r.actor_id ? undefined : name(r.actor_id)} />{r.table_name === "deadlines" ? "System" : name(r.actor_id)}</span></td>
+                      <td><b>{plural(t.what, r.times)}</b>{t.extra && <small>{t.extra}</small>}</td>
+                      <td>{about(r)}</td>
+                    </tr>,
+                  );
+                  return out;
+                })}
+              </tbody>
+            </table>
+          )}
+        {(older || f.before) && (
+          <div className="aud-more">
+            {f.before && <Link href={`/audit${auditQuery({ ...f, before: null })}`} className="inc-link">Back to the newest</Link>}
+            {older && <Link href={`/audit${auditQuery({ ...f, before: older })}`} className="hub-btn soft">Older entries</Link>}
+          </div>
+        )}
+      </section>
+
+      <div className="pg-4 pg-col">
+        <section className="dash-panel" aria-labelledby="who-h">
+          <div className="dash-ph"><div><h2 id="who-h">Who made changes</h2><p>Last 30 days, most first</p></div></div>
+          {perPerson.length ? (
+            <ul className="pg-feed tsk-who">
+              {perPerson.slice(0, 6).map(([id, n]) => (
+                <li key={id}><Avatar name={name(id)} /><span><b>{name(id)}</b><small>{n} change{n === 1 ? "" : "s"}</small></span><i aria-hidden="true"><b style={{ width: `${(n / most) * 100}%` }} /></i></li>
+              ))}
+            </ul>
+          ) : <p className="pg-quiet">Nobody has changed anything in the last 30 days.</p>}
+        </section>
+        <section className="dash-panel" aria-labelledby="acc-h">
+          <div className="dash-ph"><div><h2 id="acc-h">Access changes</h2><p>Roles, access and invitations</p></div></div>
+          {access.length ? (
+            <ul className="aud-acc">
+              {access.map((r) => {
+                const t = auditText(r);
+                const head = r.table_name === "profiles" ? `${name(r.record_id)}: ${t.extra || "details changed"}` : `Invitation ${t.extra || "changed"}`;
+                return <li key={r.id}><b>{head.charAt(0).toUpperCase() + head.slice(1)}</b><span className="usr-who sm"><Avatar name={r.actor_id ? name(r.actor_id) : undefined} />by {name(r.actor_id)} · {kl.format(new Date(r.created_at))}</span></li>;
+              })}
+            </ul>
+          ) : <p className="pg-quiet">No changes yet. Role changes, access turned off and cancelled invitations show here.</p>}
+          <Link href={`/audit${auditQuery({ area: "people", period: "all" })}`} className="dash-pill sm aud-all">All access changes</Link>
+        </section>
+      </div>
+    </main>
   );
 }
