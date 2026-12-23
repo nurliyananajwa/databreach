@@ -11,7 +11,7 @@
   --edge: #d9dce1;
   --ink: #15171c;
   --ink-2: #4a505c;
-  --muted: #737a87;
+  --muted: #646b78;
   --panel-shadow: 0 1px 0 #ffffff inset, 0 0 0 1px var(--edge), 0 1px 2px #14182008, 0 12px 28px -18px #14182033;
   --tile-shadow: 0 0 0 1px #ffffff inset, 0 0 0 1px #e3e5e9, 0 1px 2px #1418200d, 0 4px 10px -6px #14182024;
   --font-display: "Outfit Variable", "Manrope Variable", system-ui, sans-serif;
@@ -45,7 +45,7 @@
 .dash-gap { margin: 0 auto; }
 .dash-team { margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--tile); box-shadow: var(--tile-shadow); }
 .dash-stack { display: flex; }
-.dash-stack > * + * { margin-left: -8px; }
+.dash-stack { gap: 4px; }
 .dash-team small { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
 /* initials of a real person */
 .dash-av { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: #fff; box-shadow: 0 0 0 2px #fff, 0 2px 6px #14182026; }

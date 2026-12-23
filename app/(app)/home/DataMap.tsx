@@ -68,7 +68,7 @@ export default function DataMap({ sets, incidents }: { sets: MapSet[]; incidents
           <article key={p.key} className={`dplace${w >= 0 ? " " + BY_RANK[w] : ""}`}>
             <header>
               <span className="dplace-ic"><Icon name="db" /></span>
-              <div><b title={p.label}>{p.label}</b><small>{p.sets.length} data set{p.sets.length === 1 ? "" : "s"}{(rows > 1 || shown.length + calmShown.length > 1) && records ? ` · ${nf.format(records)} records` : ""}</small></div>
+              <div><b title={p.label}>{p.label}</b><small>{p.sets.length} data set{p.sets.length === 1 ? "" : "s"}</small></div>
             </header>
             <ul className="dchips">
               {shown.map(({ s, i }) => (
@@ -77,12 +77,18 @@ export default function DataMap({ sets, incidents }: { sets: MapSet[]; incidents
               {calmShown.map((s) => (
                 <li key={s.id}><Link href={`/inventory/${s.id}`}><span><b>{s.name}</b><small>{s.fields} field{s.fields === 1 ? "" : "s"}{s.sensitive ? ` · ${s.sensitive} sensitive` : ""}</small></span></Link></li>
               ))}
-              {more > 0 && <li className="more"><Link href="/inventory">+ {more} more</Link></li>}
+              {more > 0 && rows === 1 && <li className="more"><Link href="/inventory">+ {more} more</Link></li>}
             </ul>
-            <footer>{records > 0 && shown.length + calmShown.length <= 1 && rows === 1 && <p className="dplace-n"><b>{nf.format(records)}</b> records kept here</p>}<span>Sensitive fields: {sens} of {fields}</span><i><b style={{ width: `${fields ? (sens / fields) * 100 : 0}%` }} /></i></footer>
+            <footer>{records > 0 && rows === 1 && <p className="dplace-n"><b>{nf.format(records)}</b> records kept here</p>}<span>Sensitive fields: {sens} of {fields}</span><i><b style={{ width: `${fields ? (sens / fields) * 100 : 0}%` }} /></i></footer>
           </article>
         );
       })}
+      {cards % cols !== 0 && (
+        <article className="dplace sum" style={{ gridColumn: `span ${cols - (cards % cols)}` }}>
+          <p><b>{nf.format(sets.reduce((a, s) => a + (s.records ?? 0), 0))}</b>records in {sets.length} data sets, {places.length} places</p>
+          <Link href="/inventory" className="dash-pill sm"><Icon name="db" />Open the inventory</Link>
+        </article>
+      )}
     </div>
   );
 }
