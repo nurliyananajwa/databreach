@@ -107,7 +107,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <div className="lh-eyebrow"><span>Most urgent{focus.reporter ? ` · reported by ${firstName(focus.reporter)}` : ""}</span>
               <Link href={`/incidents/${focus.id}`} className="dash-pill sm"><Icon name="arrow" />Open {focus.code}<Pending /></Link></div>
             <div className="lh-head">
-              <p className="sub"><b>{focus.code}</b><span>{focus.title}</span></p>
+              <h1 className="sub" id="fx-h"><b>{focus.code}</b><span>{focus.title}</span></h1>
               <p className="lh-facts">
                 <span>Data exposed: <b>{exposed.length ? `${exposed.map((x) => x.name).join(", ")} (${nf.format(exposed.reduce((t, x) => t + (x.records ?? 0), 0))} records)` : "not confirmed yet"}</b></span>
                 <span>People affected: <b>{focus.people != null ? nf.format(focus.people) : "not known yet"}</b></span>
@@ -131,7 +131,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
               <Link href="/incidents?view=closed" className="dash-pill sm"><Icon name="arrow" />Closed incidents<Pending /></Link></div>
             <div className="lh-calm-h">
               <span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
-              <p className="sub"><b>No open breach</b>Nothing needs you right now, {firstName(me.fullName)}.</p>
+              <div className="sub"><h1 id="fx-h">No open breach</h1>Nothing needs you right now, {firstName(me.fullName)}.</div>
             </div>
             <h3 className="lh-guide-h">What happens when a breach is reported</h3>
             <div className="bp guide" role="img" aria-label="What happens when a breach is reported: the Commissioner within 72 hours, then the people affected within 7 days and further information within 30 days of that notice">

@@ -1,5 +1,5 @@
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
-import { klDateTime } from "@/lib/incidents";
+import { klDateTime, timeLeft } from "@/lib/incidents";
 
 // The story of one breach as a single path: from when the business became
 // aware, past the 72-hour limit, to now, with the later duties ahead. Only
@@ -12,7 +12,8 @@ type Point = { key: string; t: number | null; title: string; sub: string; kind: 
 type Stretch = "past" | "over" | "warn" | "next" | "ahead" | "wait";
 
 const H = 3.6e6;
-const span = (ms: number) => { const h = Math.round(Math.abs(ms) / H); return h >= 96 ? `${Math.round(h / 24)} days` : h >= 1 ? `${h} h` : "under 1 h"; };
+// rounds down, like timeLeft on every other page
+const span = (ms: number) => { const h = Math.floor(Math.abs(ms) / H); return h >= 96 ? `${Math.floor(h / 24)} days` : h >= 1 ? `${h} h` : "under 1 h"; };
 const at = (t: number) => klDateTime.format(new Date(t));
 const NAME: Record<string, string> = { subjects_7d: "People affected told", followup_30d: "Further information" };
 
@@ -46,7 +47,7 @@ export default function BreachPath({ awareAt, deadlines, now }: { awareAt: strin
   const total = ws.reduce((t, w) => t + w, 0);
   // ...but never so short that two labels collide: a floor per stretch,
   // larger at the ends where the labels hang inwards.
-  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.21 : 0.19));
+  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.21 : 0.16));
   const fit = Math.min(1, 0.95 / want.reduce((t, m) => t + m, 0));
   const floor = want.map((m) => m * fit);
   let share = ws.map((w) => w / total);
@@ -72,7 +73,7 @@ export default function BreachPath({ awareAt, deadlines, now }: { awareAt: strin
   // the headline at the "now" pin
   const due = deadlines.filter((y) => y.status === "open" && !y.provisional).sort((p, q) => p.due_at.localeCompare(q.due_at))[0];
   const dueMs = due ? new Date(due.due_at).getTime() - now : null;
-  const head = dueMs == null ? { tone: "ok", text: "Nothing due" } : dueMs < 0 ? { tone: "late", text: `${span(dueMs)} overdue` } : { tone: dueMs < 24 * H ? "warn" : "run", text: `${span(dueMs)} left` };
+  const head = dueMs == null ? { tone: "ok", text: "Nothing due" } : { tone: dueMs < 0 ? "late" : dueMs < 24 * H ? "warn" : "run", text: timeLeft(due.due_at, now).text };
   const nowK = points.findIndex((p) => p.key === "now");
 
   return (

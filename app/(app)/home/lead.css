@@ -85,14 +85,14 @@
 .bp-dot.done { background: #1fae68; box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px #1fae68; }
 .bp-dot.ahead, .bp-dot.wait { box-shadow: 0 0 0 1.5px #9aa3b2; }
 .bp-dot.now { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: linear-gradient(135deg, #ffffff, #dfe4ec); box-shadow: 0 0 0 1px #7a84a3, 0 4px 10px #1a224047; }
-.bp-labels { position: relative; height: 40px; margin-top: 16px; }
-.bp-labels li { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; text-align: center; max-width: 150px; }
+.bp-labels { position: relative; height: 68px; margin-top: 16px; }
+.bp-labels li { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; text-align: center; width: max-content; max-width: 104px; }
 .bp-labels li[data-edge="start"] { transform: translateX(-6px); justify-items: start; text-align: left; }
 .bp-labels li[data-edge="end"] { transform: translateX(calc(-100% + 6px)); justify-items: end; text-align: right; }
-.bp-labels b { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.bp-labels b { font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .bp-labels .late b { color: #c8173f; }
 .bp-labels .wait b, .bp-labels .ahead b { color: var(--ink-2); font-weight: 500; }
-.bp-labels small { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bp-labels small { font-size: 12px; line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* next step */
 .lh-next { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 12px 12px 12px 14px; border-radius: var(--r-tile); background: var(--tile-glass); box-shadow: var(--tile-edge); }
@@ -109,7 +109,7 @@
 .lh-calm-h { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
 .lh-calm .dash-orb { width: 56px; height: 56px; border-radius: var(--r-tile); }
 .lh-calm .sub { font-size: 15px; color: var(--ink-2); }
-.lh-calm .sub b { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--ink); }
+.lh-calm .sub h1 { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--ink); }
 .lh-guide-h { margin: auto 0 8px; padding-top: 18px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .bp.guide { margin: 0 0 auto; padding-top: 42px; }
 
@@ -117,7 +117,7 @@
 .lh-list { display: grid; gap: 8px; }
 .lh-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "code left" "t t"; align-items: baseline; gap: 3px 12px; padding: 10px 14px; border-radius: var(--r-tile); background: var(--tile-glass); box-shadow: var(--tile-edge); color: inherit; text-decoration: none; transition: transform .2s; }
 .lh-list a:hover { transform: translateY(-1px); }
-.lh-code { grid-area: code; position: relative; padding-left: 14px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.lh-code { grid-area: code; position: relative; white-space: nowrap; padding-left: 14px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .lh-code::before { content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 14px; margin-top: -7px; border-radius: 1px; background: var(--calm); }
 .lh-list .late .lh-code::before { background: var(--late); } .lh-list .warn .lh-code::before { background: var(--warn); }
 .lh-list .run .lh-code::before { background: var(--run); } .lh-list .done .lh-code::before { background: var(--done); }
@@ -206,8 +206,9 @@
   .lh-facts { display: grid; gap: 4px; }
   .bp { padding-left: 14px; padding-right: 14px; }
   .bp-head b { font-size: 28px; }
-  .bp-labels small { display: none; }
-  .bp-labels li:not([data-edge]) b { white-space: normal; font-size: 11.5px; }
+  /* too narrow to hang labels under the points: list them in order instead */
+  .bp-labels { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .bp-labels li, .bp-labels li[data-edge] { position: static; transform: none; justify-items: start; text-align: left; max-width: none; }
   .lh-next { flex-wrap: wrap; }
   .lh-next .dash-cta { width: 100%; justify-content: center; }
   .lh-figs { grid-template-columns: 1fr; }
