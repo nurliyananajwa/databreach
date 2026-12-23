@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { MENU, menuFor, ROLE_LABEL } from "@/lib/roles";
 import { signOut } from "@/app/sign-in/actions";
 import Rail, { PageName } from "@/components/app/Rail";
+import Avatar from "@/components/app/Avatar";
 import Icon from "@/components/app/hub/icons";
 import AccountMenu from "@/components/app/AccountMenu";
 import SearchButton, { type Action } from "@/components/app/SearchButton";
@@ -34,6 +35,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // An alert stops counting once nothing can be done about it: its incident is
   // closed, or its deadline is no longer open. (It still shows on the page.)
   const { data: unreadRows } = await db.from("alerts").select("id, incidents(status), deadlines(status)").is("read_at", null).limit(200);
+  // The team, as initials in the middle of the bar (RLS: lead roles may read profiles).
+  const { data: teamRows } = me.role === "staff" ? { data: [] } : await db.from("profiles").select("id, full_name").eq("is_active", true).order("full_name").limit(12);
+  const team = (teamRows ?? []) as { id: string; full_name: string }[];
   const unread = ((unreadRows ?? []) as unknown as { incidents: { status: string } | null; deadlines: { status: string } | null }[])
     .filter((a) => a.incidents?.status !== "closed" && (!a.deadlines || a.deadlines.status === "open")).length;
 
@@ -43,17 +47,23 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {/* The frame: a slim icon rail on the left, a bar of pills on top, the page below. */}
       <div className="dash-shell">
         <aside className="rail">
-          <Link href="/home" className="rail-logo" aria-label="Data Breach System, Home"><Icon name="shield" /></Link>
+          <Link href="/home" className="rail-logo" aria-label="Data Breach System, Home" data-tip="Data Breach System"><Icon name="shield" /></Link>
           <Rail items={items} />
           <Link href="/settings" className="rail-foot" aria-label="Settings" data-tip="Settings"><Icon name="gear" /></Link>
         </aside>
         <div className="dash-col">
           <header className="dash-top">
+            <span className="dash-name">Data Breach System</span>
             <PageName items={searchable} />
             <SearchButton items={searchable} actions={actions} markRead={markAllRead} />
-            <span className="dash-brand">Data Breach System</span>
+            {team.length > 0 ? (
+              <div className="dash-team" aria-label={`Team: ${team.map((t) => t.full_name).join(", ")}`}>
+                <span className="dash-stack">{team.slice(0, 4).map((t) => <Avatar key={t.id} name={t.full_name} />)}{team.length > 4 && <span className="dash-av more">+{team.length - 4}</span>}</span>
+                <small>{team.length} {team.length === 1 ? "person" : "people"} on the team</small>
+              </div>
+            ) : <span className="dash-gap" />}
             <div className="dash-me">
-              <Link href="/report" className="dash-add"><Icon name="plus" />Report a breach</Link>
+              <Link href="/report" className="dash-add" data-tour="report"><Icon name="plus" />Report a breach</Link>
               <BellLink unread={unread ?? 0} />
               <AccountMenu name={me.fullName} email={me.email} role={ROLE_LABEL[me.role]} signOut={signOut} />
             </div>

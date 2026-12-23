@@ -21,7 +21,8 @@ type Deadline = { due_at: string; incidents: { id: string; code: string; title: 
 async function load(me: CurrentUser) {
   const db = await createClient();
   const lead = me.role !== "staff";
-  const names = me.role === "manager" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
+  // Names, for the initials beside what each person did (RLS: lead roles only).
+  const names = me.role !== "staff" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
   const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
   const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months] = await Promise.all([
     lead
@@ -65,6 +66,7 @@ async function load(me: CurrentUser) {
     incidents: ((incidents.data ?? []) as unknown as RawIncident[]).map((i) => ({
       id: i.id, code: i.code, title: i.title, status: i.status, reported_by: i.reported_by,
       reportedAt: i.reported_at,
+      reporter: people_.find((p) => p.id === i.reported_by)?.full_name ?? null,
       awareAt: i.aware_at,
       // Staff can't read deadlines (RLS), so theirs come back empty.
       deadlines: i.deadlines ?? [],
@@ -86,7 +88,7 @@ async function load(me: CurrentUser) {
     fieldSensitive: fieldRows.filter((f) => f.is_sensitive).length,
     tasks: ((tasks.data ?? []) as { id: string; title: string; due_at: string | null; assignee_id: string | null; incident_code: string; completed_at: string | null }[])
       .filter((t) => !t.completed_at).slice(0, 5)
-      .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, incidents: { code: t.incident_code } })),
+      .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, assignee: people_.find((p) => p.id === t.assignee_id)?.full_name ?? null, incidents: { code: t.incident_code } })),
     approvals: approvals.count ?? 0,
     // the incident of the oldest notice waiting for approval, so Home can name it
     approvalIncident: ((approvals as { data?: { incident_id: string }[] }).data ?? [])[0]?.incident_id ?? null,
@@ -98,6 +100,7 @@ async function load(me: CurrentUser) {
     audit: groupEntries(((audit.data ?? []) as { id: number; table_name: string; action: string; created_at: string; actor_id: string | null }[]).map((a) => ({
       ...a,
       actor: !a.actor_id || isSystemRow(a.table_name) ? "System" : (firstName(people_.find((p) => p.id === a.actor_id)?.full_name) || "Someone"),
+      actorName: !a.actor_id || isSystemRow(a.table_name) ? null : people_.find((p) => p.id === a.actor_id)?.full_name ?? null,
     }))),
   };
 }

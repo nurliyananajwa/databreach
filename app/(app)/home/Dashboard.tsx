@@ -9,6 +9,7 @@ import { klDateTime, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { describeChange } from "@/lib/activity";
 import { firstName } from "@/lib/names";
+import Avatar from "@/components/app/Avatar";
 import DataMap, { type MapIncident, type Tone } from "./DataMap";
 import type { HomeData } from "./page";
 import "./dash.css";
@@ -20,6 +21,7 @@ import "./dash.css";
 
 const H = 3.6e6;
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const nf = new Intl.NumberFormat("en-MY");
 const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "UTC" });
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner", subjects_7d: "People affected", followup_30d: "Further information" };
 const RULES = [
@@ -78,37 +80,48 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
 
   // ---- what needs someone, worst first ----
   const unassessed = open.filter((i) => i.status === "reported").length;
-  const lateTasks = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now).length;
-  type Need = { key: string; tone: Tone | "plain"; title: string; sub: string; tag: string; href: string };
+  const lateList = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now);
+  const lateTasks = lateList.length, lateTask = lateList[0];
+  type Need = { key: string; tone: Tone | "plain"; title: string; sub: string; tag: string; href: string; who?: string | null };
   const needs: Need[] = [
-    ...ranked.filter((i) => { const t = toneOf(i); return t === "late" || t === "warn"; }).map((i): Need => {
+    // the most urgent incident is already in the clock panel, so it is left out here
+    ...ranked.filter((i) => { const t = toneOf(i); return i.id !== focus?.id && (t === "late" || t === "warn"); }).map((i): Need => {
       const r = runningDeadline(i.deadlines)!;
       return { key: i.id, tone: toneOf(i), title: `${KIND[r.type]} notice for ${i.code}`, sub: i.title, tag: timeLeft(r.due_at, now).text, href: `/incidents/${i.id}` };
     }),
     ...(manager && d.approvals ? [{ key: "ap", tone: "warn" as const, title: `${d.approvals} to approve`, sub: "A notice is waiting for your approval", tag: "Approvals", href: "/approvals" }] : []),
     ...(!manager && unassessed ? [{ key: "un", tone: "plain" as const, title: `${plural(unassessed, "incident")} not assessed yet`, sub: "Confirm what was exposed, then run the assessment", tag: "Assess", href: "/incidents" }] : []),
-    ...(lateTasks ? [{ key: "tk", tone: "late" as const, title: "A task is overdue", sub: `${plural(d.tasks.length, "open task")} in all`, tag: "Tasks", href: "/tasks" }] : []),
+    ...(lateTasks ? [{ key: "tk", tone: "late" as const, title: "A task is overdue", sub: lateTask ? `${lateTask.title} · ${lateTask.incidents?.code}` : `${plural(d.tasks.length, "open task")} in all`, tag: "Tasks", href: "/tasks", who: lateTask?.assignee }] : []),
     ...(!manager && d.noOwner ? [{ key: "ow", tone: "plain" as const, title: `${d.noOwner} without an owner`, sub: "Every data set needs someone responsible for it", tag: "Inventory", href: "/inventory" }] : []),
     ...(manager && d.leads === 0 ? [{ key: "ld", tone: "late" as const, title: "No active Compliance Officer", sub: "Nobody can handle a breach until one is invited", tag: "Users", href: "/users" }] : []),
   ];
-  const lead = needs[0];
 
   // ---- the feed ----
   const feed = manager
-    ? d.audit.slice(0, 5).map((a) => ({ key: String(a.id), t: kl.format(new Date(a.created_at)), b: a.actor, s: lower(describeChange(a.table_name, a.action)) + (a.times > 1 ? ` (×${a.times})` : ""), hot: false }))
+    ? d.audit.slice(0, 5).map((a) => ({ key: String(a.id), t: kl.format(new Date(a.created_at)), b: a.actor, s: lower(describeChange(a.table_name, a.action)) + (a.times > 1 ? ` (×${a.times})` : ""), who: a.actorName as string | null }))
     : open.flatMap((i) => [
-        { at: i.reportedAt, b: i.code, s: "reported" },
-        ...(i.assessedAt ? [{ at: i.assessedAt, b: i.code, s: "assessed" }] : []),
-        ...(i.notifiedAt ? [{ at: i.notifiedAt, b: i.code, s: "notice sent to the Commissioner" }] : []),
-        ...i.deadlines.filter((x) => x.met_at && x.type !== "commissioner_72h").map((x) => ({ at: x.met_at!, b: i.code, s: x.type === "subjects_7d" ? "people affected told" : "further information sent" })),
+        { at: i.reportedAt, b: i.code, s: i.reporter ? `reported by ${firstName(i.reporter)}` : "reported", who: i.reporter },
+        ...(i.assessedAt ? [{ at: i.assessedAt, b: i.code, s: "assessed", who: null }] : []),
+        ...(i.notifiedAt ? [{ at: i.notifiedAt, b: i.code, s: "notice sent to the Commissioner", who: null }] : []),
+        ...i.deadlines.filter((x) => x.met_at && x.type !== "commissioner_72h").map((x) => ({ at: x.met_at!, b: i.code, s: x.type === "subjects_7d" ? "people affected told" : "further information sent", who: null as string | null })),
       ]).filter((e) => e.at).sort((a, b) => b.at!.localeCompare(a.at!)).slice(0, 5)
-        .map((e, k) => ({ key: `${e.b}-${k}`, t: kl.format(new Date(e.at!)), b: e.b, s: e.s, hot: false }));
+        .map((e, k) => ({ key: `${e.b}-${k}`, t: kl.format(new Date(e.at!)), b: e.b, s: e.s, who: e.who ?? null }));
 
   // ---- figures ----
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice) === k).length }));
   const stepMax = Math.max(1, ...byStep.map((s) => s.n));
   const monthMax = Math.max(1, ...d.byMonth.map((m) => m.n));
   const monthTotal = d.byMonth.reduce((a, m) => a + m.n, 0);
+
+  // While little needs anyone: plain facts from the inventory and the deadlines.
+  const sensSets = d.dataSets.filter((x) => x.sensitive > 0).length;
+  const Quiet = () => (
+    <ul className="dash-facts" aria-label="While it is quiet">
+      <li><Link href="/inventory"><Icon name="db" /><span>Records held<b>{nf.format(d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0))}</b></span></Link></li>
+      <li><Link href="/inventory"><Icon name="lock" /><span>Data sets with sensitive fields<b>{sensSets} of {d.dataSets.length}</b></span></Link></li>
+      <li><Link href="/tasks"><Icon name="check" /><span>Open tasks<b>{d.tasks.length}</b></span></Link></li>
+    </ul>
+  );
 
   return (
     <main id="main" className="dash">
@@ -138,7 +151,7 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
           <ClockRing tone={tone} used={hoursLeft === null ? 0 : Math.max(0, Math.min(72, 72 - hoursLeft))} big={ring.big} small={ring.small} size={118}
             label={d.deadline ? `72-hour clock: ${ring.big} ${ring.small}` : "No 72-hour clock running"} />
           <div className="dash-clock-what">
-            <p className="sub">{broke("deadlines") ? "Couldn't load the deadlines" : focus ? <><b>{focus.code}</b>{focus.title}</> : <><b className="calm">All clear</b>No 72-hour clock is running</>}</p>
+            <p className="sub">{broke("deadlines") ? "Couldn't load the deadlines" : focus ? <><b>{focus.code}</b>{focus.title}</> : <>No 72-hour clock is running.{next.length ? " Other deadlines are below." : ""}</>}</p>
             {focus && (
               <ol className="dash-steps" aria-label={`Step ${focusStep + 1} of 4: ${BREACH_STEPS[Math.min(focusStep, 3)].label}`}>
                 {BREACH_STEPS.map((st, k) => <li key={st.short} className={k < focusStep ? "done" : k === focusStep ? "now" : undefined}><i />{st.short}</li>)}
@@ -160,7 +173,6 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
         </dl>
         <div className="dash-row">
           {focusAction && <Link href={focusAction.href} className={`dash-cta ${tone}`}>{focusAction.label}<Icon name="chev" /><Pending /></Link>}
-          <Link href="/report" className="dash-pill" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
         </div>
       </section>
 
@@ -203,19 +215,19 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
         {broke("incidents", "tasks") ? <p className="dash-quiet">Couldn&apos;t load this. Refresh to try again.</p> : needs.length ? (
           <><ul className="dash-need">
             {needs.slice(0, 3).map((n) => (
-              <li key={n.key} className={n === lead && (n.tone === "late" || n.tone === "warn") ? `solid ${n.tone}` : n.tone}>
-                <Link href={n.href}><i /><span><b>{n.title}</b><small>{n.sub}</small></span><em>{n.tag}</em><Pending /></Link>
+              <li key={n.key} className={n.tone === "late" || n.tone === "warn" ? `solid ${n.tone}` : n.tone}>
+                <Link href={n.href}>{n.who ? <Avatar name={n.who} /> : <i />}<span><b>{n.title}</b><small>{n.sub}</small></span><em>{n.tag}</em><Pending /></Link>
               </li>
             ))}
           </ul>
+          {needs.length < 3 && <Quiet />}
           {needs.length > 3 && <ul className="dash-more" aria-label="Also">{needs.slice(3).map((n) => <li key={n.key} className={n.tone}><Link href={n.href}><i />{n.title}</Link></li>)}</ul>}
           </>
         ) : (
-          <div className="dash-calm">
+          <><div className="dash-calm">
             <span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
-            <p><b>Nothing needs anyone right now</b>No deadline is close, no task is late and every data set has an owner.</p>
-            <div className="dash-row"><Link href="/inventory" className="dash-pill"><Icon name="db" />Review the inventory</Link><Link href="/report" className="dash-pill"><Icon name="plus" />Report a breach</Link></div>
-          </div>
+            <p><b>Nothing needs anyone right now</b>No deadline is close and no task is late.</p>
+          </div><Quiet /></>
         )}
       </section>
 
@@ -225,7 +237,7 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
           <Link href={manager ? "/home?panel=feed" : "/notifications"} className="dash-pill sm"><Icon name="arrow" />{manager ? "View all" : "Alerts"}</Link></div>
         {broke(manager ? "audit" : "incidents") ? <p className="dash-quiet">Couldn&apos;t load this.</p> : feed.length ? (
           <ul className="dash-feedl">
-            {feed.map((f) => <li key={f.key} className={f.hot ? "hot" : undefined}><time>{f.t}</time><span><b>{f.b}</b> {f.s}</span></li>)}
+            {feed.map((f) => <li key={f.key}><Avatar name={f.who} /><span><b>{f.b}</b> {f.s}</span><time>{f.t}</time></li>)}
           </ul>
         ) : <p className="dash-quiet">{manager ? "No changes yet." : `Nothing yet, ${firstName(me.fullName)}. Each report, assessment and notice shows here.`}</p>}
       </section>

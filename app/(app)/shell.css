@@ -41,7 +41,19 @@
 .dash-page, .dash-add, .dash-top .hub-search, .dash-top .hub-bell, .dash-top .hub-acct > button { height: 40px; border-radius: 999px; background: var(--tile); box-shadow: var(--tile-shadow); border: 0; }
 .dash-page { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px 0 13px; font-size: 14px; font-weight: 500; color: var(--ink); background: linear-gradient(#ffffff, #eef1f6); }
 .dash-page svg { width: 16px; height: 16px; color: var(--accent); }
-.dash-brand { margin: 0 auto; font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
+.dash-name { padding: 0 6px 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.dash-gap { margin: 0 auto; }
+.dash-team { margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.dash-stack { display: flex; }
+.dash-stack > * + * { margin-left: -8px; }
+.dash-team small { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+/* initials of a real person */
+.dash-av { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: #fff; box-shadow: 0 0 0 2px #fff, 0 2px 6px #14182026; }
+.dash-av.none { width: 9px; height: 9px; margin: 0 10px; background: var(--calm, #9aa3b2); box-shadow: none; }
+.dash-av.h0 { background: linear-gradient(160deg, #8fb0ff, #4b74e8); } .dash-av.h1 { background: linear-gradient(160deg, #ffb38a, #f07a4a); }
+.dash-av.h2 { background: linear-gradient(160deg, #7fd8b0, #24a36c); } .dash-av.h3 { background: linear-gradient(160deg, #c7a6ff, #8a5ce6); }
+.dash-av.h4 { background: linear-gradient(160deg, #ffd56b, #e0a313); }
+.dash-av.more { background: #e6e9ee; color: var(--ink-2); }
 .dash-me { display: flex; align-items: center; gap: 8px; }
 .dash-add { display: inline-flex; align-items: center; gap: 7px; padding: 0 16px 0 13px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
 .dash-add svg { width: 15px; height: 15px; }
@@ -52,5 +64,5 @@
   .rail { position: static; height: auto; flex-direction: row; padding: 8px; overflow-x: auto; }
   .rail-nav { flex-direction: row; margin: 0 auto 0 8px; }
   .rail-nav a::after, .rail-foot::after { display: none; }
-  .dash-brand, .dash-add { display: none; }
+  .dash-name, .dash-team, .dash-add { display: none; }
 }
