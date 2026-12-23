@@ -48,7 +48,7 @@ async function load(me: CurrentUser) {
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
     // For the Compliance Officer's record: every Commissioner deadline, to count notices sent on time, late, or overdue now.
-    me.role === "dp_lead" ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
+    me.role === "dp_lead" ? db.from("deadlines").select("status, due_at, met_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
@@ -88,11 +88,14 @@ async function load(me: CurrentUser) {
     dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),
     links: (links.data ?? []) as { incident_id: string; data_set_id: string }[],
     // Commissioner notices: sent within 72 hours, sent late, and overdue now (not sent, past due).
-    record: ((rows: { status: string; due_at: string; provisional: boolean }[]) => ({
+    record: ((rows: { status: string; due_at: string; met_at: string | null; provisional: boolean }[]) => ({
       onTime: rows.filter((r) => r.status === "met").length,
       late: rows.filter((r) => r.status === "missed").length,
       overdue: rows.filter((r) => r.status === "open" && !r.provisional && new Date(r.due_at).getTime() < Date.now()).length,
-    }))((notices72.data ?? []) as { status: string; due_at: string; provisional: boolean }[]),
+      // hours from becoming aware to telling the Commissioner, per notice sent (the limit is due_at, 72 h after aware)
+      taken: rows.filter((r) => (r.status === "met" || r.status === "missed") && r.met_at)
+        .map((r) => 72 - (new Date(r.due_at).getTime() - new Date(r.met_at!).getTime()) / 3600000),
+    }))((notices72.data ?? []) as { status: string; due_at: string; met_at: string | null; provisional: boolean }[]),
     byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,

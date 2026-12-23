@@ -14,7 +14,10 @@ type Stretch = "past" | "over" | "warn" | "next" | "ahead" | "wait";
 const H = 3.6e6;
 // rounds down, like timeLeft on every other page
 const span = (ms: number) => { const h = Math.floor(Math.abs(ms) / H); return h >= 96 ? `${Math.floor(h / 24)} days` : h >= 1 ? `${h} h` : "under 1 h"; };
-const at = (t: number) => klDateTime.format(new Date(t));
+// short dates: the year only when it isn't this year
+const dm = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const yr = new Intl.DateTimeFormat("en-MY", { year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
+const at = (t: number) => yr.format(new Date(t)) === yr.format(new Date()) ? dm.format(new Date(t)) : klDateTime.format(new Date(t));
 const NAME: Record<string, string> = { subjects_7d: "People affected told", followup_30d: "Further information" };
 
 export default function BreachPath({ awareAt, deadlines, now }: { awareAt: string | null; deadlines: Deadline[]; now: number }) {
@@ -47,7 +50,7 @@ export default function BreachPath({ awareAt, deadlines, now }: { awareAt: strin
   const total = ws.reduce((t, w) => t + w, 0);
   // ...but never so short that two labels collide: a floor per stretch,
   // larger at the ends where the labels hang inwards.
-  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.21 : 0.16));
+  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.25 : 0.17));
   const fit = Math.min(1, 0.95 / want.reduce((t, m) => t + m, 0));
   const floor = want.map((m) => m * fit);
   let share = ws.map((w) => w / total);
