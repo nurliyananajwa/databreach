@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import Icon from "@/components/app/hub/icons";
 import { Empty } from "@/components/app/hub/ui";
-import ClockRing, { type RingTone } from "@/components/app/hub/ClockRing";
+import type { RingTone } from "@/components/app/hub/ClockRing";
+import ClockPanel, { deadlineRows, type DlRow } from "@/components/app/hub/ClockPanel";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { describeChange } from "@/lib/activity";
 import Pending from "@/components/app/hub/Pending";
@@ -59,19 +60,21 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
             ? { t: "A notice is waiting for your approval", p: `${focus.code}: the Compliance Officer has drafted it. It can't go out until you approve it.` }
             : { t: `${focus.code} is with the Compliance Officer`, p: focusStep < 4 ? `They are on step ${focusStep + 1} of 4: ${BREACH_STEPS[focusStep].label.toLowerCase()}. You'll be alerted when the Commissioner notice needs your approval.` : "Nothing is needed from you yet." }
           : { t: `Good to see you, ${first}`, p: `Next for ${focus.code}: ${BREACH_STEPS[Math.min(focusStep, 3)].label.toLowerCase()}. ${overdueH > 0 ? "Its Commissioner notice is overdue." : `The Commissioner notice is due in ${timeLeft(d.deadline!.due_at, now).text.replace(" left", "")}.`}` }
-        : { t: `Hello, ${first}`, p: open.length ? `${open.length} open incident${open.length > 1 ? "s" : ""}, no deadline running right now.` : "No open incidents. A good time to keep your data inventory up to date." };
+        : { t: `Hello, ${first}`, p: open.length ? `No 72-hour clock is running. ${open.length} incident${open.length > 1 ? "s are" : " is"} still open; the next deadlines are on the right.` : "No open incidents. A good time to keep your data inventory up to date." };
   const action =
     me.role === "staff" ? { href: "/report", label: "Report a breach" }
     : me.role === "manager" && d.approvals > 0 ? { href: "/approvals", label: "Review the notice" }
     : focus ? { href: `/incidents/${focus.id}`, label: `Open ${focus.code}` } : null;
 
+  // The console already says the focus incident's clock, so its deadline alerts are left out here.
+  const alerts = d.alerts.filter((a) => !(focus && a.kind === "deadline" && a.message.startsWith(`${focus.code}:`)));
   const feedTitle = me.role === "manager" ? "Activity log" : "Alerts";
   const feed = (max: number) => me.role === "manager"
     ? d.audit.length
       ? d.audit.slice(0, max).map((a) => <li key={a.id}><time>{kl.format(new Date(a.created_at))}</time><span><b>{a.actor}</b> {lower(describeChange(a.table_name, a.action))}{a.times > 1 ? ` (×${a.times})` : ""}</span></li>)
       : null
-    : d.alerts.length
-      ? d.alerts.slice(0, max).map((a) => <li key={a.id} className={a.level !== "info" ? "urgent" : undefined}><time>{kl.format(new Date(a.created_at))}</time><span><b>{alertLabel(a)}</b> {a.message}</span></li>)
+    : alerts.length
+      ? alerts.slice(0, max).map((a) => <li key={a.id} className={a.level !== "info" ? "urgent" : undefined}><time>{kl.format(new Date(a.created_at))}</time><span><b>{alertLabel(a)}</b> {a.message}</span></li>)
       : null;
 
   if (panel === "feed") {
@@ -95,11 +98,26 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
   // ---- the console: the most urgent clock, said once ----
   const tone: RingTone = !d.deadline ? "idle" : overdueH > 0 ? "late" : hoursLeft! < 24 ? "warn" : "run";
   const lateText = overdueH > 0 ? timeLeft(d.deadline!.due_at, now).text : "";
+  // With no 72-hour clock, the ring says only that: other deadlines may still run.
   const ring = d.deadline
     ? overdueH > 0
       ? { big: lateText.replace(/ overdue$/, ""), small: "overdue" }
       : { big: hoursLeft! >= 1 ? `${Math.floor(hoursLeft!)} h` : `${Math.max(1, Math.floor(hoursLeft! * 60))} min`, small: "left of 72" }
-    : { big: "All clear", small: "no clock running" };
+    : { big: "None", small: "72-hour clock" };
+  const KIND_NAME: Record<string, string> = { commissioner_72h: "Commissioner", subjects_7d: "People affected", followup_30d: "Further information" };
+  const nextRows: DlRow[] = ranked.map((i) => ({ i, r: runningDeadline(i.deadlines) })).filter((x) => x.r).slice(0, 3).map(({ i, r }) => {
+    const left = timeLeft(r!.due_at, now);
+    return { key: i.id, span: i.code, name: KIND_NAME[r!.type] ?? "Deadline", state: left.text, tone: left.overdue ? "late" : new Date(r!.due_at).getTime() - now < DAY ? "warn" : "", line: `Due ${klDateTime.format(new Date(r!.due_at))}` };
+  });
+  const side = lead
+    ? focus
+      ? { title: `${focus.code} deadlines`, rows: deadlineRows(focus.deadlines ?? [], now) }
+      : { title: nextRows.length ? "Next deadlines" : "Deadlines", rows: nextRows.length ? nextRows : [{ key: "none", span: "—", name: "Nothing is due", state: "", line: "When a breach is reported, its clock starts here." }] }
+    : { title: "After you report", rows: [
+        { key: "a", span: "72 h", name: "The Commissioner is told", state: "", line: "If the breach is likely to cause harm" },
+        { key: "b", span: "7 days", name: "The people affected are told", state: "", line: "If significant harm is likely" },
+        { key: "c", span: "30 days", name: "Any further information", state: "", line: "If the Commissioner asks for more" },
+      ] as DlRow[] };
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice) === k).length }));
   const others = ranked.filter((i) => i.id !== focus?.id).slice(0, 6);
 
@@ -139,15 +157,15 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
               <Link href={me.role === "dp_lead" ? "/inventory" : "/incidents"} className="con-btn ghost">{me.role === "dp_lead" ? "Data inventory" : "All incidents"}<Pending /></Link>
             </div>
           </>) : <>
-            <p className="eyebrow"><span className="lamp idle" />Data Breach System</p>
+            <p className="eyebrow"><span className="lamp idle" />You can report any time</p>
             <h1 id="con-h">{greeting.t}</h1>
             <p className="sub">{greeting.p}</p>
             <div className="row"><Link href="/report" className="con-btn" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link></div>
           </>}
         </div>
-        {lead
-          ? <ClockRing tone={tone} used={hoursUsed} big={ring.big} small={ring.small} label={d.deadline ? `72-hour clock: ${ring.big} ${ring.small}` : "No 72-hour clock running"} />
-          : <ClockRing tone="idle" used={0} big="72 h" small="to tell the Commissioner" label="Breaches must reach the Commissioner within 72 hours" />}
+        <ClockPanel title={side.title} rows={side.rows} clock={lead
+          ? { tone, used: hoursUsed, big: ring.big, small: ring.small, label: d.deadline ? `72-hour clock: ${ring.big} ${ring.small}` : "No 72-hour clock running" }
+          : { tone: "idle", used: 0, big: "72 h", small: "the legal limit", label: "Breaches must reach the Commissioner within 72 hours" }} />
       </section>
 
       <div className={`home-grid${lead ? "" : " staff"}`}>
@@ -155,7 +173,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         {lead ? (
           <section className="hub-card home-list" aria-labelledby="list-h" data-tour="progress">
             <div className="home-list-head">
-              <h2 id="list-h">{focus ? "Also open" : "Open incidents"}</h2>
+              <h2 id="list-h">{focus ? "Also open" : "Open incidents"}<span className="n">{others.length}</span></h2>
               <div className="obs-bystep" aria-label="Open incidents by step">
                 {byStep.map((s) => <div key={s.label} className={s.n ? "on" : undefined}><small>{s.label}</small><b>{s.n}</b></div>)}
               </div>
@@ -176,7 +194,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
                 })}
               </ul>
             ) : <p className="home-quiet">{open.length ? "Nothing else is open." : "No open incidents. When a breach is reported it appears here, with its step and the time left."}</p>}
-            <Link href="/incidents" className="home-more">See all {open.length} open incidents<Icon name="arrow" /><Pending /></Link>
+            <Link href="/incidents" className="home-more">See all {open.length} open incident{open.length === 1 ? "" : "s"}<Icon name="arrow" /><Pending /></Link>
           </section>
         ) : (
           <section className="hub-card home-list" aria-labelledby="mine-h">

@@ -1,5 +1,6 @@
 import { BellLink } from "@/components/app/BellLink";
 import "@fontsource-variable/manrope/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./hub.css";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";

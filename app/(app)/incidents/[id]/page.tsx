@@ -7,6 +7,7 @@ import PageHeader from "@/components/app/PageHeader";
 import type { Tab } from "@/components/app/PageTabs";
 import Icon from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
+import { deadlineRows } from "@/components/app/hub/ClockPanel";
 import {
   CRITERIA, CRITERION_ORDER, RESULT_LABEL, STATUS_LABEL, TYPE_LABEL,
   decisionText, isOutOfDate, klDateTime, lowerFirst, timeLeft,
@@ -119,7 +120,7 @@ export default async function Page({ params, searchParams }: {
   const hoursUsed = Math.max(0, (now - new Date(incident.aware_at).getTime()) / 3.6e6);
   const lateH = c72Left?.overdue ? (now - new Date(c72!.due_at).getTime()) / 3.6e6 : 0;
   const leftH = c72Left && !c72Left.overdue ? (new Date(c72!.due_at).getTime() - now) / 3.6e6 : 0;
-  const clockOf = (tone: RingTone, big: string, small: string) => ({ tone, used: Math.min(72, hoursUsed), big, small, label: `72-hour clock: ${big} ${small}` });
+  const clockOf = (tone: RingTone, big: string, small: string) => ({ tone, used: Math.min(72, hoursUsed), big, small, label: `72-hour clock: ${big} ${small}`, title: "Deadlines", rows: deadlineRows(deadlines, now) });
   const clock = c72Left
     ? c72Left.overdue
       ? clockOf("late", lateH >= 24 ? `${Math.floor(lateH / 24)} ${lateH < 48 ? "day" : "days"}` : `${Math.max(1, Math.floor(lateH))} h`, "overdue")
@@ -182,7 +183,7 @@ export default async function Page({ params, searchParams }: {
   const history = tab === "history";
   const runNumbers = [...new Set(runs.map((r) => r.run_no))];
   const tabs: Tab[] = [
-    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: STATUS_LABEL[incident.status] ?? incident.status, current: tab === "response" },
+    { href: `/incidents/${id}`, icon: "alert", title: "Response", sub: "", current: tab === "response" }, // the status is already in the header
     { href: `/incidents/${id}?tab=notices`, icon: "mail", title: "Notices", sub: noticeSub, current: tab === "notices",
       warn: Boolean(current?.notify_commissioner && !sentC && c72Left?.overdue) },
     { href: `/incidents/${id}?tab=tasks`, icon: "check", title: "Tasks", sub: tasks.length ? `${openTasks.length} open${lateTasks.length ? ` · ${lateTasks.length} overdue` : ""}` : "None yet", current: tab === "tasks", warn: lateTasks.length > 0 },
@@ -356,22 +357,6 @@ export default async function Page({ params, searchParams }: {
                     ))}
                   </ol>
                   <p className="inc-guide-next"><b>{guide.title}</b> {guide.body}</p>
-                  {deadlines.length > 0 && (
-                    <dl className="inc-dls" aria-label="Deadlines">
-                      {([["commissioner_72h", "Commissioner", "72 hours"], ["subjects_7d", "People affected", "7 days"], ["followup_30d", "Further information", "30 days"]] as const).map(([t, who, span]) => {
-                        const dl = find(t);
-                        const left = dl?.status === "open" && !dl.provisional ? timeLeft(dl.due_at, now) : null;
-                        const state = !dl ? { t: "Not set", c: "" } : dl.status === "not_required" ? { t: "Not required", c: "" }
-                          : dl.status === "met" ? { t: "Done", c: "ok" } : dl.status === "missed" ? { t: "Done late", c: "late" }
-                          : dl.provisional ? { t: "Not started", c: "" } : left!.overdue ? { t: t === "commissioner_72h" ? "Overdue" : left!.text, c: "late" }
-                          : { t: t === "commissioner_72h" ? "Running" : left!.text, c: new Date(dl.due_at).getTime() - now < 864e5 ? "warn" : "run" };
-                        const line = !dl ? "" : dl.status === "met" ? `Sent ${kl(dl.met_at!)}` : dl.status === "missed" ? `Sent ${kl(dl.met_at!)}`
-                          : dl.status === "not_required" ? "The decision says no notice" : dl.provisional ? "Starts when the Commissioner notice is sent"
-                          : `${left!.overdue ? "Was due" : "Due"} ${kl(dl.due_at)}`;
-                        return <div key={t} className={state.c}><dt>{who} <small>{span}</small></dt><dd><b>{state.t}</b><small>{line}</small></dd></div>;
-                      })}
-                    </dl>
-                  )}
                 </section>
               )}
               {outOfDate && (
@@ -395,7 +380,7 @@ export default async function Page({ params, searchParams }: {
               {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
             </div>
             <aside className="inv-side inc-side">
-              {(closed || deadlines.length === 0) && deadlinesCard}
+              {deadlines.length === 0 && deadlinesCard}
               <section className="hub-card" aria-labelledby="rep-h">
                 <h2 id="rep-h" className="inv-h"><Icon name="inbox" />The report</h2>
                 <dl className="inc-dl">

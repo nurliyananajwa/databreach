@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Theme: the ONE place for colours and fonts ("deadline timeline", 23 Dec 2026).
-   The sign-in page and the signed-in app read these variables; nothing
-   redefines them elsewhere. Strong colours only where something matters:
-   blue = act, coral = late or a breach, yellow = the next step, green = done.
+   Theme: the ONE place for colours and fonts ("response console", 23 Dec 2026).
+   One colour world: navy ink. The console panels are deep navy, the page is
+   a pale tint of the same navy, text is navy-black. Strong colour only where
+   it means something: blue = act, coral = overdue, amber = under a day left,
+   green = sent.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
   /* around the app, the grey frame, and the white panels on it */
-  --page: #dfe2e8;
-  --sheet: #f3f4f7;
+  --page: #e9edf4;
+  --sheet: #f1f4f9;
   --card: #ffffff;
-  --line: #eceef2;
+  --line: #e6eaf1;
+  --navy: #17213b;              /* the console */
+  --navy-2: #202c4b;            /* panels inside the console */
 
   /* accent: links, buttons, the current item (white text on it: 4.6:1) */
   --accent: #2f6bff;
@@ -23,9 +26,9 @@
   --accent-soft: #eef3ff;       /* tinted backgrounds */
 
   /* text */
-  --ink: #17181c;               /* main text */
-  --ink-2: #4c515c;             /* secondary text (8:1) */
-  --muted: #646a76;             /* labels and hints (5:1 on the frame) */
+  --ink: #141a2b;               /* main text: navy-black */
+  --ink-2: #47506a;             /* secondary text (8:1) */
+  --muted: #646d82;             /* labels and hints (5:1 on the page) */
 
   /* deadlines, breaches, errors */
   --coral: #ff5d4a;
@@ -49,6 +52,7 @@
   --brand-gradient: linear-gradient(90deg, #eef3ff, #f3f4f7);
   --font-body: "Manrope Variable", system-ui, sans-serif;
   --font-display: "Manrope Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;   /* codes, times, figures */
 }
 
 /* Tailwind colour names (bg-sheet, text-muted, text-met…) for the pages
