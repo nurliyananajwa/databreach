@@ -1,285 +1,355 @@
 part,test,expected,actual,result
-Inventory,"Create ""Customer accounts"" with 3 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Customer accounts"" with 3 fields","contains ""Data set created as version 1""","Data inventory / DS-001
+
+Customer accounts
+
+Orders and deliveries
 
 Data set created as version 1.
 
+Records
+2,400
+about
+Fields
+3
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
 Details
-
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Version 1
+History
+1 ver",PASS
 Inventory,"""Customer accounts"": the saved fields are the ones typed","Delivery address, Email address, Full name","Delivery address, Email address, Full name",PASS
 Inventory,"""Customer accounts"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Loyalty programme"" with 2 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Loyalty programme"" with 2 fields","contains ""Data set created as version 1""","Data inventory / DS-002
+
+Loyalty programme
+
+Points and offers
 
 Data set created as version 1.
 
+Records
+1,800
+about
+Fields
+2
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
 Details
-
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Version 1
+History
+1 version",PASS
 Inventory,"""Loyalty programme"": the saved fields are the ones typed","Date of birth, Phone number","Date of birth, Phone number",PASS
 Inventory,"""Loyalty programme"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Card payments"" with 2 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Card payments"" with 2 fields","contains ""Data set created as version 1""","Data inventory / DS-003
+
+Card payments
+
+Taking payment
 
 Data set created as version 1.
 
+Records
+5,000
+about
+Fields
+2
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
 Details
-
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Version 1
+History
+1 version
+Detail",PASS
 Inventory,"""Card payments"": the saved fields are the ones typed","Card holder name, Card number (last 4 digits)","Card holder name, Card number (last 4 digits)",PASS
 Inventory,"""Card payments"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Staff records"" with 3 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Staff records"" with 3 fields","contains ""Data set created as version 1""","Data inventory / DS-004
+
+Staff records
+
+Employment
 
 Data set created as version 1.
 
+Records
+36
+about
+Fields
+3
+names only
+Sensitive fields
+1
+extra care
+Owner
+None
+choose someone
 Details
-
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Version 1
+History
+1 version
+Details",PASS
 Inventory,"""Staff records"": the saved fields are the ones typed","Home address, IC number, Medical leave reason","Home address, IC number, Medical leave reason",PASS
 Inventory,"""Staff records"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Payroll"" with 2 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Payroll"" with 2 fields","contains ""Data set created as version 1""","Data inventory / DS-005
+
+Payroll
+
+Paying staff
 
 Data set created as version 1.
 
+Records
+36
+about
+Fields
+2
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
+Details
+Version 1
+History
+1 version
 Details
 
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+These an",PASS
 Inventory,"""Payroll"": the saved fields are the ones typed","Bank account number, Salary","Bank account number, Salary",PASS
 Inventory,"""Payroll"": version 1 is kept",1,1,PASS
-Inventory,"Create ""CCTV recordings"" with 1 field","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""CCTV recordings"" with 1 field","contains ""Data set created as version 1""","Data inventory / DS-006
+
+CCTV recordings
+
+Security
 
 Data set created as version 1.
 
+Records
+300
+about
+Fields
+1
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
+Details
+Version 1
+History
+1 version
 Details
 
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+The",PASS
 Inventory,"""CCTV recordings"": the saved fields are the ones typed",Face image,Face image,PASS
 Inventory,"""CCTV recordings"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Job applications"" with 2 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Job applications"" with 2 fields","contains ""Data set created as version 1""","Data inventory / DS-007
+
+Job applications
+
+Hiring
 
 Data set created as version 1.
 
+Records
+120
+about
+Fields
+2
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
+Details
+Version 1
+History
+1 version
 Details
 
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Thes",PASS
 Inventory,"""Job applications"": the saved fields are the ones typed","Education history, Full name","Education history, Full name",PASS
 Inventory,"""Job applications"": version 1 is kept",1,1,PASS
-Inventory,"Create ""Delivery drivers"" with 2 fields","contains ""Data set created as version 1""","← Back to the inventory
+Inventory,"Create ""Delivery drivers"" with 2 fields","contains ""Data set created as version 1""","Data inventory / DS-008
+
+Delivery drivers
+
+Arranging deliveries
 
 Data set created as version 1.
 
+Records
+15
+about
+Fields
+2
+names only
+Sensitive fields
+0
+none
+Owner
+None
+choose someone
 Details
-
-These answer the first questions on the official breach notification form.
-
-Name
-What people call it, e.g. Payroll records
-Where it is kept
-System, folder",PASS
+Version 1
+History
+1 version
+",PASS
 Inventory,"""Delivery drivers"": the saved fields are the ones typed","Licence number, Phone number","Licence number, Phone number",PASS
 Inventory,"""Delivery drivers"": version 1 is kept",1,1,PASS
 Inventory,The inventory page lists all 8 data sets,8,8,PASS
-Inventory,"""Customer accounts"" is on the inventory page","contains ""Customer accounts""","Recently changed
+Inventory,"""Customer accounts"" is on the inventory page","contains ""Customer accounts""","Data inventory
 
-Every save is kept as a new version
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-23 Dec, 17:38
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Loyalty programme"" is on the inventory page","contains ""Loyalty programme""","Data inventory
 
-DS-008 Delivery drivers, version 1 by Farid
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-23 Dec, 17:38
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Card payments"" is on the inventory page","contains ""Card payments""","Data inventory
 
-DS-007 Job applications, version 1 by Farid
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-23 Dec, 17:38
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Staff records"" is on the inventory page","contains ""Staff records""","Data inventory
 
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Loyalty programme"" is on the inventory page","contains ""Loyalty programme""","Recently changed
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-Every save is kept as a new version
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Payroll"" is on the inventory page","contains ""Payroll""","Data inventory
 
-23 Dec, 17:38
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-DS-008 Delivery drivers, version 1 by Farid
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""CCTV recordings"" is on the inventory page","contains ""CCTV recordings""","Data inventory
 
-23 Dec, 17:38
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-DS-007 Job applications, version 1 by Farid
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Job applications"" is on the inventory page","contains ""Job applications""","Data inventory
 
-23 Dec, 17:38
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Card payments"" is on the inventory page","contains ""Card payments""","Recently changed
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
+Inventory,"""Delivery drivers"" is on the inventory page","contains ""Delivery drivers""","Data inventory
 
-Every save is kept as a new version
+Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself.
 
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Staff records"" is on the inventory page","contains ""Staff records""","Recently changed
-
-Every save is kept as a new version
-
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Payroll"" is on the inventory page","contains ""Payroll""","Recently changed
-
-Every save is kept as a new version
-
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""CCTV recordings"" is on the inventory page","contains ""CCTV recordings""","Recently changed
-
-Every save is kept as a new version
-
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Job applications"" is on the inventory page","contains ""Job applications""","Recently changed
-
-Every save is kept as a new version
-
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
-Inventory,"""Delivery drivers"" is on the inventory page","contains ""Delivery drivers""","Recently changed
-
-Every save is kept as a new version
-
-23 Dec, 17:38
-
-DS-008 Delivery drivers, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-007 Job applications, version 1 by Farid
-
-23 Dec, 17:38
-
-DS-006 CCTV recordings, versio",PASS
+New data set
+Active data sets
+8
+9,707 records
+With sensitive data
+1",PASS
 Inventory,Rename the data set (Customer accounts): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Rename the data set: saved in the database,Customer accounts and orders,Customer accounts and orders,PASS
 Inventory,Rename the data set: exactly one new version,2,2,PASS
-Inventory,Rename the data set: version 1 is unchanged,06d13ae62dffc1bb5aa2eff0509f155b,06d13ae62dffc1bb5aa2eff0509f155b,PASS
+Inventory,Rename the data set: version 1 is unchanged,c5c70154f207a825aca14adc6127fe71,c5c70154f207a825aca14adc6127fe71,PASS
 Inventory,Give it an owner (Loyalty programme): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Give it an owner: saved in the database,t,t,PASS
 Inventory,Give it an owner: exactly one new version,2,2,PASS
-Inventory,Give it an owner: version 1 is unchanged,32a718d5cb678cff9b27f9f24e3e1760,32a718d5cb678cff9b27f9f24e3e1760,PASS
+Inventory,Give it an owner: version 1 is unchanged,a1d425cf50c45b9c143a894220b2f5c8,a1d425cf50c45b9c143a894220b2f5c8,PASS
 Inventory,Add a field (Card payments): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Add a field: saved in the database,3,3,PASS
 Inventory,Add a field: exactly one new version,2,2,PASS
-Inventory,Add a field: version 1 is unchanged,7c99480e4c5dacbfd95b435c34fd0d42,7c99480e4c5dacbfd95b435c34fd0d42,PASS
+Inventory,Add a field: version 1 is unchanged,712130620ff29840c2a43d3ec79ab5b4,712130620ff29840c2a43d3ec79ab5b4,PASS
 Inventory,Rename a field (Staff records): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Rename a field: saved in the database,1,1,PASS
 Inventory,Rename a field: exactly one new version,2,2,PASS
-Inventory,Rename a field: version 1 is unchanged,f9017855db139f0dee6d37a4352439fc,f9017855db139f0dee6d37a4352439fc,PASS
+Inventory,Rename a field: version 1 is unchanged,2b21bc1265d3eef71bfdbcdb2bbd8dbe,2b21bc1265d3eef71bfdbcdb2bbd8dbe,PASS
 Inventory,Remove a field (Payroll): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Remove a field: saved in the database,Bank account number,Bank account number,PASS
 Inventory,Remove a field: exactly one new version,2,2,PASS
-Inventory,Remove a field: version 1 is unchanged,20b0c6a53ff0ef1333bf178115d47905,20b0c6a53ff0ef1333bf178115d47905,PASS
+Inventory,Remove a field: version 1 is unchanged,ec890d363ce9a5bf6d7110e3bccdd071,ec890d363ce9a5bf6d7110e3bccdd071,PASS
 Inventory,Mark a field as sensitive (CCTV recordings): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Mark a field as sensitive: saved in the database,t,t,PASS
 Inventory,Mark a field as sensitive: exactly one new version,2,2,PASS
-Inventory,Mark a field as sensitive: version 1 is unchanged,6701032a68c0741e2aa1399490d19a8e,6701032a68c0741e2aa1399490d19a8e,PASS
+Inventory,Mark a field as sensitive: version 1 is unchanged,8cd7070b8069439d301fc4a46ddef6b8,8cd7070b8069439d301fc4a46ddef6b8,PASS
 Inventory,Change where it is kept and for how long (Job applications): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Change where it is kept and for how long: saved in the database,"Recruitment system, 1 year","Recruitment system, 1 year",PASS
 Inventory,Change where it is kept and for how long: exactly one new version,2,2,PASS
-Inventory,Change where it is kept and for how long: version 1 is unchanged,bf462eaeae957c47f7283af2e345a404,bf462eaeae957c47f7283af2e345a404,PASS
+Inventory,Change where it is kept and for how long: version 1 is unchanged,2c2675e5461bda8988f60a7c7303761d,2c2675e5461bda8988f60a7c7303761d,PASS
 Inventory,Change a field's category (Delivery drivers): the page says a version was made,"contains ""Saved as version 2""",Saved as version 2.,PASS
 Inventory,Change a field's category: saved in the database,other,other,PASS
 Inventory,Change a field's category: exactly one new version,2,2,PASS
-Inventory,Change a field's category: version 1 is unchanged,d1ed9dca405628607731f7acdced037c,d1ed9dca405628607731f7acdced037c,PASS
+Inventory,Change a field's category: version 1 is unchanged,3ba41855be1ed0d56a9dc185874a76d0,3ba41855be1ed0d56a9dc185874a76d0,PASS
 Inventory,Save without changing anything,"contains ""no new version was made""","Nothing changed, so no new version was made.",PASS
 Inventory,Save without changing anything: still 2 versions,2,2,PASS
 Inventory,Open version 1: it shows the old name and can't be changed,"contains ""You are looking at version 1""","Skip to content
 Data Breach System
-Home
-Report a breach
-Incidents
 Data inventory
-Tasks
-Breach register
-Reports
+A
 F
-Data inventory · DS-001
+N
+S
+4 people on the team
+Report a breach
+F
+
+Data inventory / DS-001
+
 Customer accounts and orders
 
-You are looking at version 1, saved 23 Dec 2026, 17:3",PASS
+You are looking at version 1, saved 23 Dec 2026, 22:23. It cannot b",PASS
 Inventory,Open version 1: no form to change it,0,0,PASS
 Inventory,The old name is kept in version 1,Customer accounts,Customer accounts,PASS
 Inventory,Archive a data set: status saved,archived,archived,PASS
@@ -321,7 +391,7 @@ Notification,INC-001: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-001: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-001: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-001: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-001: time the business became aware,"23 Dec 2026, 12:38","23 Dec 2026, 12:38",PASS
+Notification,INC-001: time the business became aware,"23 Dec 2026, 17:24","23 Dec 2026, 17:24",PASS
 Notification,INC-001: types of data,"Email address, Full name","Email address, Full name",PASS
 Notification,INC-001: number of people,"2,400","2,400",PASS
 Notification,INC-001: sensitive data,No,No,PASS
@@ -352,7 +422,7 @@ Official form,"Contact person: name, designation, telephone, email","has a place
 Official form,Date and signature,"has a place in the notice, filled in","Who signs the notice: Fictional officer, Compliance Officer | Date on the notice: 23 Dec 2026",PASS
 Official form,1. New notification or update,"has a place in the notice, filled in",Type of notification: New notification,PASS
 Official form,"2. Within 72 hours, or the reason for the delay","has a place in the notice, filled in",Sent within 72 hours of finding out: No: Fictional reason for the delay,PASS
-Official form,3. When the organisation became aware,"has a place in the notice, filled in","Business became aware: 23 Dec 2026, 12:38",PASS
+Official form,3. When the organisation became aware,"has a place in the notice, filled in","Business became aware: 23 Dec 2026, 17:24",PASS
 Official form,4. How it became aware,"has a place in the notice, filled in",What happened: MARKER-NOTE what happened and how it was found,PASS
 Official form,5. How the data was affected,"has a place in the notice, filled in",How the data was affected: Data was disclosed to unintended parties,PASS
 Official form,6. Cause of the breach,"has a place in the notice, filled in",Actual or suspected cause: Human error,PASS
@@ -373,7 +443,7 @@ Official form,20. Whether the people were told,"has a place in the notice, fille
 Official form,21. How the people were told,"has a place in the notice, filled in",How they were told: Public announcement,PASS
 Official form,22. Any other information,"has a place in the notice, filled in",Additional information: Nothing more at this time,PASS
 Notification,INC-001: the Manager approves,approved,approved,PASS
-Notification,INC-001: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
+Notification,INC-001: the approval is recorded under the Manager,6053d90e-b263-40dd-b018-3f6ef841337f,6053d90e-b263-40dd-b018-3f6ef841337f,PASS
 Notification,INC-001: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-002: ""What happened"" starts from the report",MARKER-DESC-1 what happened,MARKER-DESC-1 what happened,PASS
 Notification,"INC-002: ""What has been done"" starts from the incident",MARKER-CONT-1 what was done,MARKER-CONT-1 what was done,PASS
@@ -390,7 +460,7 @@ Notification,INC-002: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-002: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-002: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-002: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-002: time the business became aware,"23 Dec 2026, 11:38","23 Dec 2026, 11:38",PASS
+Notification,INC-002: time the business became aware,"23 Dec 2026, 16:24","23 Dec 2026, 16:24",PASS
 Notification,INC-002: types of data,Bank account number,Bank account number,PASS
 Notification,INC-002: number of people,36,36,PASS
 Notification,INC-002: sensitive data,No,No,PASS
@@ -415,7 +485,7 @@ Notification,INC-002: where the data is stored,Malaysia,Malaysia,PASS
 Notification,INC-002: type of notification,New notification,New notification,PASS
 Notification,"INC-002: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-002: the Manager approves,approved,approved,PASS
-Notification,INC-002: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
+Notification,INC-002: the approval is recorded under the Manager,6053d90e-b263-40dd-b018-3f6ef841337f,6053d90e-b263-40dd-b018-3f6ef841337f,PASS
 Notification,INC-002: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-003: ""What happened"" starts from the report",MARKER-DESC-2 what happened,MARKER-DESC-2 what happened,PASS
 Notification,"INC-003: ""What has been done"" starts from the incident",MARKER-CONT-2 what was done,MARKER-CONT-2 what was done,PASS
@@ -432,7 +502,7 @@ Notification,INC-003: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-003: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-003: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-003: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-003: time the business became aware,"23 Dec 2026, 10:38","23 Dec 2026, 10:38",PASS
+Notification,INC-003: time the business became aware,"23 Dec 2026, 15:24","23 Dec 2026, 15:24",PASS
 Notification,INC-003: types of data,"IC number, Medical leave reason","IC number, Medical leave reason",PASS
 Notification,INC-003: number of people,36,36,PASS
 Notification,INC-003: sensitive data,Yes,Yes,PASS
@@ -457,7 +527,7 @@ Notification,INC-003: where the data is stored,Malaysia,Malaysia,PASS
 Notification,INC-003: type of notification,New notification,New notification,PASS
 Notification,"INC-003: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-003: the Manager approves,approved,approved,PASS
-Notification,INC-003: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
+Notification,INC-003: the approval is recorded under the Manager,6053d90e-b263-40dd-b018-3f6ef841337f,6053d90e-b263-40dd-b018-3f6ef841337f,PASS
 Notification,INC-003: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-004: ""What happened"" starts from the report",MARKER-DESC-3 what happened,MARKER-DESC-3 what happened,PASS
 Notification,"INC-004: ""What has been done"" starts from the incident",MARKER-CONT-3 what was done,MARKER-CONT-3 what was done,PASS
@@ -475,7 +545,7 @@ Notification,INC-004: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-004: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-004: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-004: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-004: time the business became aware,"23 Dec 2026, 09:38","23 Dec 2026, 09:38",PASS
+Notification,INC-004: time the business became aware,"23 Dec 2026, 14:24","23 Dec 2026, 14:24",PASS
 Notification,INC-004: types of data,"Date of birth, Full name, Phone number","Date of birth, Full name, Phone number",PASS
 Notification,INC-004: number of people,"4,200","4,200",PASS
 Notification,INC-004: sensitive data,No,No,PASS
@@ -500,7 +570,7 @@ Notification,INC-004: where the data is stored,Other countries: Singapore,Other 
 Notification,INC-004: type of notification,New notification,New notification,PASS
 Notification,"INC-004: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-004: the Manager approves,approved,approved,PASS
-Notification,INC-004: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
+Notification,INC-004: the approval is recorded under the Manager,6053d90e-b263-40dd-b018-3f6ef841337f,6053d90e-b263-40dd-b018-3f6ef841337f,PASS
 Notification,INC-004: the approved text can't be changed afterwards,refused,refused,PASS
 Notification,"INC-005: ""What happened"" starts from the report",MARKER-DESC-4 what happened,MARKER-DESC-4 what happened,PASS
 Notification,"INC-005: ""What has been done"" starts from the incident",MARKER-CONT-4 what was done,MARKER-CONT-4 what was done,PASS
@@ -517,7 +587,7 @@ Notification,INC-005: Compliance Officer tries to approve,"refused, still waitin
 Notification,INC-005: Manager of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-005: Compliance Officer of another organisation tries to approve,"refused, still waiting","refused, still waiting",PASS
 Notification,INC-005: organisation,Corner Lane Retail Sdn Bhd,Corner Lane Retail Sdn Bhd,PASS
-Notification,INC-005: time the business became aware,"23 Dec 2026, 08:38","23 Dec 2026, 08:38",PASS
+Notification,INC-005: time the business became aware,"23 Dec 2026, 13:24","23 Dec 2026, 13:24",PASS
 Notification,INC-005: types of data,"Card holder name, Card number (last 4 digits)","Card holder name, Card number (last 4 digits)",PASS
 Notification,INC-005: number of people,"5,000","5,000",PASS
 Notification,INC-005: sensitive data,No,No,PASS
@@ -541,7 +611,7 @@ Notification,INC-005: where the data is stored,Malaysia,Malaysia,PASS
 Notification,INC-005: type of notification,New notification,New notification,PASS
 Notification,"INC-005: ""How they were told"" is left out while they haven't been told",false,false,PASS
 Notification,INC-005: the Manager approves,approved,approved,PASS
-Notification,INC-005: the approval is recorded under the Manager,ed54bbf8-3e49-4558-930c-f861b309254f,ed54bbf8-3e49-4558-930c-f861b309254f,PASS
+Notification,INC-005: the approval is recorded under the Manager,6053d90e-b263-40dd-b018-3f6ef841337f,6053d90e-b263-40dd-b018-3f6ef841337f,PASS
 Notification,INC-005: the approved text can't be changed afterwards,refused,refused,PASS
 Access,Signed out opens /home,sign-in page,sign-in page,PASS
 Access,Signed out opens /report,sign-in page,sign-in page,PASS
@@ -703,9 +773,9 @@ Access,Database: Compliance Officer of another organisation reads our data_set_v
 Access,Database: Staff reads data_set_versions,0,0,PASS
 Access,Control: the Compliance Officer does read all the data sets this way,8,8,PASS
 Access,Control: the Manager does read all the incidents this way,5,5,PASS
-Access,Database: a staff member sees only reports they made,130521d5-900f-4341-b98f-bf2dba916ed0,130521d5-900f-4341-b98f-bf2dba916ed0,PASS
+Access,Database: a staff member sees only reports they made,64825cc0-659d-4b45-ba4a-690247c5a591,64825cc0-659d-4b45-ba4a-690247c5a591,PASS
 Access,Database: another staff member sees none of those reports,0,0,PASS
-Access,Database: staff see only their own profile,130521d5-900f-4341-b98f-bf2dba916ed0,130521d5-900f-4341-b98f-bf2dba916ed0,PASS
+Access,Database: staff see only their own profile,64825cc0-659d-4b45-ba4a-690247c5a591,64825cc0-659d-4b45-ba4a-690247c5a591,PASS
 Access,Database: another staff member sees no links to data sets,0,0,PASS
 Access,My reports: another staff member's page shows none of them,false,false,PASS
 Access,The names of data sets in the report form are all that staff get: name and id,"id,name","id,name",PASS
@@ -761,19 +831,19 @@ Encryption,"incidents.description_enc holds something, encrypted",filled,filled,
 Encryption,"incidents.containment_enc holds something, encrypted",filled,filled,PASS
 Encryption,"incidents.register_enc holds something, encrypted",filled,filled,PASS
 Encryption,"notifications.draft_enc holds something, encrypted",filled,filled,PASS
-Encryption,"Control: signed in, the Compliance Officer reads the same words","contains ""MARKER-REG cause""","[{""incident_id"":""4093f7fb-d333-432a-a686-d3258da89968"",""data_records"":""5000"",""chronology"":""MARKER-REG order"",""likely_consequences"":""MARKER-REG harm"",""root_cause"":""MARKER-REG cause"",""containment_measures"":""MARKER-REG done",PASS
+Encryption,"Control: signed in, the Compliance Officer reads the same words","contains ""MARKER-REG cause""","[{""incident_id"":""353ab025-11ac-4f68-b62f-1201f046c894"",""data_records"":""5000"",""chronology"":""MARKER-REG order"",""likely_consequences"":""MARKER-REG harm"",""root_cause"":""MARKER-REG cause"",""containment_measures"":""MARKER-REG done",PASS
 Report form,One form with three required fields,3 required fields,"5 required (title, description, date, time, type) in 4 numbered steps",FAIL
-Audit trail,"Report a breach appears in the audit log, with who did it",incidents insert by the Staff,deadlines insert by Staff; incident_data_sets insert by 130521d5-900f-4341-b98f-bf2dba916ed0; incidents insert by 130521d5-900f-4341-b98f-bf2dba916ed0,PASS
-Audit trail,"Correct the time the business found out appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Report a breach appears in the audit log, with who did it",incidents insert by the Staff,deadlines insert by Staff; incident_data_sets insert by 64825cc0-659d-4b45-ba4a-690247c5a591; incidents insert by 64825cc0-659d-4b45-ba4a-690247c5a591,PASS
+Audit trail,"Correct the time the business found out appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
 Audit trail,"Change the breach type appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
 Audit trail,"Change the description appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
 Audit trail,"The log says which text was saved, not what it says","[""containment"", ""description""]","[""containment"", ""description""]",PASS
 Audit trail,Saving the same text again adds nothing,195,195,PASS
 Audit trail,"Link another data set appears in the audit log, with who did it",incident_data_sets insert by the Compliance Officer,incident_data_sets insert by Compliance Officer,PASS
 Audit trail,"Unlink a data set appears in the audit log, with who did it",incident_data_sets delete by the Compliance Officer,incident_data_sets delete by Compliance Officer,PASS
-Audit trail,"Confirm the exposed data appears in the audit log, with who did it",exposed_fields insert by the Compliance Officer,exposed_fields insert by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
-Audit trail,"Run the assessment appears in the audit log, with who did it",assessments insert by the Compliance Officer,assessments insert by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
-Audit trail,"Record a decision appears in the audit log, with who did it",decisions insert by the Compliance Officer,deadlines update by Compliance Officer; decisions insert by dc162d23-c2fb-41f6-9cc2-09304891026c; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Confirm the exposed data appears in the audit log, with who did it",exposed_fields insert by the Compliance Officer,exposed_fields insert by Compliance Officer; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
+Audit trail,"Run the assessment appears in the audit log, with who did it",assessments insert by the Compliance Officer,assessments insert by Compliance Officer; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
+Audit trail,"Record a decision appears in the audit log, with who did it",decisions insert by the Compliance Officer,deadlines update by Compliance Officer; decisions insert by bf1e792b-62e7-4493-b020-1adec25882a6; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
 Audit trail,"Give a task appears in the audit log, with who did it",tasks insert by the Compliance Officer,tasks insert by Compliance Officer,PASS
 Audit trail,"Change a task appears in the audit log, with who did it",tasks update by the Compliance Officer,tasks update by Compliance Officer,PASS
 Audit trail,"Finish a task appears in the audit log, with who did it",tasks update by the Staff,tasks update by Staff,PASS
@@ -782,12 +852,12 @@ Audit trail,"Edit the text of a notice draft appears in the audit log, with who 
 Audit trail,"Send a notice for approval appears in the audit log, with who did it",notifications update by the Compliance Officer,notifications update by Compliance Officer,PASS
 Audit trail,"Send a notice back appears in the audit log, with who did it",notifications update by the Manager,notifications update by Manager,PASS
 Audit trail,"Approve a notice appears in the audit log, with who did it",notifications update by the Manager,notifications update by Manager,PASS
-Audit trail,"Record a notice as sent appears in the audit log, with who did it",notifications update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c; notifications update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Record a notice as sent appears in the audit log, with who did it",notifications update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6; notifications update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
 Audit trail,"Save register details appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
-Audit trail,"Say nothing more has to be sent appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Say nothing more has to be sent appears in the audit log, with who did it",incidents update by the Compliance Officer,deadlines update by Compliance Officer; incidents update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
 Audit trail,"Close the incident appears in the audit log, with who did it",incidents update by the Compliance Officer,incidents update by Compliance Officer,PASS
-Audit trail,"Create a data set appears in the audit log, with who did it",data_sets insert by the Compliance Officer,data_fields insert by Compliance Officer; data_sets insert by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
-Audit trail,"Edit a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_fields delete by Compliance Officer; data_fields insert by dc162d23-c2fb-41f6-9cc2-09304891026c; data_sets update by dc162d23-c2fb-41f6-9cc2-09304891026c,PASS
+Audit trail,"Create a data set appears in the audit log, with who did it",data_sets insert by the Compliance Officer,data_fields insert by Compliance Officer; data_sets insert by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
+Audit trail,"Edit a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_fields delete by Compliance Officer; data_fields insert by bf1e792b-62e7-4493-b020-1adec25882a6; data_sets update by bf1e792b-62e7-4493-b020-1adec25882a6,PASS
 Audit trail,"Archive a data set appears in the audit log, with who did it",data_sets update by the Compliance Officer,data_sets update by Compliance Officer,PASS
 Audit trail,"Invite someone appears in the audit log, with who did it",invitations insert by the Manager,invitations insert by Manager,PASS
 Audit trail,"Cancel an invitation appears in the audit log, with who did it",invitations update by the Manager,invitations update by Manager,PASS

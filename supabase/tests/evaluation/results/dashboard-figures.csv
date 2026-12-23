@@ -45,9 +45,9 @@ Tasks,Compliance Officer,Finished tasks,468,468,PASS
 "Reports, this year",Compliance Officer,Told late,4,4,PASS
 "Reports, this year",Compliance Officer,Not told yet,12,12,PASS
 "Reports, this year",Compliance Officer,Decision pending or out of date,21,21,PASS
+"Reports, this year",Compliance Officer,Register only,109,109,PASS
 "Reports, this year",Compliance Officer,People affected,328101,328101,PASS
 "Reports, this year",Compliance Officer,Sensitive data,38,38,PASS
-"Reports, this year",Compliance Officer,Register only,109,109,PASS
 "Reports, this year",Compliance Officer,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
 "Reports, this year",Compliance Officer,Type: Hacking or unauthorised access,49,49,PASS
 "Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,44,44,PASS
@@ -77,10 +77,10 @@ Tasks,Compliance Officer,Finished tasks,468,468,PASS
 "Reports, three years",Compliance Officer,Told late,17,17,PASS
 "Reports, three years",Compliance Officer,Not told yet,16,16,PASS
 "Reports, three years",Compliance Officer,Decision pending or out of date,36,36,PASS
+"Reports, three years",Compliance Officer,Register only,185,185,PASS
 "Reports, three years",Compliance Officer,People affected,556598,556598,PASS
 "Reports, three years",Compliance Officer,Sensitive data,63,63,PASS
-"Reports, three years",Compliance Officer,Register only,185,185,PASS
-"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
 "Reports, three years",Compliance Officer,Type: Hacking or unauthorised access,76,76,PASS
 "Reports, three years",Compliance Officer,Type: Lost or stolen device or paper,80,80,PASS
 "Reports, three years",Compliance Officer,Type: Sent to the wrong person,68,68,PASS
@@ -151,9 +151,9 @@ Tasks,Manager,Finished tasks,468,468,PASS
 "Reports, this year",Manager,Told late,4,4,PASS
 "Reports, this year",Manager,Not told yet,12,12,PASS
 "Reports, this year",Manager,Decision pending or out of date,21,21,PASS
+"Reports, this year",Manager,Register only,109,109,PASS
 "Reports, this year",Manager,People affected,328101,328101,PASS
 "Reports, this year",Manager,Sensitive data,38,38,PASS
-"Reports, this year",Manager,Register only,109,109,PASS
 "Reports, this year",Manager,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
 "Reports, this year",Manager,Type: Hacking or unauthorised access,49,49,PASS
 "Reports, this year",Manager,Type: Lost or stolen device or paper,44,44,PASS
@@ -183,10 +183,10 @@ Tasks,Manager,Finished tasks,468,468,PASS
 "Reports, three years",Manager,Told late,17,17,PASS
 "Reports, three years",Manager,Not told yet,16,16,PASS
 "Reports, three years",Manager,Decision pending or out of date,36,36,PASS
+"Reports, three years",Manager,Register only,185,185,PASS
 "Reports, three years",Manager,People affected,556598,556598,PASS
 "Reports, three years",Manager,Sensitive data,63,63,PASS
-"Reports, three years",Manager,Register only,185,185,PASS
-"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,25,13,14,18,16,15,19,18,15,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
 "Reports, three years",Manager,Type: Hacking or unauthorised access,76,76,PASS
 "Reports, three years",Manager,Type: Lost or stolen device or paper,80,80,PASS
 "Reports, three years",Manager,Type: Sent to the wrong person,68,68,PASS
