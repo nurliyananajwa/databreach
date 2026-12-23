@@ -5,8 +5,8 @@ import { klDateTime } from "@/lib/incidents";
 // aware, past the 72-hour limit, to now, with the later duties ahead. Only
 // real dates are placed on it. A duty whose clock has not started (it starts
 // when the Commissioner is told) sits at the end, marked "not started".
-// Points are evenly spaced; each stretch is labelled with how long it is, so
-// a 72-hour stretch and a 22-day one can both be read.
+// Each stretch is labelled with how long it is, and drawn longer when it is
+// longer (see weight below).
 
 type Point = { key: string; t: number | null; title: string; sub: string; kind: "past" | "now" | "ahead" | "done" | "late" | "wait" };
 type Stretch = "past" | "over" | "warn" | "next" | "ahead" | "wait";
@@ -38,7 +38,26 @@ export default function BreachPath({ awareAt, deadlines, now }: { awareAt: strin
   known.sort((a, b) => a.t! - b.t!);
   const points = [...known, ...later];
   const n = points.length;
-  const x = (k: number) => (n === 1 ? 50 : (k / (n - 1)) * 100);
+  // Each stretch is as long as it lasts, on a gentle (log) scale with a floor
+  // and a cap: 22 days reads clearly longer than 3, yet a 72-hour stretch and
+  // every label keep room. Stretches with no date yet get the floor.
+  const weight = (a: Point, b: Point) => a.t == null || b.t == null ? 1.2 : Math.min(4, Math.max(1.2, 1 + Math.log2(1 + Math.abs(b.t - a.t) / (72 * H))));
+  const ws = points.slice(1).map((b, k) => weight(points[k], b));
+  const total = ws.reduce((t, w) => t + w, 0);
+  // ...but never so short that two labels collide: a floor per stretch,
+  // larger at the ends where the labels hang inwards.
+  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.2 : 0.17));
+  const fit = Math.min(1, 0.95 / want.reduce((t, m) => t + m, 0));
+  const floor = want.map((m) => m * fit);
+  let share = ws.map((w) => w / total);
+  for (let pass = 0; pass < 3; pass++) {
+    const low = share.map((v, k) => v < floor[k]);
+    const fixed = share.reduce((t, v, k) => t + (low[k] ? floor[k] : 0), 0);
+    const free = share.reduce((t, v, k) => t + (low[k] ? 0 : v), 0);
+    share = share.map((v, k) => (low[k] ? floor[k] : free ? (v / free) * (1 - fixed) : v));
+  }
+  const pos = share.reduce<number[]>((acc, v) => [...acc, acc[acc.length - 1] + v * 100], [0]);
+  const x = (k: number) => (n === 1 ? 50 : pos[k]);
 
   // How each stretch between two points reads.
   const overEnd = told ?? now;

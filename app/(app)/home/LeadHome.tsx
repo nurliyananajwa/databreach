@@ -37,6 +37,15 @@ const LIMITS = [
   { a: "30 days", b: "Send further information", c: "Anything not known at first" },
 ];
 
+// The path on a quiet day: what the law asks once a breach is reported.
+const GUIDE = [
+  { t: "Business becomes aware", s: "The clock starts", span: "" },
+  { t: "Tell the Commissioner", s: "Within 72 hours", span: "72 h" },
+  { t: "Tell the people affected", s: "Within 7 days of the notice", span: "7 days" },
+  { t: "Further information", s: "Within 30 days of the notice", span: "30 days" },
+];
+const GX = [0, 30, 62, 100];
+
 type Inc = HomeData["incidents"][number];
 /** The open deadline due first (provisional ones have not started). */
 const runningDeadline = (ds: Deadline[]) => ds.filter((x) => x.status === "open" && !x.provisional).sort((a, b) => a.due_at.localeCompare(b.due_at))[0];
@@ -87,6 +96,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k).length }));
   const stepMax = Math.max(1, ...byStep.map((s) => s.n));
   const unassessed = open.filter((i) => i.status === "reported").length;
+  const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
   const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
 
   return (
@@ -118,9 +128,26 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           </>
         ) : (
           <div className="lh-calm">
-            <span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
-            <div><p className="sub"><b>No open breach</b>Nothing needs you right now, {firstName(me.fullName)}.</p>
-              <p>When a breach is reported, it appears here with its 72-hour clock and the next step.</p></div>
+            <div className="lh-eyebrow"><span>All clear{begun ? ` · ${plural(begun, "breach", "breaches")} began in the last 6 months, none open now` : ""}</span>
+              <Link href="/incidents?view=closed" className="dash-pill sm"><Icon name="arrow" />Closed incidents<Pending /></Link></div>
+            <div className="lh-calm-h">
+              <span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
+              <p className="sub"><b>No open breach</b>Nothing needs you right now, {firstName(me.fullName)}.</p>
+            </div>
+            <h3 className="lh-guide-h">What happens when a breach is reported</h3>
+            <div className="bp guide" role="img" aria-label="What happens when a breach is reported: the Commissioner within 72 hours, then the people affected within 7 days and further information within 30 days of that notice">
+              <div className="bp-track">
+                {GUIDE.slice(1).map((g, k) => <span key={g.t} className={`bp-seg ${k === 0 ? "next" : "ahead"}`} style={{ left: `${GX[k]}%`, width: `${GX[k + 1] - GX[k]}%` }}><em>{g.span}</em></span>)}
+                {GUIDE.map((g, k) => <i key={g.t} className={`bp-dot ${k === 0 ? "past" : "ahead"}`} style={{ left: `${GX[k]}%` }} />)}
+              </div>
+              <ol className="bp-labels">
+                {GUIDE.map((g, k) => <li key={g.t} style={{ left: `${GX[k]}%` }} data-edge={k === 0 ? "start" : k === GUIDE.length - 1 ? "end" : undefined}><b>{g.t}</b><small>{g.s}</small></li>)}
+              </ol>
+            </div>
+            <div className="lh-next">
+              <div><small>If something has gone wrong</small><p>Anyone can report a breach, even if they are not sure. Reporting early leaves the most of the 72 hours.</p></div>
+              <Link href="/report" className="dash-cta">Report a breach<Icon name="chev" /><Pending /></Link>
+            </div>
           </div>
         )}
       </section>
@@ -162,7 +189,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       </div>
 
       {/* 4  Figures: each tile is its own panel */}
-      <div className="lh-figs" aria-label="Figures">
+      <div className={`lh-figs${focus ? "" : " three"}`} aria-label="Figures">
         <Link href="/incidents" className="dash-panel lh-fig">
           <span className="lh-fig-h"><i><Icon name="alert" /></i>Open incidents<Icon name="arrow" /></span>
           <b className="lh-num">{open.length}</b>
@@ -198,10 +225,10 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             </ul>
           </>}
         </Link>
-        <div className="dash-panel lh-fig lh-limits">
+        {focus && <div className="dash-panel lh-fig lh-limits">
           <span className="lh-fig-h"><i><Icon name="clock" /></i>The time limits</span>
           <dl>{LIMITS.map((l) => <div key={l.a}><dt>{l.a}</dt><dd><b>{l.b}</b><small>{l.c}</small></dd></div>)}</dl>
-        </div>
+        </div>}
       </div>
 
     </main>
