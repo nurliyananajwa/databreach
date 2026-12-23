@@ -1,12 +1,18 @@
 page,who,figure,sql,screen,result
 Home,Compliance Officer,Open incidents,93,93,PASS
 Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
-Home,Compliance Officer,Open incidents at step Assess,10,10,PASS
+Home,Compliance Officer,Open incidents at step Assess,22,22,PASS
 Home,Compliance Officer,Open incidents at step Decide,0,0,PASS
-Home,Compliance Officer,Open incidents at step Notify,22,22,PASS
-Home,Compliance Officer,Open incidents at step Done,47,47,PASS
+Home,Compliance Officer,Open incidents at step Notify,16,16,PASS
+Home,Compliance Officer,Open incidents at step Done,41,41,PASS
 Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Compliance Officer,Says that a task is overdue,true,true,PASS
+Home,Compliance Officer,Overdue tasks,12,12,PASS
+Home,Compliance Officer,Does not call an overdue breach finished,false,false,PASS
+Home,Compliance Officer,Commissioner notices sent on time,246,246,PASS
+Home,Compliance Officer,Commissioner notices sent on time (large figure),246,246,PASS
+Home,Compliance Officer,Commissioner notices sent late,17,17,PASS
+Home,Compliance Officer,Commissioner notices overdue now,46,46,PASS
 Home,Compliance Officer,Incidents not assessed yet,14,14,PASS
 Home,Compliance Officer,Active data sets,8,8,PASS
 Home,Compliance Officer,Data sets without an owner,2,2,PASS
@@ -16,6 +22,7 @@ Incidents,Compliance Officer,Open,93,93,PASS
 Incidents,Compliance Officer,Overdue,46,46,PASS
 Incidents,Compliance Officer,Not assessed,14,14,PASS
 Incidents,Compliance Officer,Decided,69,69,PASS
+Home,Compliance Officer,"Time on the most urgent breach, same as on the Incidents page",709 days overdue,709 days overdue,PASS
 Incidents,Compliance Officer,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
 Incidents,Compliance Officer,"Rows that say ""No deadline""",0,0,PASS
 Incidents,Compliance Officer,"Open, Hacking or unauthorised access",12,12,PASS
@@ -107,10 +114,10 @@ Inventory,Compliance Officer,Without an owner,2,2,PASS
 Inventory,Compliance Officer,Fields listed,23,23,PASS
 Home,Manager,Open incidents,93,93,PASS
 Home,Manager,Open incidents at step Confirm,14,14,PASS
-Home,Manager,Open incidents at step Assess,10,10,PASS
+Home,Manager,Open incidents at step Assess,22,22,PASS
 Home,Manager,Open incidents at step Decide,0,0,PASS
-Home,Manager,Open incidents at step Notify,22,22,PASS
-Home,Manager,Open incidents at step Done,47,47,PASS
+Home,Manager,Open incidents at step Notify,16,16,PASS
+Home,Manager,Open incidents at step Done,41,41,PASS
 Home,Manager,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Manager,Says that a task is overdue,true,true,PASS
 Home,Manager,Notices to approve,14,14,PASS
