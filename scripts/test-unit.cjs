@@ -9,7 +9,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "databreach-unit-"));
 execFileSync(process.execPath, [
-  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts", "lib/activity.ts",
+  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts", "lib/activity.ts", "lib/steps.ts",
   "--module", "commonjs", "--moduleResolution", "node", "--target", "ES2022",
   "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
 ], { cwd: root, stdio: "inherit" });
@@ -176,4 +176,13 @@ test("every audited table reads as a plain noun, never its table name", () => {
     assert.ok(!line.includes(t), `${t}:${a} reads "${line}"`);
   }
   assert.equal(describeChange("reports", "update"), "Changed a saved report");
+});
+
+const { stepOf } = require(path.join(out, "steps.js"));
+test("an out-of-date decision sends the incident back a step, never to Done", () => {
+  assert.equal(stepOf("decided", true), 4);            // no notice needed: done
+  assert.equal(stepOf("decided", true, 1), 1);         // facts changed: assess again
+  assert.equal(stepOf("decided", true, 2), 2);         // newer assessment: decide again
+  assert.equal(stepOf("notified", false, 2), 2);
+  assert.equal(stepOf("reported", false, 2), 0);       // never moves an incident forward
 });

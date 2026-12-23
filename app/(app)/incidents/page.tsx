@@ -60,7 +60,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       row: {
         id: i.id, code: i.code, title: i.title, type: i.incident_type, status: STATUS_LABEL[i.status] ?? i.status,
         by: who.get(i.reported_by) ?? "A former user", chip, tone,
-        step: stepOf(i.status, Boolean(decision && !decision.notify_commissioner)), reported: i.reported_at,
+        step: stepOf(i.status, Boolean(decision && !decision.notify_commissioner), outOfDate ? (i.needs_reassessment ? 1 : 2) : undefined), reported: i.reported_at,
       } satisfies Row,
       closed, stage: i.status, overdue: Boolean(left?.overdue),
       sort: rank ? new Date(rank.due_at).getTime() : Number.MAX_SAFE_INTEGER,

@@ -20,7 +20,15 @@ export function noNoticeIds(r: { data: unknown; error: unknown }): Set<string> {
   return new Set(((r.data ?? []) as { incident_id: string; no_notice: boolean }[]).filter((x) => x.no_notice).map((x) => x.incident_id));
 }
 
-export function stepOf(status: string, noNotice = false): number {
+// redo: the current decision is out of date (as on the incident page), so the
+// incident is back at Assess (1, the facts changed and it must be assessed
+// again) or Decide (2, a newer assessment has no decision yet).
+export function stepOf(status: string, noNotice = false, redo?: 1 | 2): number {
+  const base = baseStep(status, noNotice);
+  return redo === undefined ? base : Math.min(base, redo);
+}
+
+function baseStep(status: string, noNotice: boolean): number {
   switch (status) {
     case "reported": return 0;
     case "assessing": return 1;

@@ -5,15 +5,16 @@ import HomeView from "./HomeView";
 import type { Deadline as ClockDeadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
 import { groupEntries, isSystemRow } from "@/lib/activity";
-import type { AlertKind } from "@/lib/incidents";
+import { isOutOfDate, type AlertKind } from "@/lib/incidents";
 
 export const metadata = { title: "Home | Data Breach System" };
 
 type RawIncident = {
-  id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; aware_at: string | null; deadlines: ClockDeadline[] | null; individuals_affected: number | null;
-  assessments: { assessed_at: string }[] | null; notifications: { sent_at: string | null }[] | null; incident_data_sets: { count: number }[] | null;
-  decisions: { notify_commissioner: boolean; notify_subjects: boolean; decided_at: string }[] | null;
+  id: string; code: string; title: string; status: string; reported_by: string; reported_at: string; aware_at: string | null; needs_reassessment: boolean; deadlines: ClockDeadline[] | null; individuals_affected: number | null;
+  assessments: { assessed_at: string; run_no: number }[] | null; notifications: { sent_at: string | null }[] | null; incident_data_sets: { count: number }[] | null;
+  decisions: { notify_commissioner: boolean; notify_subjects: boolean; decided_at: string; assessment_run: number }[] | null;
 };
+const newest = (i: RawIncident) => [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0];
 const earliest = (xs?: (string | null)[]) => (xs ?? []).filter((x): x is string => !!x).sort()[0] ?? null;
 
 type Deadline = { due_at: string; incidents: { id: string; code: string; title: string; status: string; aware_at: string; deadlines: ClockDeadline[] } | null };
@@ -24,13 +25,13 @@ async function load(me: CurrentUser) {
   // Names, for the initials beside what each person did (RLS: lead roles only).
   const names = me.role !== "staff" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
   const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months] = await Promise.all([
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, notices72] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
     // Every open incident, not only the newest: Home counts them (total, by step, not assessed).
     // Step dates and figures for the progress card come along in the same request.
-    db.from("incidents").select("id, code, title, status, reported_by, reported_at, aware_at, deadlines(type, due_at, status, provisional, met_at), individuals_affected, assessments(assessed_at), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at)").neq("status", "closed").order("reported_at", { ascending: false }),
+    db.from("incidents").select("id, code, title, status, reported_by, reported_at, aware_at, needs_reassessment, deadlines(type, due_at, status, provisional, met_at), individuals_affected, assessments(assessed_at, run_no), notifications(sent_at), incident_data_sets(count), decisions(notify_commissioner, notify_subjects, decided_at, assessment_run)").neq("status", "closed").order("reported_at", { ascending: false }),
     lead ? db.from("data_sets").select("id, code, name, storage_location, approx_records, owner:profiles!data_sets_owner_id_fkey(is_active), data_fields(is_sensitive)").eq("status", "active").order("code") : Promise.resolve({ data: [] }),
     lead ? db.from("data_fields").select("is_sensitive, data_sets!inner(status)").eq("data_sets.status", "active") : Promise.resolve({ data: [] }),
     db.rpc("list_tasks"),  // Staff get only their own; open tasks come first, due first
@@ -46,12 +47,14 @@ async function load(me: CurrentUser) {
     lead ? db.from("incident_data_sets").select("incident_id, data_set_id, incidents!inner(status)").neq("incidents.status", "closed") : Promise.resolve({ data: [] }),
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
+    // For the Compliance Officer's record: every Commissioner deadline, to count notices sent on time, late, or overdue now.
+    me.role === "dp_lead" ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
-  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months })) {
+  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, notices72 })) {
     const err = (r as { error?: { message: string } | null }).error;
     if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
@@ -77,11 +80,19 @@ async function load(me: CurrentUser) {
       places: i.incident_data_sets?.[0]?.count ?? 0,
       // The newest decision says nobody needs to be told, so Notify is not a step for it.
       // (RLS shows decisions to the Compliance Officer and Manager only; staff get none.)
-      noNotice: staffNoNotice.has(i.id) || (() => { const d = [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0]; return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
+      noNotice: staffNoNotice.has(i.id) || (() => { const d = newest(i); return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
+      // An out-of-date decision sends the incident back a step, as on the incident page.
+      redo: (() => { const d = newest(i); if (!d || !isOutOfDate(d, Math.max(0, ...(i.assessments ?? []).map((a) => a.run_no)), i.needs_reassessment)) return undefined; return i.needs_reassessment ? 1 as const : 2 as const; })(),
     })),
     sets: setRows.length,
     dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),
     links: (links.data ?? []) as { incident_id: string; data_set_id: string }[],
+    // Commissioner notices: sent within 72 hours, sent late, and overdue now (not sent, past due).
+    record: ((rows: { status: string; due_at: string; provisional: boolean }[]) => ({
+      onTime: rows.filter((r) => r.status === "met").length,
+      late: rows.filter((r) => r.status === "missed").length,
+      overdue: rows.filter((r) => r.status === "open" && !r.provisional && new Date(r.due_at).getTime() < Date.now()).length,
+    }))((notices72.data ?? []) as { status: string; due_at: string; provisional: boolean }[]),
     byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,

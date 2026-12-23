@@ -67,7 +67,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
         {failed.has("incidents") ? <p className="sh-quiet">Couldn&apos;t load your reports. Refresh the page to try again.</p> : mine.length ? (
           <ul className="sh-reports">
             {mine.slice(0, 3).map((i) => {
-              const k = stepOf(i.status, i.noNotice);
+              const k = stepOf(i.status, i.noNotice, i.redo);
               return (
                 <li key={i.id} className={k >= 4 ? "done" : undefined}><Link href="/my-reports">
                   <span className="sh-code">{i.code}<small>{day.format(new Date(i.reportedAt))}</small></span>

@@ -51,7 +51,7 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
   };
   const whenOf = (i: Inc) => {
     const r = runningDeadline(i.deadlines);
-    if (!r) return stepOf(i.status, i.noNotice) >= 4 ? "steps done" : "no clock yet";
+    if (!r) return stepOf(i.status, i.noNotice, i.redo) >= 4 ? "steps done" : "no clock yet";
     return timeLeft(r.due_at, now).text;
   };
   const due = (i: Inc) => { const r = runningDeadline(i.deadlines); return r ? new Date(r.due_at).getTime() : Infinity; };
@@ -107,7 +107,7 @@ export default function Dashboard({ me, d }: { me: CurrentUser; d: HomeData }) {
         .map((e, k) => ({ key: `${e.b}-${k}`, t: kl.format(new Date(e.at!)), b: e.b, s: e.s, who: e.who ?? null }));
 
   // ---- figures ----
-  const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice) === k).length }));
+  const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k).length }));
   const stepMax = Math.max(1, ...byStep.map((s) => s.n));
   const monthMax = Math.max(1, ...d.byMonth.map((m) => m.n));
   const monthTotal = d.byMonth.reduce((a, m) => a + m.n, 0);
