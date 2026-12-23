@@ -46,7 +46,7 @@ export default function BreachPath({ awareAt, deadlines, now }: { awareAt: strin
   const total = ws.reduce((t, w) => t + w, 0);
   // ...but never so short that two labels collide: a floor per stretch,
   // larger at the ends where the labels hang inwards.
-  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.2 : 0.17));
+  const want = ws.map((_, k) => (k === 0 || k === ws.length - 1 ? 0.21 : 0.19));
   const fit = Math.min(1, 0.95 / want.reduce((t, m) => t + m, 0));
   const floor = want.map((m) => m * fit);
   let share = ws.map((w) => w / total);

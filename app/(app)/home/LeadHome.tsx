@@ -94,7 +94,6 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 
   // ---- figures ----
   const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k).length }));
-  const stepMax = Math.max(1, ...byStep.map((s) => s.n));
   const unassessed = open.filter((i) => i.status === "reported").length;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
   const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
@@ -155,7 +154,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       <div className="lh-side">
       {/* 2  The other open breaches */}
       <section className="dash-panel lh-queue" aria-labelledby="q-h">
-        <div className="dash-ph"><div><h2 id="q-h">Other open breaches</h2><p>{queue.length ? "Most pressing first" : "None besides this one"}</p></div></div>
+        <div className="dash-ph"><div><h2 id="q-h">Other open breaches</h2><p>{queue.length ? "Most pressing first" : focus ? "None besides this one" : "None open"}</p></div></div>
         {queue.length ? (
           <ul className="lh-list">
             {queue.slice(0, 4).map((i) => {
@@ -170,7 +169,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             })}
           </ul>
         ) : <p className="lh-quiet">When another breach is reported, it is listed here.</p>}
-        <Link href="/incidents" className="dash-pill sm lh-all"><Icon name="arrow" />See all {plural(open.length, "open incident")}<Pending /></Link>
+        {open.length > 0 && <Link href="/incidents" className="dash-pill sm lh-all"><Icon name="arrow" />See all {plural(open.length, "open incident")}<Pending /></Link>}
       </section>
 
       {/* 3  Everything else that waits for you */}
@@ -193,8 +192,9 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         <Link href="/incidents" className="dash-panel lh-fig">
           <span className="lh-fig-h"><i><Icon name="alert" /></i>Open incidents<Icon name="arrow" /></span>
           <b className="lh-num">{open.length}</b>
-          <div className="obs-bystep lh-bars" aria-label="Open incidents by step">
-            {byStep.map((s) => <div key={s.label} className={s.n ? "on" : undefined}><b>{s.n}</b><i style={{ height: `${6 + (s.n / stepMax) * 46}px` }} /><small>{s.label}</small></div>)}
+          <span className="lh-strip" aria-hidden="true">{byStep.map((s, k) => s.n > 0 && <i key={s.label} className={`s${k}`} style={{ flexGrow: s.n }} />)}</span>
+          <div className="obs-bystep lh-cols" aria-label="Open incidents by step">
+            {byStep.map((s, k) => <div key={s.label} className={s.n ? `on s${k}` : undefined}><b>{s.n}</b><small>{s.label}</small></div>)}
           </div>
           <small className="lh-fig-s">{unassessed ? `${plural(unassessed, "incident")} not assessed yet` : "All assessed"}</small>
         </Link>
@@ -202,9 +202,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           <span className="lh-fig-h"><i><Icon name="book" /></i>Commissioner notices<Icon name="arrow" /></span>
           {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
             <b className="lh-num">{d.record.onTime}<small> sent within 72 hours</small></b>
-            <span className="lh-split" aria-hidden="true">
-              {([["ok", d.record.onTime], ["late", d.record.late], ["over", d.record.overdue]] as const).map(([k, n]) => n > 0 && <i key={k} className={k} style={{ flexGrow: n }} />)}
-            </span>
+            <Tally parts={[["ok", d.record.onTime], ["late", d.record.late], ["over", d.record.overdue]]} />
             <ul className="lh-rows">
               <li><span><i className="ok" />Sent on time</span><b>{d.record.onTime}</b></li>
               <li><span><i className="late" />Sent late</span><b>{d.record.late}</b></li>
@@ -216,7 +214,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           <span className="lh-fig-h"><i><Icon name="db" /></i>Personal data kept<Icon name="arrow" /></span>
           <b className="lh-num">{d.sets}<small> data sets · {nf.format(records)} records</small></b>
           {broke("sets", "fields") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
-            <span className="lh-split" aria-hidden="true"><i className="sens" style={{ flexGrow: d.fieldSensitive }} /><i style={{ flexGrow: Math.max(0, d.fieldTotal - d.fieldSensitive) }} /></span>
+            <Tally parts={[["sens", d.fieldSensitive], ["plain", Math.max(0, d.fieldTotal - d.fieldSensitive)]]} />
             <ul className="lh-rows">
               <li><span><i className="sens" />Sensitive fields: {d.fieldSensitive} · All fields: {d.fieldTotal}</span></li>
               {[...d.dataSets].sort((a, b) => (b.records ?? 0) - (a.records ?? 0)).slice(0, 2).map((x) => (
@@ -233,4 +231,13 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 
     </main>
   );
+}
+
+// One fine tick per item, so a handful reads as a handful; past 48 items the
+// ticks would blur, so it becomes one thin proportional strip.
+function Tally({ parts }: { parts: [string, number][] }) {
+  const total = parts.reduce((t, [, n]) => t + n, 0);
+  if (total === 0) return <span className="lh-tally none" aria-hidden="true" />;
+  if (total > 48) return <span className="lh-tally strip" aria-hidden="true">{parts.map(([k, n]) => n > 0 && <i key={k} className={k} style={{ flexGrow: n }} />)}</span>;
+  return <span className="lh-tally" aria-hidden="true">{parts.flatMap(([k, n]) => Array.from({ length: n }, (_, j) => <i key={`${k}${j}`} className={k} />))}</span>;
 }
