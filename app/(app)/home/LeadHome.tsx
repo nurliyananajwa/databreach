@@ -222,7 +222,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         <Link href="/register" className="dash-panel lh-fig">
           <span className="lh-fig-h"><i><Icon name="book" /></i>Commissioner notices<Icon name="arrow" /></span>
           {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
-            <b className="lh-num">{noticeTotal ? `${Math.round((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small> on time · {d.record.onTime} of {noticeTotal}</small></b>
+            <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small> on time · {d.record.onTime} of {noticeTotal}</small></b>
             <Took hours={d.record.taken} />
             <ul className="lh-rows">
               <li><span><i className="ok" />Sent on time</span><b>{d.record.onTime}</b></li>
@@ -239,15 +239,19 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 // Hours from becoming aware to telling the Commissioner: one fine mark per
 // notice on a 0 to 96 hour scale with the 72-hour limit drawn in. Marks
 // overlap as they pile up, so 90 notices read as a dense band, 2 as two lines.
+// Whole hours that never cross the limit by rounding: a late notice rounds up
+// (72 h 20 min is "73 h"), one on time never rounds past 72.
+const hrs = (h: number) => (h > 72 ? Math.ceil(h) : Math.min(72, Math.round(h)));
+
 function Took({ hours }: { hours: number[] }) {
   if (!hours.length) return <p className="lh-took-none">No notice sent yet. Each one sent is marked here by how many hours it took.</p>;
   const mid = [...hours].sort((a, b) => a - b)[Math.floor((hours.length - 1) / 2)];
   // "usually" only once there are enough notices for a middle value to mean something
-  const sorted = [...hours].sort((a, b) => a - b).map((h) => Math.round(h));
-  const said = sorted.length === 1 ? <>took <b>{sorted[0]} h</b></> : sorted.length === 2 ? <>took <b>{sorted[0]} h</b> and <b>{sorted[1]} h</b></> : <>usually <b>{Math.round(mid)} h</b></>;
+  const sorted = [...hours].sort((a, b) => a - b).map(hrs);
+  const said = sorted.length === 1 ? <>took <b>{sorted[0]} h</b></> : sorted.length === 2 ? <>took <b>{sorted[0]} h</b> and <b>{sorted[1]} h</b></> : <>usually <b>{hrs(mid)} h</b></>;
   const at = (h: number) => `${(Math.min(96, Math.max(0, h)) / 96) * 100}%`;
   return (
-    <figure className="lh-took" aria-label={`Hours taken to tell the Commissioner, one mark per notice: ${sorted.length < 3 ? sorted.map((h) => `${h} hours`).join(" and ") : `usually ${Math.round(mid)} hours`}`}>
+    <figure className="lh-took" aria-label={`Hours taken to tell the Commissioner, one mark per notice: ${sorted.length < 3 ? sorted.map((h) => `${h} hours`).join(" and ") : `usually ${hrs(mid)} hours`}`}>
       <span className="lh-took-plot" aria-hidden="true">
         <span className="lh-took-zone" style={{ left: at(72) }} />
         {hours.map((h, k) => <i key={k} className={h > 72 ? "late" : undefined} style={{ left: at(h) }} />)}
