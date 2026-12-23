@@ -239,7 +239,10 @@ export default async function Page({ params, searchParams }: {
         <section className="dash-panel" aria-labelledby="who-h">
           <div className="dash-ph"><h2 id="who-h">Who approves</h2></div>
           <p className="ip-p">A Manager approves the Commissioner notice before it is sent; nobody approves a draft they wrote. With under 6 hours left it may go out without approval, with a reason. The notice to the people affected and extra information need no approval. The system never sends a notice itself.</p>
-          {notices.length > 0 && (
+        </section>
+        {notices.length > 0 && (
+          <section className="dash-panel" aria-labelledby="log-h">
+            <div className="dash-ph"><div><h2 id="log-h">Notice log</h2><p>Who drafted, approved and sent each notice</p></div></div>
             <ol className="ip-feed">
               {notices.flatMap((n) => [
                 { at: n.created_at, text: `${NOTICE_NAME[n.recipient]} drafted`, by: n.created_by },
@@ -249,8 +252,8 @@ export default async function Page({ params, searchParams }: {
                 <li key={i}><Avatar name={e.by ? name(e.by) : undefined} /><span><b>{e.text}</b><small>{name(e.by)} · {kl(e.at)}</small></span></li>
               ))}
             </ol>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </>
   );
@@ -346,7 +349,7 @@ export default async function Page({ params, searchParams }: {
               reason: decision.reason, by: name(decision.decided_by), at: kl(decision.decided_at),
             } : null} />
           {/* Also open after closing: the register is kept for 2 years and must be complete. */}
-          {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} />}
+          {details?.get(id) && <RegisterCard incidentId={id} canEdit={lead} details={details.get(id)!} early={!current} />}
         </div>
       </section>
       <div className="ip-side">

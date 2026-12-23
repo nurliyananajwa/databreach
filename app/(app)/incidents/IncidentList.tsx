@@ -20,11 +20,11 @@ export type Row = {
 // The list as its own panel (urgent rows in solid colour), and beside it the
 // count of each type, which filters the list (the supervisor asked to see
 // incidents "by type and status"), and where the open ones are in the steps.
-export default function IncidentList({ rows, closedView, head }: { rows: Row[]; closedView: boolean; head: React.ReactNode }) {
+export default function IncidentList({ rows, closedView, head, months }: { rows: Row[]; closedView: boolean; head: React.ReactNode; months: { label: string; n: number }[] }) {
   const [type, setType] = useState<IncidentType | "">("");
   const shown = type ? rows.filter((r) => r.type === type) : rows;
   const counts = INCIDENT_TYPES.map((t) => ({ t, n: rows.filter((r) => r.type === t).length })).filter((c) => c.n > 0);
-  const most = Math.max(1, ...counts.map((c) => c.n));
+  const total = Math.max(1, rows.length);
   const bySteps = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: rows.filter((r) => Math.min(r.step, 4) === k).length }));
   const stepMost = Math.max(1, ...bySteps.map((s) => s.n));
 
@@ -60,22 +60,24 @@ export default function IncidentList({ rows, closedView, head }: { rows: Row[]; 
             ))}
           </ul>
         )}
+        <div className="il-months" aria-label={`Reported in the last 6 months: ${months.map((m) => `${m.label} ${m.n}`).join(", ")}`}>
+          <p><b>{months.reduce((a, m) => a + m.n, 0)}</b> reported in the last 6 months, open and closed</p>
+          <ol>{months.map((m) => {
+            const top = Math.max(1, ...months.map((x) => x.n));
+            return <li key={m.label} className={m.n ? "on" : undefined}><span>{m.n || ""}</span><i style={{ height: `${6 + (m.n / top) * 44}px` }} /><small>{m.label}</small></li>;
+          })}</ol>
+        </div>
       </section>
 
       <div className="il-side">
         <section className="dash-panel" aria-labelledby="type-h">
-          <div className="dash-ph"><div><h2 id="type-h">By type</h2><p>{closedView ? "Closed incidents" : "Open incidents"}. Pick one to filter.</p></div></div>
-          <label htmlFor="type-filter" className="sr-only">Show only</label>
-          <select id="type-filter" className="il-select" value={type} onChange={(e) => setType(e.target.value as IncidentType | "")}>
-            <option value="">All types</option>
-            {counts.map(({ t }) => <option key={t} value={t}>{TYPE_LABEL[t]}</option>)}
-          </select>
+          <div className="dash-ph"><div><h2 id="type-h">By type</h2><p>Share of the {rows.length} {closedView ? "closed" : "open"} {rows.length === 1 ? "incident" : "incidents"}. Pick one to filter.</p></div></div>
           <dl className="inc-types">
             {counts.map(({ t, n }) => (
               <div key={t} className={type === t ? "on" : undefined}>
                 <dt><button type="button" onClick={() => setType(type === t ? "" : t)} aria-pressed={type === t}>{TYPE_LABEL[t]}</button></dt>
-                <dd>{n}</dd>
-                <i aria-hidden="true"><b style={{ width: `${(n / most) * 100}%` }} /></i>
+                <dd>{n} <small>of {rows.length}</small></dd>
+                <i aria-hidden="true"><b style={{ width: `${(n / total) * 100}%` }} /></i>
               </div>
             ))}
           </dl>
@@ -86,7 +88,7 @@ export default function IncidentList({ rows, closedView, head }: { rows: Row[]; 
             <div className="dash-ph"><div><h2 id="stp-h">By step</h2><p>Where the open incidents are</p></div></div>
             <div className="il-bars" aria-label={bySteps.map((s) => `${s.label}: ${s.n}`).join(", ")}>
               {bySteps.map((s) => (
-                <div key={s.label} className={s.n ? "on" : undefined}><b>{s.n}</b><i style={{ height: `${10 + (s.n / stepMost) * 70}px` }} /><small>{s.label}</small></div>
+                <div key={s.label} className={s.n ? "on" : undefined}><b>{s.n}</b><i style={{ height: `${8 + (s.n / stepMost) * 62}%` }} /><small>{s.label}</small></div>
               ))}
             </div>
           </section>

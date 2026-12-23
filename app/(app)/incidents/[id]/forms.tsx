@@ -16,10 +16,23 @@ export type Rule = { code: CriterionCode; result: string; reason: string; answer
 
 const label = (category: string) => CATEGORY[category as Category]?.label ?? category;
 
-export function Step({ n, id, title, tag, children }: { n: number; id: string; title: string; tag?: string; children: React.ReactNode }) {
+/** One response step. A finished step folds to its heading and a one-line
+ *  summary, and opens on click, so the page stays short. */
+export function Step({ n, id, title, tag, done, summary, children }: {
+  n: number; id: string; title: string; tag?: string; done?: boolean; summary?: React.ReactNode; children: React.ReactNode;
+}) {
+  const heading = <h3 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h3>;
+  if (done) {
+    return (
+      <details className="hub-card inc-step ip-fold" id={id} aria-labelledby={`${id}-h`}>
+        <summary>{heading}{summary && <span className="ip-sum">{summary}</span>}</summary>
+        {children}
+      </details>
+    );
+  }
   return (
     <section className="hub-card inc-step" id={id} aria-labelledby={`${id}-h`}>
-      <h3 id={`${id}-h`} className="inv-h"><span className="inc-num" aria-hidden="true">{n}</span>{title}{tag && <span className="inc-chip">{tag}</span>}</h3>
+      {heading}
       {children}
     </section>
   );
@@ -119,7 +132,7 @@ export function ExposureCard({ incidentId, canEdit, linked, linkable, saved, gon
 
   if (!canEdit) {
     return (
-      <Step n={1} id="exposed" title="What was exposed" tag={confirmed ? "Confirmed" : "Not confirmed"}>
+      <Step n={1} id="exposed" title="What was exposed" tag={confirmed ? "Confirmed" : "Not confirmed"} done={confirmed} summary={exposedSummary(exposed.length, linked, people)}>
         {linked.length > 0 && <p className="inv-sub">Linked: {linked.map((s) => `${s.code} ${s.name}`).join(", ")}</p>}
         {exposed.length === 0 ? <p className="inv-sub">The exposed fields have not been confirmed yet.</p> : (
           <>
@@ -136,7 +149,7 @@ export function ExposureCard({ incidentId, canEdit, linked, linkable, saved, gon
   }
 
   return (
-    <Step n={1} id="exposed" title="What was exposed" tag={confirmed ? "Confirmed" : undefined}>
+    <Step n={1} id="exposed" title="What was exposed" tag={confirmed ? "Confirmed" : undefined} done={confirmed && gone.length === 0} summary={exposedSummary(saved.length, linked, people)}>
       <p className="inv-sub">Field names only. Never type real personal data here.</p>
 
       <ul className="inc-sets">
@@ -199,6 +212,10 @@ export function ExposureCard({ incidentId, canEdit, linked, linkable, saved, gon
   );
 }
 
+function exposedSummary(fields: number, linked: LinkedSet[], people: number | null) {
+  return `${fields} ${fields === 1 ? "field" : "fields"} from ${linked.map((s) => s.code).join(", ") || "no data set"} · ${people?.toLocaleString("en-MY") ?? "?"} ${people === 1 ? "person" : "people"} affected`;
+}
+
 // ------------------------------------------------------------ 2. assessment
 export function AssessmentCard({ incidentId, canEdit, confirmed, run, stale, rules }: {
   incidentId: string; canEdit: boolean; confirmed: boolean; run: number; stale: boolean; rules: Rule[];
@@ -219,7 +236,8 @@ export function AssessmentCard({ incidentId, canEdit, confirmed, run, stale, rul
     setAnswers((a) => ({ ...a, [code]: { ...a[code], ...patch } }));
 
   return (
-    <Step n={2} id="assessment" title="Assessment" tag={run ? (stale ? `Run ${run}, out of date` : `Run ${run}`) : undefined}>
+    <Step n={2} id="assessment" title="Assessment" tag={run ? (stale ? `Run ${run}, out of date` : `Run ${run}`) : undefined}
+      done={run > 0 && !stale && !unanswered && !editing} summary={`${rules.filter((r) => r.result === "met").length} of ${rules.length} harm rules met`}>
       {!confirmed && <p className="inv-sub">{canEdit ? "Save step 1 first. The rules check the exposed fields and the number of people." : "Not assessed yet."}</p>}
       {confirmed && !run && !canEdit && <p className="inv-sub">Not assessed yet.</p>}
       {stale && run > 0 && (
@@ -295,7 +313,8 @@ export function DecisionCard({ incidentId, canEdit, ready, run, outOfDate, sugge
   const differs = suggestion && (v.commissioner !== suggestion.commissioner || v.subjects !== suggestion.subjects);
 
   return (
-    <Step n={3} id="decision" title="Decision" tag={current ? (outOfDate ? "Out of date" : "Recorded") : undefined}>
+    <Step n={3} id="decision" title="Decision" tag={current ? (outOfDate ? "Out of date" : "Recorded") : undefined}
+      done={Boolean(current) && !outOfDate && !editing} summary={current ? `${current.text} · ${current.by}` : undefined}>
       {current && (
         <div className={`inc-record${outOfDate ? " old" : ""}`}>
           <b>{current.text}</b>
@@ -345,7 +364,7 @@ export function DecisionCard({ incidentId, canEdit, ready, run, outOfDate, sugge
 }
 
 // ------------------------------------------------------------ for the register
-export function RegisterCard({ incidentId, canEdit, details }: { incidentId: string; canEdit: boolean; details: RegisterDetails }) {
+export function RegisterCard({ incidentId, canEdit, details, early }: { incidentId: string; canEdit: boolean; details: RegisterDetails; early: boolean }) {
   const { state, pending, onSubmit } = useAction(saveRegisterDetails);
   const typed = detailsIn(details).filter((d) => d.typed);
   const read = detailsIn(details).filter((d) => !d.typed);
@@ -353,8 +372,10 @@ export function RegisterCard({ incidentId, canEdit, details }: { incidentId: str
     <div key={d.key} className="wide"><dt>{d.label}</dt><dd className="inc-text">{details[d.key] ?? <span className="inv-muted">{d.typed ? "Not recorded yet" : "No data set linked yet"}</span>}</dd></div>
   ));
   return (
-    <section className="hub-card" id="register" aria-labelledby="register-h">
-      <h3 id="register-h" className="inv-h"><Icon name="book" />Details for the breach register<span className="inc-chip">{typed.filter((d) => details[d.key]).length} of {typed.length} filled in</span></h3>
+    // Folded once it is complete, or while the earlier steps are not done yet.
+    <details className="hub-card ip-fold" id="register" aria-labelledby="register-h" open={!(typed.every((d) => details[d.key]) || early)}>
+      <summary><h3 id="register-h" className="inv-h"><Icon name="book" />Details for the breach register<span className="inc-chip">{typed.filter((d) => details[d.key]).length} of {typed.length} filled in</span></h3>
+        <span className="ip-sum">{typed.every((d) => details[d.key]) ? "Complete" : early ? "Fill these in once the decision is recorded" : "Still to fill in"}</span></summary>
       <p className="inv-sub">The register needs these for every breach, notified or not. A sent Commissioner notice fills in {typed.some((d) => d.key === "root_cause") ? "all but the root cause" : "all of them"}.</p>
       {canEdit ? (
         <form onSubmit={onSubmit} className="ntc-form">
@@ -376,6 +397,6 @@ export function RegisterCard({ incidentId, canEdit, details }: { incidentId: str
           <Message state={state} />
         </form>
       ) : <dl className="ntc-dl">{rows([...typed, ...read])}</dl>}
-    </section>
+    </details>
   );
 }

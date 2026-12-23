@@ -74,12 +74,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     decided: open.filter((x) => ["decided", "notified", "follow_up"].includes(x.stage)).length,
   };
 
+  // Reported per month, last 6 months (open and closed), for the foot of the list.
+  const monthKey = (d: Date) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(d);
+  const months = Array.from({ length: 6 }, (_, k) => { const d = new Date(now); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - 5 + k); return d; })
+    .map((d) => ({ label: new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" }).format(d),
+      n: all.filter((x) => monthKey(new Date(x.row.reported)) === monthKey(d)).length }));
+
   return (
     <main id="main" className="dash il">
       {failed ? (
         <section className="dash-panel il-main"><p role="alert">The incidents could not be loaded. Please refresh the page.</p></section>
       ) : (
-        <IncidentList rows={shown.map((x) => x.row)} closedView={closedView}
+        <IncidentList rows={shown.map((x) => x.row)} closedView={closedView} months={months}
           head={<>
             <div className="dash-ph">
               <div><h1 id="inc-h">Incidents</h1><p>Every reported breach and where it is in the response. {closedView ? "Kept for at least two years." : "Most urgent first."}</p></div>
