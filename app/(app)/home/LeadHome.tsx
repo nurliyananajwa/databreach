@@ -21,6 +21,7 @@ import "./lead.css";
 
 const H = 3.6e6;
 const nf = new Intl.NumberFormat("en-MY");
+const dayMon = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
@@ -190,6 +191,14 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
           <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small>{noticeTotal ? ` on time · ${d.record.onTime} of ${plural(noticeTotal, "notice")}` : " no notice due yet"}</small></b>
           <Breakdown parts={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue now, not sent", n: d.record.overdue }]} />
+          {/* the latest notices sent: as many rows as the panel has spare room
+              for (none on a busy day); the rest wrap out of view */}
+          {d.record.recent.length > 0 && (
+            <ul className="lh-recent" aria-label="Latest notices sent">
+              <li className="lh-recent-h">Latest sent</li>
+              {d.record.recent.map((r, k) => <li key={k}><b>{r.code}</b><span>{dayMon.format(new Date(r.sentAt))}</span><em className={r.late ? "late" : undefined}>{r.late ? "Late" : "On time"}</em></li>)}
+            </ul>
+          )}
         </>}
       </Link>
 

@@ -1,8 +1,11 @@
 // Home's charts: three familiar kinds (an area line, slim columns, one
 // breakdown bar), each answering one plain question. One main colour (blue),
-// rose only for what is late. Drawn as SVG on a fixed grid so lines stay crisp.
-
-const W = 400;
+// rose only for what is late.
+//
+// The charts fill whatever height their panel has: the plot area is
+// positioned in percentages, the line and area are an SVG stretched to it
+// (strokes keep their width), and every label and dot is HTML so text and
+// circles never stretch.
 
 // A whole-number axis: steps of 1 up to 4, then 2, 5, 10...
 function axis(max: number) {
@@ -12,71 +15,63 @@ function axis(max: number) {
   return { end, ticks: Array.from({ length: end / step + 1 }, (_, k) => k * step) };
 }
 
+function Grid({ ticks, end }: { ticks: number[]; end: number }) {
+  return <>{ticks.map((t) => (
+    <span key={t} className={t ? "hc-grid" : "hc-grid base"} style={{ bottom: `${(t / end) * 100}%` }}><small>{t}</small></span>
+  ))}</>;
+}
+
 /** How many breaches began each month: a soft area under a fine line. */
 export function MonthsArea({ months, labels }: { months: number[]; labels: string[] }) {
-  const H = 160, L = 24, R = 10, T = 20, B = 26;
   const { end, ticks } = axis(Math.max(...months));
-  const x = (k: number) => L + (k * (W - L - R)) / Math.max(1, months.length - 1);
-  const y = (n: number) => T + (1 - n / end) * (H - T - B);
-  // gentle curve through the points, never overshooting (monotone in x)
-  const pts = months.map((n, k) => [x(k), y(n)] as const);
-  const line = pts.reduce((p, [px, py], k) => {
-    if (!k) return `M ${px} ${py}`;
-    const [qx, qy] = pts[k - 1]; const mx = (qx + px) / 2;
-    return `${p} C ${mx} ${qy}, ${mx} ${py}, ${px} ${py}`;
-  }, "");
   const last = months.length - 1;
+  const x = (k: number) => (k / Math.max(1, last)) * 100;
+  const y = (n: number) => 100 - (n / end) * 100;
+  // gentle curve between points that never overshoots
+  const line = months.reduce((p, n, k) => {
+    if (!k) return `M ${x(0)} ${y(n)}`;
+    const mx = (x(k - 1) + x(k)) / 2;
+    return `${p} C ${mx} ${y(months[k - 1])}, ${mx} ${y(n)}, ${x(k)} ${y(n)}`;
+  }, "");
   return (
-    <svg className="hc" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={months.map((n, k) => `${labels[k]}: ${n}`).join(", ")}>
-      <defs>
-        <linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".32" /><stop offset="1" stopColor="#3d72e8" stopOpacity="0" /></linearGradient>
-      </defs>
-      {ticks.map((t) => <g key={t}><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} className={t ? "hc-grid" : "hc-base"} /><text x={L - 10} y={y(t) + 4} className="hc-tick" textAnchor="end">{t}</text></g>)}
-      <path d={`${line} L ${x(last)} ${y(0)} L ${x(0)} ${y(0)} Z`} fill="url(#hc-area)" />
-      <path d={line} className="hc-line" />
-      {pts.map(([px, py], k) => (
-        <g key={k}>
-          <circle cx={px} cy={py} r={k === last ? 4.5 : 3.5} className={k === last ? "hc-dot now" : "hc-dot"} />
-          {months[k] > 0 && <text x={px} y={py - 11} textAnchor="middle" className="hc-val">{months[k]}</text>}
-          <text x={px} y={H - 8} textAnchor={k === 0 ? "start" : k === last ? "end" : "middle"} className={k === last ? "hc-tick now" : "hc-tick"}>{labels[k]}</text>
-        </g>
-      ))}
-    </svg>
+    <div className="hc" role="img" aria-label={months.map((n, k) => `${labels[k]}: ${n}`).join(", ")}>
+      <div className="hc-plot">
+        <Grid ticks={ticks} end={end} />
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".32" /><stop offset="1" stopColor="#3d72e8" stopOpacity="0" /></linearGradient></defs>
+          <path d={`${line} L 100 100 L 0 100 Z`} fill="url(#hc-area)" />
+          <path d={line} className="hc-line" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {months.map((n, k) => (
+          <span key={k} className={`hc-pt${k === last ? " now" : ""}`} style={{ left: `${x(k)}%`, top: `${y(n)}%` }}>
+            {n > 0 && <b>{n}</b>}
+          </span>
+        ))}
+      </div>
+      <div className="hc-x">{labels.map((l, k) => <small key={k} className={k === last ? "now" : undefined} style={{ left: `${x(k)}%` }}>{l}</small>)}</div>
+    </div>
   );
 }
 
 /** Where the open breaches are: one slim column per step, rose for the late ones. */
 export function StepColumns({ steps }: { steps: { label: string; n: number; late: number }[] }) {
-  const H = 160, L = 24, R = 4, T = 20, B = 26;
   const { end, ticks } = axis(Math.max(...steps.map((s) => s.n)));
-  const band = (W - L - R) / steps.length, bw = Math.min(34, band * 0.42);
-  const y = (n: number) => T + (1 - n / end) * (H - T - B);
+  const at = (k: number) => ((k + 0.5) / steps.length) * 100;
   return (
-    <svg className="hc" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={steps.map((s) => `${s.label}: ${s.n}${s.late ? `, ${s.late} late` : ""}`).join(", ")}>
-      <defs>
-        <linearGradient id="hc-col" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5a8cf3" /><stop offset="1" stopColor="#2f63de" /></linearGradient>
-        <linearGradient id="hc-late" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#f2577a" /><stop offset="1" stopColor="#e11d48" /></linearGradient>
-      </defs>
-      {ticks.map((t) => <g key={t}><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} className={t ? "hc-grid" : "hc-base"} /><text x={L - 10} y={y(t) + 4} className="hc-tick" textAnchor="end">{t}</text></g>)}
-      {steps.map((s, k) => {
-        const cx = L + band * k + band / 2, x0 = cx - bw / 2;
-        const ok = s.n - s.late;
-        return (
-          <g key={s.label}>
-            {/* rounded top only, 3px: slim, not pill-shaped */}
-            {ok > 0 && <path d={col(x0, y(s.n), bw, y(s.late) - y(s.n), s.late === 0)} fill="url(#hc-col)" />}
-            {s.late > 0 && <path d={col(x0, y(s.late), bw, y(0) - y(s.late), ok === 0)} fill="url(#hc-late)" />}
-            <text x={cx} y={y(s.n) - 8} textAnchor="middle" className={s.n ? "hc-val" : "hc-val zero"}>{s.n}</text>
-            <text x={cx} y={H - 8} textAnchor="middle" className="hc-tick">{s.label}</text>
-          </g>
-        );
-      })}
-    </svg>
+    <div className="hc" role="img" aria-label={steps.map((s) => `${s.label}: ${s.n}${s.late ? `, ${s.late} late` : ""}`).join(", ")}>
+      <div className="hc-plot">
+        <Grid ticks={ticks} end={end} />
+        {steps.map((s, k) => (
+          <span key={s.label} className="hc-col" style={{ left: `${at(k)}%`, height: `${(s.n / end) * 100}%` }}>
+            <b className={s.n ? undefined : "zero"}>{s.n}</b>
+            {s.n - s.late > 0 && <i className="ok" style={{ flexGrow: s.n - s.late }} />}
+            {s.late > 0 && <i className="late" style={{ flexGrow: s.late }} />}
+          </span>
+        ))}
+      </div>
+      <div className="hc-x">{steps.map((s, k) => <small key={s.label} style={{ left: `${at(k)}%` }}>{s.label}</small>)}</div>
+    </div>
   );
-}
-function col(x: number, y: number, w: number, h: number, roundTop: boolean) {
-  const r = roundTop ? Math.min(3, h) : 0;
-  return `M ${x} ${y + h} V ${y + r} Q ${x} ${y} ${x + r} ${y} H ${x + w - r} Q ${x + w} ${y} ${x + w} ${y + r} V ${y + h} Z`;
 }
 
 /** One breakdown bar with its key underneath. */

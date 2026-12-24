@@ -38,7 +38,7 @@
 .lh-side { grid-column: 9 / 13; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .lh-also { flex: none; }
 .lh-figs { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.lh-all { align-self: flex-start; margin-top: 12px; }
+.lh-all { align-self: flex-start; margin-top: 10px; }
 .lh-quiet { font-size: 14.5px; color: var(--muted); }
 
 /* ---- 1  the main panel: clearer glass, one colour wash ---- */
@@ -148,18 +148,28 @@
 .lh-num small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
 .lh-fig-s { margin-top: auto; padding-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
-/* charts (HomeCharts.tsx): fine lines, one blue, rose only for late */
-.hc { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
-.hc-grid { stroke: #7a84a3; stroke-opacity: .16; stroke-dasharray: 2 4; }
-.hc-base { stroke: #7a84a3; stroke-opacity: .45; }
-.hc-tick { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-.hc-tick.now { fill: var(--ink); font-weight: 600; }
-.hc-val { font-size: 13px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
-.hc-val.zero { fill: var(--muted); font-weight: 400; }
+/* charts (HomeCharts.tsx): fine lines, one blue, rose only for late.
+   flex basis 0 + a floor: a chart fills its panel but never makes it taller */
+.hc { flex: 1 1 0; min-height: 150px; display: flex; flex-direction: column; margin-top: 8px; }
+.hc-plot { position: relative; flex: 1; margin: 22px 6px 0 26px; }
+.hc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hc-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed #7a84a333; }
+.hc-grid.base { border-top: 1px solid #7a84a373; }
+.hc-grid small { position: absolute; left: -26px; width: 18px; transform: translateY(-50%); text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hc-x { position: relative; height: 24px; margin: 0 6px 0 26px; }
+.hc-x small { position: absolute; top: 7px; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.hc-x small.now { color: var(--ink); font-weight: 600; }
 .hc-line { fill: none; stroke: #2f63de; stroke-width: 2; stroke-linejoin: round; }
-.hc-dot { fill: #fff; stroke: #2f63de; stroke-width: 2; }
-.hc-dot.now { fill: #2f63de; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 2px 4px #2f63de66); }
-.lh-chart { min-height: 0; }
+.hc-pt { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #2f63de; }
+.hc-pt.now { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #2f63de; box-shadow: 0 0 0 2.5px #fff, 0 2px 6px #2f63de66; }
+.hc-pt b, .hc-col b { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hc-col { position: absolute; bottom: 0; width: 30px; margin-left: -15px; display: flex; flex-direction: column; gap: 2px; }
+.hc-col b.zero { color: var(--muted); font-weight: 400; }
+.hc-col i { border-radius: 3px 3px 0 0; }
+.hc-col i + i { border-radius: 0; }
+.hc-col .ok { background: linear-gradient(180deg, #5a8cf3, #2f63de); }
+.hc-col .late { background: linear-gradient(180deg, #f2577a, #e11d48); }
+.lh-chart .obs-bystep { flex: 1 1 0; min-height: 150px; display: flex; }
 .lh-key { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
 .lh-key i { width: 10px; height: 10px; border-radius: 2px; background: #e11d48; }
 
@@ -188,6 +198,15 @@
 .lh-data > svg { width: 14px; height: 14px; color: var(--muted); }
 
 .lh-notices { flex: 1; }
+/* flex basis 0: the list never makes the panel taller; rows that don't fit
+   wrap into a second column, which the panel clips */
+.lh-recent { flex: 1 1 0; min-height: 0; display: flex; flex-flow: column wrap; overflow: hidden; margin-top: 8px; }
+.lh-recent li { width: 100%; height: 30px; flex: none; display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); border-top: 1px solid #7a84a31f; }
+.lh-recent li.lh-recent-h { display: block; height: 26px; padding-top: 8px; border-top: 0; font-size: 12px; color: var(--muted); }
+.lh-recent li.lh-recent-h + li { border-top: 0; }
+.lh-recent b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.lh-recent em { font-style: normal; font-size: 12px; font-weight: 500; padding: 2px 7px; border-radius: var(--r-tag); color: #2f63de; background: #2f63de14; }
+.lh-recent em.late { color: #c8173f; background: #e11d4814; }
 
 .lh-rows { display: grid; margin-top: auto; padding-top: 12px; }
 .lh-rows li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; border-top: 1px solid #7a84a326; font-size: 12.5px; color: var(--ink-2); }
@@ -202,6 +221,8 @@
   .lh-focus, .lh-side, .lh-figs { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (max-width: 760px) {
+  /* stacked panels have no spare height to fill, so list every latest notice */
+  .lh-recent { flex: none; flex-wrap: nowrap; }
   .lh-focus { padding: 18px; }
   .lh-head .sub span { font-size: 24px; }
   .lh-facts { display: grid; gap: 4px; }
@@ -214,3 +235,9 @@
   .lh-next .dash-cta { width: 100%; justify-content: center; }
   .lh-figs { grid-template-columns: 1fr; }
 }
+
+/* side column: smaller panel titles so the column matches the main panel's height */
+.lh-side .dash-ph h2 { font-size: 19px; }
+.lh-side .dash-ph p { font-size: 12.5px; }
+.lh-side .dash-ph { margin-bottom: 10px; }
+.lh-items small { -webkit-line-clamp: 1; }
