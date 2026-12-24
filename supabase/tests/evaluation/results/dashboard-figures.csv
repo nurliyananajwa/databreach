@@ -3,7 +3,8 @@ Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Compliance Officer,Incidents box,93 open · 46 overdue,93 open · 46 overdue,PASS
 Home,Compliance Officer,Tasks box,19 open · 12 overdue,19 open · 12 overdue,PASS
 Home,Compliance Officer,Data inventory box,8 data sets · 2 without an owner,8 data sets · 2 without an owner,PASS
-Home,Compliance Officer,"Notifications box, same number as the bell on the same page",20+ unread,20+ unread,PASS
+Home,Compliance Officer,"Notifications box, same number as the bell on the same page",23 unread,23 unread,PASS
+Home,Compliance Officer,"Notifications box, unread alerts something can still be done about",200+ unread,23 unread,FAIL
 Home,Compliance Officer,Other open breaches,92 more open breaches,92 more open breaches,PASS
 Home,Compliance Officer,One box for each page this role can open,"Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings","Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings",PASS
 Home,Compliance Officer,"Box ""Report a breach"" opens its page","/report, no error","/report, no error",PASS
@@ -215,7 +216,7 @@ Home,Compliance Officer,No sideways scrolling at 1366 wide with 0 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 0 open,0,0,PASS
 Home,Compliance Officer,0 open: the link to the others,none,none,PASS
 Home,Compliance Officer,0 open: Incidents box,None open,None open,PASS
-Home,Compliance Officer,"0 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"0 open: Notifications box, same number as the bell",no count,no count,PASS
 Home,Compliance Officer,0 open: what it says,No open breach,No open breach,PASS
 Home,Compliance Officer,0 open: the button,Report a breach,Report a breach,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 1 open (pixels to scroll down, sideways)","0,0","0,0",PASS
@@ -223,25 +224,25 @@ Home,Compliance Officer,No sideways scrolling at 1366 wide with 1 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 1 open,0,0,PASS
 Home,Compliance Officer,1 open: the link to the others,none,none,PASS
 Home,Compliance Officer,1 open: Incidents box,1 open,1 open,PASS
-Home,Compliance Officer,"1 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"1 open: Notifications box, same number as the bell",no count,no count,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 2 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 2 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 2 open,0,0,PASS
 Home,Compliance Officer,2 open: the link to the others,1 more open breach,1 more open breach,PASS
 Home,Compliance Officer,2 open: Incidents box,2 open,2 open,PASS
-Home,Compliance Officer,"2 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"2 open: Notifications box, same number as the bell",no count,no count,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 3 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 3 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 3 open,0,0,PASS
 Home,Compliance Officer,3 open: the link to the others,2 more open breaches,2 more open breaches,PASS
 Home,Compliance Officer,3 open: Incidents box,3 open,3 open,PASS
-Home,Compliance Officer,"3 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"3 open: Notifications box, same number as the bell",no count,no count,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 93 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 93 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 93 open,0,0,PASS
 Home,Compliance Officer,93 open: the link to the others,92 more open breaches,92 more open breaches,PASS
 Home,Compliance Officer,93 open: Incidents box,93 open,93 open,PASS
-Home,Compliance Officer,"93 open: Notifications box, same number as the bell",20+ unread,20+ unread,PASS
+Home,Compliance Officer,"93 open: Notifications box, same number as the bell",23 unread,23 unread,PASS
 Home,Compliance Officer,Commissioner notice overdue: code,INC-480,INC-480,PASS
 Home,Compliance Officer,Commissioner notice overdue: time left,4 h overdue,4 h overdue,PASS
 Home,Compliance Officer,Commissioner notice overdue: which notice,Commissioner notice,Commissioner notice,PASS
@@ -280,3 +281,21 @@ Home,Compliance Officer,"Commissioner notice, 10 minutes left: time left",Under 
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: which notice",Commissioner notice,Commissioner notice,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: button",Confirm what was exposed,Confirm what was exposed,PASS
+Home,Compliance Officer,0 unread to act on: Notifications box,no count,no count,PASS
+Home,Compliance Officer,0 unread to act on: the bell,0,0,PASS
+Home,Compliance Officer,1 unread to act on: Notifications box,1 unread,1 unread,PASS
+Home,Compliance Officer,1 unread to act on: the bell,1,1,PASS
+Home,Compliance Officer,20 unread to act on: Notifications box,20 unread,20 unread,PASS
+Home,Compliance Officer,20 unread to act on: the bell,20,20,PASS
+Home,Compliance Officer,21 unread to act on: Notifications box,21 unread,21 unread,PASS
+Home,Compliance Officer,21 unread to act on: the bell,21,21,PASS
+Home,Compliance Officer,200 unread to act on: Notifications box,200 unread,200 unread,PASS
+Home,Compliance Officer,200 unread to act on: the bell,200,200,PASS
+Home,Compliance Officer,201 unread to act on: Notifications box,200+ unread,200+ unread,PASS
+Home,Compliance Officer,201 unread to act on: the bell,200,200,PASS
+Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
+Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: the bell",1,1,PASS
+Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: Notifications box",1 unread,no count,FAIL
+Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: the bell",1,0,FAIL
+Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: Notifications box",30 unread,no count,FAIL
+Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: the bell",30,0,FAIL
