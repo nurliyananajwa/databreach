@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { alertHref, alertLabel, type AlertKind } from "@/lib/incidents";
 import type { Role } from "@/lib/roles";
-import Icon, { type IconName } from "@/components/app/hub/icons";
+import Icon from "@/components/app/hub/icons";
+import { alertTone, ALERT_ICON } from "@/components/app/alert-look";
 import { markAllRead } from "./actions";
 import "./notifications.css";
 
@@ -9,13 +10,8 @@ const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", day: "numeric", 
 
 export type Alert = { id: string; message: string; level: string; kind: AlertKind; incident_id: string | null; report_id: string | null; read_at: string | null; created_at: string };
 
-// A deadline that has passed is red, one under 24 hours is amber (as on the
-// incident page and Home); everything else is a plain tile.
-const tone = (a: Alert) => (a.kind !== "deadline" ? "" : a.level === "overdue" ? "late" : a.level === "warning" ? "warn" : "");
-const ICON: Record<AlertKind, IconName> = {
-  deadline: "clock", new_report: "alert", task: "check", approval: "stamp", returned: "pen", approved: "stamp",
-  report_approval: "chart", report_approved: "chart", report_returned: "chart",
-};
+const tone = alertTone;
+const ICON = ALERT_ICON;
 const GROUPS: { label: string; kinds: AlertKind[] }[] = [
   { label: "Deadlines", kinds: ["deadline"] },
   { label: "New breach reports", kinds: ["new_report"] },

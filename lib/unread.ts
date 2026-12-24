@@ -24,3 +24,21 @@ export async function countUnread(db: Db): Promise<number | null> {
   if (report.error || plain.error || timed.error) return null;
   return (report.count ?? 0) + (plain.count ?? 0) + (timed.count ?? 0);
 }
+
+export type PreviewAlert = { id: string; message: string; level: string; kind: import("@/lib/incidents").AlertKind; incident_id: string | null; report_id: string | null; created_at: string };
+const COLS = "id, message, level, kind, incident_id, report_id, created_at";
+
+/** The newest unread alerts by the same rule, for the bell's preview. The
+ *  newest n of all three groups are always among the newest n of each. */
+export async function latestUnread(db: Db, n = 6): Promise<PreviewAlert[] | null> {
+  const [report, plain, timed] = await Promise.all([
+    db.from("alerts").select(COLS).is("read_at", null).is("incident_id", null).order("created_at", { ascending: false }).limit(n),
+    db.from("alerts").select(`${COLS}, incidents!inner(status)`).is("read_at", null).is("deadline_id", null).neq("incidents.status", "closed").order("created_at", { ascending: false }).limit(n),
+    db.from("alerts").select(`${COLS}, incidents!inner(status), deadlines!inner(status)`).is("read_at", null).neq("incidents.status", "closed").eq("deadlines.status", "open").order("created_at", { ascending: false }).limit(n),
+  ]);
+  if (report.error || plain.error || timed.error) return null;
+  const rows = [...(report.data ?? []), ...(plain.data ?? []), ...(timed.data ?? [])] as unknown as PreviewAlert[];
+  const once = [...new Map(rows.map((r) => [r.id, r])).values()]; // the groups don't overlap; this only guards it
+  return once.sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, n)
+    .map(({ id, message, level, kind, incident_id, report_id, created_at }) => ({ id, message, level, kind, incident_id, report_id, created_at }));
+}
