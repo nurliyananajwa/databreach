@@ -26,8 +26,8 @@ const v = (e, w = "true") => one(`${V} select coalesce(${e},0) from v where ${w}
 const TYPES = { unauthorised_access: "Hacking or unauthorised access", lost_stolen: "Lost or stolen device or paper", wrong_recipient: "Sent to the wrong person", accidental_disclosure: "Accidentally shared or published", malware: "Ransomware or malware", insider_misuse: "Misuse by an insider", other: "Other" };
 const STAGES = { reported: "Reported", assessing: "Assessing", decided: "Decided", notified: "Notified", follow_up: "Follow-up", closed: "Closed" };
 
-// What the Notifications box should say, from the bell at the top of the page ("200+" is as far as Home counts)
-const bell = async (p) => { const n = Number(((await p.locator("a.hub-bell").getAttribute("aria-label")).match(/(\d+) unread/) ?? [])[1] ?? 0); return n > 200 ? "200+ unread" : n ? `${n} unread` : "no count"; };
+// What the Notifications box should say, from the bell at the top of the page
+const bell = async (p) => { const n = Number(((await p.locator("a.hub-bell").getAttribute("aria-label")).match(/(\d+) unread/) ?? [])[1] ?? 0); return n ? `${n} unread` : "no count"; };
 async function compare(p, r) {
   const who = role[r]; let headline;
   // Home
@@ -47,7 +47,7 @@ async function compare(p, r) {
     check("Home", who, "Data inventory box", `${d1} data set${d1 === 1 ? "" : "s"}${d2 ? ` · ${d2} without an owner` : ""}`, await box("Data inventory"));
     // Unread alerts something can still be done about, the rule the bell at the top of the same page follows
     check("Home", who, "Notifications box, same number as the bell on the same page", await bell(p), await box("Notifications"));
-    const live = one("select count(*) from public.alerts a join auth.users u on u.id=a.user_id left join public.incidents i on i.id=a.incident_id left join public.deadlines d on d.id=a.deadline_id where u.email='lead@test.local' and a.read_at is null and coalesce(i.status,'')<>'closed' and (d.id is null or d.status='open')"); check("Home", who, "Notifications box, unread alerts something can still be done about", live > 200 ? "200+ unread" : live ? `${live} unread` : "no count", await box("Notifications"));
+    const live = one("select count(*) from public.alerts a join auth.users u on u.id=a.user_id left join public.incidents i on i.id=a.incident_id left join public.deadlines d on d.id=a.deadline_id where u.email='lead@test.local' and a.read_at is null and coalesce(i.status,'')<>'closed' and (d.id is null or d.status='open')"); check("Home", who, "Notifications box, unread alerts something can still be done about", live ? `${live} unread` : "no count", await box("Notifications"));
     check("Home", who, "Other open breaches", `${n1 - 1} more open breach${n1 === 2 ? "" : "es"}`, (await p.locator(".fp-act .lh-link").innerText()).trim());
     check("Home", who, "One box for each page this role can open", "Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings", (await p.locator(".fp-box b").allInnerTexts()).join(", "));
     for (const [l, u] of await p.locator(".fp-box").evaluateAll((x) => x.map((e) => [e.querySelector("b").textContent, e.getAttribute("href")]))) { await go(p, u); check("Home", who, `Box "${l}" opens its page`, `${u}, no error`, `${new URL(p.url()).pathname}${/Couldn.t load|not found|went wrong/i.test(await p.locator("main").innerText()) ? ", error" : ", no error"}`); }
@@ -139,7 +139,7 @@ async function states(p) {
 }
 
 // How many unread alerts Home and the bell count, against a direct count. Alerts are added by hand for this, and removed after.
-async function unread(p) {
+async function unread(p, m) {
   const who = role.dp_lead, me = sql("select id from auth.users where email='lead@test.local'"), box = p.locator('.fp-box[href="/notifications"] small'), dead = "(select id from public.incidents where status='closed' limit 1)";
   sql(`drop table if exists private.a0; create table private.a0 as select id from public.alerts where user_id='${me}' and read_at is null; update public.alerts set read_at=now() where id in (select id from private.a0)`);
   const add = (n, about) => n && sql(`insert into public.alerts (user_id, incident_id, message, level) select '${me}', ${about}, 'Test alert '||g, (select level from public.alerts limit 1) from generate_series(1,${n}) g`);
@@ -147,8 +147,13 @@ async function unread(p) {
     for (const [closed, live] of [[0, 0], [0, 1], [0, 20], [0, 21], [0, 200], [0, 201], [150, 1], [250, 1], [250, 30]]) {
       sql("delete from public.alerts where message like 'Test alert %'"); add(closed, dead); add(live, "(select id from public.incidents where status<>'closed' limit 1)"); await go(p, "/home");
       const what = `${live} unread to act on${closed ? `, after ${closed} unread about a closed incident` : ""}`, b = Number(((await p.locator("a.hub-bell").getAttribute("aria-label")).match(/(\d+) unread/) ?? [])[1] ?? 0);
-      check("Home", who, `${what}: Notifications box`, live > 200 ? "200+ unread" : live ? `${live} unread` : "no count", (await box.count()) ? (await box.innerText()).trim() : "no count"); check("Home", who, `${what}: the bell`, Math.min(live, 200), b);
+      check("Home", who, `${what}: Notifications box`, live ? `${live} unread` : "no count", (await box.count()) ? (await box.innerText()).trim() : "no count"); check("Home", who, `${what}: the bell`, live, b);
     }
+    // Alerts about a saved report have no incident. Made through the system's own actions: Farid prepares a report, Najwa sends it back.
+    sql("delete from public.alerts where message like 'Test alert %'"); const as = (mail, q) => sql(`begin; select set_config('request.jwt.claims', jsonb_build_object('sub',(select id from auth.users where email='${mail}'),'role','authenticated')::text, true); set local role authenticated; ${q}; commit;`), ring = async (x) => { await go(x, "/home"); return Number(((await x.locator("a.hub-bell").getAttribute("aria-label")).match(/(\d+) unread/) ?? [])[1] ?? 0); };
+    const before = await ring(m), id = (as("lead@test.local", "select public.prepare_report(current_date-30, current_date, null, null, 'For the test')"), sql("select id from public.reports order by prepared_at desc limit 1"));
+    check("Home", role.manager, "A report waits for approval: the bell goes up by one", before + 1, await ring(m));
+    as("manager@test.local", `select public.return_report('${id}', 'Please add more detail')`); check("Home", who, "A report was sent back: the bell", 1, await ring(p)); check("Home", who, "A report was sent back: Notifications box", "1 unread", (await box.count()) ? (await box.innerText()).trim() : "no count");
   } finally { sql("delete from public.alerts where message like 'Test alert %'; update public.alerts set read_at=null where id in (select id from private.a0); drop table private.a0"); }
 }
 
@@ -167,7 +172,7 @@ async function time(browser) {
 }
 (async () => {
   const browser = await chromium.launch(), what = process.argv[2] ?? "all";
-  if (what !== "time") { const p = await Promise.all(["dp_lead", "manager"].map((r) => person(browser, r))); await compare(p[0], "dp_lead"); await compare(p[1], "manager"); await states(p[0]); await unread(p[0]); fs.writeFileSync(`${DIR}/${process.argv[3] ?? "out-figures"}.json`, JSON.stringify(out, null, 1)); console.log("figures", out.filter((x) => x.result === "PASS").length, "of", out.length); for (const x of out.filter((x) => x.result === "FAIL")) console.log("FAIL", x.page, "|", x.who, "|", x.figure, "| SQL", x.sql, "| screen", x.screen); }
+  if (what !== "time") { const p = await Promise.all(["dp_lead", "manager"].map((r) => person(browser, r))); await compare(p[0], "dp_lead"); await compare(p[1], "manager"); await states(p[0]); await unread(p[0], p[1]); fs.writeFileSync(`${DIR}/${process.argv[3] ?? "out-figures"}.json`, JSON.stringify(out, null, 1)); console.log("figures", out.filter((x) => x.result === "PASS").length, "of", out.length); for (const x of out.filter((x) => x.result === "FAIL")) console.log("FAIL", x.page, "|", x.who, "|", x.figure, "| SQL", x.sql, "| screen", x.screen); }
   if (what !== "figures") { const rows = await time(browser); fs.writeFileSync(`${DIR}/out-times.json`, JSON.stringify(rows, null, 1)); console.table(rows); }
   await browser.close();
 })();
