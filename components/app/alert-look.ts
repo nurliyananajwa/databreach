@@ -15,7 +15,7 @@ export const ALERT_ICON: Record<AlertKind, IconName> = {
 export function alertTitle(a: { kind: AlertKind; level: string; message: string }) {
   switch (a.kind) {
     case "deadline": return a.level === "overdue" ? "Notice overdue" : a.level === "warning" ? "Notice due within 24 hours" : "Notice due soon";
-    case "task": return /task done/i.test(a.message) ? "Task done" : "New task";
+    case "task": return /^[A-Z]+-\d+:\s*task done by /i.test(a.message) ? "Task done" : "New task";
     case "new_report": return "New breach reported";
     case "approval": return "Notice waiting for approval";
     case "returned": return "Notice sent back";
@@ -34,8 +34,9 @@ export function alertDetail(a: { kind: AlertKind; message: string; incident: { c
   const breach = a.incident ? `${a.incident.code} · ${a.incident.title}` : null;
   if (a.kind === "deadline" && a.notice && breach) return `${NOTICE[a.notice] ?? "Notice"} for ${breach}`;
   if (a.kind === "task") {
+    const code = a.incident?.code ?? a.message.match(/^([A-Z]+-\d+):/)?.[1];
     const t = a.message.replace(/^[A-Z]+-\d+:\s*/, "").replace(/^new task for you:\s*/i, "").replace(/^task done by /i, "Done by ");
-    return a.incident ? `${a.incident.code} · ${t}` : t;
+    return code ? `${code} · ${t}` : t;
   }
   if (breach) return breach;
   // no breach to name: the message, without shouting

@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // The team, as initials in the middle of the bar (RLS: lead roles may read profiles).
   const { data: teamRows } = me.role === "staff" ? { data: [] } : await db.from("profiles").select("id, full_name").eq("is_active", true).order("full_name").limit(12);
   const team = (teamRows ?? []) as { id: string; full_name: string }[];
-  const unread = await countUnread(db);
+  const unread = await countUnread(db, me.role === "staff");
 
   return (
     <div className="hub">

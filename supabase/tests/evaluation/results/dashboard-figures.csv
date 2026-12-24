@@ -1,18 +1,82 @@
 page,who,figure,sql,screen,result
+Bell preview,Staff,"Bell, unread alerts something can still be done about",6,6,PASS
+Bell preview,Staff,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Staff,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Staff,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Staff,"Times of the rows, newest first","1798015933.475,1797337801.594,1785170084.782,1785169724.778,1780028094.525,1767610720.853","1798015933.475,1797337801.594,1785170084.782,1785169724.778,1780028094.525,1767610720.853",PASS
+Bell preview,Staff,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Staff,Line under the rows,none,none,PASS
+Bell preview,Staff,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Staff,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Staff,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Staff,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Staff,Rows whose page does not open,none,none,PASS
+Bell preview,Staff,View all notifications,Notifications,Notifications,PASS
+Bell preview,Staff,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Bell preview,Compliance Officer,"Bell, unread alerts something can still be done about",234,234,PASS
+Bell preview,Compliance Officer,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Compliance Officer,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Compliance Officer,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Compliance Officer,"Times of the rows, newest first","1798081613.789,1798077764.756,1798068172.707,1798058534.673,1798055105.639,1798053379.624","1798081613.789,1798077764.756,1798068172.707,1798058534.673,1798055105.639,1798053379.624",PASS
+Bell preview,Compliance Officer,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Compliance Officer,Line under the rows,Showing the newest 6 of 234 unread,Showing the newest 6 of 234 unread,PASS
+Bell preview,Compliance Officer,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Compliance Officer,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Compliance Officer,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Compliance Officer,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Compliance Officer,Rows whose page does not open,none,none,PASS
+Bell preview,Compliance Officer,View all notifications,Notifications,Notifications,PASS
+Bell preview,Compliance Officer,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Bell preview,Manager,"Bell, unread alerts something can still be done about",129,129,PASS
+Bell preview,Manager,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Manager,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Manager,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Manager,"Times of the rows, newest first","1798080237.782,1798068172.707,1798054385.632,1798045642.602,1798024212.486,1798012948.443","1798080237.782,1798068172.707,1798054385.632,1798045642.602,1798024212.486,1798012948.443",PASS
+Bell preview,Manager,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Manager,Line under the rows,Showing the newest 6 of 129 unread,Showing the newest 6 of 129 unread,PASS
+Bell preview,Manager,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Manager,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Manager,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Manager,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Manager,Rows whose page does not open,none,none,PASS
+Bell preview,Manager,View all notifications,Notifications,Notifications,PASS
+Bell preview,Manager,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
+Home,Compliance Officer,Past a time limit at step Confirm,11,11,PASS
+Home,Compliance Officer,Open incidents at step Assess,22,22,PASS
+Home,Compliance Officer,Past a time limit at step Assess,21,21,PASS
+Home,Compliance Officer,Open incidents at step Decide,0,0,PASS
+Home,Compliance Officer,Past a time limit at step Decide,0,0,PASS
+Home,Compliance Officer,Open incidents at step Notify,16,16,PASS
+Home,Compliance Officer,Past a time limit at step Notify,14,14,PASS
+Home,Compliance Officer,Open incidents at step Done,41,41,PASS
+Home,Compliance Officer,Past a time limit at step Done,0,0,PASS
+Home,Compliance Officer,"Step chart, numbers printed on the columns","14,22,0,16,41","14,22,0,16,41",PASS
+Home,Compliance Officer,"Step chart, open incidents in the heading",93,93,PASS
+Home,Compliance Officer,"Step chart, column heights (within 1.5% of the track)",true,true,PASS
+Home,Compliance Officer,"Step chart, late part of each column (within 3%)",true,true,PASS
+Home,Compliance Officer,Breaches begun in each of the last 6 months,"Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113","Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113",PASS
+Home,Compliance Officer,"Month chart, heading",196 breaches in 6 months,196 breaches in 6 months,PASS
+Home,Compliance Officer,"Month chart, numbers printed on the points","18,16,14,22,13,113","18,16,14,22,13,113",PASS
+Home,Compliance Officer,"Month chart, heights of the points (within 1.5 pixels)",true,true,PASS
+Home,Compliance Officer,"Register box, notices sent within 72 hours",79% sent within 72 hours · 246 of 309,79% sent within 72 hours · 246 of 309,PASS
+Home,Compliance Officer,"Register box, on time, late, overdue","246,17,46","246,17,46",PASS
+Home,Compliance Officer,"Register box, what a screen reader is told","Sent on time: 246, Sent late: 17, Overdue, not sent: 46","Sent on time: 246, Sent late: 17, Overdue, not sent: 46",PASS
+Home,Compliance Officer,"Register box, length of the bars (within 2%)",true,true,PASS
 Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Compliance Officer,Incidents box,93 open · 46 overdue,93 open · 46 overdue,PASS
 Home,Compliance Officer,Tasks box,19 open · 12 overdue,19 open · 12 overdue,PASS
-Home,Compliance Officer,Data inventory box,8 data sets · 2 without an owner,8 data sets · 2 without an owner,PASS
+Home,Compliance Officer,Data inventory box,2 of 8 with no owner,2 of 8 with no owner,PASS
 Home,Compliance Officer,"Notifications box, same number as the bell on the same page",234 unread,234 unread,PASS
 Home,Compliance Officer,"Notifications box, unread alerts something can still be done about",234 unread,234 unread,PASS
 Home,Compliance Officer,Other open breaches,92 more open breaches,92 more open breaches,PASS
-Home,Compliance Officer,One box for each page this role can open,"Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings","Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings",PASS
-Home,Compliance Officer,"Box ""Report a breach"" opens its page","/report, no error","/report, no error",PASS
+Home,Compliance Officer,One box for each page this role can open,"Incidents, Breach register, Reports, Report a breach, Data inventory, Tasks, Notifications, Settings","Incidents, Breach register, Reports, Report a breach, Data inventory, Tasks, Notifications, Settings",PASS
 Home,Compliance Officer,"Box ""Incidents"" opens its page","/incidents, no error","/incidents, no error",PASS
-Home,Compliance Officer,"Box ""Data inventory"" opens its page","/inventory, no error","/inventory, no error",PASS
-Home,Compliance Officer,"Box ""Tasks"" opens its page","/tasks, no error","/tasks, no error",PASS
 Home,Compliance Officer,"Box ""Breach register"" opens its page","/register, no error","/register, no error",PASS
 Home,Compliance Officer,"Box ""Reports"" opens its page","/reports, no error","/reports, no error",PASS
+Home,Compliance Officer,"Box ""Report a breach"" opens its page","/report, no error","/report, no error",PASS
+Home,Compliance Officer,"Box ""Data inventory"" opens its page","/inventory, no error","/inventory, no error",PASS
+Home,Compliance Officer,"Box ""Tasks"" opens its page","/tasks, no error","/tasks, no error",PASS
 Home,Compliance Officer,"Box ""Notifications"" opens its page","/notifications, no error","/notifications, no error",PASS
 Home,Compliance Officer,"Box ""Settings"" opens its page","/settings, no error","/settings, no error",PASS
 Incidents,Compliance Officer,Open,93,93,PASS
@@ -215,7 +279,7 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 0 open (pixels to scroll
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 0 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 0 open,0,0,PASS
 Home,Compliance Officer,0 open: the link to the others,none,none,PASS
-Home,Compliance Officer,0 open: Incidents box,None open,None open,PASS
+Home,Compliance Officer,0 open: Incidents box,0 open,0 open,PASS
 Home,Compliance Officer,"0 open: Notifications box, same number as the bell",no count,no count,PASS
 Home,Compliance Officer,0 open: what it says,No open breach,No open breach,PASS
 Home,Compliance Officer,0 open: the button,Report a breach,Report a breach,PASS
@@ -246,59 +310,85 @@ Home,Compliance Officer,"93 open: Notifications box, same number as the bell",23
 Home,Compliance Officer,Commissioner notice overdue: code,INC-480,INC-480,PASS
 Home,Compliance Officer,Commissioner notice overdue: time left,4 h overdue,4 h overdue,PASS
 Home,Compliance Officer,Commissioner notice overdue: which notice,Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,Commissioner notice overdue: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, current step","Confirm, done | Assess, done | Decide, done | Notify, current step",PASS
 Home,Compliance Officer,Commissioner notice overdue: step,Step 4 of 4,Step 4 of 4,PASS
 Home,Compliance Officer,Commissioner notice overdue: button,Notify,Notify,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: code",INC-500,INC-500,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: time left",68 h left,68 h left,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: the four steps","Confirm, current step | Assess | Decide | Notify","Confirm, current step | Assess | Decide | Notify",PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: button",Confirm what was exposed,Confirm what was exposed,PASS
 Home,Compliance Officer,People affected still to be told: code,INC-492,INC-492,PASS
 Home,Compliance Officer,People affected still to be told: time left,6 days left,6 days left,PASS
 Home,Compliance Officer,People affected still to be told: which notice,Notice to the people affected,Notice to the people affected,PASS
+Home,Compliance Officer,People affected still to be told: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,People affected still to be told: step,All four steps done,All four steps done,PASS
 Home,Compliance Officer,Only further information left: code,INC-474,INC-474,PASS
 Home,Compliance Officer,Only further information left: time left,25 days left,25 days left,PASS
 Home,Compliance Officer,Only further information left: which notice,Further information,Further information,PASS
+Home,Compliance Officer,Only further information left: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,Only further information left: step,All four steps done,All four steps done,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: code",INC-482,INC-482,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: what it says",All notices sent,All notices sent,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: the four steps","Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,"Everything sent, not closed yet: step",All four steps done,All four steps done,PASS
 Home,Compliance Officer,No notice needed: code,INC-496,INC-496,PASS
 Home,Compliance Officer,No notice needed: what it says,No notice needed,No notice needed,PASS
+Home,Compliance Officer,No notice needed: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,No notice needed: step,All four steps done,All four steps done,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: code",INC-495,INC-495,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: time left",56 h left,56 h left,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: the four steps","Confirm, done | Assess, current step | Decide | Notify","Confirm, done | Assess, current step | Decide | Notify",PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: button",Assess the harm,Assess the harm,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: code",INC-475,INC-475,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: what it says",No time limit running,No time limit running,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: the four steps","Confirm, done | Assess, current step | Decide | Notify","Confirm, done | Assess, current step | Decide | Notify",PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: button",Assess the harm,Assess the harm,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: code",INC-500,INC-500,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: time left",Under 1 h left,Under 1 h left,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: the four steps","Confirm, current step | Assess | Decide | Notify","Confirm, current step | Assess | Decide | Notify",PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: button",Confirm what was exposed,Confirm what was exposed,PASS
 Home,Compliance Officer,0 unread to act on: Notifications box,no count,no count,PASS
 Home,Compliance Officer,0 unread to act on: the bell,0,0,PASS
+Bell preview,Compliance Officer,"0 unread to act on: rows, newest first",You're all caught up,You're all caught up,PASS
 Home,Compliance Officer,1 unread to act on: Notifications box,1 unread,1 unread,PASS
 Home,Compliance Officer,1 unread to act on: the bell,1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on: rows, newest first",Test alert 1,Test alert 1,PASS
 Home,Compliance Officer,20 unread to act on: Notifications box,20 unread,20 unread,PASS
 Home,Compliance Officer,20 unread to act on: the bell,20,20,PASS
+Bell preview,Compliance Officer,"20 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
 Home,Compliance Officer,21 unread to act on: Notifications box,21 unread,21 unread,PASS
 Home,Compliance Officer,21 unread to act on: the bell,21,21,PASS
+Bell preview,Compliance Officer,"21 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
 Home,Compliance Officer,200 unread to act on: Notifications box,200 unread,200 unread,PASS
 Home,Compliance Officer,200 unread to act on: the bell,200,200,PASS
+Bell preview,Compliance Officer,"200 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
 Home,Compliance Officer,201 unread to act on: Notifications box,201 unread,201 unread,PASS
 Home,Compliance Officer,201 unread to act on: the bell,201,201,PASS
+Bell preview,Compliance Officer,"201 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
 Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
 Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: the bell",1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
 Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
 Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: the bell",1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
 Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: Notifications box",30 unread,30 unread,PASS
 Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: the bell",30,30,PASS
+Bell preview,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
 Home,Manager,A report waits for approval: the bell goes up by one,130,130,PASS
 Home,Compliance Officer,A report was sent back: the bell,1,1,PASS
 Home,Compliance Officer,A report was sent back: Notifications box,1 unread,1 unread,PASS
+Bell preview,Compliance Officer,A report was sent back: the row,/reports/44f95b43-f920-48a0-b36f-1b4536708beb DBR sent back,/reports/44f95b43-f920-48a0-b36f-1b4536708beb DBR sent back,PASS
+Bell preview,Compliance Officer,A report was sent back: the row opens the report,"opened, preview closed","opened, preview closed",PASS
+Bell preview,Manager,"A new task called ""Check the task done list""",New task,New task,PASS
+Bell preview,Compliance Officer,A task given to someone is finished,Task done,Task done,PASS
+Bell preview,Compliance Officer,An alert from 2 hours ago (0 days back in Malaysia) says when,2 h ago,2 h ago,PASS
+Bell preview,Compliance Officer,An alert from 20 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
+Bell preview,Compliance Officer,An alert from 30 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
+Bell preview,Compliance Officer,An alert from 47 hours ago (2 days back in Malaysia) says when,22 Dec,22 Dec,PASS
