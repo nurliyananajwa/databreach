@@ -10,8 +10,9 @@ from pathlib import Path
 
 from nlp import REPORT, UNCLEAR, find_temperature, new_model, question_examples, read, softmax, type_examples
 
-# The same limits as lib/assistant/understand.ts. They were chosen on the training
-# examples (5-fold), before the test messages were used.
+# The same limits as lib/assistant/understand.ts, chosen on the training examples
+# (choose_limit.py). The questions limit was 0.50 in the first round (runs/1-...): it was
+# raised after that test, so questions-test-2.csv was written afterwards as a fresh check.
 SURE = {"type": 0.60, "question": 0.60}
 
 
