@@ -1,27 +1,40 @@
 page,who,figure,sql,screen,result
 Home,Compliance Officer,Open incidents,93,93,PASS
 Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
+Home,Compliance Officer,Past a time limit at step Confirm,11,11,PASS
 Home,Compliance Officer,Open incidents at step Assess,22,22,PASS
+Home,Compliance Officer,Past a time limit at step Assess,21,21,PASS
 Home,Compliance Officer,Open incidents at step Decide,0,0,PASS
+Home,Compliance Officer,Past a time limit at step Decide,0,0,PASS
 Home,Compliance Officer,Open incidents at step Notify,16,16,PASS
+Home,Compliance Officer,Past a time limit at step Notify,14,14,PASS
 Home,Compliance Officer,Open incidents at step Done,41,41,PASS
+Home,Compliance Officer,Past a time limit at step Done,0,0,PASS
+Home,Compliance Officer,"Step chart, numbers printed on the columns","14,22,0,16,41","14,22,0,16,41",PASS
+Home,Compliance Officer,"Step chart, open incidents in the heading",93,93,PASS
+Home,Compliance Officer,"Step chart, key for the late colour",true,true,PASS
+Home,Compliance Officer,"Step chart, column heights","14,22,0,16,41","14,22,0,16,41",PASS
+Home,Compliance Officer,"Step chart, late part of each column (within 3%)",true,true,PASS
+Home,Compliance Officer,Breaches begun in each of the last 6 months,"Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113","Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113",PASS
+Home,Compliance Officer,"Month chart, heading",196 in the last 6 months · 113 this month,196 in the last 6 months · 113 this month,PASS
+Home,Compliance Officer,"Month chart, numbers printed on the points","18,16,14,22,13,113","18,16,14,22,13,113",PASS
+Home,Compliance Officer,"Month chart, heights of the points (within 1.5 pixels)",true,true,PASS
+Home,Compliance Officer,"Latest notices sent, newest first",INC-492 24 Dec On time | INC-488 23 Dec On time | INC-486 23 Dec On time | INC-484 23 Dec On time,INC-492 24 Dec On time | INC-488 23 Dec On time | INC-486 23 Dec On time | INC-484 23 Dec On time,PASS
+Home,Compliance Officer,"Fits a 1440 by 900 screen (pixels to scroll down, sideways)","0,0","159,0",FAIL
 Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Compliance Officer,Says that a task is overdue,true,true,PASS
 Home,Compliance Officer,Overdue tasks,12,12,PASS
 Home,Compliance Officer,Does not call an overdue breach finished,false,false,PASS
 Home,Compliance Officer,Commissioner notices sent on time,246,246,PASS
-Home,Compliance Officer,Commissioner notices on time (large figure),79% on time · 246 of 309,79% on time · 246 of 309,PASS
-Home,Compliance Officer,"Hours to tell the Commissioner, one mark for each notice sent",263,263,PASS
-Home,Compliance Officer,Marks shown as late,17,17,PASS
-Home,Compliance Officer,Usual hours to tell the Commissioner (the middle value),27,27,PASS
-Home,Compliance Officer,"Data sets listed: most sensitive fields first, then most records",Staff records 100 records | Leave records 100 records | Payroll records 100 records,Staff records 100 records | Leave records 100 records | Payroll records 100 records,PASS
+Home,Compliance Officer,Commissioner notices on time (large figure),79% on time · 246 of 309 notices,79% on time · 246 of 309 notices,PASS
 Home,Compliance Officer,Commissioner notices sent late,17,17,PASS
 Home,Compliance Officer,Commissioner notices overdue now,46,46,PASS
+Home,Compliance Officer,"Notices bar, share of each part (within 2%)",true,true,PASS
 Home,Compliance Officer,Incidents not assessed yet,14,14,PASS
 Home,Compliance Officer,Active data sets,8,8,PASS
+Home,Compliance Officer,Records kept,800,800,PASS
 Home,Compliance Officer,Data sets without an owner,2,2,PASS
 Home,Compliance Officer,Sensitive fields,2,2,PASS
-Home,Compliance Officer,All fields,23,23,PASS
 Incidents,Compliance Officer,Open,93,93,PASS
 Incidents,Compliance Officer,Overdue,46,46,PASS
 Incidents,Compliance Officer,Not assessed,14,14,PASS
@@ -41,6 +54,8 @@ Register,Compliance Officer,Breaches recorded,500,500,PASS
 Register,Compliance Officer,Rows in the register,500,500,PASS
 Register,Compliance Officer,Told in time,246,246,PASS
 Register,Compliance Officer,"Told in time, out of",279,279,PASS
+Home and Register,Compliance Officer,On time: the same number on both,246,246,PASS
+Home and Register,Compliance Officer,"Out of: Register's number, plus the ones only Home counts, less the ones not due yet",309,309,PASS
 Register,Compliance Officer,Told late,17,17,PASS
 Register,Compliance Officer,People affected,556598,556598,PASS
 Register,Compliance Officer,Notified (view),263,263,PASS
@@ -48,27 +63,27 @@ Register,Compliance Officer,Register only (view),185,185,PASS
 Tasks,Compliance Officer,Open tasks,19,19,PASS
 Tasks,Compliance Officer,Overdue tasks,12,12,PASS
 Tasks,Compliance Officer,Finished tasks,468,468,PASS
-"Reports, this year",Compliance Officer,Incidents,289,289,PASS
+"Reports, this year",Compliance Officer,Incidents,290,290,PASS
 "Reports, this year",Compliance Officer,Open,71,71,PASS
-"Reports, this year",Compliance Officer,Closed,218,218,PASS
+"Reports, this year",Compliance Officer,Closed,219,219,PASS
 "Reports, this year",Compliance Officer,Commissioner told in time,143,143,PASS
 "Reports, this year",Compliance Officer,Commissioner notice required,159,159,PASS
 "Reports, this year",Compliance Officer,Told late,4,4,PASS
 "Reports, this year",Compliance Officer,Not told yet,12,12,PASS
 "Reports, this year",Compliance Officer,Decision pending or out of date,21,21,PASS
-"Reports, this year",Compliance Officer,Register only,109,109,PASS
-"Reports, this year",Compliance Officer,People affected,328101,328101,PASS
+"Reports, this year",Compliance Officer,Register only,110,110,PASS
+"Reports, this year",Compliance Officer,People affected,328995,328995,PASS
 "Reports, this year",Compliance Officer,Sensitive data,38,38,PASS
-"Reports, this year",Compliance Officer,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, this year",Compliance Officer,Every month in the chart,"18,17,13,15,20,11,18,16,14,22,13,113","18,17,13,15,20,11,18,16,14,22,13,113",PASS
 "Reports, this year",Compliance Officer,Type: Hacking or unauthorised access,49,49,PASS
-"Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,44,44,PASS
+"Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,45,45,PASS
 "Reports, this year",Compliance Officer,Type: Sent to the wrong person,39,39,PASS
 "Reports, this year",Compliance Officer,Type: Accidentally shared or published,32,32,PASS
 "Reports, this year",Compliance Officer,Type: Ransomware or malware,43,43,PASS
 "Reports, this year",Compliance Officer,Type: Misuse by an insider,48,48,PASS
 "Reports, this year",Compliance Officer,Type: Other,34,34,PASS
 "Reports, this year",Compliance Officer,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,33,44","1,2,8,0,0,33,44",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
 "Reports, this year",Compliance Officer,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
 "Reports, this year",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
 "Reports, this year",Compliance Officer,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
@@ -79,7 +94,7 @@ Tasks,Compliance Officer,Finished tasks,468,468,PASS
 "Reports, this year",Compliance Officer,Stage: Decided,44,44,PASS
 "Reports, this year",Compliance Officer,Stage: Notified,6,6,PASS
 "Reports, this year",Compliance Officer,Stage: Follow-up,10,10,PASS
-"Reports, this year",Compliance Officer,Stage: Closed,218,218,PASS
+"Reports, this year",Compliance Officer,Stage: Closed,219,219,PASS
 "Reports, three years",Compliance Officer,Incidents,500,500,PASS
 "Reports, three years",Compliance Officer,Open,93,93,PASS
 "Reports, three years",Compliance Officer,Closed,407,407,PASS
@@ -91,7 +106,7 @@ Tasks,Compliance Officer,Finished tasks,468,468,PASS
 "Reports, three years",Compliance Officer,Register only,185,185,PASS
 "Reports, three years",Compliance Officer,People affected,556598,556598,PASS
 "Reports, three years",Compliance Officer,Sensitive data,63,63,PASS
-"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113",PASS
 "Reports, three years",Compliance Officer,Type: Hacking or unauthorised access,76,76,PASS
 "Reports, three years",Compliance Officer,Type: Lost or stolen device or paper,80,80,PASS
 "Reports, three years",Compliance Officer,Type: Sent to the wrong person,68,68,PASS
@@ -154,27 +169,27 @@ Audit log,Manager,Changes in the last 24 hours,162,162,PASS
 Tasks,Manager,Open tasks,19,19,PASS
 Tasks,Manager,Overdue tasks,12,12,PASS
 Tasks,Manager,Finished tasks,468,468,PASS
-"Reports, this year",Manager,Incidents,289,289,PASS
+"Reports, this year",Manager,Incidents,290,290,PASS
 "Reports, this year",Manager,Open,71,71,PASS
-"Reports, this year",Manager,Closed,218,218,PASS
+"Reports, this year",Manager,Closed,219,219,PASS
 "Reports, this year",Manager,Commissioner told in time,143,143,PASS
 "Reports, this year",Manager,Commissioner notice required,159,159,PASS
 "Reports, this year",Manager,Told late,4,4,PASS
 "Reports, this year",Manager,Not told yet,12,12,PASS
 "Reports, this year",Manager,Decision pending or out of date,21,21,PASS
-"Reports, this year",Manager,Register only,109,109,PASS
-"Reports, this year",Manager,People affected,328101,328101,PASS
+"Reports, this year",Manager,Register only,110,110,PASS
+"Reports, this year",Manager,People affected,328995,328995,PASS
 "Reports, this year",Manager,Sensitive data,38,38,PASS
-"Reports, this year",Manager,Every month in the chart,"17,17,13,16,19,11,18,16,14,22,13,113","17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, this year",Manager,Every month in the chart,"18,17,13,15,20,11,18,16,14,22,13,113","18,17,13,15,20,11,18,16,14,22,13,113",PASS
 "Reports, this year",Manager,Type: Hacking or unauthorised access,49,49,PASS
-"Reports, this year",Manager,Type: Lost or stolen device or paper,44,44,PASS
+"Reports, this year",Manager,Type: Lost or stolen device or paper,45,45,PASS
 "Reports, this year",Manager,Type: Sent to the wrong person,39,39,PASS
 "Reports, this year",Manager,Type: Accidentally shared or published,32,32,PASS
 "Reports, this year",Manager,Type: Ransomware or malware,43,43,PASS
 "Reports, this year",Manager,Type: Misuse by an insider,48,48,PASS
 "Reports, this year",Manager,Type: Other,34,34,PASS
 "Reports, this year",Manager,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
-"Reports, this year",Manager,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,33,44","1,2,8,0,0,33,44",PASS
+"Reports, this year",Manager,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
 "Reports, this year",Manager,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
 "Reports, this year",Manager,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
 "Reports, this year",Manager,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
@@ -185,7 +200,7 @@ Tasks,Manager,Finished tasks,468,468,PASS
 "Reports, this year",Manager,Stage: Decided,44,44,PASS
 "Reports, this year",Manager,Stage: Notified,6,6,PASS
 "Reports, this year",Manager,Stage: Follow-up,10,10,PASS
-"Reports, this year",Manager,Stage: Closed,218,218,PASS
+"Reports, this year",Manager,Stage: Closed,219,219,PASS
 "Reports, three years",Manager,Incidents,500,500,PASS
 "Reports, three years",Manager,Open,93,93,PASS
 "Reports, three years",Manager,Closed,407,407,PASS
@@ -197,7 +212,7 @@ Tasks,Manager,Finished tasks,468,468,PASS
 "Reports, three years",Manager,Register only,185,185,PASS
 "Reports, three years",Manager,People affected,556598,556598,PASS
 "Reports, three years",Manager,Sensitive data,63,63,PASS
-"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,15,17,17,13,16,19,11,18,16,14,22,13,113",PASS
+"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113",PASS
 "Reports, three years",Manager,Type: Hacking or unauthorised access,76,76,PASS
 "Reports, three years",Manager,Type: Lost or stolen device or paper,80,80,PASS
 "Reports, three years",Manager,Type: Sent to the wrong person,68,68,PASS
@@ -222,11 +237,15 @@ Inventory,Manager,Active data sets,8,8,PASS
 Inventory,Manager,With sensitive data,2,2,PASS
 Inventory,Manager,Without an owner,2,2,PASS
 Inventory,Manager,Fields listed,23,23,PASS
-Home,Compliance Officer,299 of 300 notices on time is not called 100%,99% on time · 299 of 300,99% on time · 299 of 300,PASS
-Home,Compliance Officer,299 of 300: one mark is late,1,1,PASS
-Home,Compliance Officer,"One notice, sent at 72 h 20 min",took 73 h,took 73 h,PASS
-Home,Compliance Officer,One late notice: on time,0% on time · 0 of 1,0% on time · 0 of 1,PASS
-Home,Compliance Officer,"One notice, sent at 71 h 50 min",took 72 h,took 72 h,PASS
-Home,Compliance Officer,Sent at 71 h 50 min is not marked late,0,0,PASS
-Home,Compliance Officer,"Two notices, one either side of the limit",took 72 h and 73 h,took 72 h and 73 h,PASS
-Home,Compliance Officer,"Three notices, the middle one at 72 h 20 min",usually 73 h,usually 73 h,PASS
+Home,Compliance Officer,299 of 300 notices on time: large figure,99% on time · 299 of 300 notices,99% on time · 299 of 300 notices,PASS
+Home,Compliance Officer,"299 of 300 notices on time: on time, late, overdue","299,1,0","299,1,0",PASS
+Home,Compliance Officer,299 of 300 notices on time: parts of the bar,"ok,late","ok,late",PASS
+Home,Compliance Officer,"One notice, sent at 72 h 20 min: large figure",0% on time · 0 of 1 notice,0% on time · 0 of 1 notice,PASS
+Home,Compliance Officer,"One notice, sent at 72 h 20 min: on time, late, overdue","0,1,0","0,1,0",PASS
+Home,Compliance Officer,"One notice, sent at 72 h 20 min: parts of the bar",late,late,PASS
+Home,Compliance Officer,"One notice, sent at 71 h 50 min: large figure",100% on time · 1 of 1 notice,100% on time · 1 of 1 notice,PASS
+Home,Compliance Officer,"One notice, sent at 71 h 50 min: on time, late, overdue","1,0,0","1,0,0",PASS
+Home,Compliance Officer,"One notice, sent at 71 h 50 min: parts of the bar",ok,ok,PASS
+Home,Compliance Officer,No notice due yet: large figure,— no notice due yet,— no notice due yet,PASS
+Home,Compliance Officer,"No notice due yet: on time, late, overdue","0,0,0","0,0,0",PASS
+Home,Compliance Officer,No notice due yet: parts of the bar,none,none,PASS
