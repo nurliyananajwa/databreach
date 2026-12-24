@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import Icon from "@/components/app/hub/icons";
 import { alertHref } from "@/lib/incidents";
 import type { PreviewAlert } from "@/lib/unread";
-import { alertTone, alertTitle, ALERT_ICON } from "@/components/app/alert-look";
+import { alertTone, alertTitle, alertDetail, ALERT_ICON } from "@/components/app/alert-look";
 import { bellPreview } from "@/components/app/bell-actions";
 
 // "2 min ago", "3 h ago", "Yesterday", then the date.
@@ -94,7 +94,7 @@ export function BellLink({ unread }: { unread: number }) {
                 <li key={a.id}>
                   <Link href={href} className={`bell-row ${alertTone(a)}`} onClick={() => close()}>
                     <span className="bell-ic" aria-hidden="true"><Icon name={ALERT_ICON[a.kind] ?? "bell"} /></span>
-                    <span className="bell-txt"><b>{alertTitle(a)}</b><span>{a.message}</span></span>
+                    <span className="bell-txt"><b>{alertTitle(a)}</b><span>{alertDetail(a)}</span></span>
                     <time dateTime={a.created_at}>{ago(a.created_at, now)}</time>
                   </Link>
                 </li>

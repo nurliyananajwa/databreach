@@ -25,3 +25,20 @@ export function alertTitle(a: { kind: AlertKind; level: string; message: string 
     case "report_returned": return "Report sent back";
   }
 }
+
+const NOTICE: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
+/** The line under the title: something the title doesn't already say. A
+ *  deadline names the notice and the breach; a task keeps its own words;
+ *  the rest name the breach, or keep the message (saved reports). */
+export function alertDetail(a: { kind: AlertKind; message: string; incident: { code: string; title: string } | null; notice: string | null }) {
+  const breach = a.incident ? `${a.incident.code} · ${a.incident.title}` : null;
+  if (a.kind === "deadline" && a.notice && breach) return `${NOTICE[a.notice] ?? "Notice"} for ${breach}`;
+  if (a.kind === "task") {
+    const t = a.message.replace(/^[A-Z]+-\d+:\s*/, "").replace(/^new task for you:\s*/i, "").replace(/^task done by /i, "Done by ");
+    return a.incident ? `${a.incident.code} · ${t}` : t;
+  }
+  if (breach) return breach;
+  // no breach to name: the message, without shouting
+  const m = a.message.replace(/\b[A-Z]{4,}\b/g, (w) => w.toLowerCase());
+  return m.charAt(0).toUpperCase() + m.slice(1);
+}
