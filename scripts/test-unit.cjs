@@ -20,6 +20,7 @@ const { classify, prepare } = require(path.join(out, "assistant/classify.js"));
 const { makeUnderstand } = require(path.join(out, "assistant/understand.js"));
 const { NEW_CHAT, reply, hidePersonalData } = require(path.join(out, "assistant/conversation.js"));
 const { ANSWERS } = require(path.join(out, "assistant/answers.js"));
+const { ANSWERS_MS, languageOf } = require(path.join(out, "assistant/words.js"));
 const { readWhen } = require(path.join(out, "assistant/when.js"));
 const { matchingDataSets } = require(path.join(out, "assistant/data-sets.js"));
 const typeModel = prepare(require(path.join(out, "assistant/type-model.json")));
@@ -67,19 +68,29 @@ test("AI chat: a whole report, in English", () => {
   assert.match(r.last.text, /press Send report. I can't send it for you/);
 });
 test("AI chat: a whole report, in Malay, with everything skipped", () => {
-  const r = chatWith("Laptop syarikat kena curi dalam kereta", "betul", "semalam pukul 9 malam", "tak pasti", { press: "Nothing yet" });
+  const r = chatWith("Laptop syarikat kena curi dalam kereta", "betul", "semalam pukul 9 malam", "tak pasti", { press: "Belum buat apa-apa" });
   assert.equal(r.form.type, "lost_stolen"); assert.equal(r.form.date, "2026-12-23"); assert.equal(r.form.time, "21:00"); assert.deepEqual(r.form.sets, []);
   assert.equal(r.chat.step, "review");
 });
+test("AI chat: it answers in the language of the message", () => {
+  const my = chatWith("Saya terhantar rekod gaji kepada pelanggan yang salah", { press: "Ya, betul" }, "semalam pukul 3 petang", { press: "Ya, Payroll records" }, "saya sudah minta mereka padam e-mel itu");
+  assert.equal(my.form.type, "wrong_recipient"); assert.match(my.form.description, /Tindakan setakat ini: saya sudah/); assert.match(my.last.text, /tekan Send report/);
+  assert.doesNotMatch(my.said.join(" ").replace("Sent to the wrong person", ""), /\b(?:the|please|which)\b/i);
+  assert.match(chatWith("berapa lama masa untuk lapor?").last.text, /72 jam/); assert.match(chatWith("how long do we have to report?").last.text, /within 72 hours/);
+  assert.match(chatWith("apa hukumannya kalau tak lapor", "what is the penalty for not reporting").last.text, /can be fined/);
+  for (const [m, want] of [["laptop syarikat kena curi", "ms"], ["I sent the wrong file", "en"], ["ok", "en"], ["fail payroll kena hack semalam", "ms"], ["someone hantar the file to the wrong client", "en"]]) assert.equal(languageOf(m, "en"), want, m);
+  assert.equal(languageOf("ok", "ms"), "ms");
+  for (const t of Object.keys(ANSWERS)) { assert.ok(ANSWERS_MS[t].text); assert.equal(!!ANSWERS_MS[t].ask, !!ANSWERS[t].ask, t); assert.equal(!!ANSWERS_MS[t].link, !!ANSWERS[t].link, t); }
+});
 test("AI chat: it suggests, and nothing is chosen until the person agrees", () => {
   const first = chatWith("I sent the payroll file to the wrong client");
-  assert.equal(first.form.type, ""); assert.match(first.last.text, /Sent to the wrong person.*about \d+% sure/);
+  assert.equal(first.form.type, ""); assert.match(first.last.text, /Sent to the wrong person.*I'm (quite sure|not certain)/);
   const r = chatWith("I sent the payroll file to the wrong client", "no", { press: "Accidentally shared or published" });
   assert.equal(r.form.type, "accidental_disclosure");
 });
 test("AI chat: when it is not sure it says so and offers choices", () => {
   const r = chatWith("I want to report a breach", "Kata laluan bocor dan orang luar buka fail pelanggan");
-  assert.equal(r.form.type, ""); assert.match(r.last.text, /not sure what kind/); assert.ok(r.last.choices.length >= 3);
+  assert.equal(r.form.type, ""); assert.match(r.last.text, /tidak pasti ini jenis/); assert.ok(r.last.choices.length >= 3);
 });
 test("AI chat: a question in the middle is answered, then the report goes on", () => {
   const r = chatWith("I sent the payroll file to the wrong client", { press: "Yes, that's right" }, "what is the 72 hour rule?");

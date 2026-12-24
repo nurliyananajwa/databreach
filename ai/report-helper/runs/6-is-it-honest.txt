@@ -1,0 +1,6 @@
+Breach type, both tests
+  "quite sure"   (90% or more): right 79 of 81 (98%); average score 97%
+  "not certain"  (60% to 89%): right 41 of 48 (85%); average score 77%
+Questions, both tests
+  "quite sure"   (90% or more): right 81 of 83 (98%); average score 98%
+  "not certain"  (60% to 89%): right 24 of 29 (83%); average score 77%

@@ -82,7 +82,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     const before = sent.length;
     await say(`I sent the payroll records to the wrong client at ${REPORT_WORD}, IC 900101-14-5678`);
     const suggestion = await chat.innerText();
-    ok("With the network cut off, it still reads the message and suggests the type", /Sent to the wrong person.*about \d+% sure/s.test(suggestion), suggestion);
+    ok("With the network cut off, it still reads the message and suggests the type", /Sent to the wrong person.*I'm (quite sure|not certain)/s.test(suggestion), suggestion);
     ok("It hides an IC number typed by mistake", /number hidden/.test(suggestion) && !(await page.locator("body").innerText()).includes("5678"));
     await page.screenshot({ path: `${OUT}/2-suggestion.png` });
     ok("It has not chosen the type by itself", await page.locator('input[name="type"]:checked').count() === 0);
@@ -137,8 +137,24 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     const phone = await person("staff", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const wide = await phone.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     ok("Phone: nothing is wider than the screen", wide <= 0, `${wide}px too wide`);
-    await phone.page.getByLabel("Message to the assistant").fill("laptop syarikat kena curi semalam"); await phone.page.getByRole("button", { name: "Send message" }).click(); await phone.page.getByRole("button", { name: "Yes, that's right" }).waitFor();
+    await phone.page.getByLabel("Message to the assistant").fill("laptop syarikat kena curi semalam"); await phone.page.getByRole("button", { name: "Send message" }).click(); await phone.page.getByRole("button", { name: "Ya, betul" }).waitFor();
     await phone.page.screenshot({ path: `${OUT}/6-phone.png` });
+
+    // ---- 5. Ordinary conversations, for the pictures ----
+    const talk = async (name, lines) => {
+      const { ctx: c, page: p } = await person("staff"), input = p.getByLabel("Message to the assistant");
+      for (const [i, line] of lines.entries()) {
+        await input.fill(line); await input.press("Enter"); await p.locator(".ast-wait").waitFor({ state: "detached" }); await p.waitForTimeout(700);
+        if (i === 1) await p.screenshot({ path: `${OUT}/${name}-suggestion.png` });
+      }
+      await p.screenshot({ path: `${OUT}/${name}-filled.png` });
+      await p.getByRole("button", { name: "Send report" }).scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await p.screenshot({ path: `${OUT}/${name}-filled-below.png` });
+      await c.close();
+    };
+    await Promise.all([
+      talk("7-english", ["What counts as a breach?", "I emailed the payroll file to the wrong client", "yes", "yesterday 3pm", "yes", "I asked the client to delete it"]),
+      talk("8-malay", ["Perlu lapor kalau tak pasti?", "Laptop syarikat kena curi dalam kereta", "betul", "semalam 8 malam", "tak pasti", "saya sudah lapor polis"]),
+    ]);
   } catch (e) { ok("The test ran to the end", false, e.stack + appLog.slice(-800)); }
   fs.writeFileSync(`${OUT}/checks.csv`, "result,check\n" + checks.map((c) => `${c.good ? "pass" : "FAIL"},"${c.name.replaceAll('"', '""')}"`).join("\n") + "\n");
   await browser.close(); app.kill(); db.close(); db.closeAllConnections();

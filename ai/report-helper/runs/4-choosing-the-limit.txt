@@ -1,0 +1,14 @@
+Breach type: 462 training examples, temperature 0.33
+  answer only when at least 0% sure: answers 100%, right 78% of those
+  answer only when at least 40% sure: answers 94%, right 82% of those
+  answer only when at least 50% sure: answers 84%, right 86% of those
+  answer only when at least 60% sure: answers 72%, right 90% of those
+  answer only when at least 70% sure: answers 66%, right 90% of those
+  answer only when at least 80% sure: answers 56%, right 94% of those
+Questions: 975 training examples, temperature 0.42
+  answer only when at least 0% sure: answers 100%, right 82% of those
+  answer only when at least 40% sure: answers 92%, right 87% of those
+  answer only when at least 50% sure: answers 87%, right 90% of those
+  answer only when at least 60% sure: answers 80%, right 93% of those
+  answer only when at least 70% sure: answers 74%, right 94% of those
+  answer only when at least 80% sure: answers 67%, right 95% of those

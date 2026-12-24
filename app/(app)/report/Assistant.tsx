@@ -35,7 +35,7 @@ export default function Assistant({ sets, form, onFill, closed }: {
       if (Object.keys(turn.fill).length) onFill(turn.fill);
       setLines((l) => [...l, ...turn.bot.map((b): Line => ({ from: "bot", ...b }))]);
     } catch {
-      setLines((l) => [...l, { from: "bot", text: "Sorry, I can't answer right now. Please fill in the form yourself. It works without me." }]);
+      setLines((l) => [...l, { from: "bot", text: chat.lang === "ms" ? "Maaf, saya tidak dapat jawab sekarang. Sila isi borang sendiri. Ia berfungsi tanpa saya." : "Sorry, I can't answer right now. Please fill in the form yourself. It works without me." }]);
     } finally {
       setBusy(false);
       box.current?.focus({ preventScroll: true });

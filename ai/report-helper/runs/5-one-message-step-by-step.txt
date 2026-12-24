@@ -1,0 +1,15 @@
+Message:          laptop syarikat kena curi semalam
+1. Cleaned:       laptop syarikat kena curi semalam
+2. Whole words:   laptop, syarikat, kena, curi, semalam
+   Letter groups: 72, for example 'lap', ' lap', 'lapt', ' lapt', 'lapto', 'cur', ' cur', 'curi', ' curi', 'curi '
+3. 76 of the 11134 pieces the model knows are in this message
+4. Pieces that count most for lost_stolen:
+     'laptop'     +0.43
+     'curi'       +0.36
+     'kena'       +0.13
+     'uri'        +0.04
+     'op '        +0.03
+     'lapto'      +0.03
+     'ptop '      +0.03
+     'ptop'       +0.03
+5. How sure:      lost_stolen 96%, unauthorised_access 2%, malware 1%
