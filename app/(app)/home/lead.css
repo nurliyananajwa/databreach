@@ -30,8 +30,14 @@
   background-attachment: fixed;
 }
 .hub:has(main.lh) :is(.dash-panel, .rail, .dash-top) { border-radius: var(--r-panel); background: var(--glass); box-shadow: var(--glass-edge); -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
-.hub:has(main.lh) :is(.dash-page, .dash-add, .dash-team, .hub-search, .hub-bell, .hub-acct > button, .rail-logo, .rail-nav a, .rail-foot, .dash-pill) { border-radius: var(--r-ctl); background: var(--tile-glass); box-shadow: var(--tile-edge); }
-.hub:has(main.lh) .rail-nav a:not([aria-current="page"]), .hub:has(main.lh) .rail-foot { background: none; box-shadow: none; }
+/* controls in the frame are plain icons and text, not boxes: the current page
+   gets a light tint, Report a breach is the one control that looks like a
+   button, and hover and keyboard focus stay clearly visible */
+.hub:has(main.lh) :is(.dash-page, .dash-team, .hub-search, .hub-bell, .hub-acct > button, .rail-logo, .rail-nav a, .rail-foot) { border-radius: var(--r-ctl); background: none; box-shadow: none; }
+.hub:has(main.lh) :is(.dash-page, .rail-nav a[aria-current="page"]) { background: #2f63de17; color: #1f4fc4; }
+.hub:has(main.lh) :is(.dash-team, .hub-search, .hub-bell, .hub-acct > button, .rail-nav a:not([aria-current="page"]), .rail-foot):hover { background: #ffffff8c; }
+.hub:has(main.lh) :is(.dash-add, .dash-pill) { border-radius: var(--r-ctl); background: var(--tile-glass); box-shadow: var(--tile-edge); }
+.hub:has(main.lh) :is(.dash-page, .dash-add, .dash-team, .hub-search, .hub-bell, .hub-acct > button, .rail-logo, .rail-nav a, .rail-foot, .lh-link, .lh-rows a, .lh-data):focus-visible { outline: 2px solid #2f63de; outline-offset: 2px; }
 .hub:has(main.lh) .dash-cta { border-radius: var(--r-ctl); }
 
 /* ---- layout: three panels ---- */
