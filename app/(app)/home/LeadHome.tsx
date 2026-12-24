@@ -3,6 +3,7 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import BreachPath from "./BreachPath";
+import { MonthsArea, StepColumns, Breakdown } from "./HomeCharts";
 import Pending from "@/components/app/hub/Pending";
 import Avatar from "@/components/app/Avatar";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
@@ -20,6 +21,7 @@ import "./lead.css";
 
 const H = 3.6e6;
 const nf = new Intl.NumberFormat("en-MY");
+const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
@@ -88,12 +90,11 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   ];
 
   // ---- figures ----
-  const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k).length }));
+  const byStep = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => { const at = open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k); return { label, n: at.length, late: at.filter((i) => toneOf(i) === "late").length }; });
   const unassessed = open.filter((i) => i.status === "reported").length;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
   const noticeTotal = d.record.onTime + d.record.late + d.record.overdue;
-  const topSets = [...d.dataSets].sort((a, b) => b.sensitive - a.sensitive || (b.records ?? 0) - (a.records ?? 0)).slice(0, 3);
-  const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
+    const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
 
   return (
     <main id="main" className="dash lh">
@@ -183,55 +184,40 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         ) : <p className="lh-quiet">Nothing else. No other task is late and every data set has an owner.</p>}
       </section>
 
-      {/* the personal data the business keeps, filling the column */}
-      <Link href="/inventory" className="dash-panel lh-fig lh-data" data-tour="inventory">
-        <span className="lh-fig-h"><i><Icon name="db" /></i>Personal data kept<Icon name="arrow" /></span>
-        <b className="lh-num">{d.sets}<small> data sets · {nf.format(records)} records</small></b>
-        {broke("sets", "fields") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
-          <small className="lh-key"><i />Sensitive fields: {d.fieldSensitive} of {d.fieldTotal}, by data set</small>
-          {/* each data set: its fields as cells, sensitive ones first */}
-          <ul className="lh-sets">
-            {topSets.map((x) => (
-              <li key={x.id}>
-                <span>{x.name}</span><b>{x.records != null ? `${nf.format(x.records)} records` : "—"}</b>
-                <Cells parts={[["sens", x.sensitive], ["plain", Math.max(0, x.fields - x.sensitive)]]} />
-              </li>
-            ))}
-          </ul>
-          {d.dataSets.length > topSets.length && <small className="lh-fig-s">and {plural(d.dataSets.length - topSets.length, "more data set")}</small>}
+      {/* 4  Were Commissioner notices sent in time? */}
+      <Link href="/register" className="dash-panel lh-fig lh-notices">
+        <span className="lh-fig-h"><i><Icon name="book" /></i>Were notices sent within 72 hours?<Icon name="arrow" /></span>
+        {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
+          <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small>{noticeTotal ? ` on time · ${d.record.onTime} of ${plural(noticeTotal, "notice")}` : " no notice due yet"}</small></b>
+          <Breakdown parts={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue now, not sent", n: d.record.overdue }]} />
         </>}
+      </Link>
+
+      {/* 5  The personal data kept: one line of plain figures */}
+      <Link href="/inventory" className="dash-panel lh-data" data-tour="inventory">
+        <i><Icon name="db" /></i>
+        {broke("sets", "fields") ? <span>Personal data kept: couldn&apos;t load</span> : (
+          <span><b>{d.sets}</b> data sets · <b>{nf.format(records)}</b> records · <b>{d.fieldSensitive}</b> sensitive fields</span>
+        )}
+        <Icon name="arrow" />
       </Link>
       </div>
 
       {/* 4  Figures: each tile is its own panel */}
       <div className="lh-figs" aria-label="Figures">
-        <Link href="/incidents" className="dash-panel lh-fig">
-          <span className="lh-fig-h"><i><Icon name="alert" /></i>Open incidents<Icon name="arrow" /></span>
-          <b className="lh-num">{open.length}<small> {unassessed ? `· ${plural(unassessed, "incident")} not assessed yet` : "· all assessed"}</small></b>
-          {/* one row per step; up to 24 a cell per incident, past that a scaled bar */}
-          <div className="obs-bystep lh-ladder" aria-label="Open incidents by step">
-            {byStep.map((s, k) => (
-              <div key={s.label} className={`s${k}${s.n ? " on" : ""}`}>
-                <small>{s.label}</small>
-                <Meter n={s.n} of={open.length} />
-                <b>{s.n}</b>
-              </div>
-            ))}
-          </div>
+        <Link href="/incidents" className="dash-panel lh-fig lh-chart">
+          <span className="lh-fig-h"><i><Icon name="chart" /></i>How many breaches began each month?<Icon name="arrow" /></span>
+          <b className="lh-num">{begun}<small> in the last 6 months{d.byMonth.length ? ` · ${d.byMonth[d.byMonth.length - 1].n} this month` : ""}</small></b>
+          {broke("months") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <MonthsArea months={d.byMonth.map((m) => m.n)} labels={d.byMonth.map((m) => mon.format(new Date(m.month)))} />}
         </Link>
-        <Link href="/register" className="dash-panel lh-fig">
-          <span className="lh-fig-h"><i><Icon name="book" /></i>Commissioner notices<Icon name="arrow" /></span>
-          {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
-            <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small> on time · {d.record.onTime} of {noticeTotal}</small></b>
-            <Took hours={d.record.taken} />
-            <ul className="lh-rows">
-              <li><span><i className="ok" />Sent on time</span><b>{d.record.onTime}</b></li>
-              <li><span><i className="late" />Sent late</span><b>{d.record.late}</b></li>
-              <li><span><i className="over" />Overdue now, not sent</span><b className={d.record.overdue ? "late" : undefined}>{d.record.overdue}</b></li>
-            </ul>
-          </>}
+        <Link href="/incidents" className="dash-panel lh-fig lh-chart">
+          <span className="lh-fig-h"><i><Icon name="alert" /></i>Which step are open breaches at?<Icon name="arrow" /></span>
+          <b className="lh-num">{open.length}<small> open{unassessed ? ` · ${plural(unassessed, "incident")} not assessed yet` : ""}</small></b>
+          <div className="obs-bystep" aria-label="Open incidents by step"><StepColumns steps={byStep} /></div>
+          {byStep.some((x) => x.late) && <small className="lh-key late"><i />Has a time limit passed</small>}
         </Link>
       </div>
+
     </main>
   );
 }
@@ -239,44 +225,3 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 // Hours from becoming aware to telling the Commissioner: one fine mark per
 // notice on a 0 to 96 hour scale with the 72-hour limit drawn in. Marks
 // overlap as they pile up, so 90 notices read as a dense band, 2 as two lines.
-// Whole hours that never cross the limit by rounding: a late notice rounds up
-// (72 h 20 min is "73 h"), one on time never rounds past 72.
-const hrs = (h: number) => (h > 72 ? Math.ceil(h) : Math.min(72, Math.round(h)));
-
-function Took({ hours }: { hours: number[] }) {
-  if (!hours.length) return <p className="lh-took-none">No notice sent yet. Each one sent is marked here by how many hours it took.</p>;
-  const mid = [...hours].sort((a, b) => a - b)[Math.floor((hours.length - 1) / 2)];
-  // "usually" only once there are enough notices for a middle value to mean something
-  const sorted = [...hours].sort((a, b) => a - b).map(hrs);
-  const said = sorted.length === 1 ? <>took <b>{sorted[0]} h</b></> : sorted.length === 2 ? <>took <b>{sorted[0]} h</b> and <b>{sorted[1]} h</b></> : <>usually <b>{hrs(mid)} h</b></>;
-  const at = (h: number) => `${(Math.min(96, Math.max(0, h)) / 96) * 100}%`;
-  return (
-    <figure className="lh-took" aria-label={`Hours taken to tell the Commissioner, one mark per notice: ${sorted.length < 3 ? sorted.map((h) => `${h} hours`).join(" and ") : `usually ${hrs(mid)} hours`}`}>
-      <span className="lh-took-plot" aria-hidden="true">
-        <span className="lh-took-zone" style={{ left: at(72) }} />
-        {hours.map((h, k) => <i key={k} className={h > 72 ? "late" : undefined} style={{ left: at(h) }} />)}
-        <b className="lh-took-mid" style={{ left: at(mid) }} />
-      </span>
-      <span className="lh-took-axis" aria-hidden="true">{[0, 24, 48, 72, 96].map((h) => <small key={h} style={{ left: at(h) }}>{`${h} h`}</small>)}</span>
-      <figcaption>Hours to tell the Commissioner · {said}</figcaption>
-    </figure>
-  );
-}
-
-// One cell per item, so a handful reads as a handful; past 40 the cells would
-// blur, so it becomes one proportional bar.
-function Cells({ parts }: { parts: [string, number][] }) {
-  const total = parts.reduce((t, [, n]) => t + n, 0);
-  if (total > 40) return <span className="lh-share" aria-hidden="true">{parts.map(([k, n]) => n > 0 && <i key={k} className={k} style={{ flexGrow: n }} />)}</span>;
-  return <span className="lh-cells" aria-hidden="true">{parts.flatMap(([k, n]) => Array.from({ length: n }, (_, j) => <i key={`${k}${j}`} className={k} />))}</span>;
-}
-
-// A step's share of all open incidents: a cell per incident up to 24,
-// otherwise a bar on a scale with a tick every tenth.
-function Meter({ n, of }: { n: number; of: number }) {
-  if (of <= 24) {
-    const slots = Math.max(of, 1);
-    return <span className="lh-meter cells" aria-hidden="true">{Array.from({ length: slots }, (_, j) => <i key={j} className={j < n ? "on" : undefined} />)}</span>;
-  }
-  return <span className="lh-meter bar" aria-hidden="true"><i style={{ width: `${(n / of) * 100}%` }} /></span>;
-}
