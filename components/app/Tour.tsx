@@ -14,12 +14,15 @@ const STEPS: Step[] = [
   { target: "search", title: "Search", body: "Press Ctrl + K anywhere to jump to a page or do something, like reporting a breach." },
   { target: "bell", title: "Notifications", body: "Reminders 24 hours and 6 hours before a deadline, and anything that needs you." },
   { target: "report", title: "Report a breach", body: "If something goes wrong with personal data, report it here straight away, even if you are not sure. The Compliance Officer takes it from there.", roles: ["staff"] },
-  { target: "clock", title: "The 72-hour clock", body: "The law gives 72 hours to notify the Commissioner, counted from when the business became aware. Hover the bar to see the times; click it to see every deadline.", roles: ["dp_lead", "manager"] },
+  { target: "clock", title: "The 72-hour clock", body: "The law gives 72 hours to notify the Commissioner, counted from when the business became aware. Hover the bar to see the times; click it to see every deadline.", roles: ["manager"] },
+  { target: "clock", title: "What to do next", body: "The breach that needs you first, how long is left before its time limit, and the one thing to do now. With no open breach, this is where you report one.", roles: ["dp_lead"] },
   { target: "approve", title: "Waiting for you", body: "Notice drafts wait here for your approval. The clock keeps running while they wait.", roles: ["manager"] },
+  { target: "features", title: "Everything you can do", body: "Every page you can open, each with a few words on what it is for and a live count where it helps.", roles: ["dp_lead"] },
   { target: "inventory", title: "Your data inventory", body: "Where personal data is kept. Every incident starts from this list, so keep it up to date.", roles: ["dp_lead"] },
   { target: "side", title: "Activity log", body: "Every change by anyone, saved and locked so it can never be edited. New entries appear live, no refresh needed.", roles: ["manager"] },
-  { target: "side", title: "Alerts", body: "Reminders meant for you. New ones appear live, no refresh needed.", roles: ["staff", "dp_lead"] },
-  { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. Click a step to see what happens and who does it.", roles: ["dp_lead", "manager"] },
+  { target: "side", title: "Alerts", body: "Reminders meant for you. New ones appear live, no refresh needed.", roles: ["staff"] },
+  { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. Click a step to see what happens and who does it.", roles: ["manager"] },
+  { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. This button opens the breach at the step it has reached.", roles: ["dp_lead"] },
 ];
 
 const PAD = 8;

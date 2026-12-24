@@ -7,6 +7,8 @@
 // (strokes keep their width), and every label and dot is HTML so text and
 // circles never stretch.
 
+import "./home-charts.css";
+
 // A whole-number axis: steps of 1 up to 4, then 2, 5, 10...
 function axis(max: number) {
   const top = Math.max(3, max);
