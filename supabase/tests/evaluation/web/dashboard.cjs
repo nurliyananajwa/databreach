@@ -192,10 +192,10 @@ async function unread(p, m) {
 
 // The bell's preview with the 500 incidents, for each role: right rows, own alerts only, nothing marked read, every row opens, keyboard and phone.
 async function preview(pages) {
-  // Staff: only breaches where they still have a task to do, or that they reported and are still open (rule agreed on 24 Dec)
+  // Staff: only breaches where they still have a task to do (rule agreed on 24 Dec)
   const MAIL = { staff: "staff@test.local", dp_lead: "lead@test.local", manager: "manager@test.local" };
   for (const [r, p] of Object.entries(pages)) {
-    const who = role[r], uid = sql(`select id from auth.users where email='${MAIL[r]}'`), LIVE = `public.alerts a left join public.incidents i on i.id=a.incident_id left join public.deadlines d on d.id=a.deadline_id where a.user_id='${uid}' and a.read_at is null and (a.incident_id is null or i.status<>'closed') and (d.id is null or d.status='open')${r === "staff" ? ` and (i.reported_by='${uid}' or exists(select 1 from public.tasks t where t.incident_id=i.id and t.assignee_id='${uid}' and t.completed_at is null))` : ""}`, unreadNow = () => sql("select count(*) from public.alerts where read_at is null");
+    const who = role[r], uid = sql(`select id from auth.users where email='${MAIL[r]}'`), LIVE = `public.alerts a left join public.incidents i on i.id=a.incident_id left join public.deadlines d on d.id=a.deadline_id where a.user_id='${uid}' and a.read_at is null and (a.incident_id is null or i.status<>'closed') and (d.id is null or d.status='open')${r === "staff" ? ` and exists(select 1 from public.tasks t where t.incident_id=i.id and t.assignee_id='${uid}' and t.completed_at is null)` : ""}`, unreadNow = () => sql("select count(*) from public.alerts where read_at is null");
     await go(p, "/home"); await p.waitForTimeout(800); const skip = p.getByText("Skip tour"); if (await skip.count()) await skip.click();
     const live = one(`select count(*) from ${LIVE}`), was = unreadNow(); check("Bell preview", who, "Bell, unread alerts something can still be done about", live, Number(((await p.locator("[data-tour=bell]").getAttribute("aria-label")).match(/(\d+) unread/) ?? [])[1] ?? 0));
     // Keyboard only: open, move in, move on, leave
