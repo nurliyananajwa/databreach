@@ -91,3 +91,18 @@ export function Breakdown({ parts }: { parts: { key: string; label: string; n: n
     </div>
   );
 }
+
+/** A few horizontal bars, one per row, longest = the largest value. */
+export function Bars({ rows }: { rows: { key: string; label: string; n: number }[] }) {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  return (
+    <ul className="hc-bars" role="img" aria-label={rows.map((r) => `${r.label}: ${r.n}`).join(", ")}>
+      {rows.map((r) => (
+        <li key={r.key}>
+          <span><small>{r.label}</small><b className={r.key === "over" && r.n ? "late" : undefined}>{r.n}</b></span>
+          <i aria-hidden="true"><i className={r.key} style={{ width: `${(r.n / max) * 100}%` }} /></i>
+        </li>
+      ))}
+    </ul>
+  );
+}

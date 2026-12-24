@@ -38,3 +38,15 @@
 .hc-bd li b.late { color: #c8173f; }
 .lh-key { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
 .lh-key i { width: 10px; height: 10px; border-radius: 2px; background: #e11d48; }
+
+/* horizontal bars: label and value, then the bar on its own track */
+.hc-bars { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; margin-top: 10px; }
+.hc-bars span { display: flex; justify-content: space-between; align-items: baseline; }
+.hc-bars small { font-size: 13.5px; color: var(--ink-2); }
+.hc-bars b { font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hc-bars b.late { color: #c8173f; }
+.hc-bars li > i { display: block; height: 12px; margin-top: 6px; border-radius: 99px; background: #7a84a31f; overflow: hidden; }
+.hc-bars li > i > i { display: block; height: 100%; border-radius: inherit; }
+.hc-bars i.ok { background: linear-gradient(90deg, #7fa2fb, #2f63de); }
+.hc-bars i.late { background: linear-gradient(90deg, #f7b9c7, #f08aa2); }
+.hc-bars i.over { background: linear-gradient(90deg, #f2577a, #e11d48); }

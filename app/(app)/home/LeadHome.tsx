@@ -3,6 +3,7 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import { MENU } from "@/lib/roles";
+import { MonthsArea, StepColumns, Bars } from "./HomeCharts";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { timeLeft } from "@/lib/incidents";
@@ -13,11 +14,14 @@ import "./lead.css";
 
 // Home for the Compliance Officer: a simple front page to the system. In five
 // seconds it answers what the system does and who it is for, what to do next
-// (the breach that needs them first, or Report a breach), and lists every
-// page this role can open, each in its own box with a few words.
+// (the breach that needs them first, or Report a breach), and shows every
+// page this role can open, each in its own rounded box. The three pages with
+// figures behind them (Incidents, Breach register, Reports) get bigger boxes
+// with one familiar chart each; the whole box still opens the page.
 
 const H = 3.6e6;
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
+const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 type Inc = HomeData["incidents"][number];
@@ -27,15 +31,17 @@ type Tone = RingTone;
 
 // What each page is for, in a few words. Keys are the real routes (lib/roles.ts).
 const ABOUT: Record<string, string> = {
-  "/report": "Something went wrong with personal data? Report it here. Anyone can.",
+  "/report": "Tell us the moment it happens. Anyone can.",
   "/incidents": "Every breach, its time limits and the four steps to close it.",
-  "/inventory": "Where personal data is kept, who owns it and which fields are sensitive.",
-  "/tasks": "Jobs for each breach, who has them and when they are due.",
-  "/register": "The record of every breach and every notice, as the law asks.",
-  "/reports": "Summaries by incident type and status, approved and ready to print.",
-  "/notifications": "Reminders 24 and 6 hours before a deadline, and anything that needs you.",
-  "/settings": "Your own details and how you sign in.",
+  "/inventory": "Where personal data is kept, and who owns it.",
+  "/tasks": "Jobs for each breach, and when they are due.",
+  "/register": "Every breach and every notice, as the law asks.",
+  "/reports": "Breaches by month, type and status, ready to print.",
+  "/notifications": "Reminders before each deadline.",
+  "/settings": "Your details and how you sign in.",
 };
+// The pages that get a bigger box with a chart, in this order.
+const CHARTED = ["/incidents", "/register", "/reports"];
 
 export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const now = Date.now();
@@ -72,49 +78,87 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const lateOpen = open.filter((i) => toneOf(i) === "late").length;
   const COUNT: Record<string, { text: string; late?: boolean } | null> = {
     "/incidents": broke("incidents") ? null : open.length ? { text: lateOpen ? `${open.length} open · ${lateOpen} overdue` : `${open.length} open`, late: lateOpen > 0 } : { text: "None open" },
-    "/inventory": broke("sets") ? null : { text: `${plural(d.sets, "data set")}${d.noOwner ? ` · ${d.noOwner} without an owner` : ""}`, late: d.noOwner > 0 },
+    "/inventory": broke("sets") ? null : { text: d.noOwner ? `${d.noOwner} of ${d.sets} with no owner` : plural(d.sets, "data set"), late: d.noOwner > 0 },
     "/tasks": broke("tasks") ? null : tasksOpen ? { text: tasksLate ? `${tasksOpen} open · ${tasksLate} overdue` : `${tasksOpen} open`, late: tasksLate > 0 } : { text: "None open" },
     "/notifications": unread ? { text: `${unread} unread` } : null,
   };
   const features = MENU.filter((m) => m.href !== "/home" && m.roles.includes(me.role));
+  const charted = CHARTED.map((h) => features.find((f) => f.href === h)).filter((f): f is (typeof features)[number] => !!f);
+  const plain = features.filter((f) => !CHARTED.includes(f.href));
+
+  // the figures behind the three charts
+  const byStep = [...BREACH_STEPS.map((x) => x.short), "Done"].map((label, k) => { const at = open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k); return { label, n: at.length, late: at.filter((i) => toneOf(i) === "late").length }; });
+  const notices = d.record.onTime + d.record.late + d.record.overdue;
+  const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
+
+  const chartOf = (href: string) => {
+    if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
+      <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open · nothing waiting"}</p>
+      <div className={`fp-chart obs-bystep${open.length ? "" : " empty"}`} data-empty="No open breaches" aria-label="Open incidents by step"><StepColumns steps={byStep} /></div>
+    </>;
+    if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
+      <p className="fp-num"><b>{notices ? `${Math.floor((d.record.onTime / notices) * 100)}%` : "None"}</b>{notices ? ` sent within 72 hours · ${d.record.onTime} of ${notices}` : " due yet"}</p>
+      <Bars rows={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue, not sent", n: d.record.overdue }]} />
+    </>;
+    return broke("months") ? <p className="lh-quiet">Couldn&apos;t load the months.</p> : <>
+      <p className="fp-num"><b>{begun}</b>{` ${begun === 1 ? "breach" : "breaches"} in 6 months`}</p>
+      <div className={`fp-chart${begun ? "" : " empty"}`} data-empty="None in the last 6 months"><MonthsArea months={d.byMonth.map((m) => m.n)} labels={d.byMonth.map((m) => mon.format(new Date(m.month)))} /></div>
+    </>;
+  };
 
   return (
     <main id="main" className="dash lh fp">
       {/* 1  What this is and who it is for */}
-      <section className="dash-panel fp-hero" aria-labelledby="fx-h">
+      <section className="dash-panel fp-hello" aria-labelledby="fx-h">
+        <span className="fp-orb" aria-hidden="true"><Icon name="shield" /></span>
         <p className="fp-hi">Welcome, {firstName(me.fullName)} · Compliance Officer</p>
-        <h1 id="fx-h">Keep track of personal data and handle breaches within the PDPA time limits.</h1>
-        <p className="fp-for">For Malaysian small businesses: know where personal data is kept, report a breach the moment it happens, and tell the Commissioner within 72 hours.</p>
+        <h1 id="fx-h">Handle personal data breaches within the PDPA time limits.</h1>
+        <p className="fp-for">For Malaysian small businesses: know where personal data is kept, report a breach fast and tell the Commissioner within 72 hours.</p>
       </section>
 
       {/* 2  What to do next */}
       <section className={`dash-panel fp-next ${tone}`} aria-labelledby="nx-h" data-tour="clock">
-        <h2 id="nx-h">What to do next</h2>
-        {broke("incidents", "deadlines") ? <p className="lh-quiet">Couldn&apos;t load the open breaches. Refresh the page to try again.</p> : focus ? (
+        <div className="fp-head">
+          <h2 id="nx-h">What to do next</h2>
+          {focus && others > 0 && <Link href="/incidents" className="lh-link">{plural(others, "more open breach", "more open breaches")}<Icon name="arrow" /><Pending /></Link>}
+        </div>
+        {broke("incidents", "deadlines") ? <p className="lh-quiet">Couldn&apos;t load the open breaches. Refresh the page to try again.</p> : focus ? <>
+          <div className="fp-what">
+            <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : "All four steps done"}</small>
+            <p>{focus.title}</p>
+            <span className="fp-prog" role="img" aria-label={`${Math.min(step, 4)} of 4 steps done`}><i style={{ width: `${(Math.min(step, 4) / 4) * 100}%` }} /></span>
+          </div>
           <div className="fp-row">
-            <div className="fp-what">
-              <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : "All four steps done"}</small>
-              <p>{focus.title}</p>
-            </div>
             <div className={`fp-time ${tone}`}><b>{time.charAt(0).toUpperCase() + time.slice(1)}</b><small>{timeSub}</small></div>
-            <div className="fp-act">
-              <Link href={`/incidents/${focus.id}`} className="dash-cta" data-tour="progress">{step < 4 ? BREACH_STEPS[step].label : `Open ${focus.code}`}<Icon name="chev" /><Pending /></Link>
-              {others > 0 && <Link href="/incidents" className="lh-link">{plural(others, "more open breach", "more open breaches")}<Icon name="arrow" /><Pending /></Link>}
-            </div>
+            <Link href={`/incidents/${focus.id}`} className="dash-cta" data-tour="progress">{step < 4 ? BREACH_STEPS[step].label : `Open ${focus.code}`}<Icon name="chev" /><Pending /></Link>
           </div>
-        ) : (
+        </> : <>
+          <div className="fp-what"><small>No open breach</small><p>Nothing needs you right now.</p></div>
           <div className="fp-row">
-            <div className="fp-what"><small>No open breach</small><p>Nothing needs you right now. If something has gone wrong with personal data, report it straight away: the 72 hours start when the business finds out.</p></div>
-            <div className="fp-act"><Link href="/report" className="dash-cta">Report a breach<Icon name="chev" /><Pending /></Link></div>
+            <p className="fp-calm">If something goes wrong with personal data, report it straight away: the 72 hours start when the business finds out.</p>
+            <Link href="/report" className="dash-cta">Report a breach<Icon name="chev" /><Pending /></Link>
           </div>
-        )}
+        </>}
       </section>
 
       {/* 3  Everything this role can do: each page in its own box */}
       <section className="fp-all" aria-labelledby="all-h" data-tour="features">
         <h2 id="all-h">Everything you can do</h2>
         <ul>
-          {features.map((f) => { const c = COUNT[f.href]; return (
+          {charted.map((f) => (
+            <li key={f.href} className="big">
+              <Link href={f.href} className="dash-panel fp-box">
+                <span className="fp-bh">
+                  <i aria-hidden="true"><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
+                  <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
+                  <em aria-hidden="true"><Icon name="arrow" /></em>
+                </span>
+                {chartOf(f.href)}
+                <Pending />
+              </Link>
+            </li>
+          ))}
+          {plain.map((f) => { const c = COUNT[f.href]; return (
             <li key={f.href}>
               <Link href={f.href} className="dash-panel fp-box" data-tour={f.href === "/inventory" ? "inventory" : undefined}>
                 <i aria-hidden="true"><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
