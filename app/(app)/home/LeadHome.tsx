@@ -40,6 +40,9 @@ const ABOUT: Record<string, string> = {
   "/notifications": "Reminders before each deadline.",
   "/settings": "Your details and how you sign in.",
 };
+// A soft icon tint per page, so the boxes are told apart at a glance (never
+// red: rose means late).
+const TINT: Record<string, string> = { "/report": "blue", "/incidents": "indigo", "/inventory": "violet", "/tasks": "teal", "/register": "sky", "/reports": "blue", "/notifications": "violet", "/settings": "slate" };
 // The pages that get a bigger box with a chart, in this order.
 const CHARTED = ["/incidents", "/register", "/reports"];
 
@@ -126,7 +129,9 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           <div className="fp-what">
             <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : "All four steps done"}</small>
             <p>{focus.title}</p>
-            <span className="fp-prog" role="img" aria-label={`${Math.min(step, 4)} of 4 steps done`}><i style={{ width: `${(Math.min(step, 4) / 4) * 100}%` }} /></span>
+            <ol className="fp-steps" aria-label="The four steps">
+              {BREACH_STEPS.map((x, k) => <li key={x.short} className={k < step ? "done" : k === step ? "now" : undefined}><i aria-hidden="true" />{x.short}<span className="sr-only">{k < step ? ", done" : k === step ? ", current step" : ""}</span></li>)}
+            </ol>
           </div>
           <div className="fp-row">
             <div className={`fp-time ${tone}`}><b>{time.charAt(0).toUpperCase() + time.slice(1)}</b><small>{timeSub}</small></div>
@@ -149,7 +154,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <li key={f.href} className="big">
               <Link href={f.href} className="dash-panel fp-box">
                 <span className="fp-bh">
-                  <i aria-hidden="true"><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
+                  <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
                   <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
                   <em aria-hidden="true"><Icon name="arrow" /></em>
                 </span>
@@ -161,7 +166,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           {plain.map((f) => { const c = COUNT[f.href]; return (
             <li key={f.href}>
               <Link href={f.href} className="dash-panel fp-box" data-tour={f.href === "/inventory" ? "inventory" : undefined}>
-                <i aria-hidden="true"><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
+                <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
                 <b>{f.label}</b>
                 <span>{ABOUT[f.href]}</span>
                 {c && <small className={c.late ? "late" : undefined}>{c.text}</small>}

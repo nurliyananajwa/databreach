@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import Icon from "@/components/app/hub/icons";
-import { alertHref, alertLabel } from "@/lib/incidents";
+import { alertHref } from "@/lib/incidents";
 import type { PreviewAlert } from "@/lib/unread";
-import { alertTone, ALERT_ICON } from "@/components/app/alert-look";
+import { alertTone, alertTitle, ALERT_ICON } from "@/components/app/alert-look";
 import { bellPreview } from "@/components/app/bell-actions";
 
 // "2 min ago", "3 h ago", "Yesterday", then the date.
@@ -94,7 +94,7 @@ export function BellLink({ unread }: { unread: number }) {
                 <li key={a.id}>
                   <Link href={href} className={`bell-row ${alertTone(a)}`} onClick={() => close()}>
                     <span className="bell-ic" aria-hidden="true"><Icon name={ALERT_ICON[a.kind] ?? "bell"} /></span>
-                    <span className="bell-txt"><b>{alertLabel(a)}</b><span>{a.message}</span></span>
+                    <span className="bell-txt"><b>{alertTitle(a)}</b><span>{a.message}</span></span>
                     <time dateTime={a.created_at}>{ago(a.created_at, now)}</time>
                   </Link>
                 </li>
@@ -102,6 +102,7 @@ export function BellLink({ unread }: { unread: number }) {
             })}
           </ul>
         )}
+        {list.length > 0 && unread > list.length && <p className="bell-more">Showing the newest {list.length} of {unread} unread</p>}
         <Link href="/notifications" className="bell-all" onClick={() => close()}>View all notifications<Icon name="arrow" /></Link>
       </div>, document.body)}
     </div>

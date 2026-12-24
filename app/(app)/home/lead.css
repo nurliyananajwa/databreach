@@ -15,16 +15,9 @@
   --glass-edge: inset 0 1px 0 #ffffff, inset 0 0 0 1px #ffffff8c, 0 0 0 1px #7a84a336, 0 1px 2px #1a22400f, 0 22px 44px -26px #1a224066;
   --tile-glass: #ffffffb3;
   --tile-edge: inset 0 1px 0 #ffffff, 0 0 0 1px #7a84a32e, 0 6px 14px -10px #1a22404d;
-  /* one cool family behind everything (blue, periwinkle, a little lilac),
-     brightest behind the main panel, with orbs whose edges the glass frosts */
-  background:
-    radial-gradient(circle 250px at 30% 42%, #dfe6ff 0, #b9caff 72%, #a9bdff 99%, #a9bdff00 100%),
-    radial-gradient(circle 170px at 62% 12%, #e9e2ff 0, #cdc0fb 99%, #cdc0fb00 100%),
-    radial-gradient(circle 200px at 90% 90%, #dce8ff 0, #b7cdf7 99%, #b7cdf700 100%),
-    radial-gradient(55% 60% at 30% 40%, #c9d6ff 0, #c9d6ff00 100%),
-    radial-gradient(40% 50% at 96% 6%, #ddd3fb 0, #ddd3fb00 100%),
-    radial-gradient(50% 50% at 80% 100%, #cfdcf8 0, #cfdcf800 100%),
-    #eceff5;
+  /* a quiet, neutral backdrop (light grey with the faintest cool light), so
+     the few strong shapes on it carry the colour */
+  background: radial-gradient(60% 50% at 20% 0%, #f7f8fb 0, #f7f8fb00 100%), radial-gradient(50% 60% at 100% 100%, #e6eaf3 0, #e6eaf300 100%), #eceef2;
   background-attachment: fixed;
 }
 .hub:has(main.lh) :is(.dash-panel, .rail, .dash-top) { border-radius: var(--r-panel); background: var(--glass); box-shadow: var(--glass-edge); -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
@@ -56,24 +49,38 @@
 .fp-hello h1 { max-width: calc(100% - 96px); margin: 8px 0 0; font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
 .fp-for { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 
-/* ---- 2  what to do next ---- */
-.hub:has(main.lh) .fp-next { grid-column: 6 / -1; padding: 20px 26px 22px; background: linear-gradient(120deg, #ffffffc7, #ffffff80 55%, #d6e2ff99); }
-.hub:has(main.lh) .fp-next.late { background: linear-gradient(120deg, #ffffffc7, #ffffff80 55%, #ffd3ddb3); }
-.hub:has(main.lh) .fp-next.warn { background: linear-gradient(120deg, #ffffffc7, #ffffff80 55%, #ffe7b3b3); }
+/* ---- 2  what to do next: the one strong block on the page ----
+   blue while there is time (or none running), rose once a limit has passed,
+   deep amber under 24 hours; white text stays at 4.5:1 on every stop */
+.hub:has(main.lh) .fp-next { grid-column: 6 / -1; padding: 20px 26px 22px; color: #fff;
+  --tone-a: #2250c9; --tone-b: #3768dc;
+  background: radial-gradient(120% 90% at 0% 0%, #ffffff2e 0, #ffffff00 55%), linear-gradient(130deg, var(--tone-a), var(--tone-b));
+  box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #1a3fa333, 0 24px 44px -22px var(--tone-a); }
+.hub:has(main.lh) .fp-next.late { --tone-a: #b8113a; --tone-b: #d6234c; }
+.hub:has(main.lh) .fp-next.warn { --tone-a: #8f4a00; --tone-b: #a85a00; }
 .fp-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fp-head h2, .fp-all h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.fp-what { margin-top: 12px; }
-.fp-what small { font-size: 13.5px; color: var(--muted); }
-.fp-what small b { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.fp-what p { margin-top: 4px; font-size: 20px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-.fp-prog { display: block; height: 6px; margin-top: 12px; border-radius: 99px; background: #7a84a326; overflow: hidden; }
-.fp-prog i { display: block; height: 100%; min-width: 6px; border-radius: inherit; background: linear-gradient(90deg, #7fa2fb, #2f63de); }
-.fp-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 16px; }
-.fp-time b { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
-.fp-time.late b { color: #d4163f; } .fp-time.warn b { color: #a85f00; } .fp-time.run b { color: #2357d6; }
-.fp-time small { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
-.fp-calm { max-width: 460px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.hub:has(main.lh) .fp-next .dash-cta { flex: none; border-radius: 999px; padding-inline: 22px; }
+.fp-next .fp-head h2 { color: #ffffffcc; }
+.fp-next .lh-link { color: #fff; }
+.fp-next .lh-quiet { color: #ffffffd9; }
+.fp-what { margin-top: 10px; }
+.fp-what small { font-size: 13.5px; color: #ffffffd9; }
+.fp-what small b { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; }
+.fp-what p { margin-top: 4px; font-size: 20px; font-weight: 500; line-height: 1.35; color: #fff; }
+/* the four steps: done = solid, current = ringed, still to come = faint */
+.fp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.fp-steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #ffffffb3; }
+.fp-steps li i { height: 7px; border-radius: 99px; background: #ffffff38; }
+.fp-steps li.done i { background: #fff; }
+.fp-steps li.now { color: #fff; font-weight: 600; }
+.fp-steps li.now i { background: linear-gradient(90deg, #fff 0 40%, #ffffff59 40%); box-shadow: 0 0 0 2px #ffffff8c; }
+.fp-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 14px; }
+.fp-time b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+.fp-time small { display: block; margin-top: 3px; font-size: 13px; color: #ffffffd9; }
+.fp-calm { max-width: 460px; font-size: 14px; line-height: 1.5; color: #ffffffe6; }
+.hub:has(main.lh) .fp-next .dash-cta { flex: none; border-radius: 999px; padding-inline: 22px; background: #fff; color: var(--tone-a); box-shadow: 0 8px 20px -8px #0a1a4d80; }
+.hub:has(main.lh) .fp-next .dash-cta:hover { background: #f1f4ff; }
+.hub:has(main.lh) .fp-next :is(.dash-cta, .lh-link):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ---- 3  every page, each in its own box: three with a chart, then the rest ---- */
 .fp-all { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
@@ -89,6 +96,11 @@
 .fp-box:focus-visible { outline: 2px solid #2f63de; outline-offset: 3px; }
 :is(.fp-box, .fp-bh) > i { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(160deg, #e3eaff, #c9d6ff); color: #2357d6; box-shadow: inset 0 1px 0 #fff; }
 :is(.fp-box, .fp-bh) > i svg { width: 20px; height: 20px; }
+:is(.fp-box, .fp-bh) > i.indigo { background: linear-gradient(160deg, #e8e6ff, #cfcafc); color: #4b3fd1; }
+:is(.fp-box, .fp-bh) > i.violet { background: linear-gradient(160deg, #f1e6ff, #dcc7fb); color: #7a32d6; }
+:is(.fp-box, .fp-bh) > i.teal { background: linear-gradient(160deg, #dcf5f1, #b3e6dd); color: #0b776a; }
+:is(.fp-box, .fp-bh) > i.sky { background: linear-gradient(160deg, #e0f2fe, #bae3fb); color: #0a6aa6; }
+:is(.fp-box, .fp-bh) > i.slate { background: linear-gradient(160deg, #eef0f4, #d9dde5); color: #4a5263; }
 :is(.fp-box, .fp-bh > span) > b { font-size: 16px; font-weight: 600; color: var(--ink); }
 :is(.fp-box, .fp-bh > span) > span { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 
@@ -112,7 +124,7 @@
 .fp-chart { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .fp-chart .hc { min-height: 120px; }
 .fp-chart.empty .hc { opacity: .35; }
-.fp-chart.empty::after { content: attr(data-empty); position: absolute; inset: 20px 0 24px 26px; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.fp-chart.empty::after { content: attr(data-empty); position: absolute; inset: 0 0 30px; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .fp-box .hc-bd { margin-top: auto; padding-top: 14px; }
 .fp-box .hc-bar { height: 14px; }
 .fp-box .hc-bar i { border-radius: 4px; }

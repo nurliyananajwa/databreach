@@ -1,36 +1,20 @@
-// Home's charts: three familiar kinds (an area line, slim columns, one
-// breakdown bar), each answering one plain question. One main colour (blue),
-// rose only for what is late.
+// Home's charts: familiar kinds (soft area line, wide columns, horizontal
+// bars), each answering one plain question. One main colour (blue), rose only
+// for what is late. Every value is written on the chart, so there is no
+// y-axis or grid: each chart scales to its own largest value.
 //
-// The charts fill whatever height their panel has: the plot area is
-// positioned in percentages, the line and area are an SVG stretched to it
-// (strokes keep their width), and every label and dot is HTML so text and
-// circles never stretch.
+// The charts fill whatever height their box has: the plot is positioned in
+// percentages, the line and area are an SVG stretched to it (strokes keep
+// their width), and every label and dot is HTML so nothing stretches.
 
 import "./home-charts.css";
 
-// A whole-number axis: steps of 1 up to 4, then 2, 5, 10...
-function axis(max: number) {
-  const top = Math.max(3, max);
-  const step = top <= 4 ? 1 : top <= 10 ? 2 : top <= 25 ? 5 : Math.ceil(top / 50) * 10;
-  const end = Math.ceil(top / step) * step;
-  return { end, ticks: Array.from({ length: end / step + 1 }, (_, k) => k * step) };
-}
-
-function Grid({ ticks, end }: { ticks: number[]; end: number }) {
-  return <>{ticks.map((t) => (
-    <span key={t} className={t ? "hc-grid" : "hc-grid base"} style={{ bottom: `${(t / end) * 100}%` }}><small>{t}</small></span>
-  ))}</>;
-}
-
-/** How many breaches began each month: a soft area under a fine line. */
+/** How many breaches began each month: a soft area under a smooth line. */
 export function MonthsArea({ months, labels }: { months: number[]; labels: string[] }) {
-  const { end, ticks } = axis(Math.max(...months));
+  const top = Math.max(1, ...months);
   const last = months.length - 1;
-  // a little inset at both ends so the first and last values clear the axis
-  const x = (k: number) => 4 + (k / Math.max(1, last)) * 92;
-  const y = (n: number) => 100 - (n / end) * 100;
-  // gentle curve between points that never overshoots
+  const x = (k: number) => 5 + (k / Math.max(1, last)) * 90;
+  const y = (n: number) => 96 - (n / top) * 78; // headroom for the value labels
   const line = months.reduce((p, n, k) => {
     if (!k) return `M ${x(0)} ${y(n)}`;
     const mx = (x(k - 1) + x(k)) / 2;
@@ -39,9 +23,8 @@ export function MonthsArea({ months, labels }: { months: number[]; labels: strin
   return (
     <div className="hc" role="img" aria-label={months.map((n, k) => `${labels[k]}: ${n}`).join(", ")}>
       <div className="hc-plot">
-        <Grid ticks={ticks} end={end} />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".32" /><stop offset="1" stopColor="#3d72e8" stopOpacity="0" /></linearGradient></defs>
+          <defs><linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".5" /><stop offset=".7" stopColor="#7fa2fb" stopOpacity=".16" /><stop offset="1" stopColor="#7fa2fb" stopOpacity="0" /></linearGradient></defs>
           <path d={`${line} L ${x(last)} 100 L ${x(0)} 100 Z`} fill="url(#hc-area)" />
           <path d={line} className="hc-line" vectorEffect="non-scaling-stroke" />
         </svg>
@@ -56,38 +39,24 @@ export function MonthsArea({ months, labels }: { months: number[]; labels: strin
   );
 }
 
-/** Where the open breaches are: one slim column per step, rose for the late ones. */
+/** Where the open breaches are: a wide rounded column per step on a soft
+ *  full-height track, rose for the late ones. */
 export function StepColumns({ steps }: { steps: { label: string; n: number; late: number }[] }) {
-  const { end, ticks } = axis(Math.max(...steps.map((s) => s.n)));
-  const at = (k: number) => ((k + 0.5) / steps.length) * 100;
+  const top = Math.max(1, ...steps.map((s) => s.n));
   return (
-    <div className="hc" role="img" aria-label={steps.map((s) => `${s.label}: ${s.n}${s.late ? `, ${s.late} late` : ""}`).join(", ")}>
+    <div className="hc hc-cols" role="img" aria-label={steps.map((s) => `${s.label}: ${s.n}${s.late ? `, ${s.late} late` : ""}`).join(", ")}>
       <div className="hc-plot">
-        <Grid ticks={ticks} end={end} />
-        {steps.map((s, k) => (
-          <span key={s.label} className="hc-col" style={{ left: `${at(k)}%`, height: `${(s.n / end) * 100}%` }}>
-            <b className={s.n ? undefined : "zero"}>{s.n}</b>
-            {s.n - s.late > 0 && <i className="ok" style={{ flexGrow: s.n - s.late }} />}
-            {s.late > 0 && <i className="late" style={{ flexGrow: s.late }} />}
+        {steps.map((s) => (
+          <span key={s.label} className="hc-track">
+            <span className="hc-fill" style={{ height: s.n ? `${Math.max(14, (s.n / top) * 86)}%` : 0 }}>
+              <b className={s.n ? undefined : "zero"}>{s.n}</b>
+              {s.late > 0 && <i className="late" style={{ flexGrow: s.late }} />}
+              {s.n - s.late > 0 && <i className="ok" style={{ flexGrow: s.n - s.late }} />}
+            </span>
           </span>
         ))}
       </div>
-      <div className="hc-x">{steps.map((s, k) => <small key={s.label} style={{ left: `${at(k)}%` }}>{s.label}</small>)}</div>
-    </div>
-  );
-}
-
-/** One breakdown bar with its key underneath. */
-export function Breakdown({ parts }: { parts: { key: string; label: string; n: number }[] }) {
-  const total = parts.reduce((t, p) => t + p.n, 0);
-  return (
-    <div className="hc-bd">
-      <span className="hc-bar" aria-hidden="true">
-        {total ? parts.map((p) => p.n > 0 && <i key={p.key} className={p.key} style={{ flexGrow: p.n }} />) : <i className="none" style={{ flexGrow: 1 }} />}
-      </span>
-      <ul>
-        {parts.map((p) => <li key={p.key}><span><i className={p.key} />{p.label}</span><b className={p.key === "over" && p.n ? "late" : undefined}>{p.n}</b></li>)}
-      </ul>
+      <div className="hc-xs">{steps.map((s) => <small key={s.label}>{s.label}</small>)}</div>
     </div>
   );
 }
