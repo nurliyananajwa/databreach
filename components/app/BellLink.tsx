@@ -9,15 +9,19 @@ import type { PreviewAlert } from "@/lib/unread";
 import { alertTone, alertTitle, alertDetail, ALERT_ICON } from "@/components/app/alert-look";
 import { bellPreview } from "@/components/app/bell-actions";
 
-// "2 min ago", "3 h ago", "Yesterday", then the date.
+// "2 min ago", "3 h ago" (same day), "Yesterday", then the date: days are
+// Malaysian calendar days, not 24-hour spans.
 const day = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
+const klDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }); // YYYY-MM-DD
 function ago(iso: string, now: number) {
-  const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
+  const t = new Date(iso).getTime();
+  const m = Math.max(0, Math.round((now - t) / 60000));
   if (m < 1) return "Just now";
   if (m < 60) return `${m} min ago`;
-  const h = Math.round(m / 60);
-  if (h < 24) return `${h} h ago`;
-  return h < 48 ? "Yesterday" : day.format(new Date(iso));
+  const that = klDate.format(t);
+  if (that === klDate.format(now)) return `${Math.round(m / 60)} h ago`;
+  if (that === klDate.format(now - 864e5)) return "Yesterday";
+  return day.format(t);
 }
 
 // The bell opens a small preview of the newest unread notifications, each

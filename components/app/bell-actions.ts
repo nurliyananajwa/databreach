@@ -8,6 +8,6 @@ import { latestUnread, type PreviewAlert } from "@/lib/unread";
 // their own). Loaded only when the preview opens, so pages stay fast. Reading
 // the preview marks nothing as read.
 export async function bellPreview(): Promise<PreviewAlert[] | null> {
-  await getCurrentUser(); // signed-in, active people only (redirects otherwise)
-  return latestUnread(await createClient());
+  const me = await getCurrentUser(); // signed-in, active people only (redirects otherwise)
+  return latestUnread(await createClient(), me.role === "staff");
 }
