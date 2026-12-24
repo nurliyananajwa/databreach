@@ -2,10 +2,8 @@ import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import Icon from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
-import BreachPath from "./BreachPath";
 import { MonthsArea, StepColumns, Breakdown } from "./HomeCharts";
 import Pending from "@/components/app/hub/Pending";
-import Avatar from "@/components/app/Avatar";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
@@ -35,14 +33,20 @@ const NEXT = [
 ];
 
 
-// The path on a quiet day: what the law asks once a breach is reported.
-const GUIDE = [
-  { t: "Business becomes aware", s: "The clock starts", span: "" },
-  { t: "Tell the Commissioner", s: "Within 72 hours", span: "72 h" },
-  { t: "Tell the people affected", s: "Within 7 days of the notice", span: "7 days" },
-  { t: "Further information", s: "Within 30 days of the notice", span: "30 days" },
+// What the law asks, in the order it applies.
+const DUTIES = [
+  { type: "commissioner_72h", t: "Tell the Commissioner", s: "Within 72 hours of becoming aware" },
+  { type: "subjects_7d", t: "Tell the people affected", s: "Within 7 days of the notice" },
+  { type: "followup_30d", t: "Send further information", s: "Within 30 days of the notice" },
 ];
-const GX = [0, 30, 62, 100];
+const SPAN: Record<string, number> = { commissioner_72h: 72 * H, subjects_7d: 7 * 24 * H, followup_30d: 30 * 24 * H };
+
+// Dates: day, month and time; the year only when it isn't this year.
+const dm = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const dmy = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const yr = (t: number) => new Date(t).toLocaleString("en-MY", { year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
+const at = (iso: string) => { const t = new Date(iso).getTime(); return yr(t) === yr(Date.now()) ? dm.format(t) : dmy.format(t); };
+const day = (iso: string) => dayMon.format(new Date(iso));
 
 type Inc = HomeData["incidents"][number];
 /** The open deadline due first (provisional ones have not started). */
@@ -78,15 +82,40 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const step = focus ? stepOf(focus.status, focus.noNotice, focus.redo) : 0;
   const exposed = focus ? d.links.filter((l) => l.incident_id === focus.id).map((l) => d.dataSets.find((s) => s.id === l.data_set_id)).filter((s): s is HomeData["dataSets"][number] => !!s) : [];
   const ftasks = focus ? d.tasksBy[focus.code] : undefined;
+  // the one big thing: time left (or past) on the deadline that runs first
+  const runMs = run ? new Date(run.due_at).getTime() : null;
+  const late = runMs != null && runMs < now;
+  const big = run ? timeLeft(run.due_at, now).text : step >= 4 ? "All notices done" : "No clock running yet";
+  const sentence = !focus ? "" : !run
+    ? step >= 4 ? "Every notice this breach needs has been sent." : "The 72-hour clock starts once the date the business became aware is recorded."
+    : run.type === "commissioner_72h"
+      ? late ? `The Commissioner should have been told by ${at(run.due_at)}, 72 hours after becoming aware.` : `Tell the Commissioner by ${at(run.due_at)}, 72 hours after becoming aware${focus.awareAt ? ` on ${at(focus.awareAt)}` : ""}.`
+      : run.type === "subjects_7d"
+        ? late ? `The people affected should have been told by ${at(run.due_at)}.` : `Tell the people affected by ${at(run.due_at)}.`
+        : late ? `Further information was due by ${at(run.due_at)}.` : `Send the Commissioner further information by ${at(run.due_at)}.`;
+  // an ordinary progress bar: how much of this limit is used
+  const startMs = run ? (run.type === "commissioner_72h" && focus?.awareAt ? new Date(focus.awareAt).getTime() : runMs! - SPAN[run.type]) : 0;
+  const used = run ? Math.min(1, Math.max(0, (now - startMs) / (runMs! - startMs))) : 0;
+  // each legal duty in a few words
+  const dutyText = (type: string): { text: string; tone?: "late" | "warn" | "ok" } => {
+    const x = focus?.deadlines.find((y) => y.type === type);
+    if (!x) return { text: "Not set yet" };
+    if (x.status === "not_required") return { text: "Not needed" };
+    if (x.status === "met") return { text: `Done in time · ${day(x.met_at ?? x.due_at)}`, tone: "ok" };
+    if (x.status === "missed") return { text: `Done late · ${day(x.met_at ?? x.due_at)}`, tone: "late" };
+    if (x.provisional) return { text: "Not started" };
+    const ms = new Date(x.due_at).getTime() - now;
+    return ms < 0 ? { text: `Overdue since ${at(x.due_at)}`, tone: "late" } : { text: `Due ${at(x.due_at)}`, tone: ms < 24 * H ? "warn" : undefined };
+  };
 
   // ---- what else waits for this person (not about a breach's step) ----
   // overdue tasks of the breach above are in its fact strip, so only the others here
   // counted from every open task (d.tasks keeps only five)
   const lateCount = Object.entries(d.tasksBy).reduce((t, [code, c]) => t + (code === focus?.code ? 0 : c.late), 0);
   const lateList = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now && t.incidents?.code !== focus?.code);
-  type Item = { key: string; tone: "late" | "warn" | "plain"; title: string; sub: string; href: string; who?: string | null; tag: string };
+  type Item = { key: string; tone: "late" | "warn" | "plain"; title: string; sub: string; href: string; tag: string };
   const items: Item[] = [
-    ...(lateCount ? [{ key: "tk", tone: "late" as const, title: lateCount === 1 ? "A task is overdue" : `${lateCount} tasks are overdue`, sub: lateList[0] ? `${lateList[0].title} · ${lateList[0].incidents?.code}${lateList[0].assignee ? ` · ${firstName(lateList[0].assignee)}` : ""}` : "See them on the Tasks page", href: "/tasks", who: lateList[0]?.assignee, tag: "Tasks" }] : []),
+    ...(lateCount ? [{ key: "tk", tone: "late" as const, title: lateCount === 1 ? "A task is overdue" : `${lateCount} tasks are overdue`, sub: lateList[0] ? `${lateList[0].title} · ${lateList[0].incidents?.code}${lateList[0].assignee ? ` · ${firstName(lateList[0].assignee)}` : ""}` : "See them on the Tasks page", href: "/tasks", tag: "Tasks" }] : []),
     ...(d.noOwner ? [{ key: "ow", tone: "plain" as const, title: `${plural(d.noOwner, "data set")} without an owner`, sub: "Every data set needs someone responsible for it", href: "/inventory", tag: "Inventory" }] : []),
   ];
 
@@ -95,142 +124,132 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const unassessed = open.filter((i) => i.status === "reported").length;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
   const noticeTotal = d.record.onTime + d.record.late + d.record.overdue;
-    const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
+  const records = d.dataSets.reduce((a, x) => a + (x.records ?? 0), 0);
 
   return (
     <main id="main" className="dash lh">
-      {/* 1  The breach that needs you most */}
+      {/* 1  The breach that needs you most: no boxes inside, just type, space and thin rules */}
       <section className={`dash-panel lh-focus obs-deadline ${tone}`} aria-labelledby="fx-h" data-tour="clock">
         {broke("incidents", "deadlines") ? <p className="lh-quiet">Couldn&apos;t load the open breaches. Refresh the page to try again.</p> : focus ? (
           <>
-            <div className="lh-eyebrow"><span>Most urgent{focus.reporter ? ` · reported by ${firstName(focus.reporter)}` : ""}</span>
-              <Link href={`/incidents/${focus.id}`} className="dash-pill sm"><Icon name="arrow" />Open {focus.code}<Pending /></Link></div>
-            <div className="lh-head">
-              <h1 className="sub" id="fx-h"><b>{focus.code}</b><span>{focus.title}</span></h1>
-              <p className="lh-facts">
-                <span>Data exposed: <b>{exposed.length ? `${exposed.map((x) => x.name).join(", ")} (${nf.format(exposed.reduce((t, x) => t + (x.records ?? 0), 0))} records)` : "not confirmed yet"}</b></span>
-                <span>People affected: <b>{focus.people != null ? nf.format(focus.people) : "not known yet"}</b></span>
-                <span>Tasks: <b>{ftasks ? `${ftasks.open} open` : "none"}</b>{ftasks?.late ? <em>{ftasks.late === 1 ? "A task is overdue" : `${ftasks.late} tasks are overdue`}</em> : null}</span>
-              </p>
+            <div className="lh-eyebrow">
+              <span>Most urgent · <b>{focus.code}</b>{focus.reporter ? ` · reported by ${firstName(focus.reporter)}` : ""}</span>
+              <Link href={`/incidents/${focus.id}`} className="lh-link">Open {focus.code}<Icon name="arrow" /><Pending /></Link>
             </div>
-            <BreachPath awareAt={focus.awareAt} deadlines={focus.deadlines} now={now} />
+            <h1 className="lh-title" id="fx-h">{focus.title}</h1>
+            <p className="lh-facts">
+              <span>Data exposed: <b>{exposed.length ? `${exposed.map((x) => x.name).join(", ")} (${nf.format(exposed.reduce((t, x) => t + (x.records ?? 0), 0))} records)` : "not confirmed yet"}</b></span>
+              <span>People affected: <b>{focus.people != null ? nf.format(focus.people) : "not known yet"}</b></span>
+              <span>Tasks: <b>{ftasks ? `${ftasks.open} open` : "none"}</b>{ftasks?.late ? <em>{ftasks.late === 1 ? "one is overdue" : `${ftasks.late} are overdue`}</em> : null}</span>
+            </p>
+
+            <div className="lh-time">
+              <b className={`lh-big ${tone}`}>{big}</b>
+              <p>{sentence}</p>
+              {run && (
+                <div className={`lh-bar ${tone}`} role="img" aria-label={`${Math.round(used * 100)}% of the time limit used`}>
+                  <span><i style={{ width: `${used * 100}%` }} /></span>
+                  <small>{run.type === "commissioner_72h" ? `Aware ${at(new Date(startMs).toISOString())}` : `Started ${at(new Date(startMs).toISOString())}`}</small>
+                  <small>Limit {at(run.due_at)}</small>
+                </div>
+              )}
+            </div>
+
+            <dl className="lh-duties" aria-label="What the law asks">
+              {DUTIES.map((u) => { const v = dutyText(u.type); return (
+                <div key={u.type}><dt>{u.t}</dt><dd className={v.tone}>{v.text}</dd><small>{u.s}</small></div>
+              ); })}
+            </dl>
+
             <div className="lh-next" data-tour="progress">
-              <ol className="lh-steps" aria-label={`Step ${Math.min(step, 3) + 1} of 4`}>
-                {BREACH_STEPS.map((s, k) => <li key={s.short} className={k < step ? "done" : k === step ? "now" : undefined} title={s.label}>{k < step ? "✓" : k + 1}</li>)}
-              </ol>
               {step < 4 ? <>
-                <div><small>Next step · {step + 1} of 4</small><p>{NEXT[step]}</p></div>
+                <div><small>Next step · {step + 1} of 4 · {BREACH_STEPS[step].short}</small><p>{NEXT[step]}</p></div>
                 <Link href={`/incidents/${focus.id}`} className="dash-cta">{BREACH_STEPS[step].label}<Icon name="chev" /><Pending /></Link>
               </> : <div><small>All four steps are done</small><p>Any follow-up is on the incident page.</p></div>}
             </div>
           </>
         ) : (
-          <div className="lh-calm">
-            <div className="lh-eyebrow"><span>All clear{begun ? ` · ${plural(begun, "breach", "breaches")} began in the last 6 months, none open now` : ""}</span>
-              <Link href="/incidents?view=closed" className="dash-pill sm"><Icon name="arrow" />Closed incidents<Pending /></Link></div>
-            <div className="lh-calm-h">
-              <span className="dash-orb" aria-hidden="true"><Icon name="check" /></span>
-              <div className="sub"><h1 id="fx-h">No open breach</h1>Nothing needs you right now, {firstName(me.fullName)}.</div>
+          <>
+            <div className="lh-eyebrow">
+              <span>All clear{begun ? ` · ${plural(begun, "breach", "breaches")} began in the last 6 months, none open now` : ""}</span>
+              <Link href="/incidents?view=closed" className="lh-link">Closed incidents<Icon name="arrow" /><Pending /></Link>
             </div>
-            <h3 className="lh-guide-h">What happens when a breach is reported</h3>
-            <div className="bp guide" role="img" aria-label="What happens when a breach is reported: the Commissioner within 72 hours, then the people affected within 7 days and further information within 30 days of that notice">
-              <div className="bp-track">
-                {GUIDE.slice(1).map((g, k) => <span key={g.t} className={`bp-seg ${k === 0 ? "next" : "ahead"}`} style={{ left: `${GX[k]}%`, width: `${GX[k + 1] - GX[k]}%` }}><em>{g.span}</em></span>)}
-                {GUIDE.map((g, k) => <i key={g.t} className={`bp-dot ${k === 0 ? "past" : "ahead"}`} style={{ left: `${GX[k]}%` }} />)}
-              </div>
-              <ol className="bp-labels">
-                {GUIDE.map((g, k) => <li key={g.t} style={{ left: `${GX[k]}%` }} data-edge={k === 0 ? "start" : k === GUIDE.length - 1 ? "end" : undefined}><b>{g.t}</b><small>{g.s}</small></li>)}
-              </ol>
+            <div className="lh-time calm">
+              <h1 className="lh-big ok" id="fx-h">No open breach</h1>
+              <p>Nothing needs you right now, {firstName(me.fullName)}. When a breach is reported, its time limits appear here.</p>
             </div>
+            <dl className="lh-duties" aria-label="What the law asks when a breach is reported">
+              {DUTIES.map((u) => <div key={u.type}><dt>{u.t}</dt><dd>{u.s}</dd></div>)}
+            </dl>
             <div className="lh-next">
               <div><small>If something has gone wrong</small><p>Anyone can report a breach, even if they are not sure. Reporting early leaves the most of the 72 hours.</p></div>
               <Link href="/report" className="dash-cta">Report a breach<Icon name="chev" /><Pending /></Link>
             </div>
-          </div>
+          </>
         )}
       </section>
 
-      <div className="lh-side">
-      {/* 2  The other open breaches */}
-      <section className="dash-panel lh-queue" aria-labelledby="q-h">
-        <div className="dash-ph"><div><h2 id="q-h">Other open breaches</h2><p>{queue.length ? "Most pressing first" : focus ? "None besides this one" : "None open"}</p></div></div>
+      {/* 2  One side panel: the other breaches, then the rest of the to-do, as plain rows */}
+      <section className="dash-panel lh-side" aria-label="Also waiting">
+        <div className="lh-sh"><h2 id="q-h">Other open breaches</h2>{open.length > 0 && <Link href="/incidents" className="lh-link">See all {open.length}<Icon name="arrow" /><Pending /></Link>}</div>
         {queue.length ? (
-          <ul className="lh-list">
-            {queue.slice(0, 3).map((i) => {
+          <ul className="lh-rows" aria-labelledby="q-h">
+            {queue.slice(0, 2).map((i) => {
               const r = runningDeadline(i.deadlines); const t = toneOf(i); const k = stepOf(i.status, i.noNotice, i.redo);
               return (
-                <li key={i.id} className={t}><Link href={`/incidents/${i.id}`}>
-                  <span className="lh-code">{i.code}</span>
-                  <span className="lh-t"><b>{i.title}</b><small>{k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].label}` : "All steps done"}</small></span>
-                  <span className="lh-left"><b>{r ? timeLeft(r.due_at, now).text : k < 4 ? "No clock yet" : "Done"}</b><small>{r ? KIND[r.type] : "\u00a0"}</small></span>
+                <li key={i.id} className={t}><Link href={`/incidents/${i.id}`} className="lh-q">
+                  <code>{i.code}</code>
+                  <span className="lh-left"><b>{r ? timeLeft(r.due_at, now).text : k < 4 ? "No clock yet" : "Done"}</b></span>
+                  <span className="lh-t"><b>{i.title}</b><small>{k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].label}` : "All steps done"}{r ? ` · ${KIND[r.type]}` : ""}</small></span>
                 </Link></li>
               );
             })}
           </ul>
-        ) : <p className="lh-quiet">When another breach is reported, it is listed here.</p>}
-        {open.length > 0 && <Link href="/incidents" className="dash-pill sm lh-all"><Icon name="arrow" />See all {plural(open.length, "open incident")}<Pending /></Link>}
-      </section>
+        ) : <p className="lh-quiet">{focus ? "None besides this one." : "None open."} When another breach is reported, it is listed here.</p>}
 
-      {/* 3  Everything else that waits for you */}
-      <section className="dash-panel lh-also" aria-labelledby="al-h" data-tour="side">
-        <div className="dash-ph"><div><h2 id="al-h">Also for you</h2></div></div>
+        <div className="lh-sh" data-tour="side"><h2 id="td-h">Also to do</h2></div>
         {broke("tasks", "sets") ? <p className="lh-quiet">Couldn&apos;t load this. Refresh to try again.</p> : items.length ? (
-          <ul className="lh-items">
+          <ul className="lh-rows" aria-labelledby="td-h">
             {items.map((n) => (
               <li key={n.key} className={n.tone}><Link href={n.href}>
-                {n.who ? <Avatar name={n.who} /> : <i />}<span><b>{n.title}</b><small>{n.sub}</small></span><em>{n.tag}</em><Pending />
+                <span className="lh-t"><b>{n.title}</b><small>{n.sub}</small></span>
+                <span className="lh-left"><small>{n.tag}</small></span>
               </Link></li>
             ))}
           </ul>
         ) : <p className="lh-quiet">Nothing else. No other task is late and every data set has an owner.</p>}
+
+        <div className="lh-sh lh-data-h"><h2 id="pd-h">Personal data kept</h2></div>
+        <Link href="/inventory" className="lh-data" data-tour="inventory" aria-labelledby="pd-h">
+          {broke("sets", "fields") ? <span>Couldn&apos;t load</span> : (
+            <span><b>{d.sets}</b> data sets · <b>{nf.format(records)}</b> records · <b>{d.fieldSensitive}</b> sensitive fields</span>
+          )}
+          <Icon name="arrow" />
+        </Link>
       </section>
 
-      {/* 4  Were Commissioner notices sent in time? */}
-      <Link href="/register" className="dash-panel lh-fig lh-notices">
-        <span className="lh-fig-h"><i><Icon name="book" /></i>Were notices sent within 72 hours?<Icon name="arrow" /></span>
-        {broke("notices72") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <>
-          <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small>{noticeTotal ? ` on time · ${d.record.onTime} of ${plural(noticeTotal, "notice")}` : " no notice due yet"}</small></b>
-          <Breakdown parts={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue now, not sent", n: d.record.overdue }]} />
-          {/* the latest notices sent: as many rows as the panel has spare room
-              for (none on a busy day); the rest wrap out of view */}
-          {d.record.recent.length > 0 && (
-            <ul className="lh-recent" aria-label="Latest notices sent">
-              <li className="lh-recent-h">Latest sent</li>
-              {d.record.recent.map((r, k) => <li key={k}><b>{r.code}</b><span>{dayMon.format(new Date(r.sentAt))}</span><em className={r.late ? "late" : undefined}>{r.late ? "Late" : "On time"}</em></li>)}
-            </ul>
-          )}
-        </>}
-      </Link>
-
-      {/* 5  The personal data kept: one line of plain figures */}
-      <Link href="/inventory" className="dash-panel lh-data" data-tour="inventory">
-        <i><Icon name="db" /></i>
-        {broke("sets", "fields") ? <span>Personal data kept: couldn&apos;t load</span> : (
-          <span><b>{d.sets}</b> data sets · <b>{nf.format(records)}</b> records · <b>{d.fieldSensitive}</b> sensitive fields</span>
-        )}
-        <Icon name="arrow" />
-      </Link>
-      </div>
-
-      {/* 4  Figures: each tile is its own panel */}
-      <div className="lh-figs" aria-label="Figures">
-        <Link href="/incidents" className="dash-panel lh-fig lh-chart">
-          <span className="lh-fig-h"><i><Icon name="chart" /></i>How many breaches began each month?<Icon name="arrow" /></span>
+      {/* 3  One wide panel: three ordinary charts side by side, split by thin rules */}
+      <section className="dash-panel lh-charts" aria-label="Figures">
+        <div className="lh-chart">
+          <h3>How many breaches began each month?</h3>
           <b className="lh-num">{begun}<small> in the last 6 months{d.byMonth.length ? ` · ${d.byMonth[d.byMonth.length - 1].n} this month` : ""}</small></b>
-          {broke("months") ? <small className="lh-fig-s">Couldn&apos;t load</small> : <MonthsArea months={d.byMonth.map((m) => m.n)} labels={d.byMonth.map((m) => mon.format(new Date(m.month)))} />}
-        </Link>
-        <Link href="/incidents" className="dash-panel lh-fig lh-chart">
-          <span className="lh-fig-h"><i><Icon name="alert" /></i>Which step are open breaches at?<Icon name="arrow" /></span>
+          {broke("months") ? <small className="lh-quiet">Couldn&apos;t load</small> : <MonthsArea months={d.byMonth.map((m) => m.n)} labels={d.byMonth.map((m) => mon.format(new Date(m.month)))} />}
+        </div>
+        <div className="lh-chart">
+          <h3>Which step are open breaches at?</h3>
           <b className="lh-num">{open.length}<small> open{unassessed ? ` · ${plural(unassessed, "incident")} not assessed yet` : ""}</small></b>
           <div className="obs-bystep" aria-label="Open incidents by step"><StepColumns steps={byStep} /></div>
-          {byStep.some((x) => x.late) && <small className="lh-key late"><i />Has a time limit passed</small>}
-        </Link>
-      </div>
-
+          {byStep.some((x) => x.late) && <small className="lh-key"><i />Has a time limit passed</small>}
+        </div>
+        <div className="lh-chart lh-notices">
+          <h3>Were notices sent within 72 hours?</h3>
+          {broke("notices72") ? <small className="lh-quiet">Couldn&apos;t load</small> : <>
+            <b className="lh-num">{noticeTotal ? `${Math.floor((d.record.onTime / noticeTotal) * 100)}%` : "—"}<small>{noticeTotal ? ` on time · ${d.record.onTime} of ${noticeTotal} due so far` : " no notice due yet"}</small></b>
+            <Breakdown parts={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue now, not sent", n: d.record.overdue }]} />
+            <Link href="/register" className="lh-link">Open the breach register<Icon name="arrow" /><Pending /></Link>
+          </>}
+        </div>
+      </section>
     </main>
   );
 }
-
-// Hours from becoming aware to telling the Commissioner: one fine mark per
-// notice on a 0 to 96 hour scale with the 72-hour limit drawn in. Marks
-// overlap as they pile up, so 90 notices read as a dense band, 2 as two lines.

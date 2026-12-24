@@ -25,7 +25,8 @@ function Grid({ ticks, end }: { ticks: number[]; end: number }) {
 export function MonthsArea({ months, labels }: { months: number[]; labels: string[] }) {
   const { end, ticks } = axis(Math.max(...months));
   const last = months.length - 1;
-  const x = (k: number) => (k / Math.max(1, last)) * 100;
+  // a little inset at both ends so the first and last values clear the axis
+  const x = (k: number) => 4 + (k / Math.max(1, last)) * 92;
   const y = (n: number) => 100 - (n / end) * 100;
   // gentle curve between points that never overshoots
   const line = months.reduce((p, n, k) => {
@@ -39,7 +40,7 @@ export function MonthsArea({ months, labels }: { months: number[]; labels: strin
         <Grid ticks={ticks} end={end} />
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".32" /><stop offset="1" stopColor="#3d72e8" stopOpacity="0" /></linearGradient></defs>
-          <path d={`${line} L 100 100 L 0 100 Z`} fill="url(#hc-area)" />
+          <path d={`${line} L ${x(last)} 100 L ${x(0)} 100 Z`} fill="url(#hc-area)" />
           <path d={line} className="hc-line" vectorEffect="non-scaling-stroke" />
         </svg>
         {months.map((n, k) => (
