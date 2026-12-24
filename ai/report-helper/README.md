@@ -36,7 +36,8 @@ The saved output of each run is in `runs/`. Results were made with Python 3.13 a
 ## Data
 
 Everything is fictional. The training, test and question examples were written by Claude (AI);
-154 of the training examples come from the app's first helper. `test-earlier.csv` was written on
+154 of the training examples come from the app's first helper (made with ChatGPT and extended with Claude,
+14 to 17 December). `test-earlier.csv` was written on
 18 December for an earlier experiment. Never add a real incident, name, IC number or email.
 
 To add an example: put it in a training file, not a test file, then run train, evaluate and the unit tests.
