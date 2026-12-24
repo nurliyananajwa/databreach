@@ -11,21 +11,17 @@ import type { createClient } from "@/lib/supabase/server";
 // limits all three to this person.
 //
 // Staff are different: they may read only the incidents they reported, so a
-// join on incidents would drop the alerts about tasks on anyone else's. Their
-// alerts are about tasks, so for them an alert counts while it is about a
-// breach where they still have a task to do (an incident with an open task
-// cannot be closed), or a breach they reported that is still open.
+// join on incidents would drop the alerts about tasks on anyone else's. Staff
+// are only ever told about tasks, so for them an alert counts while they still
+// have an open task on that breach (a breach with an open task cannot be
+// closed). Their open tasks come from list_tasks.
 type Db = Awaited<ReturnType<typeof createClient>>;
 
-/** For Staff: the breaches their alerts can still be about. */
+/** For Staff: the breaches where they still have a task to do. */
 async function staffScope(db: Db): Promise<string[] | null> {
-  const [tasks, mine] = await Promise.all([
-    db.rpc("list_tasks"), // their own tasks only, on any breach
-    db.from("incidents").select("id").neq("status", "closed"), // RLS: the ones they reported
-  ]);
-  if (tasks.error || mine.error) return null;
-  const open = ((tasks.data ?? []) as { incident_id: string; completed_at: string | null }[]).filter((t) => !t.completed_at).map((t) => t.incident_id);
-  return [...new Set([...open, ...((mine.data ?? []) as { id: string }[]).map((r) => r.id)])];
+  const { data, error } = await db.rpc("list_tasks"); // their own tasks only, on any breach
+  if (error) return null;
+  return [...new Set(((data ?? []) as { incident_id: string; completed_at: string | null }[]).filter((t) => !t.completed_at).map((t) => t.incident_id))];
 }
 // alerts with no breach (saved reports), or about one of these breaches
 const inScope = (ids: string[]) => (ids.length ? `incident_id.is.null,incident_id.in.(${ids.join(",")})` : "incident_id.is.null");
