@@ -1,5 +1,5 @@
 import { noNoticeIds } from "@/lib/steps";
-import { UNREAD_SELECT, UNREAD_LIMIT, countUnread, type UnreadRow } from "@/lib/unread";
+import { countUnread } from "@/lib/unread";
 import { requirePage, type CurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import HomeView from "./HomeView";
@@ -26,7 +26,7 @@ async function load(me: CurrentUser) {
   // Names, for the initials beside what each person did (RLS: lead roles only).
   const names = me.role !== "staff" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
   const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadRows] = await Promise.all([
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadCount] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
@@ -49,13 +49,13 @@ async function load(me: CurrentUser) {
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
     // For the Compliance Officer's Notifications box: unread alerts by the bell's rule (lib/unread.ts).
-    me.role === "dp_lead" ? db.from("alerts").select(UNREAD_SELECT).is("read_at", null).limit(UNREAD_LIMIT + 1) : Promise.resolve({ data: [] }),
+    me.role === "dp_lead" ? countUnread(db) : Promise.resolve(0),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
-  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, unread: unreadRows })) {
+  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months })) {
     const err = (r as { error?: { message: string } | null }).error;
     if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
@@ -88,7 +88,7 @@ async function load(me: CurrentUser) {
     sets: setRows.length,
     dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),
     links: (links.data ?? []) as { incident_id: string; data_set_id: string }[],
-    unread: countUnread(unreadRows.data as unknown as UnreadRow[]),
+    unread: unreadCount,
     byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
