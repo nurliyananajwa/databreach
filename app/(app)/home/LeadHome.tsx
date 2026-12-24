@@ -3,6 +3,7 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import { MENU } from "@/lib/roles";
+import { UNREAD_LIMIT } from "@/lib/unread";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { timeLeft } from "@/lib/incidents";
@@ -68,13 +69,13 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   // small live counts, only where they help
   const tasksOpen = Object.values(d.tasksBy).reduce((t, c) => t + c.open, 0);
   const tasksLate = Object.values(d.tasksBy).reduce((t, c) => t + c.late, 0);
-  const unread = d.alerts.length;
+  const unread = d.unread; // the bell's rule, so the two always agree
   const lateOpen = open.filter((i) => toneOf(i) === "late").length;
   const COUNT: Record<string, { text: string; late?: boolean } | null> = {
     "/incidents": broke("incidents") ? null : open.length ? { text: lateOpen ? `${open.length} open · ${lateOpen} overdue` : `${open.length} open`, late: lateOpen > 0 } : { text: "None open" },
     "/inventory": broke("sets") ? null : { text: `${plural(d.sets, "data set")}${d.noOwner ? ` · ${d.noOwner} without an owner` : ""}`, late: d.noOwner > 0 },
     "/tasks": broke("tasks") ? null : tasksOpen ? { text: tasksLate ? `${tasksOpen} open · ${tasksLate} overdue` : `${tasksOpen} open`, late: tasksLate > 0 } : { text: "None open" },
-    "/notifications": broke("alerts") ? null : unread ? { text: `${unread}${unread >= 20 ? "+" : ""} unread` } : null,
+    "/notifications": broke("unread") ? null : unread ? { text: `${unread > UNREAD_LIMIT ? `${UNREAD_LIMIT}+` : unread} unread` } : null,
   };
   const features = MENU.filter((m) => m.href !== "/home" && m.roles.includes(me.role));
 

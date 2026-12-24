@@ -1,4 +1,5 @@
 import { BellLink } from "@/components/app/BellLink";
+import { UNREAD_SELECT, UNREAD_LIMIT, countUnread, type UnreadRow } from "@/lib/unread";
 import "@fontsource-variable/outfit/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./hub.css";
@@ -34,14 +35,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   ];
   // Unread notifications for the bell (RLS: only this person's own alerts).
   const db = await createClient();
-  // An alert stops counting once nothing can be done about it: its incident is
-  // closed, or its deadline is no longer open. (It still shows on the page.)
-  const { data: unreadRows } = await db.from("alerts").select("id, incidents(status), deadlines(status)").is("read_at", null).limit(200);
+  // Same rule as Home: see lib/unread.ts.
+  const { data: unreadRows } = await db.from("alerts").select(UNREAD_SELECT).is("read_at", null).limit(UNREAD_LIMIT);
   // The team, as initials in the middle of the bar (RLS: lead roles may read profiles).
   const { data: teamRows } = me.role === "staff" ? { data: [] } : await db.from("profiles").select("id, full_name").eq("is_active", true).order("full_name").limit(12);
   const team = (teamRows ?? []) as { id: string; full_name: string }[];
-  const unread = ((unreadRows ?? []) as unknown as { incidents: { status: string } | null; deadlines: { status: string } | null }[])
-    .filter((a) => a.incidents?.status !== "closed" && (!a.deadlines || a.deadlines.status === "open")).length;
+  const unread = countUnread(unreadRows as unknown as UnreadRow[]);
 
   return (
     <div className="hub">

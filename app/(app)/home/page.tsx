@@ -1,4 +1,5 @@
 import { noNoticeIds } from "@/lib/steps";
+import { UNREAD_SELECT, UNREAD_LIMIT, countUnread, type UnreadRow } from "@/lib/unread";
 import { requirePage, type CurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import HomeView from "./HomeView";
@@ -25,7 +26,7 @@ async function load(me: CurrentUser) {
   // Names, for the initials beside what each person did (RLS: lead roles only).
   const names = me.role !== "staff" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
   const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, notices72] = await Promise.all([
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadRows] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
@@ -47,14 +48,14 @@ async function load(me: CurrentUser) {
     lead ? db.from("incident_data_sets").select("incident_id, data_set_id, incidents!inner(status)").neq("incidents.status", "closed") : Promise.resolve({ data: [] }),
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
-    // For the Compliance Officer's record: every Commissioner deadline, to count notices sent on time, late, or overdue now.
-    me.role === "dp_lead" ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
+    // For the Compliance Officer's Notifications box: unread alerts by the bell's rule (lib/unread.ts).
+    me.role === "dp_lead" ? db.from("alerts").select(UNREAD_SELECT).is("read_at", null).limit(UNREAD_LIMIT + 1) : Promise.resolve({ data: [] }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
-  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, notices72 })) {
+  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, unread: unreadRows })) {
     const err = (r as { error?: { message: string } | null }).error;
     if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
@@ -87,12 +88,7 @@ async function load(me: CurrentUser) {
     sets: setRows.length,
     dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),
     links: (links.data ?? []) as { incident_id: string; data_set_id: string }[],
-    // Commissioner notices: sent within 72 hours, sent late, and overdue now (not sent, past due).
-    record: ((rows: { status: string; due_at: string; provisional: boolean }[]) => ({
-      onTime: rows.filter((r) => r.status === "met").length,
-      late: rows.filter((r) => r.status === "missed").length,
-      overdue: rows.filter((r) => r.status === "open" && !r.provisional && new Date(r.due_at).getTime() < Date.now()).length,
-    }))((notices72.data ?? []) as { status: string; due_at: string; provisional: boolean }[]),
+    unread: countUnread(unreadRows.data as unknown as UnreadRow[]),
     byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
