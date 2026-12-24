@@ -1,11 +1,11 @@
 page,who,figure,sql,screen,result
-Bell preview,Staff,"Bell, unread alerts something can still be done about",24,3,FAIL
+Bell preview,Staff,"Bell, unread alerts something can still be done about",9,9,PASS
 Bell preview,Staff,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
 Bell preview,Staff,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
-Bell preview,Staff,Keyboard: Tab reaches View all notifications after the rows,bell-all,rail-logo,FAIL
-Bell preview,Staff,"Times of the rows, newest first","1798015436.225,1797973484.035,1797889754.665,1797704652.986,1797670481.834,1797626299.615","1797973484.035,1797620595.585,1791052552.795",FAIL
-Bell preview,Staff,Rows that are this person's own live alerts,3,3,PASS
-Bell preview,Staff,Line under the rows,Showing the newest 6 of 24 unread,none,FAIL
+Bell preview,Staff,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Staff,"Times of the rows, newest first","1798015773.830,1797973821.636,1797620933.089,1797337641.872,1791052889.996,1785169924.366","1798015773.830,1797973821.636,1797620933.089,1797337641.872,1791052889.996,1785169924.366",PASS
+Bell preview,Staff,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Staff,Line under the rows,Showing the newest 6 of 9 unread,Showing the newest 6 of 9 unread,PASS
 Bell preview,Staff,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
 Bell preview,Staff,Clicking elsewhere closes it,0,0,PASS
 Bell preview,Staff,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
@@ -17,7 +17,7 @@ Bell preview,Compliance Officer,"Bell, unread alerts something can still be done
 Bell preview,Compliance Officer,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
 Bell preview,Compliance Officer,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
 Bell preview,Compliance Officer,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
-Bell preview,Compliance Officer,"Times of the rows, newest first","1798081116.544,1798077267.510,1798067675.456,1798058037.424,1798054608.391,1798052882.376","1798081116.544,1798077267.510,1798067675.456,1798058037.424,1798054608.391,1798052882.376",PASS
+Bell preview,Compliance Officer,"Times of the rows, newest first","1798081454.150,1798077605.118,1798068013.066,1798058375.033,1798054945.999,1798053219.983","1798081454.150,1798077605.118,1798068013.066,1798058375.033,1798054945.999,1798053219.983",PASS
 Bell preview,Compliance Officer,Rows that are this person's own live alerts,6,6,PASS
 Bell preview,Compliance Officer,Line under the rows,Showing the newest 6 of 234 unread,Showing the newest 6 of 234 unread,PASS
 Bell preview,Compliance Officer,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
@@ -31,7 +31,7 @@ Bell preview,Manager,"Bell, unread alerts something can still be done about",129
 Bell preview,Manager,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
 Bell preview,Manager,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
 Bell preview,Manager,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
-Bell preview,Manager,"Times of the rows, newest first","1798079740.537,1798067675.456,1798053888.384,1798045145.353,1798023715.236,1798012451.191","1798079740.537,1798067675.456,1798053888.384,1798045145.353,1798023715.236,1798012451.191",PASS
+Bell preview,Manager,"Times of the rows, newest first","1798080078.142,1798068013.066,1798054225.992,1798044702.958,1798024052.841,1798012788.797","1798080078.142,1798068013.066,1798054225.992,1798044702.958,1798024052.841,1798012788.797",PASS
 Bell preview,Manager,Rows that are this person's own live alerts,6,6,PASS
 Bell preview,Manager,Line under the rows,Showing the newest 6 of 129 unread,Showing the newest 6 of 129 unread,PASS
 Bell preview,Manager,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
@@ -41,6 +41,44 @@ Bell preview,Manager,Opening it marked nothing as read,1913,1913,PASS
 Bell preview,Manager,Rows whose page does not open,none,none,PASS
 Bell preview,Manager,View all notifications,Notifications,Notifications,PASS
 Bell preview,Manager,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Home,Compliance Officer,0 unread to act on: Notifications box,no count,no count,PASS
+Home,Compliance Officer,0 unread to act on: the bell,0,0,PASS
+Bell preview,Compliance Officer,"0 unread to act on: rows, newest first",You're all caught up,You're all caught up,PASS
+Home,Compliance Officer,1 unread to act on: Notifications box,1 unread,1 unread,PASS
+Home,Compliance Officer,1 unread to act on: the bell,1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on: rows, newest first",Test alert 1,Test alert 1,PASS
+Home,Compliance Officer,20 unread to act on: Notifications box,20 unread,20 unread,PASS
+Home,Compliance Officer,20 unread to act on: the bell,20,20,PASS
+Bell preview,Compliance Officer,"20 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
+Home,Compliance Officer,21 unread to act on: Notifications box,21 unread,21 unread,PASS
+Home,Compliance Officer,21 unread to act on: the bell,21,21,PASS
+Bell preview,Compliance Officer,"21 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
+Home,Compliance Officer,200 unread to act on: Notifications box,200 unread,200 unread,PASS
+Home,Compliance Officer,200 unread to act on: the bell,200,200,PASS
+Bell preview,Compliance Officer,"200 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
+Home,Compliance Officer,201 unread to act on: Notifications box,201 unread,201 unread,PASS
+Home,Compliance Officer,201 unread to act on: the bell,201,201,PASS
+Bell preview,Compliance Officer,"201 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
+Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
+Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: the bell",1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
+Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
+Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: the bell",1,1,PASS
+Bell preview,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
+Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: Notifications box",30 unread,30 unread,PASS
+Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: the bell",30,30,PASS
+Bell preview,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
+Home,Manager,A report waits for approval: the bell goes up by one,130,130,PASS
+Home,Compliance Officer,A report was sent back: the bell,1,1,PASS
+Home,Compliance Officer,A report was sent back: Notifications box,1 unread,1 unread,PASS
+Bell preview,Compliance Officer,A report was sent back: the row,/reports/5d568e14-4803-4168-97d6-113251d265e1 DBR sent back,/reports/5d568e14-4803-4168-97d6-113251d265e1 DBR sent back,PASS
+Bell preview,Compliance Officer,A report was sent back: the row opens the report,"opened, preview closed","opened, preview closed",PASS
+Bell preview,Manager,"A new task called ""Check the task done list""",New task,New task,PASS
+Bell preview,Compliance Officer,A task given to someone is finished,Task done,Task done,PASS
+Bell preview,Compliance Officer,An alert from 2 hours ago (0 days back in Malaysia) says when,2 h ago,2 h ago,PASS
+Bell preview,Compliance Officer,An alert from 20 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
+Bell preview,Compliance Officer,An alert from 30 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
+Bell preview,Compliance Officer,An alert from 47 hours ago (2 days back in Malaysia) says when,22 Dec,22 Dec,PASS
 Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
 Home,Compliance Officer,Past a time limit at step Confirm,11,11,PASS
 Home,Compliance Officer,Open incidents at step Assess,22,22,PASS
@@ -354,40 +392,3 @@ Home,Compliance Officer,"Commissioner notice, 10 minutes left: which notice",Com
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: the four steps","Confirm, current step | Assess | Decide | Notify","Confirm, current step | Assess | Decide | Notify",PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: button",Confirm what was exposed,Confirm what was exposed,PASS
-Home,Compliance Officer,0 unread to act on: Notifications box,no count,no count,PASS
-Home,Compliance Officer,0 unread to act on: the bell,0,0,PASS
-Bell preview,Compliance Officer,"0 unread to act on: rows, newest first",You're all caught up,You're all caught up,PASS
-Home,Compliance Officer,1 unread to act on: Notifications box,1 unread,1 unread,PASS
-Home,Compliance Officer,1 unread to act on: the bell,1,1,PASS
-Bell preview,Compliance Officer,"1 unread to act on: rows, newest first",Test alert 1,Test alert 1,PASS
-Home,Compliance Officer,20 unread to act on: Notifications box,20 unread,20 unread,PASS
-Home,Compliance Officer,20 unread to act on: the bell,20,20,PASS
-Bell preview,Compliance Officer,"20 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Compliance Officer,21 unread to act on: Notifications box,21 unread,21 unread,PASS
-Home,Compliance Officer,21 unread to act on: the bell,21,21,PASS
-Bell preview,Compliance Officer,"21 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Compliance Officer,200 unread to act on: Notifications box,200 unread,200 unread,PASS
-Home,Compliance Officer,200 unread to act on: the bell,200,200,PASS
-Bell preview,Compliance Officer,"200 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Compliance Officer,201 unread to act on: Notifications box,201 unread,201 unread,PASS
-Home,Compliance Officer,201 unread to act on: the bell,201,201,PASS
-Bell preview,Compliance Officer,"201 unread to act on: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
-Home,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: the bell",1,1,PASS
-Bell preview,Compliance Officer,"1 unread to act on, after 150 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
-Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: Notifications box",1 unread,1 unread,PASS
-Home,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: the bell",1,1,PASS
-Bell preview,Compliance Officer,"1 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1,Test alert 1,PASS
-Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: Notifications box",30 unread,30 unread,PASS
-Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: the bell",30,30,PASS
-Bell preview,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Manager,A report waits for approval: the bell goes up by one,130,130,PASS
-Home,Compliance Officer,A report was sent back: the bell,1,1,PASS
-Home,Compliance Officer,A report was sent back: Notifications box,1 unread,1 unread,PASS
-Bell preview,Compliance Officer,A report was sent back: the row,/reports/f7b92218-3d25-4b65-8913-a928ee2a0153 DBR sent back,/reports/f7b92218-3d25-4b65-8913-a928ee2a0153 DBR sent back,PASS
-Bell preview,Compliance Officer,A report was sent back: the row opens the report,"opened, preview closed","opened, preview closed",PASS
-Bell preview,Manager,"A new task called ""Check the task done list""",New task,Task done,FAIL
-Bell preview,Compliance Officer,A task given to someone is finished,Task done,Task done,PASS
-Bell preview,Compliance Officer,"An alert from 2 hours ago (0 days back in Malaysia) is only called ""Yesterday"" if it was",true,true,PASS
-Bell preview,Compliance Officer,"An alert from 30 hours ago (1 day back in Malaysia) is only called ""Yesterday"" if it was",true,true,PASS
-Bell preview,Compliance Officer,"An alert from 47 hours ago (2 days back in Malaysia) is only called ""Yesterday"" if it was",true,false,FAIL
