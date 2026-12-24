@@ -37,3 +37,10 @@ Questions, first test: 92 messages
     mistake: in_trouble taken for unsure_report, 1 time
     mistake: legal_advice taken for pdpa, 1 time
     mistake: records taken for what_is_breach, 1 time
+
+Questions, second test: 46 messages
+  right 32 (70%), not sure 13 (28%), wrong 1 (2%)
+  when it gives an answer, it is right 97% of the time
+    mistake: legal_advice taken for report, 1 time
+
+Report or question? 139 of 140 reports seen as reports, 133 of 138 questions seen as questions
