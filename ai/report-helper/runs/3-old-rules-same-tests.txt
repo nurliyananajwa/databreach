@@ -1,0 +1,4 @@
+Old rules with its own 154 examples, new test messages: right 48, not sure 71, wrong 21, of 140
+Old rules with its own 154 examples, earlier test (18 Dec): right 22, not sure 5, wrong 1, of 28; vague messages left alone: 4 of 7
+Old rules with the new training examples, new test messages: right 65, not sure 57, wrong 18, of 140
+Old rules with the new training examples, earlier test (18 Dec): right 17, not sure 8, wrong 3, of 28; vague messages left alone: 5 of 7

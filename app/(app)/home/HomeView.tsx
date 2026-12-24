@@ -41,7 +41,7 @@ export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeDat
       <section className="dash-panel sh-hero" aria-labelledby="sh-h">
         <p className="sh-eyebrow"><span className="lamp" />You can report any time</p>
         <h1 id="sh-h">Hello, {firstName(me.fullName)}</h1>
-        <p className="sh-lead">Something wrong with personal data? Report it straight away, even if you are not sure. The Compliance Officer takes it from there.</p>
+        <p className="sh-lead">Something wrong with personal data? Report it straight away, even if you are not sure. The AI assistant (beta) can help you write it, and the Compliance Officer takes it from there.</p>
         <Link href="/report" className="dash-cta sh-cta" data-tour="report"><Icon name="plus" />Report a breach<Pending /></Link>
         <ul className="sh-kinds" aria-label="For example">
           <li><span className="sh-ic a"><Icon name="mail" /></span><b>Sent to the wrong person</b><small>An email, letter or file with someone&apos;s details went to the wrong place</small></li>

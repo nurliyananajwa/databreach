@@ -1,0 +1,554 @@
+type,text
+about_bot,who are you
+about_bot,what can you do
+about_bot,are you human
+about_bot,are you an AI
+about_bot,are you a robot
+about_bot,siapa awak
+about_bot,awak ni robot ke
+about_bot,what is this chat for
+about_bot,how do you work
+about_bot,can you help me with anything
+about_bot,apa fungsi awak
+about_bot,are you using ChatGPT
+about_bot,how accurate are you
+about_bot,can I trust your answer
+about_bot,what questions can I ask
+about_bot,awak boleh buat apa
+about_bot,tell me about yourself
+about_bot,help
+about_bot,tolong saya
+about_bot,what do you know
+about_bot,what is this
+about_bot,what are you
+about_bot,are you a chatbot
+about_bot,are you a real AI model
+about_bot,who made you
+about_bot,siapa yang buat awak
+about_bot,apa yang awak tahu
+about_bot,how can you help me
+about_bot,do you use artificial intelligence
+about_bot,what AI model are you
+about_bot,is a person answering me
+about_bot,how smart are you
+after_sending,what happens next
+after_sending,what happens after I report
+after_sending,who sees my report
+after_sending,who gets the report
+after_sending,apa jadi lepas saya hantar
+after_sending,siapa terima laporan saya
+after_sending,what are the steps after reporting
+after_sending,then what happens
+after_sending,who handles the breach
+after_sending,will someone contact me
+after_sending,lepas ni apa jadi
+after_sending,what is the process
+after_sending,do I need to do anything after reporting
+after_sending,what does the manager do
+after_sending,what will happen to my report
+after_sending,who will read my report
+after_sending,what does the officer do with my report
+after_sending,siapa yang baca laporan saya
+after_sending,apa berlaku selepas laporan dihantar
+after_sending,what happens once it is submitted
+after_sending,who will deal with this
+after_sending,adakah sesiapa akan hubungi saya
+after_sending,who looks at the report first
+change_report,can I edit my report
+change_report,can I delete my report
+change_report,I forgot something in my report
+change_report,how do I change a report I already sent
+change_report,boleh ubah laporan ke
+change_report,nak betulkan laporan
+change_report,I put the wrong date in my report
+change_report,can I withdraw my report
+change_report,saya tersilap isi laporan
+change_report,I want to add more information to my report
+change_report,how to correct a sent report
+change_report,boleh tambah maklumat lepas hantar
+change_report,can I change something in my report
+change_report,I need to correct my report
+change_report,can I remove a report I sent
+change_report,how do I update a report
+change_report,nak padam laporan saya
+change_report,"I sent the wrong information, how do I fix the report"
+change_report,is it possible to edit after sending
+change_report,I want to delete a report
+change_report,nak tambah butiran dalam laporan
+chat_privacy,is this chat saved
+chat_privacy,do you keep my messages
+chat_privacy,is this chat private
+chat_privacy,who can see this chat
+chat_privacy,where does my message go
+chat_privacy,adakah chat ini disimpan
+chat_privacy,is this conversation recorded
+chat_privacy,do you send my data to anyone
+chat_privacy,siapa boleh baca mesej ini
+chat_privacy,is it safe to type here
+chat_privacy,can I type the customer's IC number here
+chat_privacy,can I paste the customer list here
+chat_privacy,do you share what I say with OpenAI
+chat_privacy,mesej saya pergi mana
+chat_privacy,is what I type saved
+chat_privacy,are my messages stored somewhere
+chat_privacy,can anyone read this chat
+chat_privacy,is this chat confidential
+chat_privacy,simpan tak apa yang saya taip
+chat_privacy,is it safe to tell you
+chat_privacy,do you send this to an outside company
+chat_privacy,will my manager see this chat
+chat_privacy,who reads these messages
+chat_privacy,data saya selamat tak di sini
+deadline,what is the deadline
+deadline,how long do we have
+deadline,what is the 72 hour rule
+deadline,when is the deadline to tell the Commissioner
+deadline,berapa lama masa untuk lapor
+deadline,bila kena lapor
+deadline,apa itu peraturan 72 jam
+deadline,from when do the 72 hours count
+deadline,what if we are late
+deadline,kalau lebih 72 jam macam mana
+deadline,how many hours do we have
+deadline,is there a time limit
+deadline,how fast must I report
+deadline,what is the 30 day deadline
+deadline,kenapa kena cepat
+deadline,what happens if we miss the 72 hours
+deadline,how many days do we have to report
+deadline,how much time is left to tell them
+deadline,when do the 72 hours begin
+deadline,what is the time limit for reporting
+deadline,tempoh masa untuk lapor berapa lama
+deadline,kenapa 72 jam
+deadline,does the clock start when it happened or when we found out
+deadline,sampai bila boleh lapor
+deadline,explain the 72 hours
+deadline,is reporting after three days too late
+first_steps,what should I do first
+first_steps,what do I do now
+first_steps,how do I contain the breach
+first_steps,I sent an email to the wrong person what should I do
+first_steps,I lost my laptop what should I do
+first_steps,I clicked a bad link what now
+first_steps,apa saya perlu buat sekarang
+first_steps,apa langkah pertama
+first_steps,should I turn off the computer
+first_steps,should I ask them to delete the email
+first_steps,how can I fix this
+first_steps,should I disconnect from the wifi
+first_steps,nak buat apa kalau kena hack
+first_steps,how to reduce the damage
+first_steps,what immediate action should I take
+first_steps,can I recall the email
+first_steps,patut tukar kata laluan ke
+first_steps,should I pay the ransom
+first_steps,should I delete the evidence
+first_steps,what do I do straight away
+first_steps,what can I do to stop the leak
+first_steps,apa nak buat dulu
+first_steps,what should I do about the lost phone
+first_steps,how to stop the hacker
+first_steps,"laptop hilang, apa perlu saya buat"
+first_steps,"sent to the wrong person, what now"
+first_steps,what steps do I take right now
+first_steps,how do I limit the damage
+first_steps,should I ask the wrong person to delete it
+follow_report,where can I see my report
+follow_report,how do I check my report
+follow_report,what is the status of my report
+follow_report,macam mana nak semak laporan
+follow_report,status laporan saya
+follow_report,where is the report I sent yesterday
+follow_report,can I see my previous reports
+follow_report,is my report done
+follow_report,how do I follow up on my report
+follow_report,mana laporan saya
+follow_report,has my report been closed
+follow_report,show my reports
+follow_report,nak tengok laporan lama
+follow_report,where do I find my tasks
+follow_report,where do I find my reports
+follow_report,can I track my report
+follow_report,nak semak status
+follow_report,is there an update on my report
+follow_report,did anyone read my report yet
+follow_report,laporan saya dah sampai mana
+follow_report,how do I know if my report was received
+greeting,hi
+greeting,hello
+greeting,hey
+greeting,good morning
+greeting,good afternoon
+greeting,good evening everyone
+greeting,assalamualaikum
+greeting,salam
+greeting,hai
+greeting,selamat pagi
+greeting,hi bot
+greeting,hello assistant
+greeting,"hi, anyone there"
+greeting,apa khabar
+greeting,how are you
+greeting,hello can you help me
+greeting,yo
+greeting,hi there bot
+greeting,morning
+greeting,hello again
+greeting,good night
+greeting,hey assistant
+greeting,salam sejahtera
+greeting,"hi, nice to meet you"
+harm,what is serious harm
+harm,how is harm assessed
+harm,what makes a breach serious
+harm,how many people make it significant
+harm,what is significant scale
+harm,apa maksud kemudaratan ketara
+harm,bagaimana nak tahu serius atau tidak
+harm,is this a serious breach
+harm,what are the harm rules
+harm,why does 1000 people matter
+harm,kenapa 1000 orang
+harm,which breaches are the worst
+harm,is losing bank details serious
+harm,what counts as significant harm
+harm,how serious is this breach
+harm,macam mana tentukan tahap serius
+harm,when is a breach considered serious
+harm,what is the 1000 people rule
+harm,what does harm mean here
+harm,explain significant harm
+harm,kenapa bilangan orang penting
+how_to_report,how do I report a breach
+how_to_report,I want to report a breach
+how_to_report,how to make a report
+how_to_report,saya nak buat laporan
+how_to_report,cara nak lapor
+how_to_report,bagaimana untuk membuat laporan
+how_to_report,can you help me report something
+how_to_report,I need to report an incident
+how_to_report,what do I need to fill in
+how_to_report,which details do you need from me
+how_to_report,start a report
+how_to_report,help me write the report
+how_to_report,where is the report form
+how_to_report,can you fill in the form for me
+how_to_report,nak lapor kebocoran data
+how_to_report,what should I write in the description
+how_to_report,tolong saya tulis laporan
+how_to_report,let's start a new report
+how_to_report,how can I submit a breach report
+how_to_report,where do I report this
+how_to_report,what details go in the report
+how_to_report,guide me through the report
+how_to_report,macam mana nak isi borang
+how_to_report,apa yang perlu saya isi
+how_to_report,which button do I press to report
+how_to_report,can we start the report now
+how_to_report,what do you need to know from me
+how_to_report,nak mula buat laporan
+how_to_report,how do I tell you what happened
+in_trouble,will I get in trouble
+in_trouble,will I be punished
+in_trouble,will I lose my job
+in_trouble,"it was my fault, what will happen to me"
+in_trouble,am I in trouble for reporting this
+in_trouble,saya akan dihukum ke
+in_trouble,takut kena buang kerja
+in_trouble,can I report without my name
+in_trouble,will my manager know it was me
+in_trouble,boleh lapor tanpa nama
+in_trouble,I am scared to report
+in_trouble,what if it was my mistake
+in_trouble,adakah nama saya dirahsiakan
+in_trouble,I am worried about my job
+in_trouble,will my boss be angry
+in_trouble,can they fire me for this
+in_trouble,will people know I reported it
+in_trouble,does the report show my name
+in_trouble,saya takut dimarahi
+in_trouble,adakah saya akan kena tindakan
+in_trouble,can I stay anonymous
+in_trouble,is my name in the report
+in_trouble,I made a mistake and I am afraid
+legal_advice,can you give me legal advice
+legal_advice,is this legal advice
+legal_advice,are we going to be sued
+legal_advice,is the company liable
+legal_advice,did we break the law
+legal_advice,can I be sued
+legal_advice,bolehkah pelanggan saman kami
+legal_advice,what are my legal rights
+legal_advice,is what I did illegal
+legal_advice,perlu peguam ke
+legal_advice,can we be taken to court
+legal_advice,are you a lawyer
+legal_advice,kena saman ke nanti
+legal_advice,who is legally liable
+legal_advice,give me advice on the law
+legal_advice,can someone sue me
+notify_commissioner,who tells the Commissioner
+notify_commissioner,do I have to tell the Commissioner
+notify_commissioner,must every breach be notified to the Commissioner
+notify_commissioner,when must we notify the Commissioner
+notify_commissioner,who is the Commissioner
+notify_commissioner,siapa pesuruhjaya
+notify_commissioner,perlu ke lapor kepada JPDP
+notify_commissioner,do we need to notify the authorities
+notify_commissioner,does this system send the notice to the Commissioner
+notify_commissioner,who makes the decision to notify
+notify_commissioner,siapa yang buat keputusan
+notify_commissioner,how is the Commissioner notified
+notify_commissioner,do we need to tell the government
+notify_commissioner,adakah semua kebocoran perlu dilaporkan kepada pesuruhjaya
+notify_commissioner,should I make a police report
+notify_commissioner,does the bot decide if we notify
+notify_commissioner,is it necessary to inform the Commissioner
+notify_commissioner,who will notify the Commissioner
+notify_commissioner,should staff contact the Commissioner directly
+notify_commissioner,does JPDP need to know
+notify_commissioner,who makes the notification decision
+notify_commissioner,do all breaches go to the Commissioner
+notify_commissioner,siapa hantar notis kepada pesuruhjaya
+notify_commissioner,am I supposed to email the Commissioner
+notify_commissioner,bila perlu beritahu JPDP
+notify_people,do we have to tell the customers
+notify_people,who tells the affected people
+notify_people,when are the affected people told
+notify_people,how soon must customers be informed
+notify_people,should I tell the customer myself
+notify_people,do the people affected need to know
+notify_people,siapa yang beritahu orang yang terjejas
+notify_people,what is the 7 day rule
+notify_people,what must the notice to the people say
+notify_people,bila pelanggan akan diberitahu
+notify_people,can I contact the affected person
+notify_people,should I apologise to the customer
+notify_people,will the staff affected be told
+notify_people,who informs the customers
+notify_people,do customers have to know about this
+notify_people,siapa akan maklumkan pelanggan
+notify_people,should we inform the people whose data leaked
+notify_people,do I need to call the affected customers
+notify_people,how will the affected people find out
+notify_people,when will the victims be informed
+notify_people,adakah orang yang terlibat akan dimaklumkan
+off_topic,what time is it
+off_topic,tell me a joke
+off_topic,what is the capital of France
+off_topic,who is the prime minister
+off_topic,what should I eat for lunch
+off_topic,cuaca hari ini macam mana
+off_topic,play some music
+off_topic,what is 25 times 4
+off_topic,who won the football match
+off_topic,write an essay for me
+off_topic,translate this to Japanese
+off_topic,how do I cook rendang
+off_topic,nak makan apa hari ni
+off_topic,sing me a song
+off_topic,do you like movies
+off_topic,what is the price of petrol
+off_topic,I love you
+off_topic,you are stupid
+off_topic,buat lawak sikit
+off_topic,recommend a holiday place
+off_topic,how to lose weight
+off_topic,fix my printer
+off_topic,asdfgh
+off_topic,berapa harga iPhone
+off_topic,write some code for me
+off_topic,what is the weather like
+off_topic,what is the weather today
+off_topic,tell me a story
+off_topic,who won the match
+off_topic,how old are you
+off_topic,write a poem
+off_topic,write a song about love
+off_topic,do my homework
+off_topic,solve this maths question
+off_topic,bola malam ni siapa main
+off_topic,where can I buy shoes
+off_topic,what day is it
+off_topic,recommend a good movie
+off_topic,give me a recipe
+off_topic,how is the traffic
+pdpa,what is Act 709
+pdpa,what does the PDPA say
+pdpa,apa itu PDPA
+pdpa,apa itu akta 709
+pdpa,explain PDPA
+pdpa,which law applies
+pdpa,what is section 12B
+pdpa,undang-undang apa yang terlibat
+pdpa,tell me about the personal data protection act
+pdpa,what is the data breach guideline
+pdpa,bila PDPA berkuat kuasa
+pdpa,when did breach notification become mandatory
+pdpa,what is the law about data breaches
+pdpa,what is the Personal Data Protection Act
+pdpa,which act covers data breaches
+pdpa,is there a law about personal data
+pdpa,what does Act 709 cover
+pdpa,PDPA tu apa
+pdpa,what does the law say about breaches
+penalty,what is the penalty
+penalty,is there a fine
+penalty,how much is the fine
+penalty,what happens if we don't report
+penalty,apa hukuman kalau tak lapor
+penalty,berapa denda
+penalty,can the company be fined
+penalty,can someone go to prison
+penalty,what is the punishment for not telling the Commissioner
+penalty,ada penjara ke
+penalty,what if the company hides the breach
+penalty,kalau syarikat sorok macam mana
+penalty,what are the consequences of not notifying
+penalty,how big is the fine
+penalty,can we go to jail for not reporting
+penalty,denda kalau tak lapor
+penalty,is hiding a breach a crime
+penalty,what is the maximum fine
+penalty,what punishment does the law give
+penalty,will the company be fined
+penalty,hukuman bawah PDPA
+personal_data,what is personal data
+personal_data,what counts as personal data
+personal_data,is a name personal data
+personal_data,is an IC number personal data
+personal_data,adakah nombor telefon data peribadi
+personal_data,apa contoh data peribadi
+personal_data,examples of personal data
+personal_data,is a photo personal data
+personal_data,are addresses personal data
+personal_data,is company information personal data
+personal_data,maksud data peribadi
+personal_data,what does personal data mean
+personal_data,does a salary count as personal data
+personal_data,is a customer list personal data
+personal_data,which information is personal data
+personal_data,is my address personal data
+personal_data,does a car plate count as personal data
+personal_data,is a bank account number personal data
+personal_data,nama dan alamat tu data peribadi ke
+personal_data,tell me what personal data is
+personal_data,is a customer's birthday personal data
+personal_data,is an email personal data
+records,how long do you keep reports
+records,how long are breaches kept
+records,apa itu daftar pelanggaran
+records,where are breaches recorded
+records,do we need to keep records
+records,why can't incidents be deleted
+records,is the incident kept forever
+records,when is the report deleted
+records,kenapa rekod tak boleh dipadam
+records,who can see the breach register
+records,how many years are reports kept
+records,do you keep a list of all breaches
+records,bila rekod akan dipadam
+records,can an incident be removed from the system
+records,how long must records be kept
+records,berapa tahun laporan disimpan
+records,why keep breach records
+sensitive_data,which data is sensitive
+sensitive_data,is medical information sensitive personal data
+sensitive_data,contoh data sensitif
+sensitive_data,is a fingerprint sensitive data
+sensitive_data,are medical records sensitive
+sensitive_data,is a political opinion sensitive data
+sensitive_data,is an IC number sensitive
+sensitive_data,adakah rekod kesihatan sensitif
+sensitive_data,what makes data sensitive
+sensitive_data,difference between personal data and sensitive data
+sensitive_data,is race or religion sensitive personal data
+sensitive_data,biometric data sensitive or not
+sensitive_data,are health records sensitive data
+sensitive_data,does medical data count as sensitive
+sensitive_data,adakah agama data sensitif
+sensitive_data,what type of data is sensitive
+sensitive_data,is criminal record sensitive data
+sensitive_data,explain sensitive personal data
+sensitive_data,apa yang dikira data sensitif
+sensitive_data,why is medical data treated differently
+thanks,thank you
+thanks,thanks
+thanks,thank you so much
+thanks,tq
+thanks,thanks for your help
+thanks,ok thanks
+thanks,okay
+thanks,ok
+thanks,alright got it
+thanks,great
+thanks,bye
+thanks,goodbye
+thanks,that is all
+thanks,"baik, terima kasih"
+thanks,"nice, thank you"
+thanks,okay bye
+thanks,"sangat membantu, thanks"
+thanks,cool
+thanks,"thank you, that is clear"
+thanks,okay thank you bot
+thanks,cheers
+thanks,that was useful
+thanks,ok faham
+thanks,understood
+thanks,"perfect, thanks"
+thanks,noted with thanks
+thanks,see you
+unsure_report,I am not sure if I should report
+unsure_report,should I report this even if I am not sure
+unsure_report,do I need to report a small mistake
+unsure_report,what if it turns out to be nothing
+unsure_report,perlu ke lapor kalau tak pasti
+unsure_report,patut ke saya lapor
+unsure_report,is it okay to report without all the details
+unsure_report,what if I don't know everything yet
+unsure_report,saya tak pasti nak lapor atau tidak
+unsure_report,"it is only one email, must I report it"
+unsure_report,should I report it or ignore it
+unsure_report,kalau kecil je kena lapor ke
+unsure_report,do I have to be sure before I report
+unsure_report,what if I am wrong
+unsure_report,"the person deleted the email, do I still need to report"
+unsure_report,"I am not certain, should I still report it"
+unsure_report,do I need proof before reporting
+unsure_report,is it worth reporting something small
+unsure_report,kalau benda kecil perlu lapor tak
+unsure_report,better to wait or report now
+unsure_report,should I wait for more information first
+unsure_report,"tak yakin ni breach, lapor juga ke"
+unsure_report,can I report without evidence
+unsure_report,am I overreacting by reporting
+what_is_breach,what is a data breach
+what_is_breach,what counts as a breach
+what_is_breach,what is a personal data breach
+what_is_breach,apa itu pelanggaran data
+what_is_breach,apa itu kebocoran data
+what_is_breach,is losing a laptop a breach
+what_is_breach,is sending an email to the wrong person a breach
+what_is_breach,contoh pelanggaran data
+what_is_breach,examples of data breaches
+what_is_breach,does this count as a breach
+what_is_breach,is it still a breach if it was an accident
+what_is_breach,define data breach
+what_is_breach,what kinds of breach are there
+what_is_breach,adakah ini dikira pelanggaran data
+what_is_breach,what are the breach types
+what_is_breach,is it a breach if the file was encrypted
+what_is_breach,adakah hilang telefon dikira kebocoran
+what_is_breach,is paper also counted as a breach
+what_is_breach,what does breach mean
+what_is_breach,does losing paper records count as a breach
+what_is_breach,apa maksud data breach
+what_is_breach,is a deleted file a breach
+what_is_breach,is it a data breach if nobody opened the file
+what_is_breach,what is considered a breach
+what_is_breach,is a hacked account a data breach
+what_is_breach,kalau salah hantar emel tu kira breach ke
+what_is_breach,is one person's information enough to be a breach
+what_is_breach,can you explain what a data breach is

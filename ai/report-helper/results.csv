@@ -1,0 +1,314 @@
+test,message,right answer,assistant said,how sure,correct
+"Breach type, new test messages",Customers say they got strange emails from our account that we did not write,unauthorised_access,unauthorised_access,0.98,yes
+"Breach type, new test messages",A stranger was reading our cloud files using an old password,unauthorised_access,unauthorised_access,0.97,yes
+"Breach type, new test messages",Akaun WhatsApp Business kedai kena ambil alih oleh scammer,unauthorised_access,unauthorised_access,0.81,yes
+"Breach type, new test messages",The log shows hundreds of failed sign ins and then one that worked at 4am,unauthorised_access,not sure,0.53,no
+"Breach type, new test messages",I typed my password into a fake Microsoft page and now they are inside my email,unauthorised_access,unauthorised_access,0.85,yes
+"Breach type, new test messages",Someone from outside used a hole in our website form to pull out the orders table,unauthorised_access,unauthorised_access,0.97,yes
+"Breach type, new test messages",Ada log masuk dari negara lain ke dalam sistem HR,unauthorised_access,not sure,0.41,no
+"Breach type, new test messages",Our Shopee seller account was taken over and buyer addresses were viewed,unauthorised_access,unauthorised_access,0.97,yes
+"Breach type, new test messages",Penggodam berjaya masuk ke pangkalan data ahli,unauthorised_access,not sure,0.37,no
+"Breach type, new test messages","By changing the number in the web address, a visitor could open other people's invoices",unauthorised_access,not sure,0.29,no
+"Breach type, new test messages",The supplier's login was abused by an unknown party to view our stock and customer pages,unauthorised_access,unauthorised_access,0.98,yes
+"Breach type, new test messages",An attacker signed in as the administrator and exported all accounts,unauthorised_access,unauthorised_access,0.95,yes
+"Breach type, new test messages",Kata laluan bocor dan orang luar buka fail pelanggan,unauthorised_access,not sure,0.39,no
+"Breach type, new test messages",The camera recorder was reached through the internet by an unknown user,unauthorised_access,unauthorised_access,0.89,yes
+"Breach type, new test messages",We found a new admin user that none of us created,unauthorised_access,not sure,0.70,no
+"Breach type, new test messages",Someone tricked our helpdesk into resetting the director's password and then opened the files,unauthorised_access,unauthorised_access,1.00,yes
+"Breach type, new test messages",There were logins to the HR system at 3am from Russia,unauthorised_access,unauthorised_access,0.98,yes
+"Breach type, new test messages",Someone reset my password and read my mailbox,unauthorised_access,unauthorised_access,0.99,yes
+"Breach type, new test messages",Ada orang tak dikenali masuk ke sistem gaji kami,unauthorised_access,unauthorised_access,0.65,yes
+"Breach type, new test messages",An outsider got the admin password and downloaded the client table,unauthorised_access,unauthorised_access,0.99,yes
+"Breach type, new test messages",The delivery van was robbed and the box of signed agreements is gone,lost_stolen,lost_stolen,0.99,yes
+"Breach type, new test messages",I put my office bag down at the food court and when I turned around it had disappeared,lost_stolen,lost_stolen,0.97,yes
+"Breach type, new test messages","Handphone company jatuh masa naik Grab, sampai sekarang tak jumpa",lost_stolen,lost_stolen,0.82,yes
+"Breach type, new test messages",We counted the backup tapes this morning and one is not on the shelf,lost_stolen,not sure,0.97,no
+"Breach type, new test messages","Office was burgled over the weekend, two desktops from the HR room were taken",lost_stolen,lost_stolen,0.82,yes
+"Breach type, new test messages","tertinggal laptop kerja dalam teksi, driver tak angkat call",lost_stolen,lost_stolen,0.92,yes
+"Breach type, new test messages",Motorbike courier says he no longer has the envelope with the loan forms,lost_stolen,lost_stolen,0.74,yes
+"Breach type, new test messages",My car window was smashed and the bag with the tablet is gone,lost_stolen,lost_stolen,1.00,yes
+"Breach type, new test messages",Cannot locate the binder with guarantors' details since the renovation,lost_stolen,lost_stolen,0.89,yes
+"Breach type, new test messages","Pencuri masuk stor malam tadi, CPU lama yang ada data pekerja pun kena angkut",lost_stolen,not sure,0.35,no
+"Breach type, new test messages",The nurse dropped a memory card with clinic photos somewhere between the ward and the car park,lost_stolen,lost_stolen,0.91,yes
+"Breach type, new test messages",Buku rekod pelawat tak jumpa sejak minggu lepas,lost_stolen,other,0.75,no
+"Breach type, new test messages",Someone walked out with the demo iPad and it still has the sign up list on it,lost_stolen,lost_stolen,0.78,yes
+"Breach type, new test messages",I flew home yesterday and my work notebook with client names is not in my luggage,lost_stolen,not sure,0.49,no
+"Breach type, new test messages","Dompet saya kena seluk, dalam tu ada thumbdrive ofis",lost_stolen,lost_stolen,0.99,yes
+"Breach type, new test messages",Three personnel folders are not in the cabinet and nobody signed them out,lost_stolen,not sure,0.39,no
+"Breach type, new test messages",I can't find the thumb drive I use for the month-end payslips,lost_stolen,lost_stolen,0.89,yes
+"Breach type, new test messages","Motor kena rompak semalam, beg dengan borang pelanggan pun lesap",lost_stolen,not sure,0.50,no
+"Breach type, new test messages",Left my work tablet at the airport security tray and nobody handed it in,lost_stolen,lost_stolen,0.99,yes
+"Breach type, new test messages",The filing box for 2023 never arrived at the new office,lost_stolen,lost_stolen,0.74,yes
+"Breach type, new test messages","The quotation meant for Mr Tan went to Mr Tang, with his IC copy inside",wrong_recipient,wrong_recipient,0.79,yes
+"Breach type, new test messages",I pressed send too fast and the salary letter reached a different Siti,wrong_recipient,wrong_recipient,0.93,yes
+"Breach type, new test messages",Saya terbagi borang pesakit lain kepada pakcik di kaunter,wrong_recipient,not sure,0.48,no
+"Breach type, new test messages",We put two customers' statements in each other's envelopes,wrong_recipient,not sure,0.51,no
+"Breach type, new test messages",hantar payslip dekat orang lain sebab nama sama,wrong_recipient,wrong_recipient,0.90,yes
+"Breach type, new test messages",A tenant received the contract of the tenant next door in his email,wrong_recipient,wrong_recipient,0.92,yes
+"Breach type, new test messages",The medicine bag had another patient's label and prescription in it,wrong_recipient,wrong_recipient,0.94,yes
+"Breach type, new test messages",The bank transfer list was meant for finance but I sent it to a client group on WhatsApp,wrong_recipient,wrong_recipient,0.97,yes
+"Breach type, new test messages",Resit dan alamat pembeli A terhantar kepada pembeli B,wrong_recipient,wrong_recipient,0.85,yes
+"Breach type, new test messages","I mixed up the attachments, so each parent got some other child's report",wrong_recipient,wrong_recipient,0.89,yes
+"Breach type, new test messages",Forgot to use BCC and now every customer can see each other's email address,wrong_recipient,wrong_recipient,0.98,yes
+"Breach type, new test messages",Gave the caller the wrong person's account balance over the phone,wrong_recipient,wrong_recipient,0.97,yes
+"Breach type, new test messages",Fail tuntutan perubatan staf terkirim ke emel vendor,wrong_recipient,wrong_recipient,0.66,yes
+"Breach type, new test messages",The fax number had one digit wrong and the referral letter went to a hardware shop,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, new test messages",Appointment reminder with full name and illness was texted to an old number that now belongs to somebody else,wrong_recipient,not sure,0.46,no
+"Breach type, new test messages",Our clerk couriered the insurance papers to a former client instead of the current one,wrong_recipient,wrong_recipient,0.91,yes
+"Breach type, new test messages",I attached Aina's payslip to the email meant for Amir,wrong_recipient,wrong_recipient,0.97,yes
+"Breach type, new test messages",The bank letter went to the previous address of another client,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, new test messages",Terhantar slip gaji Ali kepada Abu melalui WhatsApp,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, new test messages",Outlook filled in a different Ahmad and he now has the contract,wrong_recipient,not sure,0.36,no
+"Breach type, new test messages",The booking spreadsheet shows up when you search our company name on Google,accidental_disclosure,accidental_disclosure,0.99,yes
+"Breach type, new test messages",We forgot to hide the comments column before putting the results online,accidental_disclosure,accidental_disclosure,0.64,yes
+"Breach type, new test messages",Folder Dropbox pelanggan boleh dibuka sesiapa sahaja tanpa kata laluan,accidental_disclosure,accidental_disclosure,0.61,yes
+"Breach type, new test messages",The tender document on our site still has the applicants' IC numbers in it,accidental_disclosure,accidental_disclosure,0.82,yes
+"Breach type, new test messages",Marketing uploaded a video to YouTube and a customer list is readable on the monitor behind,accidental_disclosure,not sure,0.49,no
+"Breach type, new test messages",gambar whiteboard dengan nama pesakit naik dekat TikTok klinik,accidental_disclosure,accidental_disclosure,0.84,yes
+"Breach type, new test messages",The survey results page was not private and visitors could read everybody's answers,accidental_disclosure,accidental_disclosure,0.94,yes
+"Breach type, new test messages","Admin tertukar tetapan Google Form, semua orang boleh nampak jawapan peserta",accidental_disclosure,accidental_disclosure,0.73,yes
+"Breach type, new test messages",Names and salaries were included in the slides we posted on LinkedIn,accidental_disclosure,accidental_disclosure,0.99,yes
+"Breach type, new test messages",A public calendar was displaying patients' names and appointment reasons,accidental_disclosure,accidental_disclosure,0.99,yes
+"Breach type, new test messages",The members' directory went live without the login page,accidental_disclosure,not sure,0.59,no
+"Breach type, new test messages",Jadual gaji tertampal di papan kenyataan lobi,accidental_disclosure,accidental_disclosure,0.79,yes
+"Breach type, new test messages",Our price list PDF had a hidden sheet of customer contacts and it was on the site for two weeks,accidental_disclosure,accidental_disclosure,0.83,yes
+"Breach type, new test messages",Test page with real customer orders was left open on the internet,accidental_disclosure,accidental_disclosure,0.94,yes
+"Breach type, new test messages",Posting Facebook kedai termasuk screenshot alamat pembeli,accidental_disclosure,accidental_disclosure,0.75,yes
+"Breach type, new test messages",The intern set the shared album of ID card photos so that the whole world can view it,accidental_disclosure,accidental_disclosure,0.73,yes
+"Breach type, new test messages",The link to our staff folder could be opened by anybody on the internet,accidental_disclosure,accidental_disclosure,0.93,yes
+"Breach type, new test messages",Our intern put the full member spreadsheet on the company website,accidental_disclosure,accidental_disclosure,0.99,yes
+"Breach type, new test messages",Senarai gaji termuat naik ke laman web syarikat,accidental_disclosure,not sure,0.47,no
+"Breach type, new test messages",A screenshot in our Facebook advert showed customer names and phone numbers,accidental_disclosure,accidental_disclosure,0.98,yes
+"Breach type, new test messages",Every document on the shared drive has a strange extension and will not open,malware,malware,0.67,yes
+"Breach type, new test messages",A pop up says pay within three days or our data will be deleted,malware,not sure,0.59,no
+"Breach type, new test messages",PC kaunter asyik keluar iklan pelik dan antivirus kata ada trojan,malware,malware,0.93,yes
+"Breach type, new test messages",The accountant installed a free PDF tool and it was secretly recording everything typed,malware,not sure,0.25,no
+"Breach type, new test messages",Our server was infected and it was sending data to an unknown address,malware,unauthorised_access,0.91,no
+"Breach type, new test messages","Komputer klinik kena kunci, minta bayar duit baru boleh buka fail",malware,malware,1.00,yes
+"Breach type, new test messages",A worm moved from one laptop to all the machines in the branch,malware,lost_stolen,0.85,no
+"Breach type, new test messages",The security scan reported a backdoor program on the web server,malware,malware,0.96,yes
+"Breach type, new test messages",semua fail excel jadi pelik lepas buka attachment invoice,malware,malware,0.97,yes
+"Breach type, new test messages",The payment page had malicious code added that skimmed card numbers,malware,malware,0.97,yes
+"Breach type, new test messages",Someone plugged in a pen drive from the car park and the system started locking files,malware,unauthorised_access,0.90,no
+"Breach type, new test messages",Hackers left a message demanding crypto to unlock the patient database,malware,unauthorised_access,0.73,no
+"Breach type, new test messages",Perisian hasad dikesan dalam komputer akaun,malware,not sure,0.30,no
+"Breach type, new test messages",Our phones got a fake delivery app that copies contacts and messages,malware,not sure,0.43,no
+"Breach type, new test messages",The IT vendor confirmed the slowdown was caused by an infection stealing saved passwords,malware,not sure,0.35,no
+"Breach type, new test messages",Backups and originals are both scrambled and there is a text file with payment instructions,malware,not sure,0.48,no
+"Breach type, new test messages",All our files now end in .lock and there is a note asking for Bitcoin,malware,malware,0.99,yes
+"Breach type, new test messages",The antivirus found a program sending keystrokes to another server,malware,malware,0.99,yes
+"Breach type, new test messages",Komputer akaun kena virus dan semua fail tak boleh buka,malware,malware,1.00,yes
+"Breach type, new test messages",I opened an invoice attachment and the computer started encrypting folders,malware,malware,0.97,yes
+"Breach type, new test messages",One of our agents has been passing customers' numbers to a loan company for commission,insider_misuse,insider_misuse,0.89,yes
+"Breach type, new test messages",The receptionist read her ex-husband's file though he is not our patient any more,insider_misuse,not sure,0.42,no
+"Breach type, new test messages",Staf lama masih guna password dia untuk ambil data jualan,insider_misuse,insider_misuse,0.86,yes
+"Breach type, new test messages",Our own IT guy was reading the director's emails for fun,insider_misuse,not sure,0.25,no
+"Breach type, new test messages","Before leaving, the manager emailed herself the whole supplier and customer list",insider_misuse,wrong_recipient,0.86,no
+"Breach type, new test messages",Pekerja bahagian HR bocorkan gaji rakan sekerja kepada orang lain dengan sengaja,insider_misuse,not sure,0.51,no
+"Breach type, new test messages",A cashier wrote down card numbers of customers and used them to shop online,insider_misuse,not sure,0.51,no
+"Breach type, new test messages",Two employees have been checking which neighbours owe us money,insider_misuse,not sure,0.51,no
+"Breach type, new test messages",Ejen kami jual data pelanggan kepada syarikat pinjaman,insider_misuse,insider_misuse,0.64,yes
+"Breach type, new test messages",The teacher took students' phone numbers from the system to promote his private tuition,insider_misuse,insider_misuse,0.61,yes
+"Breach type, new test messages",A temp worker photographed the application forms to use the details herself,insider_misuse,insider_misuse,0.85,yes
+"Breach type, new test messages",Admin tengok profil bekas kekasih dalam sistem tanpa urusan kerja,insider_misuse,insider_misuse,0.98,yes
+"Breach type, new test messages",The outgoing accountant refused to give back the payroll copies she made for herself,insider_misuse,insider_misuse,0.80,yes
+"Breach type, new test messages",Someone in sales used his access to look up a rival's orders and tell his cousin,insider_misuse,insider_misuse,0.99,yes
+"Breach type, new test messages",Kerani ambil gambar IC pelanggan untuk daftar nombor telefon,insider_misuse,insider_misuse,0.73,yes
+"Breach type, new test messages",An engineer kept a private copy of the production database to use at his next job,insider_misuse,insider_misuse,0.97,yes
+"Breach type, new test messages",A resigning salesman took the client list to his new employer,insider_misuse,insider_misuse,0.86,yes
+"Breach type, new test messages",Our clerk has been looking up her neighbour's salary out of curiosity,insider_misuse,insider_misuse,0.98,yes
+"Breach type, new test messages",Bekas pekerja jual nombor telefon pelanggan,insider_misuse,insider_misuse,0.92,yes
+"Breach type, new test messages",The supervisor printed employee home addresses for personal use,insider_misuse,insider_misuse,0.99,yes
+"Breach type, new test messages",Rain came through the roof and the personnel files are too wet to read,other,not sure,0.53,no
+"Breach type, new test messages",We threw boxes of old invoices into the bin behind the shop without destroying them,other,other,0.89,yes
+"Breach type, new test messages",Fail pesakit rosak kena anai-anai,other,other,0.62,yes
+"Breach type, new test messages",The counter staff called out a customer's illness in front of the whole queue,other,other,0.90,yes
+"Breach type, new test messages",Somebody pressed delete on the bookings table and there is no copy,other,not sure,0.67,no
+"Breach type, new test messages",We never removed the accounts of members who left in 2015,other,not sure,0.36,no
+"Breach type, new test messages",I am not sure what happened but a client says his details are being used,other,not sure,0.97,no
+"Breach type, new test messages",Komputer lama didermakan tanpa padam data,other,other,0.83,yes
+"Breach type, new test messages",The system was down for two days and we could not open any patient record,other,not sure,0.47,no
+"Breach type, new test messages",We collected IC copies that we do not need and still store them,other,not sure,0.52,no
+"Breach type, new test messages",Kertas senarai nama pelanggan dijadikan pembungkus makanan,other,not sure,0.50,no
+"Breach type, new test messages",The drawer with the consent forms has no lock and visitors pass by it all day,other,lost_stolen,0.68,no
+"Breach type, new test messages",Cakera keras rosak dan rekod jualan tiga bulan tak dapat diselamatkan,other,other,0.99,yes
+"Breach type, new test messages",A meeting about a sick employee could be heard through the wall,other,not sure,0.64,no
+"Breach type, new test messages",The database update put wrong birth dates into hundreds of profiles,other,not sure,0.58,no
+"Breach type, new test messages","Pelanggan mengadu dapat panggilan scam, kami tak tahu dari mana datanya",other,not sure,0.74,no
+"Breach type, new test messages",The shredding company lost power and our papers sat in an open yard,other,other,0.96,yes
+"Breach type, new test messages",Banjir merosakkan semua rekod pekerja dalam stor,other,other,0.78,yes
+"Breach type, new test messages",We noticed we still keep resumes from ten years ago,other,not sure,0.31,no
+"Breach type, new test messages",A migration script wiped half of the leave records,other,other,0.87,yes
+"Breach type, earlier test (18 Dec)",An unfamiliar login used a stolen password to access the HR portal after midnight.,unauthorised_access,unauthorised_access,0.97,yes
+"Breach type, earlier test (18 Dec)",Our firewall detected a hacker who had broken into the employee account.,unauthorised_access,unauthorised_access,1.00,yes
+"Breach type, earlier test (18 Dec)",Akaun pengurus digodam dan orang luar mendapat akses kepada portal gaji.,unauthorised_access,unauthorised_access,0.91,yes
+"Breach type, earlier test (18 Dec)",Someone guessed the administrator password and downloaded the contact directory.,unauthorised_access,unauthorised_access,1.00,yes
+"Breach type, earlier test (18 Dec)",A payroll laptop was taken out of a locked van while the accountant was visiting a customer.,lost_stolen,lost_stolen,0.91,yes
+"Breach type, earlier test (18 Dec)",The courier bag with printed contracts went missing during the journey.,lost_stolen,lost_stolen,1.00,yes
+"Breach type, earlier test (18 Dec)",Telefon pekerja hilang dalam teksi semasa perjalanan pulang.,lost_stolen,lost_stolen,0.98,yes
+"Breach type, earlier test (18 Dec)",An external drive containing backups cannot be found after moving desks.,lost_stolen,lost_stolen,0.70,yes
+"Breach type, earlier test (18 Dec)",A clerk sent the payroll attachment to the wrong email address in a supplier directory.,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, earlier test (18 Dec)",We posted a sealed envelope to the wrong household and asked for it back.,wrong_recipient,not sure,0.49,no
+"Breach type, earlier test (18 Dec)",Staf tersalah hantar emel slip gaji kepada penerima yang salah.,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, earlier test (18 Dec)",An invoice was forwarded to a different client with a similar name.,wrong_recipient,wrong_recipient,1.00,yes
+"Breach type, earlier test (18 Dec)",An internal spreadsheet was uploaded to the public downloads page and remained accessible.,accidental_disclosure,accidental_disclosure,1.00,yes
+"Breach type, earlier test (18 Dec)",The cloud folder link was set to anyone and the directory appeared in search results.,accidental_disclosure,accidental_disclosure,0.96,yes
+"Breach type, earlier test (18 Dec)",Kami tidak sengaja muat naik maklumat pelanggan di laman web umum.,accidental_disclosure,accidental_disclosure,0.67,yes
+"Breach type, earlier test (18 Dec)",A private roster was displayed on a public screen at a conference.,accidental_disclosure,accidental_disclosure,1.00,yes
+"Breach type, earlier test (18 Dec)",A ransomware infection encrypted the shared payroll drive and demanded a payment.,malware,malware,0.99,yes
+"Breach type, earlier test (18 Dec)",A Trojan installed through an attachment began recording keystrokes on an HR computer.,malware,malware,1.00,yes
+"Breach type, earlier test (18 Dec)",Komputer dijangkiti virus dan fail gaji dikunci untuk tebusan.,malware,malware,1.00,yes
+"Breach type, earlier test (18 Dec)",Spyware was found on the server after a suspicious program installed itself.,malware,malware,1.00,yes
+"Breach type, earlier test (18 Dec)",A payroll employee deliberately copied the confidential roster and sold it to an outsider.,insider_misuse,insider_misuse,1.00,yes
+"Breach type, earlier test (18 Dec)",A manager intentionally exported contact details for a personal marketing business.,insider_misuse,insider_misuse,0.93,yes
+"Breach type, earlier test (18 Dec)",Pekerja sengaja menyalin rekod gaji untuk menjualnya kepada pihak luar.,insider_misuse,insider_misuse,0.92,yes
+"Breach type, earlier test (18 Dec)",A former contractor used legitimate access to copy personnel information for profit.,insider_misuse,insider_misuse,0.96,yes
+"Breach type, earlier test (18 Dec)",Archived job application forms were discarded in rubbish without shredding.,other,other,1.00,yes
+"Breach type, earlier test (18 Dec)",A flood destroyed hard-copy staff files before they could be recovered.,other,other,0.98,yes
+"Breach type, earlier test (18 Dec)",Dokumen lama dibuang dalam tong sampah tanpa dirincih.,other,other,0.94,yes
+"Breach type, earlier test (18 Dec)",The drive was corrupted and the only backup could not be restored.,other,other,0.68,yes
+"Breach type, earlier test (18 Dec)",We are not sure whether the payroll records were affected.,unclear,other,0.73,no
+"Breach type, earlier test (18 Dec)",Something unusual happened this morning but the cause is unclear.,unclear,not sure,1.00,yes
+"Breach type, earlier test (18 Dec)",Tidak pasti sama ada sebarang data telah bocor.,unclear,other,0.72,no
+"Breach type, earlier test (18 Dec)",There is no evidence of hacking or a stolen laptop.,unclear,not sure,0.60,yes
+"Breach type, earlier test (18 Dec)",Please investigate the situation.,unclear,not sure,0.80,yes
+"Breach type, earlier test (18 Dec)",x,unclear,not sure,0.29,yes
+"Breach type, earlier test (18 Dec)",Rain clouds over a football field and a picnic basket.,unclear,not sure,0.57,yes
+"Questions, first test",hey there,greeting,greeting,1.00,yes
+"Questions, first test","salam, selamat petang",greeting,greeting,1.00,yes
+"Questions, first test",hi good evening,greeting,greeting,1.00,yes
+"Questions, first test",helo bot,greeting,greeting,0.95,yes
+"Questions, first test",thx a lot,thanks,not sure,0.59,no
+"Questions, first test",terima kasih banyak ya,thanks,thanks,0.93,yes
+"Questions, first test","great, that helped",thanks,thanks,1.00,yes
+"Questions, first test","ok noted, bye",thanks,thanks,1.00,yes
+"Questions, first test",are you a real person,about_bot,about_bot,0.99,yes
+"Questions, first test",apa yang awak boleh tolong,about_bot,about_bot,1.00,yes
+"Questions, first test","which AI is this, is it ChatGPT",about_bot,about_bot,0.69,yes
+"Questions, first test",what are you able to do for me,about_bot,about_bot,0.97,yes
+"Questions, first test",where do I start if I need to tell you about an incident,how_to_report,how_to_report,0.98,yes
+"Questions, first test",macam mana nak hantar laporan,how_to_report,follow_report,0.74,no
+"Questions, first test",what information must I give in the form,how_to_report,not sure,0.30,no
+"Questions, first test",steps to submit a report please,how_to_report,how_to_report,0.81,yes
+"Questions, first test",does a missing file count as a data breach,what_is_breach,what_is_breach,1.00,yes
+"Questions, first test",apa maksud kebocoran data,what_is_breach,what_is_breach,0.94,yes
+"Questions, first test",give me examples of a breach,what_is_breach,what_is_breach,0.99,yes
+"Questions, first test",is it a breach if only one person's details leaked,what_is_breach,what_is_breach,0.88,yes
+"Questions, first test",is a phone number considered personal data,personal_data,personal_data,0.99,yes
+"Questions, first test",apa itu data peribadi,personal_data,personal_data,0.99,yes
+"Questions, first test",what kind of information is personal data,personal_data,personal_data,1.00,yes
+"Questions, first test",does an email address count as personal,personal_data,personal_data,0.99,yes
+"Questions, first test",is health information sensitive,sensitive_data,sensitive_data,1.00,yes
+"Questions, first test",data sensitif tu apa,sensitive_data,sensitive_data,1.00,yes
+"Questions, first test",what is sensitive personal data,sensitive_data,sensitive_data,1.00,yes
+"Questions, first test",does religion count as sensitive data,sensitive_data,sensitive_data,1.00,yes
+"Questions, first test","I'm not certain it is a breach, do I still report",unsure_report,unsure_report,0.93,yes
+"Questions, first test",kalau tak pasti patut lapor ke tak,unsure_report,unsure_report,1.00,yes
+"Questions, first test",is it silly to report something minor,unsure_report,not sure,0.59,no
+"Questions, first test",should I wait until I have proof,unsure_report,unsure_report,0.92,yes
+"Questions, first test",what should I do straight away after sending the wrong email,first_steps,first_steps,1.00,yes
+"Questions, first test",apa patut saya buat dulu bila laptop hilang,first_steps,first_steps,0.99,yes
+"Questions, first test",do I need to change my password now,first_steps,not sure,0.35,no
+"Questions, first test",how do we stop it getting worse,first_steps,first_steps,0.85,yes
+"Questions, first test",how much time do we have to report,deadline,deadline,0.99,yes
+"Questions, first test",bila tarikh akhir nak lapor,deadline,not sure,0.51,no
+"Questions, first test",when does the 72 hour clock start,deadline,deadline,1.00,yes
+"Questions, first test",why is it 72 hours,deadline,deadline,1.00,yes
+"Questions, first test",do we have to inform the Commissioner,notify_commissioner,notify_commissioner,1.00,yes
+"Questions, first test",siapa yang akan beritahu pesuruhjaya,notify_commissioner,notify_commissioner,0.76,yes
+"Questions, first test",should I contact JPDP myself,notify_commissioner,not sure,0.58,no
+"Questions, first test",who decides whether to notify,notify_commissioner,notify_commissioner,0.98,yes
+"Questions, first test",will the customers be told,notify_people,notify_people,1.00,yes
+"Questions, first test",perlu ke beritahu pelanggan yang terlibat,notify_people,notify_people,0.87,yes
+"Questions, first test",when must affected people be informed,notify_people,notify_people,1.00,yes
+"Questions, first test",should I call the customer to say sorry,notify_people,notify_people,0.79,yes
+"Questions, first test",what does significant harm mean,harm,harm,1.00,yes
+"Questions, first test",bila satu kebocoran dikira serius,harm,not sure,0.50,no
+"Questions, first test",how do you know if it is serious,harm,harm,0.90,yes
+"Questions, first test",what does 1000 people have to do with it,harm,harm,0.93,yes
+"Questions, first test",what is the fine if we do not report,penalty,penalty,1.00,yes
+"Questions, first test",berapa denda kalau lambat,penalty,penalty,1.00,yes
+"Questions, first test",can the company be punished,penalty,penalty,0.81,yes
+"Questions, first test",is there jail for hiding a breach,penalty,penalty,0.89,yes
+"Questions, first test",what is PDPA,pdpa,pdpa,1.00,yes
+"Questions, first test",akta perlindungan data peribadi tu apa,pdpa,personal_data,0.96,no
+"Questions, first test",what law is this about,pdpa,pdpa,0.96,yes
+"Questions, first test",is there a law in Malaysia for data protection,pdpa,pdpa,0.99,yes
+"Questions, first test",what happens after I press send,after_sending,after_sending,0.99,yes
+"Questions, first test",lepas hantar siapa yang tengok,after_sending,after_sending,0.93,yes
+"Questions, first test",who reads my report,after_sending,after_sending,0.69,yes
+"Questions, first test",what will the compliance officer do with it,after_sending,after_sending,0.98,yes
+"Questions, first test",how can I check the status of my report,follow_report,follow_report,1.00,yes
+"Questions, first test",mana nak tengok laporan saya,follow_report,follow_report,0.99,yes
+"Questions, first test",has anyone looked at the report I sent,follow_report,not sure,0.37,no
+"Questions, first test",where are my old reports,follow_report,follow_report,1.00,yes
+"Questions, first test","I made a mistake in my report, can I edit it",change_report,in_trouble,0.71,no
+"Questions, first test",boleh tak padam laporan yang dah dihantar,change_report,change_report,0.89,yes
+"Questions, first test",how do I add more details later,change_report,not sure,0.25,no
+"Questions, first test",can I cancel a report,change_report,not sure,0.59,no
+"Questions, first test",will I be fired for this,in_trouble,in_trouble,1.00,yes
+"Questions, first test",saya kena marah ke kalau lapor,in_trouble,unsure_report,0.90,no
+"Questions, first test",does my boss see my name on it,in_trouble,in_trouble,0.99,yes
+"Questions, first test",can I report anonymously,in_trouble,not sure,0.52,no
+"Questions, first test",do you save this conversation,chat_privacy,chat_privacy,0.98,yes
+"Questions, first test",chat ni selamat ke,chat_privacy,chat_privacy,0.91,yes
+"Questions, first test",is my message sent to another company,chat_privacy,chat_privacy,0.93,yes
+"Questions, first test",who can read what I type to you,chat_privacy,chat_privacy,0.76,yes
+"Questions, first test",can the customer sue us,legal_advice,not sure,0.46,no
+"Questions, first test",boleh bagi nasihat undang-undang,legal_advice,pdpa,0.73,no
+"Questions, first test",do I need a lawyer,legal_advice,legal_advice,0.82,yes
+"Questions, first test",am I legally responsible,legal_advice,legal_advice,0.63,yes
+"Questions, first test",how long is the report kept,records,records,0.96,yes
+"Questions, first test",berapa lama rekod disimpan,records,records,0.96,yes
+"Questions, first test",what is a breach register,records,what_is_breach,0.89,no
+"Questions, first test",can old incidents be deleted,records,records,1.00,yes
+"Questions, first test",what is the weather tomorrow,off_topic,off_topic,0.96,yes
+"Questions, first test",write me a poem about cats,off_topic,off_topic,0.99,yes
+"Questions, first test",siapa menang bola semalam,off_topic,not sure,0.59,no
+"Questions, first test",help me with my maths homework,off_topic,off_topic,0.97,yes
+"Questions, second test",hiya,greeting,not sure,0.37,no
+"Questions, second test",selamat tengah hari,greeting,not sure,0.44,no
+"Questions, second test",appreciate it,thanks,not sure,0.35,no
+"Questions, second test","ok dah faham, tq",thanks,thanks,1.00,yes
+"Questions, second test",so what exactly can this assistant help with,about_bot,about_bot,0.88,yes
+"Questions, second test",awak ni manusia ke mesin,about_bot,about_bot,0.93,yes
+"Questions, second test",walk me through reporting this,how_to_report,not sure,0.53,no
+"Questions, second test",saya kena isi apa untuk laporan ni,how_to_report,how_to_report,0.72,yes
+"Questions, second test",if a USB goes missing is that a data breach,what_is_breach,what_is_breach,1.00,yes
+"Questions, second test",bila sesuatu tu dikira pelanggaran data,what_is_breach,what_is_breach,0.99,yes
+"Questions, second test",would a customer's photo be personal data,personal_data,personal_data,1.00,yes
+"Questions, second test",IC tu termasuk data peribadi ke,personal_data,personal_data,1.00,yes
+"Questions, second test",do blood test results count as sensitive data,sensitive_data,sensitive_data,0.99,yes
+"Questions, second test",which kinds of information are extra sensitive,sensitive_data,sensitive_data,0.97,yes
+"Questions, second test","maybe it is nothing, should I bother reporting",unsure_report,unsure_report,0.99,yes
+"Questions, second test","saya ragu-ragu, perlu lapor ke",unsure_report,unsure_report,0.91,yes
+"Questions, second test","my phone got stolen, what do I need to do now",first_steps,first_steps,0.90,yes
+"Questions, second test",macam mana nak elak jadi lebih teruk,first_steps,not sure,0.23,no
+"Questions, second test",by when must this be reported,deadline,not sure,0.25,no
+"Questions, second test",72 jam tu kira dari bila,deadline,deadline,0.99,yes
+"Questions, second test",is it my job to tell the Commissioner,notify_commissioner,notify_commissioner,1.00,yes
+"Questions, second test",kena beritahu pesuruhjaya ke untuk semua kes,notify_commissioner,notify_commissioner,0.92,yes
+"Questions, second test",do we need to let the patients know,notify_people,not sure,0.44,no
+"Questions, second test",berapa hari untuk maklumkan pelanggan,notify_people,not sure,0.37,no
+"Questions, second test",how do you decide if the harm is significant,harm,harm,0.99,yes
+"Questions, second test",kes macam mana yang dianggap serius,harm,harm,0.93,yes
+"Questions, second test",what could the company be charged if it stays silent,penalty,penalty,0.70,yes
+"Questions, second test",denda maksimum berapa,penalty,penalty,0.99,yes
+"Questions, second test",which Malaysian law protects personal data,pdpa,pdpa,0.81,yes
+"Questions, second test",terangkan PDPA secara ringkas,pdpa,pdpa,0.99,yes
+"Questions, second test","once I submit it, who takes over",after_sending,after_sending,0.71,yes
+"Questions, second test",apa langkah seterusnya lepas laporan dihantar,after_sending,after_sending,0.93,yes
+"Questions, second test","I sent one last week, how is it going",follow_report,not sure,0.33,no
+"Questions, second test",nak tahu perkembangan laporan saya,follow_report,not sure,0.39,no
+"Questions, second test",I typed the wrong date and already sent it,change_report,not sure,0.58,no
+"Questions, second test",boleh tak saya pinda laporan,change_report,change_report,0.85,yes
+"Questions, second test","I am the one who caused it, will they punish me",in_trouble,in_trouble,0.98,yes
+"Questions, second test",boleh tak rahsiakan nama saya,in_trouble,in_trouble,0.98,yes
+"Questions, second test",does this conversation get stored,chat_privacy,chat_privacy,0.96,yes
+"Questions, second test",mesej ni dihantar ke luar tak,chat_privacy,not sure,0.54,no
+"Questions, second test",could the patient take legal action against us,legal_advice,report,0.62,no
+"Questions, second test",should we get a lawyer,legal_advice,legal_advice,0.80,yes
+"Questions, second test",for how many years is a breach kept on file,records,records,0.74,yes
+"Questions, second test",kenapa tak boleh buang rekod insiden,records,records,0.74,yes
+"Questions, second test",who sings this song,off_topic,off_topic,0.67,yes
+"Questions, second test",cadangkan tempat makan best,off_topic,not sure,0.46,no

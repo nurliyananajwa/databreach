@@ -1,0 +1,47 @@
+type,text
+greeting,hiya
+greeting,selamat tengah hari
+thanks,appreciate it
+thanks,"ok dah faham, tq"
+about_bot,so what exactly can this assistant help with
+about_bot,awak ni manusia ke mesin
+how_to_report,walk me through reporting this
+how_to_report,saya kena isi apa untuk laporan ni
+what_is_breach,if a USB goes missing is that a data breach
+what_is_breach,bila sesuatu tu dikira pelanggaran data
+personal_data,would a customer's photo be personal data
+personal_data,IC tu termasuk data peribadi ke
+sensitive_data,do blood test results count as sensitive data
+sensitive_data,which kinds of information are extra sensitive
+unsure_report,"maybe it is nothing, should I bother reporting"
+unsure_report,"saya ragu-ragu, perlu lapor ke"
+first_steps,"my phone got stolen, what do I need to do now"
+first_steps,macam mana nak elak jadi lebih teruk
+deadline,by when must this be reported
+deadline,72 jam tu kira dari bila
+notify_commissioner,is it my job to tell the Commissioner
+notify_commissioner,kena beritahu pesuruhjaya ke untuk semua kes
+notify_people,do we need to let the patients know
+notify_people,berapa hari untuk maklumkan pelanggan
+harm,how do you decide if the harm is significant
+harm,kes macam mana yang dianggap serius
+penalty,what could the company be charged if it stays silent
+penalty,denda maksimum berapa
+pdpa,which Malaysian law protects personal data
+pdpa,terangkan PDPA secara ringkas
+after_sending,"once I submit it, who takes over"
+after_sending,apa langkah seterusnya lepas laporan dihantar
+follow_report,"I sent one last week, how is it going"
+follow_report,nak tahu perkembangan laporan saya
+change_report,I typed the wrong date and already sent it
+change_report,boleh tak saya pinda laporan
+in_trouble,"I am the one who caused it, will they punish me"
+in_trouble,boleh tak rahsiakan nama saya
+chat_privacy,does this conversation get stored
+chat_privacy,mesej ni dihantar ke luar tak
+legal_advice,could the patient take legal action against us
+legal_advice,should we get a lawyer
+records,for how many years is a breach kept on file
+records,kenapa tak boleh buang rekod insiden
+off_topic,who sings this song
+off_topic,cadangkan tempat makan best

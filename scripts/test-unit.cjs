@@ -9,40 +9,113 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "databreach-unit-"));
 execFileSync(process.execPath, [
-  require.resolve("typescript/bin/tsc"), "lib/report-helper.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts", "lib/activity.ts", "lib/steps.ts",
+  require.resolve("typescript/bin/tsc"), "lib/assistant/conversation.ts", "lib/assistant/understand.ts", "lib/notices.ts", "lib/report-csv.ts", "lib/action-state.ts", "lib/activity.ts", "lib/steps.ts",
   "--module", "commonjs", "--moduleResolution", "node", "--target", "ES2022",
-  "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
+  "--strict", "--resolveJsonModule", "--esModuleInterop", "--skipLibCheck", "--outDir", out
 ], { cwd: root, stdio: "inherit" });
 after(() => fs.rmSync(out, { recursive: true, force: true }));
-const { suggestReport } = require(path.join(out, "report-helper.js"));
 const { noticeSummary, needsApproval, WRITTEN, missingPart, addedLater, isAsked, readWritten, writtenText } = require(path.join(out, "notices.js"));
+// ---- the AI assistant ----
+const { classify, prepare } = require(path.join(out, "assistant/classify.js"));
+const { makeUnderstand } = require(path.join(out, "assistant/understand.js"));
+const { NEW_CHAT, reply, hidePersonalData } = require(path.join(out, "assistant/conversation.js"));
+const { ANSWERS } = require(path.join(out, "assistant/answers.js"));
+const { readWhen } = require(path.join(out, "assistant/when.js"));
+const { matchingDataSets } = require(path.join(out, "assistant/data-sets.js"));
+const typeModel = prepare(require(path.join(out, "assistant/type-model.json")));
+const questionModel = prepare(require(path.join(out, "assistant/question-model.json")));
+const understand = makeUnderstand(typeModel, questionModel);
 const sets = [
   { id: "payroll", name: "Payroll records" },
   { id: "staff", name: "Staff records" },
   { id: "clients", name: "Client contact list" }
 ];
-const examples = [
-  ["wrong_recipient", "Payroll file sent to wrong recipient. A staff member accidentally emailed a spreadsheet containing employee salaries and payroll records to the wrong client. The sender recalled the message and requested deletion.", ["payroll"]],
-  ["unauthorised_access", "Unauthorised access. A hacker logged into the payroll system with stolen credentials and accessed employee records.", ["payroll", "staff"]],
-  ["lost_stolen", "Lost device. A laptop containing staff records was stolen from a car.", ["staff"]],
-  ["accidental_disclosure", "Accidental publication. A staff member accidentally made a shared folder publicly accessible online with employee records.", ["staff"]],
-  ["malware", "Ransomware. Ransomware encrypted the company payroll files and displayed a ransom demand.", ["payroll"]],
-  ["insider_misuse", "Insider misuse. An employee deliberately copied staff records and sold them without authorization.", ["staff"]],
-  [null, "Unknown circumstances caused suspected exposure; the cause is not yet known.", []],
-];
-for (const [type, narrative, dataSets] of examples) test(`suggestion: ${type ?? "uncertain"}`, () => {
-  const result = suggestReport(narrative, sets);
-  assert.equal(result.type, type);
-  assert.deepEqual(result.places.map(s => s.id).sort(), [...dataSets].sort());
+const NOW = new Date("2026-12-24T11:00:00+08:00").getTime(); // a Thursday
+/** Plays a whole chat: strings are typed, { press } presses the button with that label. */
+function chatWith(...messages) {
+  let chat = NEW_CHAT, bot = [], form = { ...NEW_CHAT.draft };
+  const said = [];
+  for (const m of messages) {
+    const say = typeof m === "string" ? { kind: "text", text: m } : bot.at(-1).choices.find((c) => c.label === m.press)?.say;
+    assert.ok(say, `no button "${m.press}" after: ${bot.at(-1)?.text}`);
+    const turn = reply({ ...chat, draft: form }, say, { now: NOW, sets, understand });
+    ({ chat, bot } = turn); form = { ...form, ...turn.fill };
+    said.push(...bot.map((b) => b.text));
+  }
+  return { chat, bot, form, said, last: bot.at(-1) };
+}
+
+test("AI: the browser gives the same answers as the Python training code", () => {
+  const expected = JSON.parse(fs.readFileSync(path.join(root, "ai/report-helper/data/expected.json"), "utf8"));
+  for (const [name, model] of [["type-model", typeModel], ["question-model", questionModel]]) {
+    assert.ok(expected[name].length > 90);
+    for (const e of expected[name]) {
+      const got = classify(model, e.text).find((g) => g.label === e.label);
+      assert.ok(Math.abs(got.p - e.p) < 0.02, `${e.text}: Python ${e.p}, browser ${got.p}`);
+    }
+  }
 });
-test("literal client contact list matches, not just client", () => {
-  const result = suggestReport("The client contact list was accidentally published to a public website.", sets);
-  assert.ok(result.places.some(s => s.id === "clients"));
-  assert.ok(!suggestReport("Someone contacted the wrong client about an incident.", sets).places.some(s => s.id === "clients"));
+test("AI: every question the model knows has an answer, and the other way round", () => {
+  assert.deepEqual(questionModel.labels.filter((l) => l !== "report").sort(), Object.keys(ANSWERS).sort());
 });
-test("short input and generic record mention do not force a match", () => {
-  assert.equal(suggestReport("data", sets).tooShort, true);
-  assert.deepEqual(suggestReport("Some records were involved but the type is unknown.", sets).places, []);
+test("AI chat: a whole report, in English", () => {
+  const r = chatWith("I sent the payroll records to the wrong client", { press: "Yes, that's right" }, "yesterday 3:30pm", { press: "Yes, Payroll records" }, "I asked the client to delete the email");
+  assert.deepEqual(r.form, {
+    title: "I sent the payroll records to the wrong client", type: "wrong_recipient", date: "2026-12-23", time: "15:30", sets: ["payroll"],
+    description: "I sent the payroll records to the wrong client\nDone so far: I asked the client to delete the email",
+  });
+  assert.match(r.last.text, /press Send report. I can't send it for you/);
+});
+test("AI chat: a whole report, in Malay, with everything skipped", () => {
+  const r = chatWith("Laptop syarikat kena curi dalam kereta", "betul", "semalam pukul 9 malam", "tak pasti", { press: "Nothing yet" });
+  assert.equal(r.form.type, "lost_stolen"); assert.equal(r.form.date, "2026-12-23"); assert.equal(r.form.time, "21:00"); assert.deepEqual(r.form.sets, []);
+  assert.equal(r.chat.step, "review");
+});
+test("AI chat: it suggests, and nothing is chosen until the person agrees", () => {
+  const first = chatWith("I sent the payroll file to the wrong client");
+  assert.equal(first.form.type, ""); assert.match(first.last.text, /Sent to the wrong person.*about \d+% sure/);
+  const r = chatWith("I sent the payroll file to the wrong client", "no", { press: "Accidentally shared or published" });
+  assert.equal(r.form.type, "accidental_disclosure");
+});
+test("AI chat: when it is not sure it says so and offers choices", () => {
+  const r = chatWith("I want to report a breach", "Kata laluan bocor dan orang luar buka fail pelanggan");
+  assert.equal(r.form.type, ""); assert.match(r.last.text, /not sure what kind/); assert.ok(r.last.choices.length >= 3);
+});
+test("AI chat: a question in the middle is answered, then the report goes on", () => {
+  const r = chatWith("I sent the payroll file to the wrong client", { press: "Yes, that's right" }, "what is the 72 hour rule?");
+  assert.match(r.said.at(-2), /72 hours/); assert.match(r.last.text, /Back to your report. When did/); assert.equal(r.chat.step, "when");
+});
+test("AI chat: what the person already filled in is not asked again or overwritten", () => {
+  const chat = { ...NEW_CHAT, draft: { ...NEW_CHAT.draft, title: "My own summary here", date: "2026-12-24", time: "09:00", type: "lost_stolen", sets: ["staff"] } };
+  const turn = reply(chat, { kind: "text", text: "The staff laptop was stolen from my car" }, { now: NOW, sets, understand });
+  assert.deepEqual(Object.keys(turn.fill), ["description"]); assert.equal(turn.chat.step, "done");
+});
+test("AI chat: real personal data is hidden before it reaches the form", () => {
+  const r = chatWith("I emailed the IC 900101-14-5678 and phone 012-345 6789 of ali@example.com to the wrong client on 23-12-2026");
+  assert.doesNotMatch(JSON.stringify([r.form, r.said]), /5678|6789|ali@/); assert.match(r.said[0], /hid something/); assert.match(r.form.description, /23-12-2026/);
+  assert.equal(hidePersonalData("RM500 for 1200 people, form 24/12").hidden, false);
+});
+test("AI chat: unrelated messages do not start a report", () => {
+  for (const m of ["tell me a joke", "hello", "terima kasih", "asdf"]) assert.equal(chatWith(m).form.description, "", m);
+});
+test("AI chat: dates and times", () => {
+  const ok = { "just now": "2026-12-24 11:00", "today 10:30am": "2026-12-24 10:30", "10.15 am": "2026-12-24 10:15", "2 hours ago": "2026-12-24 09:00", "30 minit lepas": "2026-12-24 10:30",
+    "yesterday 3pm": "2026-12-23 15:00", "semalam pukul 3 petang": "2026-12-23 15:00", "23 Dec 14:05": "2026-12-23 14:05", "22/12 9am": "2026-12-22 09:00", "Dec 22 at 9pm": "2026-12-22 21:00",
+    "last night at 11": "2026-12-23 23:00", "Monday 8am": "2026-12-21 08:00", "3 days ago at 4pm": "2026-12-21 16:00", "this morning at 8": "2026-12-24 08:00", "pagi tadi pukul 8": "2026-12-24 08:00",
+    "31/12 10am": "2025-12-31 10:00", "yesterday at noon": "2026-12-23 12:00", "2026-12-20 03:00": "2026-12-20 03:00", "tengah hari semalam": "2026-12-23 12:00", "12am yesterday": "2026-12-23 00:00" };
+  for (const [text, want] of Object.entries(ok)) { const w = readWhen(text, NOW); assert.equal(w.ok && `${w.date} ${w.time}`, want, text); }
+  const no = { "yesterday": "time", "yesterday at 3": "half", "today 11pm": "past", "hello": "unknown", "25 Dec 2026 9am": "past" };
+  for (const [text, need] of Object.entries(no)) assert.equal(readWhen(text, NOW).need, need, text);
+  const r = chatWith("I lost the staff laptop on the train", "yes", "yesterday", "at 3", { press: "3:00 pm" });
+  assert.equal(`${r.form.date} ${r.form.time}`, "2026-12-23 15:00");
+});
+test("data sets are matched by their full name, not by one common word", () => {
+  const ids = (t) => matchingDataSets(t, sets).map((s) => s.id).sort();
+  assert.deepEqual(ids("A spreadsheet with employee salaries and payroll records went to the wrong client."), ["payroll"]);
+  assert.deepEqual(ids("The client contact list was published on a public website."), ["clients"]);
+  assert.deepEqual(ids("A laptop with staff records was stolen from a car."), ["staff"]);
+  assert.deepEqual(ids("Someone contacted the wrong client about an incident."), []);
+  assert.deepEqual(ids("Some records were involved but the type is unknown."), []);
 });
 const both = { notify_commissioner: true, notify_subjects: true };
 const c = status => ({ recipient: "commissioner", status });

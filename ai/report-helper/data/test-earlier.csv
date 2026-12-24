@@ -1,0 +1,36 @@
+type,text
+unauthorised_access,An unfamiliar login used a stolen password to access the HR portal after midnight.
+unauthorised_access,Our firewall detected a hacker who had broken into the employee account.
+unauthorised_access,Akaun pengurus digodam dan orang luar mendapat akses kepada portal gaji.
+unauthorised_access,Someone guessed the administrator password and downloaded the contact directory.
+lost_stolen,A payroll laptop was taken out of a locked van while the accountant was visiting a customer.
+lost_stolen,The courier bag with printed contracts went missing during the journey.
+lost_stolen,Telefon pekerja hilang dalam teksi semasa perjalanan pulang.
+lost_stolen,An external drive containing backups cannot be found after moving desks.
+wrong_recipient,A clerk sent the payroll attachment to the wrong email address in a supplier directory.
+wrong_recipient,We posted a sealed envelope to the wrong household and asked for it back.
+wrong_recipient,Staf tersalah hantar emel slip gaji kepada penerima yang salah.
+wrong_recipient,An invoice was forwarded to a different client with a similar name.
+accidental_disclosure,An internal spreadsheet was uploaded to the public downloads page and remained accessible.
+accidental_disclosure,The cloud folder link was set to anyone and the directory appeared in search results.
+accidental_disclosure,Kami tidak sengaja muat naik maklumat pelanggan di laman web umum.
+accidental_disclosure,A private roster was displayed on a public screen at a conference.
+malware,A ransomware infection encrypted the shared payroll drive and demanded a payment.
+malware,A Trojan installed through an attachment began recording keystrokes on an HR computer.
+malware,Komputer dijangkiti virus dan fail gaji dikunci untuk tebusan.
+malware,Spyware was found on the server after a suspicious program installed itself.
+insider_misuse,A payroll employee deliberately copied the confidential roster and sold it to an outsider.
+insider_misuse,A manager intentionally exported contact details for a personal marketing business.
+insider_misuse,Pekerja sengaja menyalin rekod gaji untuk menjualnya kepada pihak luar.
+insider_misuse,A former contractor used legitimate access to copy personnel information for profit.
+other,Archived job application forms were discarded in rubbish without shredding.
+other,A flood destroyed hard-copy staff files before they could be recovered.
+other,Dokumen lama dibuang dalam tong sampah tanpa dirincih.
+other,The drive was corrupted and the only backup could not be restored.
+unclear,We are not sure whether the payroll records were affected.
+unclear,Something unusual happened this morning but the cause is unclear.
+unclear,Tidak pasti sama ada sebarang data telah bocor.
+unclear,There is no evidence of hacking or a stolen laptop.
+unclear,Please investigate the situation.
+unclear,x
+unclear,Rain clouds over a football field and a picnic basket.

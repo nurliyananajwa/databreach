@@ -1,0 +1,21 @@
+462 training examples, 8 groups. Always guessing the biggest group: 14.9%
+78.0%  words and groups of letters + Logistic regression, C=1
+77.9%  words and groups of letters + Logistic regression, C=2
+77.8%  groups of letters + Logistic regression, C=2
+77.3%  groups of letters + Logistic regression, C=5
+77.3%  words and groups of letters + Logistic regression, C=5
+76.8%  words and groups of letters + Complement Naive Bayes
+76.6%  groups of letters + Logistic regression, C=1
+75.3%  whole words + Logistic regression, C=5
+75.2%  whole words + Complement Naive Bayes
+75.2%  groups of letters + Naive Bayes
+75.2%  whole words + Logistic regression, C=2
+75.0%  words and groups of letters + Naive Bayes
+74.9%  groups of letters + Complement Naive Bayes
+74.8%  whole words + Naive Bayes
+74.7%  whole words + Logistic regression, C=1
+73.3%  words and word pairs + Complement Naive Bayes
+72.1%  words and word pairs + Logistic regression, C=1
+71.7%  words and word pairs + Logistic regression, C=5
+71.2%  words and word pairs + Logistic regression, C=2
+70.7%  words and word pairs + Naive Bayes

@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition } from "react";
 import Icon from "@/components/app/hub/icons";
-import { INCIDENT_TYPES, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
+import type { Draft } from "@/lib/assistant/conversation";
+import { INCIDENT_TYPES, TYPE_LABEL } from "@/lib/incidents";
 import { looksLikeRealData } from "@/lib/inventory";
-import { suggestReport } from "@/lib/report-helper";
-import { reportBreach, type ReportState } from "./actions";
+import type { ReportState } from "./actions";
 
 const KL = "Asia/Kuala_Lumpur";
 function nowKL() {
@@ -15,14 +15,15 @@ function nowKL() {
   return { date: `${g("year")}-${g("month")}-${g("day")}`, time: `${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}` };
 }
 
-export default function ReportForm({ sets, followHref }: { sets: { id: string; name: string }[]; followHref: string }) {
-  const [state, action, pending] = useActionState<ReportState, FormData>(reportBreach, {});
-  const [f, setF] = useState({ title: "", description: "", date: "", time: "", type: "" as IncidentType | "", sets: [] as string[] });
-  const [sentKey, setSentKey] = useState<string | null>(null);
+type Props = {
+  sets: { id: string; name: string }[]; followHref: string;
+  f: Draft; setF: (f: Draft) => void;
+  state: ReportState; action: (data: FormData) => void; pending: boolean;
+  sent: ReportState["sent"] | null; onAnother: () => void;
+};
+
+export default function ReportForm({ sets, followHref, f, setF, state, action, pending, sent, onAnother }: Props) {
   const today = nowKL().date;
-  const narrative = [f.title.trim(), f.description.trim()].join(" ").trim();
-  const [review, setReview] = useState<{ text: string; result: ReturnType<typeof suggestReport> } | null>(null);
-  const suggestions = review?.text === narrative ? review.result : null;
 
   // Read the date back in words, in Malaysian time: the boxes follow the
   // browser's language, which can show American order (11/24/2026, 11:47 PM).
@@ -44,16 +45,16 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
     startTransition(() => action(data));
   };
 
-  if (state.sent && sentKey !== state.sent.id) {
+  if (sent) {
     return (
       <section className="rep-sent" aria-live="polite">
         <span className="ic"><Icon name="check" /></span>
-        <p className="code">{state.sent.code}</p>
+        <p className="code">{sent.code}</p>
         <h2>Report sent</h2>
         <p>The Compliance Officer has been told. The 72-hour clock counts from the time you gave, so they will start straight away.</p>
         <div className="rep-sent-actions">
           <Link href={followHref} className="hub-btn">{followHref === "/my-reports" ? "Follow it in My reports" : "Open the incidents"}</Link>
-          <button type="button" className="hub-btn soft" onClick={() => { setSentKey(state.sent!.id); setF({ title: "", description: "", date: "", time: "", type: "", sets: [] }); }}>Report another</button>
+          <button type="button" className="hub-btn soft" onClick={onAnother}>Report another</button>
         </div>
       </section>
     );
@@ -64,35 +65,13 @@ export default function ReportForm({ sets, followHref }: { sets: { id: string; n
       <fieldset className="rep-step">
         <legend><span className="n">1</span>What happened</legend>
         <label className="rep-label" htmlFor="rep-title">One-line summary</label>
-        <input id="rep-title" name="title" required minLength={3} maxLength={160} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
+        <input id="rep-title" name="title" spellCheck={false} required minLength={3} maxLength={160} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
           placeholder="For example: Payroll file sent to the wrong client" />
         <label className="rep-label" htmlFor="rep-desc">What happened, and what you have done so far</label>
-        <textarea id="rep-desc" name="description" required minLength={10} maxLength={4000} rows={4} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })}
+        <textarea id="rep-desc" name="description" spellCheck={false} required minLength={10} maxLength={4000} rows={4} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })}
           aria-describedby="rep-desc-hint" />
         <p id="rep-desc-hint" className="rep-hint">Describe the data, don&rsquo;t paste it. For example &ldquo;the client&rsquo;s email address&rdquo;.</p>
         {realData && <p className="rep-warn" role="status"><Icon name="lock" className="size-4" />This looks like it contains real personal data (an IC number, phone number or email). Please describe it instead, for example &ldquo;the client&rsquo;s email address&rdquo;.</p>}
-      </fieldset>
-
-      <fieldset id="report-helper" tabIndex={-1} className="rep-step">
-        <legend>Report helper</legend>
-        <p className="rep-hint">Not sure what to choose? Write at least 10 characters above, then ask for suggestions. It compares your words with example reports. It can be wrong, so check it. You decide.</p>
-        <button type="button" className="hub-btn soft" disabled={narrative.length < 10}
-          onClick={() => setReview({ text: narrative, result: suggestReport(narrative, sets) })}>Suggest report details</button>
-        <div aria-live="polite">
-          {suggestions && (suggestions.tooShort
-            ? <p>Add a little more detail (what happened, to what, and how), then try again.</p>
-            : <>
-              <p><b>Breach type:</b> {suggestions.type ? TYPE_LABEL[suggestions.type] : "unclear. Choose it in step 3."}</p>
-              <p><b>Data sets:</b> {suggestions.places.length ? suggestions.places.map(place => place.name).join(", ") : "no match found."}</p>
-              {(suggestions.type || suggestions.places.length > 0) && <>
-                {suggestions.type && f.type && f.type !== suggestions.type && <p className="rep-hint">You already chose &ldquo;{TYPE_LABEL[f.type]}&rdquo;. Applying keeps your choice and adds only the data sets.</p>}
-                <button type="button" className="hub-btn soft" onClick={() => {
-                  setF({ ...f, type: f.type || suggestions.type || "", sets: [...new Set([...f.sets, ...suggestions.places.map(place => place.id)])] });
-                  setReview(null);
-                }}>Apply suggestions</button>
-              </>}
-            </>)}
-        </div>
       </fieldset>
 
       <fieldset className="rep-step">

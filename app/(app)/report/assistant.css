@@ -1,0 +1,36 @@
+/* The AI assistant (beta) beside the report form. Same panel, tile and blue as the page. */
+.ast { position: sticky; top: 92px; align-self: start; display: flex; flex-direction: column; height: min(720px, calc(100svh - 112px)); min-height: 460px; }
+.ast-head { justify-content: flex-start; gap: 12px; }
+.ast-orb { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 32% 26%, #ffffffb3, #ffffff00 42%), linear-gradient(160deg, #5b93ff, #2563eb 60%, #1d4fd7); box-shadow: 0 6px 16px #2563eb40, inset 0 0 0 1px #ffffff59; }
+.ast-orb svg { width: 19px; height: 19px; }
+.ast-beta { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 2px 9px; border-radius: 999px; background: #eaf0ff; color: #1d4fd7; font-size: 12px; font-weight: 600; }
+.ast-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding: 4px 4px 12px; border-radius: 14px; }
+.ast-log:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ast-log p { margin: 0; overflow-wrap: anywhere; }
+.ast-bot, .ast-me { max-width: 88%; padding: 11px 15px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; animation: ast-in .25s ease-out; }
+.ast-bot { align-self: flex-start; display: grid; gap: 6px; border-bottom-left-radius: 6px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); }
+.ast-bot small { font-size: 12.5px; color: var(--muted); }
+.ast-bot a { justify-self: start; color: #1d4fd7; font-weight: 600; }
+.ast-me { align-self: flex-end; border-bottom-right-radius: 6px; background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; white-space: pre-wrap; }
+.ast-wait { display: flex; gap: 5px; padding: 15px; }
+.ast-wait i { width: 7px; height: 7px; border-radius: 50%; background: #9db8f5; animation: ast-dot 1s infinite alternate; }
+.ast-wait i:nth-child(2) { animation-delay: .2s; } .ast-wait i:nth-child(3) { animation-delay: .4s; }
+.ast-choices { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.ast-choices button { min-height: 38px; padding: 8px 15px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #9db8f5; color: #1d4fd7; font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; transition: background .2s, transform .2s; }
+.ast-choices button:hover { background: #eaf0ff; }
+.ast-choices button:active { transform: scale(.97); }
+.ast-send { display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--field-line); }
+.ast-send:focus-within { box-shadow: 0 0 0 1px #2563eb, 0 0 0 4px #2563eb26; }
+.ast .ast-send input, .ast .ast-send input:focus-visible { outline: 0; box-shadow: none; } /* the whole bar shows the focus */
+.ast-send input { flex: 1; min-width: 0; padding: 0 6px 0 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; }
+.ast-send button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; cursor: pointer; }
+.ast-send button:disabled { background: #e3e6ec; color: var(--muted); cursor: default; }
+.ast-send button svg { width: 17px; height: 17px; }
+.ast-choices button:focus-visible, .ast-send button:focus-visible, .ast-bot a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ast-note { display: flex; gap: 8px; margin: 10px 4px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.ast-note svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+@keyframes ast-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ast-dot { to { opacity: .3; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .ast-bot, .ast-me, .ast-wait i { animation: none; } }
+/* One column: the assistant comes first, then the form. */
+@media (max-width: 1180px) { .ast { position: static; order: -1; height: min(600px, 82svh); } }

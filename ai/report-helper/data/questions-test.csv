@@ -1,0 +1,93 @@
+type,text
+greeting,hey there
+greeting,"salam, selamat petang"
+greeting,hi good evening
+greeting,helo bot
+thanks,thx a lot
+thanks,terima kasih banyak ya
+thanks,"great, that helped"
+thanks,"ok noted, bye"
+about_bot,are you a real person
+about_bot,apa yang awak boleh tolong
+about_bot,"which AI is this, is it ChatGPT"
+about_bot,what are you able to do for me
+how_to_report,where do I start if I need to tell you about an incident
+how_to_report,macam mana nak hantar laporan
+how_to_report,what information must I give in the form
+how_to_report,steps to submit a report please
+what_is_breach,does a missing file count as a data breach
+what_is_breach,apa maksud kebocoran data
+what_is_breach,give me examples of a breach
+what_is_breach,is it a breach if only one person's details leaked
+personal_data,is a phone number considered personal data
+personal_data,apa itu data peribadi
+personal_data,what kind of information is personal data
+personal_data,does an email address count as personal
+sensitive_data,is health information sensitive
+sensitive_data,data sensitif tu apa
+sensitive_data,what is sensitive personal data
+sensitive_data,does religion count as sensitive data
+unsure_report,"I'm not certain it is a breach, do I still report"
+unsure_report,kalau tak pasti patut lapor ke tak
+unsure_report,is it silly to report something minor
+unsure_report,should I wait until I have proof
+first_steps,what should I do straight away after sending the wrong email
+first_steps,apa patut saya buat dulu bila laptop hilang
+first_steps,do I need to change my password now
+first_steps,how do we stop it getting worse
+deadline,how much time do we have to report
+deadline,bila tarikh akhir nak lapor
+deadline,when does the 72 hour clock start
+deadline,why is it 72 hours
+notify_commissioner,do we have to inform the Commissioner
+notify_commissioner,siapa yang akan beritahu pesuruhjaya
+notify_commissioner,should I contact JPDP myself
+notify_commissioner,who decides whether to notify
+notify_people,will the customers be told
+notify_people,perlu ke beritahu pelanggan yang terlibat
+notify_people,when must affected people be informed
+notify_people,should I call the customer to say sorry
+harm,what does significant harm mean
+harm,bila satu kebocoran dikira serius
+harm,how do you know if it is serious
+harm,what does 1000 people have to do with it
+penalty,what is the fine if we do not report
+penalty,berapa denda kalau lambat
+penalty,can the company be punished
+penalty,is there jail for hiding a breach
+pdpa,what is PDPA
+pdpa,akta perlindungan data peribadi tu apa
+pdpa,what law is this about
+pdpa,is there a law in Malaysia for data protection
+after_sending,what happens after I press send
+after_sending,lepas hantar siapa yang tengok
+after_sending,who reads my report
+after_sending,what will the compliance officer do with it
+follow_report,how can I check the status of my report
+follow_report,mana nak tengok laporan saya
+follow_report,has anyone looked at the report I sent
+follow_report,where are my old reports
+change_report,"I made a mistake in my report, can I edit it"
+change_report,boleh tak padam laporan yang dah dihantar
+change_report,how do I add more details later
+change_report,can I cancel a report
+in_trouble,will I be fired for this
+in_trouble,saya kena marah ke kalau lapor
+in_trouble,does my boss see my name on it
+in_trouble,can I report anonymously
+chat_privacy,do you save this conversation
+chat_privacy,chat ni selamat ke
+chat_privacy,is my message sent to another company
+chat_privacy,who can read what I type to you
+legal_advice,can the customer sue us
+legal_advice,boleh bagi nasihat undang-undang
+legal_advice,do I need a lawyer
+legal_advice,am I legally responsible
+records,how long is the report kept
+records,berapa lama rekod disimpan
+records,what is a breach register
+records,can old incidents be deleted
+off_topic,what is the weather tomorrow
+off_topic,write me a poem about cats
+off_topic,siapa menang bola semalam
+off_topic,help me with my maths homework

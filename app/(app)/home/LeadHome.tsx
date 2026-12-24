@@ -31,7 +31,7 @@ type Tone = RingTone;
 
 // What each page is for, in a few words. Keys are the real routes (lib/roles.ts).
 const ABOUT: Record<string, string> = {
-  "/report": "Report it fast. A helper suggests the breach type from your words.",
+  "/report": "Tell us the moment it happens. Anyone can.",
   "/incidents": "Every breach, its time limits and the four steps to close it.",
   "/inventory": "Where personal data is kept, and who owns it.",
   "/tasks": "Jobs for each breach, and when they are due.",

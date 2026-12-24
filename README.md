@@ -80,7 +80,8 @@ Open http://localhost:3000. Invited people sign in with Google. On a test setup 
 | `npm run build` | Builds the app the way the live site runs it |
 | `npm start` | Runs the built app (after `npm run build`) |
 | `npm run typecheck` | Checks the TypeScript for errors |
-| `npm run test:unit` | Runs report-helper, notice-summary, report filtering and CSV regression tests without Supabase |
+| `npm run test:unit` | Runs AI assistant, notice-summary, report filtering and CSV regression tests without Supabase |
+| `node scripts/test-assistant-privacy.cjs --build` | Checks in a real browser that nothing typed in the AI assistant is sent or kept (needs Playwright; uses a pretend database) |
 | `npm run db:test` | Runs the database test suite on a local PostgreSQL (see `supabase/README.md`) |
 
 ### Settings (`.env.local`)
@@ -124,6 +125,9 @@ lib/
   activity.ts              Plain-English lines for the activity log
   inventory.ts             Field categories and the check that refuses real values as field names
   supabase/                Database client and settings check
+  assistant/               AI assistant (beta, Staff): trained models, conversation, checked answers
+ai/
+  report-helper/           How the AI assistant's models are trained and tested (Python; see its README)
 proxy.ts                   Refreshes the session; sends signed-out visitors to sign-in
 supabase/
   migrations/              Every database change, in order

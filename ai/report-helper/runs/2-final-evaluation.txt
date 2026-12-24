@@ -1,0 +1,39 @@
+
+Breach type, new test messages: 140 messages
+  right 93 (66%), not sure 40 (29%), wrong 7 (5%)
+  when it gives an answer, it is right 93% of the time
+    accidental_disclosure  right 17 of 20, not sure 3, wrong 0
+    insider_misuse         right 14 of 20, not sure 5, wrong 1
+    lost_stolen            right 14 of 20, not sure 5, wrong 1
+    malware                right 10 of 20, not sure 6, wrong 4
+    other                  right  8 of 20, not sure 11, wrong 1
+    unauthorised_access    right 14 of 20, not sure 6, wrong 0
+    wrong_recipient        right 16 of 20, not sure 4, wrong 0
+    mistake: malware taken for unauthorised_access, 3 times
+    mistake: lost_stolen taken for other, 1 time
+    mistake: malware taken for lost_stolen, 1 time
+    mistake: insider_misuse taken for wrong_recipient, 1 time
+    mistake: other taken for lost_stolen, 1 time
+
+Breach type, earlier test (18 Dec): 28 messages
+  right 27 (96%), not sure 1 (4%), wrong 0 (0%)
+  when it gives an answer, it is right 100% of the time
+  vague messages where it rightly said it was not sure: 5 of 7
+    accidental_disclosure  right  4 of 4, not sure 0, wrong 0
+    insider_misuse         right  4 of 4, not sure 0, wrong 0
+    lost_stolen            right  4 of 4, not sure 0, wrong 0
+    malware                right  4 of 4, not sure 0, wrong 0
+    other                  right  4 of 4, not sure 0, wrong 0
+    unauthorised_access    right  4 of 4, not sure 0, wrong 0
+    wrong_recipient        right  3 of 4, not sure 1, wrong 0
+    mistake: unclear taken for other, 2 times
+
+Questions, first test: 92 messages
+  right 73 (79%), not sure 13 (14%), wrong 6 (7%)
+  when it gives an answer, it is right 92% of the time
+    mistake: how_to_report taken for follow_report, 1 time
+    mistake: pdpa taken for personal_data, 1 time
+    mistake: change_report taken for in_trouble, 1 time
+    mistake: in_trouble taken for unsure_report, 1 time
+    mistake: legal_advice taken for pdpa, 1 time
+    mistake: records taken for what_is_breach, 1 time

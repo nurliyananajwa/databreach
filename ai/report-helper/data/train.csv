@@ -1,0 +1,463 @@
+type,text
+unauthorised_access,Hackers copied the customer database from our online store
+unauthorised_access,Someone logged into our booking system with a stolen password
+unauthorised_access,Our website was hacked and order details were exposed
+unauthorised_access,"Sistem kena hack, data customer dicuri"
+unauthorised_access,An unknown person accessed the shared drive with HR files
+unauthorised_access,Staff clicked a phishing link and the attacker read the inbox
+unauthorised_access,Suspicious login from overseas into the accounting software
+unauthorised_access,Our cloud storage bucket was open and someone downloaded the files
+unauthorised_access,A vendor's account was used to access our member database
+unauthorised_access,Ada orang masuk akaun email syarikat tanpa kebenaran
+unauthorised_access,CCTV system was accessed remotely by someone we don't know
+unauthorised_access,Someone hacked our Facebook page and read customer messages
+unauthorised_access,Attackers got into the email server and downloaded attachments
+unauthorised_access,Database of members was dumped and posted on a forum
+unauthorised_access,The POS system was compromised and card numbers were captured
+unauthorised_access,Akaun admin website kena godam
+unauthorised_access,Our tuition centre app had a bug letting anyone see other students' records
+unauthorised_access,Phishing email led to the accounts team password being stolen
+unauthorised_access,Unknown device connected to our network and scanned the patient system
+unauthorised_access,Our email account was hacked and the hacker read the customer orders
+unauthorised_access,Someone from outside logged into the HR system using a leaked password
+unauthorised_access,"Website kena hack malam tadi, data pembeli diambil"
+unauthorised_access,We received an alert about a login from an unknown country
+unauthorised_access,A staff member gave their password to a scam caller and the caller entered our system
+unauthorised_access,"Akaun Facebook page kena hack, mesej pelanggan dibaca orang lain"
+unauthorised_access,Attackers used a weakness in our online shop to download customer details
+unauthorised_access,Unknown person got into our Google Drive and opened the staff files
+unauthorised_access,Phishing email stole the manager's login and someone read the mailbox
+unauthorised_access,The bank portal was opened by someone who is not our staff
+unauthorised_access,Our WiFi was broken into and someone looked at the shared folders
+unauthorised_access,There are sign ins on my account that were not me
+unauthorised_access,Hacker download senarai pelanggan dari server
+unauthorised_access,An outsider gained access to the database through an old test account
+unauthorised_access,A stranger accessed the CCTV system from the internet
+unauthorised_access,Emel syarikat digodam dan inbox dibaca
+unauthorised_access,Customers can see each other's accounts because of a flaw in the login
+unauthorised_access,Someone broke into the payroll system and changed bank account numbers
+unauthorised_access,A security researcher told us he could open our customer records without a password
+unauthorised_access,Akaun Gmail kedai dicerobohi
+unauthorised_access,SQL injection on our website exposed the member table to an attacker
+unauthorised_access,Our supplier was hacked and the hackers used his access to enter our system
+unauthorised_access,Penceroboh guna kata laluan lama untuk buka sistem
+unauthorised_access,"The accountant's email is sending messages by itself, somebody else is logged in"
+unauthorised_access,Hackers say they have our customer data and showed a sample
+unauthorised_access,Unknown IP address downloaded thousands of records from the server at night
+unauthorised_access,I entered my login on a fake bank page and the account was then used by someone else
+unauthorised_access,Remote desktop was left open and an unknown user connected to the server
+unauthorised_access,ada orang login akaun saya dari tempat lain
+unauthorised_access,Somebody outside the company opened the cloud backup with a stolen key
+unauthorised_access,Our booking website was breached and guest details were copied
+unauthorised_access,"A caller pretended to be IT and got the password, then entered the customer system"
+unauthorised_access,The attacker reset our admin account and locked us out while reading the data
+unauthorised_access,Suspicious activity shows someone browsing patient files with a stolen account
+unauthorised_access,The telephone system voicemail was hacked and messages were heard
+unauthorised_access,Laman web kami diceroboh dan maklumat ahli dicuri
+unauthorised_access,An API key was leaked and someone used it to pull customer data
+unauthorised_access,Unauthorised person entered the server using the vendor's password
+unauthorised_access,Akaun admin dipakai oleh orang tidak dikenali pada tengah malam
+unauthorised_access,Our cloud account shows a device we do not recognise
+lost_stolen,Laptop with the appointment list was stolen from my car last night
+lost_stolen,"I lost my phone at the mall, it has the clinic WhatsApp group"
+lost_stolen,The USB drive with payroll files is missing from the office drawer
+lost_stolen,Someone broke into the shop and took the computer at the counter
+lost_stolen,"laptop kena curi dalam kereta, ada patient list"
+lost_stolen,"Phone hilang masa balik kerja, ada gambar resit customer"
+lost_stolen,A box of paper job applications went missing during the office move
+lost_stolen,Our tablet used for check-in was taken from the front desk
+lost_stolen,I left the visitor logbook on the train
+lost_stolen,Bag with printed invoices was snatched outside the bank
+lost_stolen,Staff laptop not returned after resignation and cannot be traced
+lost_stolen,The cashier's phone with customer contacts was stolen
+lost_stolen,Pendrive berisi senarai gaji hilang
+lost_stolen,Patient files were left in a taxi and are missing
+lost_stolen,A folder of medical certificates disappeared from the HR cabinet
+lost_stolen,My work laptop was stolen at the petrol station
+lost_stolen,Lost the company phone somewhere in the LRT station
+lost_stolen,The clinic iPad went missing after the open day
+lost_stolen,Thief took the cash register computer during the break-in
+lost_stolen,Handbag with the patient appointment book was stolen
+lost_stolen,"Beg kena ragut, ada fail pelanggan dalam beg"
+lost_stolen,"Misplaced the file of tuition student records, cannot find it anywhere"
+lost_stolen,Delivery rider lost the parcel of signed customer forms
+lost_stolen,Hard disk with salary data stolen from the store room
+lost_stolen,Lost a notebook with members' phone numbers at a cafe
+lost_stolen,Server stolen from the back office
+lost_stolen,My backpack was stolen at the gym and the staff laptop was inside
+lost_stolen,"Can't find my work phone since lunch, I think it fell out in the car park"
+lost_stolen,"Hilang pendrive masa pindah meja, ada senarai gaji pekerja"
+lost_stolen,A visitor took the tablet from the reception counter when nobody was looking
+lost_stolen,The external drive we keep in the safe is missing
+lost_stolen,"Kereta kena pecah, laptop syarikat hilang"
+lost_stolen,"Someone grabbed my handbag at the LRT, the customer order book was in it"
+lost_stolen,Forgot the folder of application forms on the bus and it was never returned
+lost_stolen,We lost a parcel of patient cards during the move to the new clinic
+lost_stolen,Phone kerja saya kena curi di pasar malam
+lost_stolen,The sales team left a binder of customer contracts in a hotel room and housekeeping has not found it
+lost_stolen,Two old phones used for deliveries are missing from the drawer
+lost_stolen,Our storeroom was broken into and the computer with supplier records was taken
+lost_stolen,Fail tuntutan pekerja hilang dari kabinet
+lost_stolen,lappy hilang kat airport masa transit
+lost_stolen,I misplaced the USB stick that has the exam results
+lost_stolen,The courier lost our package of signed forms
+lost_stolen,Snatch thief took my bag with the company phone
+lost_stolen,A box of old payslips cannot be traced after we cleaned the store
+lost_stolen,Thieves took the CCTV recorder and the office PC on Sunday night
+lost_stolen,My notebook with client phone numbers dropped out of my bag somewhere in town
+lost_stolen,The guard says a man carried our printer and one laptop out of the building
+lost_stolen,Beg laptop saya dicuri dalam surau
+lost_stolen,Stock take shows one company tablet is unaccounted for
+lost_stolen,The rider's phone with delivery addresses was stolen outside a restaurant
+lost_stolen,"Missing: one envelope with twelve IC photocopies, last seen on my desk"
+lost_stolen,"Telefon pejabat hilang, tak ada password pulak tu"
+lost_stolen,The resigned staff member never returned the laptop and we cannot reach him
+lost_stolen,"Left the attendance book at the event hall, went back and it was gone"
+lost_stolen,Harddisk backup hilang dalam simpanan
+lost_stolen,A burglar forced the back door and stole the cash box and the payroll computer
+lost_stolen,Our van was stolen with all the delivery slips still in the glove box
+lost_stolen,The clinic diary with appointments has been missing for three days
+lost_stolen,Lost my access card and the small notebook with passwords
+lost_stolen,Seorang lelaki curi iPad dari kaunter kedai
+lost_stolen,The archive company cannot find four cartons of our staff files
+lost_stolen,"tercicir thumbdrive masa balik kerja, ada data student"
+lost_stolen,I left the claim forms on a cafe table and they were not there when I came back
+lost_stolen,The projector laptop disappeared after the roadshow
+lost_stolen,Camera with pictures of customers' ICs was stolen from the booth
+lost_stolen,Buku log pesakit hilang masa program luar
+lost_stolen,"Motor saya dicuri, dokumen pelanggan ada dalam raga"
+lost_stolen,One of the branch's memory cards went missing in the post
+wrong_recipient,Emailed a patient's lab results to another patient by mistake
+wrong_recipient,Forwarded the customer list to a supplier instead of our accountant
+wrong_recipient,Tersalah hantar invoice customer kepada customer lain
+wrong_recipient,Used CC instead of BCC when emailing all 300 members
+wrong_recipient,Mailed a letter with someone's IC number to the wrong address
+wrong_recipient,Sent a parent the exam results of another student
+wrong_recipient,Courier delivered the order with the customer's address label to the wrong house
+wrong_recipient,Replied all with the salary file attached
+wrong_recipient,Tersalah share gambar slip gaji dalam group staff
+wrong_recipient,Faxed medical records to the wrong clinic
+wrong_recipient,Gave a customer someone else's receipt with their card details
+wrong_recipient,Printed patient labels went home with the wrong patient
+wrong_recipient,Accidentally emailed the attendance list with IC numbers to all parents
+wrong_recipient,Sent a customer's order confirmation with address to the wrong customer
+wrong_recipient,Shared salary details in the wrong Telegram chat
+wrong_recipient,Tersilap emel laporan perubatan kepada pesakit lain
+wrong_recipient,The mailing list was sent as an attachment to every member
+wrong_recipient,Gave the wrong student's report card to a parent
+wrong_recipient,Disclosed a client's bank details to another client on the phone
+wrong_recipient,Auto-complete picked the wrong email address and the file went out
+wrong_recipient,Handed a printed customer list to the wrong delivery company
+wrong_recipient,Hantar gambar IC customer dalam group yang salah
+wrong_recipient,I emailed the salary slip to another employee with the same first name
+wrong_recipient,"Sent the wrong attachment, client B got client A's contract"
+wrong_recipient,WhatsApp gambar IC pelanggan terhantar ke group keluarga saya
+wrong_recipient,I replied to the wrong email thread and included the staff list
+wrong_recipient,Gave the test results to the wrong patient at the counter
+wrong_recipient,Customer called to say she received someone else's statement
+wrong_recipient,Hantar surat tawaran kerja kepada calon yang salah
+wrong_recipient,"Two parcels were swapped, so each buyer has the other buyer's name and phone number"
+wrong_recipient,The HR letter about a warning was sent to the wrong staff member
+wrong_recipient,I typed the wrong phone number and the loan details went to a stranger
+wrong_recipient,Auto fill chose the wrong contact and I sent the payroll file to a supplier
+wrong_recipient,Emel berisi senarai pelajar terhantar kepada ibu bapa yang salah
+wrong_recipient,Put everyone's email in the To box so all customers can see the addresses
+wrong_recipient,"Told a caller about his brother's bill, thinking he was the account holder"
+wrong_recipient,The lawyer received documents of another client from us
+wrong_recipient,"Salah hantar resit, patutnya untuk pelanggan lain"
+wrong_recipient,Medical certificate was handed to the wrong employee
+wrong_recipient,Report card dalam sampul tertukar antara dua murid
+wrong_recipient,I shared the customer sheet with the wrong Ahmad in our contact list
+wrong_recipient,Our system printed one customer's address on another customer's letter
+wrong_recipient,Sent the tenant list to an ex-supplier because his email is similar to our manager's
+wrong_recipient,The pharmacist passed a prescription bag to a different patient
+wrong_recipient,Emailed all the applicants together and they can see each other's names
+wrong_recipient,The bill was slipped under the neighbour's door by mistake
+wrong_recipient,Faxed the insurance claim to another company
+wrong_recipient,Courier hantar dokumen pelanggan ke rumah orang lain
+wrong_recipient,I forwarded a complaint with the customer's details to the wrong department outside our company
+wrong_recipient,A quotation with another buyer's bank details was sent to our client
+wrong_recipient,Terkirim fail gaji kepada pelanggan masa nak hantar invois
+wrong_recipient,The SMS with a patient's appointment went to the wrong mobile number
+wrong_recipient,"We gave the wrong folder to the auditor, it was about another firm"
+wrong_recipient,Sent a birthday list with IC numbers to the vendor by accident
+wrong_recipient,Returned documents to the wrong person at the front desk
+wrong_recipient,Emailed Mr Lee's tax form to Mr Li
+wrong_recipient,A mail merge error sent each member the details of the next member
+wrong_recipient,The clinic messaged the scan report to a former patient with a similar name
+wrong_recipient,I meant to send it to my boss but it went to a customer
+wrong_recipient,Slip bank pekerja A dimasukkan dalam sampul pekerja B
+wrong_recipient,"Tag wrong person dalam email, dia dapat semua maklumat pelanggan"
+wrong_recipient,Delivered the photo ID copies to the wrong branch of another company
+accidental_disclosure,Shared the Google Sheet link publicly by accident
+accidental_disclosure,Uploaded the applicant list to the public website folder
+accidental_disclosure,Posted a photo of a patient's file on Instagram story by mistake
+accidental_disclosure,Made the folder of resumes public on Google Drive
+accidental_disclosure,We accidentally published the patient list on our public website
+accidental_disclosure,The newsletter included a link to a spreadsheet of members that anyone can open
+accidental_disclosure,Photo of the customer's IC was posted on our Facebook page by mistake
+accidental_disclosure,A confidential report was uploaded to the website instead of the draft
+accidental_disclosure,The shared drive was set to anyone with the link and the HR folder was visible
+accidental_disclosure,Student results were put on a public notice board with full names and IC numbers
+accidental_disclosure,Senarai nama dan nombor telefon ahli terbuka kepada umum di Google Drive
+accidental_disclosure,The wrong file was attached to the website's download page and anyone could get it
+accidental_disclosure,A spreadsheet with salaries was left visible on a shared screen in a public event
+accidental_disclosure,Our app showed other users' names and addresses on the public profile page by mistake
+accidental_disclosure,We posted the winners' list on Facebook with full IC numbers
+accidental_disclosure,The customer spreadsheet link was set to public and anyone could open it
+accidental_disclosure,Google Drive folder with staff documents was open to everyone with the link
+accidental_disclosure,Gambar resit pelanggan terpapar di Instagram kedai
+accidental_disclosure,The PDF on our website shows phone numbers that should be blacked out
+accidental_disclosure,Our online form showed the previous answers to every visitor
+accidental_disclosure,"Published the wrong version of the report, it included names of the complainants"
+accidental_disclosure,"Terlupa private kan album, semua orang boleh tengok gambar IC"
+accidental_disclosure,A photo of our office on the website shows a payroll sheet on the desk
+accidental_disclosure,The staff list with home addresses was put on the public notice board
+accidental_disclosure,Status WhatsApp saya ternampak skrin data pelanggan
+accidental_disclosure,The booking page displayed all customers' names to the public
+accidental_disclosure,Our newsletter went online with members' birthdays and phone numbers
+accidental_disclosure,Data ahli kelab terdedah di internet sebab link terbuka
+accidental_disclosure,A Trello board with client details was public for a month
+accidental_disclosure,The recording of our meeting was posted publicly and patient names were mentioned
+accidental_disclosure,An Excel file on the download page included a tab with employee salaries
+accidental_disclosure,Kami siarkan senarai penerima bantuan dengan nombor telefon di Facebook
+accidental_disclosure,The website settings changed and the private member page became public
+accidental_disclosure,Fail gaji boleh dicari di Google
+accidental_disclosure,We forgot to put a password on the online folder of resumes
+accidental_disclosure,A livestream showed the order screen with addresses
+accidental_disclosure,The event photos on our page show the registration list clearly
+accidental_disclosure,Tersilap post senarai hutang pelanggan di page kedai
+accidental_disclosure,The public GitHub page contained a file of customer emails
+accidental_disclosure,Test results were pasted on the school gate with students' full names and IC
+accidental_disclosure,Shared a screenshot in a public forum and the customer's phone number was visible
+accidental_disclosure,Our job portal page let the public view all uploaded resumes because of a wrong setting
+accidental_disclosure,Poster promosi ada gambar dan nama pesakit tanpa ditutup
+accidental_disclosure,The map on our website shows the home address of every volunteer
+accidental_disclosure,"We sent the press a photo and published it, but it shows customers' cards"
+accidental_disclosure,The annual report on our site still had employee IC numbers in the appendix
+accidental_disclosure,Tak sengaja set folder pelanggan kepada public
+accidental_disclosure,Our chatbot page displayed other customers' order details to everyone
+accidental_disclosure,Name tags list with emails was left on the public event page
+accidental_disclosure,The office TV facing the street displayed the staff leave list with medical reasons
+accidental_disclosure,A blog post included an unblurred picture of a customer's bank card
+accidental_disclosure,Dokumen dalaman dengan maklumat pekerja tersiar di portal awam
+accidental_disclosure,The feedback spreadsheet was indexed by search engines
+malware,Ransomware locked our files and the attackers say they took copies
+malware,Malware on the counter PC sent card details to an outside server
+malware,The antivirus found a trojan on the reception computer
+malware,A virus spread across the office computers and corrupted the files
+malware,All our documents were locked and a ransom note appeared on screen
+malware,Spyware was installed on the manager's laptop after opening an email attachment
+malware,Keylogger was found on the cashier's PC
+malware,Infected USB stick brought malware into the clinic network
+malware,Malicious software on our web server copied the order database
+malware,Virus menyerang sistem dan data pelajar dikunci
+malware,The computer shows a red screen asking for money to get our files back
+malware,Laptop saya kena virus selepas buka attachment
+malware,All files on the server were encrypted overnight and we cannot open them
+malware,Antivirus found spyware on the payroll computer
+malware,"Ransomware masuk ke server klinik, semua rekod kena kunci"
+malware,A program we did not install is copying files to the internet
+malware,We clicked a link and the computer began locking all the documents
+malware,The USB from a supplier had a virus and it infected three computers
+malware,Files have changed names and there is a ransom note on the desktop
+malware,Our website is infected and redirects customers to a strange page
+malware,"Fail semua jadi encrypted, hacker minta bitcoin"
+malware,The IT support found a trojan that records passwords
+malware,An infected email attachment opened by finance spread through the network
+malware,Virus padam dan rosakkan fail pelanggan
+malware,Malware was found in the point of sale machine reading card numbers
+malware,My laptop became very slow and the scan found malicious software
+malware,Muncul mesej minta tebusan bila buka komputer
+malware,A fake software update installed a virus on the office computers
+malware,Phone kerja kena malware lepas install apk
+malware,Our server was used by a virus to send out customer files
+malware,A keylogger was discovered on the shared PC at reception
+malware,"We cannot open patient files, the screen says our files are locked and to pay"
+malware,A malicious Excel macro ran and copied the contact list
+malware,"staff install app apk palsu, habis data phone kena ambil"
+malware,The antivirus keeps warning about a trojan on the booking computer
+malware,Our network was attacked by ransomware through an old computer
+malware,Sistem lumpuh akibat serangan virus
+malware,The screen on all counters was locked by hackers asking for payment
+malware,A crypto miner and a password stealer were found on our server
+malware,"Semua gambar dan dokumen tak boleh buka, ada nota minta bayaran"
+malware,Downloaded a cracked program and now the computer is infected
+malware,The worm spread to the branch computers and corrupted the records
+malware,A strange program sends screenshots of our computer to someone
+malware,Malicious code was hidden in our checkout page
+malware,Komputer akaun kena jangkit trojan dari emel invois palsu
+malware,Infected laptop from home was connected and the virus reached the file server
+malware,Every folder has a file called READ ME telling us to pay for the key
+malware,The hospital tablet has spyware that sends messages out
+malware,"Server kena serang ransomware, backup pun kena"
+malware,Security software blocked a virus but some files had already been sent out
+malware,Our accounting files were scrambled by malicious software
+insider_misuse,A former staff member still logs in and downloads customer records
+insider_misuse,A part-time worker looked up patient records without a reason
+insider_misuse,Intern copied the student database to a personal laptop without permission
+insider_misuse,An employee used a colleague's login to view salaries
+insider_misuse,Contractor kept remote access and opened the customer database
+insider_misuse,A staff member copied the customer list to sell to a competitor
+insider_misuse,An employee looked at a celebrity's medical record out of curiosity
+insider_misuse,Admin staff snooped on the salaries of colleagues
+insider_misuse,A nurse checked the records of her neighbour without any reason
+insider_misuse,Sales rep took the client database with him when he joined another company
+insider_misuse,Kakitangan salin senarai pelanggan untuk dijual kepada pesaing
+insider_misuse,Pekerja tengok rekod pesakit tanpa sebab kerja
+insider_misuse,Manager shared employee personal details with a friend outside the company
+insider_misuse,A technician used his admin access to browse customer emails
+insider_misuse,An employee forwarded confidential files to his personal email before resigning
+insider_misuse,HR officer used applicants' phone numbers to sell insurance
+insider_misuse,Staff downloaded member records without approval and kept them at home
+insider_misuse,An employee intentionally copied and sold confidential personnel records to a third party
+insider_misuse,A worker deliberately copied staff records and sold them without authorisation
+insider_misuse,An insider used their authorised access to steal employee data for personal profit
+insider_misuse,An employee secretly exported payroll data and sold it to an unauthorised buyer
+insider_misuse,An employee sold our customer list to another company
+insider_misuse,Staff member looked at his friend's medical file without any work reason
+insider_misuse,Someone in HR told others about a colleague's salary on purpose
+insider_misuse,The receptionist used a customer's phone number to message her privately
+insider_misuse,Kakitangan buka rekod gaji rakan tanpa kebenaran
+insider_misuse,A technician copied private photos from a customer's phone sent for repair
+insider_misuse,Our driver kept customers' addresses to use for his own business
+insider_misuse,Bekas staf masih masuk sistem dan ambil senarai pelanggan
+insider_misuse,An employee downloaded all the member records before quitting
+insider_misuse,A clerk checked her relative's bank record out of curiosity
+insider_misuse,The assistant sent the supplier list to her personal Gmail so she could use it later
+insider_misuse,Staff ambil gambar skrin data pelanggan untuk kegunaan sendiri
+insider_misuse,A team leader shared his login so his friend outside could look at the data
+insider_misuse,Security guard sold copies of the visitors' IC numbers
+insider_misuse,The IT admin opened the staff mailboxes without permission
+insider_misuse,Employee abused his access to see a customer's home address
+insider_misuse,Sales executive gave our customer list to a competitor for money
+insider_misuse,A nurse posted gossip about a patient after reading the file
+insider_misuse,One worker has been searching for celebrities in the customer system
+insider_misuse,Intern ambil data pelanggan untuk projek sendiri tanpa izin
+insider_misuse,A former employee used his old account to view orders
+insider_misuse,Contractor copied our employee records to his own computer and will not delete them
+insider_misuse,Pengurus guna data peribadi pekerja untuk urusan peribadi
+insider_misuse,Staff member is leaking customer data to a debt collector
+insider_misuse,A teacher looked up a student's family details for personal reasons
+insider_misuse,Our agent used clients' ICs to open accounts without them knowing
+insider_misuse,staff kita bagi nombor customer dekat kawan dia untuk promosi
+insider_misuse,A disgruntled worker exported the payroll and threatened to share it
+insider_misuse,Pekerja intai rekod perubatan jiran
+insider_misuse,The delivery boy saved women customers' numbers and has been texting them
+insider_misuse,An employee misused admin rights to read confidential complaints
+insider_misuse,Bekas pengurus bawa keluar fail pelanggan
+insider_misuse,Data entry staff was paid by an outsider to give him records
+insider_misuse,Someone in the team keeps opening files that are not part of the job
+insider_misuse,Jurujual guna senarai pelanggan syarikat untuk bisnes sampingan
+insider_misuse,A partner's employee inside our office secretly copied the application forms
+insider_misuse,She used her access after the transfer to view her old team's records
+insider_misuse,Staff curi data syarikat sebelum berhenti kerja
+other,Old paper files were thrown in the normal bin without shredding
+other,Customer forms were found blowing around the car park
+other,The database was corrupted and patient records cannot be recovered
+other,A fire damaged the room with the paper records
+other,We are not sure if anything leaked but the server behaved strangely
+other,Staff discussed a patient's illness loudly in the waiting area
+other,Old computers were sold without wiping the hard disks
+other,Flood damaged the cabinet with employee files
+other,Backup failed and a month of booking records is gone
+other,A printer kept copies of ID cards in its memory and was returned to the rental company
+other,Records were accidentally deleted during a system update
+other,Someone overheard staff reading out IC numbers on the phone
+other,Customer data was kept longer than allowed and never deleted
+other,Paper forms with IC numbers were reused as scrap paper
+other,Water leak destroyed the archive of patient cards
+other,System crash wiped the booking history with no backup
+other,Old CCTV recordings were never deleted after the retention period
+other,Staff left customer forms on the photocopier overnight
+other,"Rosak sistem, rekod pelanggan hilang terus"
+other,We kept job applicants' data for years without a reason
+other,A recycling company received unshredded HR documents
+other,Monitor at the counter shows patient details to people in the queue
+other,Software update deleted the member list
+other,Forms with addresses were stored in an unlocked cabinet in the corridor
+other,Kami tak pasti sama ada data bocor tetapi pelayan berfungsi pelik
+other,Fail pelanggan lama tidak dimusnahkan dan disimpan terlalu lama
+other,Dokumen terbiar atas mesin fotostat semalaman
+other,Old customer forms were put in the recycling without being shredded
+other,Fire in the office burned the employee files
+other,Data pelanggan terpadam semasa kemas kini sistem
+other,Air paip bocor dan rosakkan dokumen dalam stor
+other,The server crashed and last month's records are lost for good
+other,We sold the old office PC and forgot to erase it
+other,Two staff were talking about a customer's debt in the lift
+other,Customer files are kept in an open shelf in the corridor
+other,The power failure damaged the disk and the bookings cannot be restored
+other,An employee deleted the customer folder by mistake and there was no backup
+other,Dokumen pekerja terbakar dalam kebakaran kecil
+other,The printer was sent for repair with documents still in its memory
+other,Papers with patient names were used to wrap things
+other,Termites destroyed a cabinet of old records
+other,Perbualan tentang penyakit pesakit didengar oleh orang di ruang menunggu
+other,Wrong data was saved for many customers after the import
+other,Our hosting company closed and we lost the customer records
+other,Fail pekerja lama disimpan lebih daripada tempoh yang dibenarkan
+other,The counter screen faces the customers so they can read the details
+other,Documents waiting to be shredded were left outside overnight
+other,"Hard disk rosak, tak ada backup"
+other,Consent forms were stored in a room that is never locked
+other,A customer complains that we collected his IC for no reason
+other,The contractor cleared the store and dumped the files at a landfill
+other,Rekod jualan hilang selepas sistem dikemas kini
+other,We found shredding bags torn open behind the building
+other,Komputer terpakai dijual tanpa format
+other,A staff member read out a customer's IC number loudly at the counter
+other,The migration mixed up customers' phone numbers and addresses
+other,Banjir kilat menenggelamkan bilik fail
+other,Old phones were donated without a factory reset
+other,Our database is damaged and some records are blank
+other,Dokumen sulit ditinggalkan di bilik mesyuarat
+other,Rats chewed through the boxes of membership forms
+other,The system overwrote the member list with an old copy
+other,Customers' forms are used as rough paper by the staff
+other,"CCTV footage kept for years, nobody deletes it"
+other,Printouts were left on the shared printer for the whole weekend
+other,We asked for more personal information than we need on the form
+other,Skrin komputer di kaunter boleh dibaca oleh pelanggan
+other,A lorry spilled our archive boxes on the road and papers flew away
+other,Sistem down dan data tempahan minggu ini tak dapat dipulihkan
+unclear,Something strange happened and I do not know what it is
+unclear,I think there may be a problem with the data
+unclear,"Ada masalah sikit dengan sistem, tak tahu kenapa"
+unclear,Please check this for me
+unclear,Not sure if any personal data was involved
+unclear,Tak pasti data apa yang terlibat
+unclear,My manager asked me to report this
+unclear,We might have had an incident yesterday
+unclear,"Cause is not known yet, still investigating"
+unclear,Tolong semak perkara ini secepat mungkin
+unclear,The printer is out of paper again
+unclear,Lunch is at one o'clock in the meeting room
+unclear,"Hello, I want to report something"
+unclear,There is an issue with the records
+unclear,"Nothing was stolen and nobody hacked us, just checking how this works"
+unclear,This is only a test
+unclear,Saya nak buat laporan
+unclear,We have not found any sign that data was leaked
+unclear,"Hujan lebat hari ini, jalan sesak"
+unclear,A customer is angry with us
+unclear,The air conditioner in the office is broken
+unclear,Can somebody call me about this
+unclear,I am worried about our data
+unclear,Belum tahu apa yang berlaku
+unclear,Somebody mentioned a breach but gave no details
+unclear,"It could be nothing, but I want to tell you"
+unclear,"The laptop is not lost, we found it in the drawer"
+unclear,"Semua okay, cuma nak tanya soalan"
+unclear,"Some staff records may be affected, we are still looking"
+unclear,The meeting was moved to Friday
+unclear,"Data mungkin terjejas, masih dalam siasatan"
+unclear,No idea what caused it
+unclear,The team won the badminton match last night
+unclear,We need new chairs for the front desk
+unclear,Ada sesuatu yang tak kena dengan fail
+unclear,Our internet is slow today
+unclear,It is unclear what happened to the customer information
+unclear,Pelanggan bertanya tentang waktu operasi
+unclear,The system looks odd this morning
+unclear,Just want to be safe and report this

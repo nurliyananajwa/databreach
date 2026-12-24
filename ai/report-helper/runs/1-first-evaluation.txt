@@ -1,0 +1,30 @@
+Round 1: 349 question examples, limit 0.50 for questions, 0.60 for breach type
+
+Breach type, new test messages: 140 messages
+  right 93 (66%), not sure 40 (29%), wrong 7 (5%)
+  when it gives an answer, it is right 93% of the time
+    malware taken for unauthorised_access: 3
+    lost_stolen taken for other: 1
+    malware taken for lost_stolen: 1
+    insider_misuse taken for wrong_recipient: 1
+    other taken for lost_stolen: 1
+
+Breach type, earlier test (18 Dec): 28 messages
+  right 27 (96%), not sure 1 (4%), wrong 0 (0%)
+  when it gives an answer, it is right 100% of the time
+  vague messages where it rightly said it was not sure: 5 of 7
+    unclear taken for other: 2
+
+Questions: 92 messages
+  right 60 (65%), not sure 16 (17%), wrong 16 (17%)
+  when it gives an answer, it is right 79% of the time
+    thanks taken for report: 1
+    how_to_report taken for follow_report: 1
+    unsure_report taken for first_steps: 1
+    deadline taken for how_to_report: 1
+    notify_commissioner taken for notify_people: 1
+    harm taken for what_is_breach: 1
+    penalty taken for what_is_breach: 1
+    pdpa taken for personal_data: 1
+
+Report or question? 140 of 140 reports seen as reports, 89 of 92 questions seen as questions
