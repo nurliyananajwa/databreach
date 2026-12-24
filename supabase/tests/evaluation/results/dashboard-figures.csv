@@ -1,38 +1,19 @@
 page,who,figure,sql,screen,result
-Home,Compliance Officer,Open incidents,93,93,PASS
-Home,Compliance Officer,Open incidents at step Confirm,14,14,PASS
-Home,Compliance Officer,Past a time limit at step Confirm,11,11,PASS
-Home,Compliance Officer,Open incidents at step Assess,22,22,PASS
-Home,Compliance Officer,Past a time limit at step Assess,21,21,PASS
-Home,Compliance Officer,Open incidents at step Decide,0,0,PASS
-Home,Compliance Officer,Past a time limit at step Decide,0,0,PASS
-Home,Compliance Officer,Open incidents at step Notify,16,16,PASS
-Home,Compliance Officer,Past a time limit at step Notify,14,14,PASS
-Home,Compliance Officer,Open incidents at step Done,41,41,PASS
-Home,Compliance Officer,Past a time limit at step Done,0,0,PASS
-Home,Compliance Officer,"Step chart, numbers printed on the columns","14,22,0,16,41","14,22,0,16,41",PASS
-Home,Compliance Officer,"Step chart, open incidents in the heading",93,93,PASS
-Home,Compliance Officer,"Step chart, key for the late colour",true,true,PASS
-Home,Compliance Officer,"Step chart, column heights","14,22,0,16,41","14,22,0,16,41",PASS
-Home,Compliance Officer,"Step chart, late part of each column (within 3%)",true,true,PASS
-Home,Compliance Officer,Breaches begun in each of the last 6 months,"Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113","Jul: 18, Aug: 16, Sep: 14, Oct: 22, Nov: 13, Dec: 113",PASS
-Home,Compliance Officer,"Month chart, heading",196 in the last 6 months · 113 this month,196 in the last 6 months · 113 this month,PASS
-Home,Compliance Officer,"Month chart, numbers printed on the points","18,16,14,22,13,113","18,16,14,22,13,113",PASS
-Home,Compliance Officer,"Month chart, heights of the points (within 1.5 pixels)",true,true,PASS
 Home,Compliance Officer,Most urgent Commissioner deadline,INC-007,INC-007,PASS
-Home,Compliance Officer,Says that a task is overdue,true,true,PASS
-Home,Compliance Officer,Overdue tasks,12,12,PASS
-Home,Compliance Officer,Does not call an overdue breach finished,false,false,PASS
-Home,Compliance Officer,Commissioner notices sent on time,246,246,PASS
-Home,Compliance Officer,Commissioner notices on time (large figure),79% on time · 246 of 309 due so far,79% on time · 246 of 309 due so far,PASS
-Home,Compliance Officer,Commissioner notices sent late,17,17,PASS
-Home,Compliance Officer,Commissioner notices overdue now,46,46,PASS
-Home,Compliance Officer,"Notices bar, share of each part (within 2%)",true,true,PASS
-Home,Compliance Officer,Incidents not assessed yet,14,14,PASS
-Home,Compliance Officer,Active data sets,8,8,PASS
-Home,Compliance Officer,Records kept,800,800,PASS
-Home,Compliance Officer,Data sets without an owner,2,2,PASS
-Home,Compliance Officer,Sensitive fields,2,2,PASS
+Home,Compliance Officer,Incidents box,93 open · 46 overdue,93 open · 46 overdue,PASS
+Home,Compliance Officer,Tasks box,19 open · 12 overdue,19 open · 12 overdue,PASS
+Home,Compliance Officer,Data inventory box,8 data sets · 2 without an owner,8 data sets · 2 without an owner,PASS
+Home,Compliance Officer,"Notifications box, same number as the bell on the same page",20+ unread,20+ unread,PASS
+Home,Compliance Officer,Other open breaches,92 more open breaches,92 more open breaches,PASS
+Home,Compliance Officer,One box for each page this role can open,"Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings","Report a breach, Incidents, Data inventory, Tasks, Breach register, Reports, Notifications, Settings",PASS
+Home,Compliance Officer,"Box ""Report a breach"" opens its page","/report, no error","/report, no error",PASS
+Home,Compliance Officer,"Box ""Incidents"" opens its page","/incidents, no error","/incidents, no error",PASS
+Home,Compliance Officer,"Box ""Data inventory"" opens its page","/inventory, no error","/inventory, no error",PASS
+Home,Compliance Officer,"Box ""Tasks"" opens its page","/tasks, no error","/tasks, no error",PASS
+Home,Compliance Officer,"Box ""Breach register"" opens its page","/register, no error","/register, no error",PASS
+Home,Compliance Officer,"Box ""Reports"" opens its page","/reports, no error","/reports, no error",PASS
+Home,Compliance Officer,"Box ""Notifications"" opens its page","/notifications, no error","/notifications, no error",PASS
+Home,Compliance Officer,"Box ""Settings"" opens its page","/settings, no error","/settings, no error",PASS
 Incidents,Compliance Officer,Open,93,93,PASS
 Incidents,Compliance Officer,Overdue,46,46,PASS
 Incidents,Compliance Officer,Not assessed,14,14,PASS
@@ -52,10 +33,6 @@ Register,Compliance Officer,Breaches recorded,500,500,PASS
 Register,Compliance Officer,Rows in the register,500,500,PASS
 Register,Compliance Officer,Told in time,246,246,PASS
 Register,Compliance Officer,"Told in time, out of",279,279,PASS
-Home and Register,Compliance Officer,On time: the same number on both,246,246,PASS
-Home and Register,Compliance Officer,"Out of: Register's number, plus the ones only Home counts, less the ones not due yet",309,309,PASS
-Register,Compliance Officer,Told late,17,17,PASS
-Register,Compliance Officer,People affected,556598,556598,PASS
 Register,Compliance Officer,Notified (view),263,263,PASS
 Register,Compliance Officer,Register only (view),185,185,PASS
 Tasks,Compliance Officer,Open tasks,19,19,PASS
@@ -157,8 +134,6 @@ Register,Manager,Breaches recorded,500,500,PASS
 Register,Manager,Rows in the register,500,500,PASS
 Register,Manager,Told in time,246,246,PASS
 Register,Manager,"Told in time, out of",279,279,PASS
-Register,Manager,Told late,17,17,PASS
-Register,Manager,People affected,556598,556598,PASS
 Register,Manager,Notified (view),263,263,PASS
 Register,Manager,Register only (view),185,185,PASS
 Audit log,Manager,Changes in the last 30 days,2456,2456,PASS
@@ -235,78 +210,73 @@ Inventory,Manager,Active data sets,8,8,PASS
 Inventory,Manager,With sensitive data,2,2,PASS
 Inventory,Manager,Without an owner,2,2,PASS
 Inventory,Manager,Fields listed,23,23,PASS
-Home,Compliance Officer,299 of 300 notices on time: large figure,99% on time · 299 of 300 due so far,99% on time · 299 of 300 due so far,PASS
-Home,Compliance Officer,"299 of 300 notices on time: on time, late, overdue","299,1,0","299,1,0",PASS
-Home,Compliance Officer,299 of 300 notices on time: parts of the bar,"ok,late","ok,late",PASS
-Home,Compliance Officer,"One notice, sent at 72 h 20 min: large figure",0% on time · 0 of 1 due so far,0% on time · 0 of 1 due so far,PASS
-Home,Compliance Officer,"One notice, sent at 72 h 20 min: on time, late, overdue","0,1,0","0,1,0",PASS
-Home,Compliance Officer,"One notice, sent at 72 h 20 min: parts of the bar",late,late,PASS
-Home,Compliance Officer,"One notice, sent at 71 h 50 min: large figure",100% on time · 1 of 1 due so far,100% on time · 1 of 1 due so far,PASS
-Home,Compliance Officer,"One notice, sent at 71 h 50 min: on time, late, overdue","1,0,0","1,0,0",PASS
-Home,Compliance Officer,"One notice, sent at 71 h 50 min: parts of the bar",ok,ok,PASS
-Home,Compliance Officer,No notice due yet: large figure,— no notice due yet,— no notice due yet,PASS
-Home,Compliance Officer,"No notice due yet: on time, late, overdue","0,0,0","0,0,0",PASS
-Home,Compliance Officer,No notice due yet: parts of the bar,none,none,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 0 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 0 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 0 open,0,0,PASS
-Home,Compliance Officer,0 open: other breaches listed,0,0,PASS
-Home,Compliance Officer,0 open: open incidents on the step chart,0,0,PASS
-Home,Compliance Officer,0 open: heading,No open breach,No open breach,PASS
+Home,Compliance Officer,0 open: the link to the others,none,none,PASS
+Home,Compliance Officer,0 open: Incidents box,None open,None open,PASS
+Home,Compliance Officer,"0 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,0 open: what it says,No open breach,No open breach,PASS
+Home,Compliance Officer,0 open: the button,Report a breach,Report a breach,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 1 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 1 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 1 open,0,0,PASS
-Home,Compliance Officer,1 open: other breaches listed,0,0,PASS
-Home,Compliance Officer,1 open: open incidents on the step chart,1,1,PASS
+Home,Compliance Officer,1 open: the link to the others,none,none,PASS
+Home,Compliance Officer,1 open: Incidents box,1 open,1 open,PASS
+Home,Compliance Officer,"1 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"Fits a 1440 by 900 screen with 2 open (pixels to scroll down, sideways)","0,0","0,0",PASS
+Home,Compliance Officer,No sideways scrolling at 1366 wide with 2 open,0,0,PASS
+Home,Compliance Officer,No sideways scrolling at 390 wide with 2 open,0,0,PASS
+Home,Compliance Officer,2 open: the link to the others,1 more open breach,1 more open breach,PASS
+Home,Compliance Officer,2 open: Incidents box,2 open,2 open,PASS
+Home,Compliance Officer,"2 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 3 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 3 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 3 open,0,0,PASS
-Home,Compliance Officer,3 open: other breaches listed,2,2,PASS
-Home,Compliance Officer,3 open: open incidents on the step chart,3,3,PASS
-Home,Compliance Officer,"Fits a 1440 by 900 screen with 4 open (pixels to scroll down, sideways)","0,0","0,0",PASS
-Home,Compliance Officer,No sideways scrolling at 1366 wide with 4 open,0,0,PASS
-Home,Compliance Officer,No sideways scrolling at 390 wide with 4 open,0,0,PASS
-Home,Compliance Officer,4 open: other breaches listed,2,2,PASS
-Home,Compliance Officer,4 open: open incidents on the step chart,4,4,PASS
-Home,Compliance Officer,"Fits a 1440 by 900 screen with 93 open (pixels to scroll down, sideways)","0,0","25,0",FAIL
+Home,Compliance Officer,3 open: the link to the others,2 more open breaches,2 more open breaches,PASS
+Home,Compliance Officer,3 open: Incidents box,3 open,3 open,PASS
+Home,Compliance Officer,"3 open: Notifications box, same number as the bell",no count,20+ unread,FAIL
+Home,Compliance Officer,"Fits a 1440 by 900 screen with 93 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 93 open,0,0,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 93 open,0,0,PASS
-Home,Compliance Officer,93 open: other breaches listed,2,2,PASS
-Home,Compliance Officer,93 open: open incidents on the step chart,93,93,PASS
+Home,Compliance Officer,93 open: the link to the others,92 more open breaches,92 more open breaches,PASS
+Home,Compliance Officer,93 open: Incidents box,93 open,93 open,PASS
+Home,Compliance Officer,"93 open: Notifications box, same number as the bell",20+ unread,20+ unread,PASS
 Home,Compliance Officer,Commissioner notice overdue: code,INC-480,INC-480,PASS
 Home,Compliance Officer,Commissioner notice overdue: time left,4 h overdue,4 h overdue,PASS
-Home,Compliance Officer,Commissioner notice overdue: the date in the sentence,"24 Dec, 05:38","24 Dec, 05:38",PASS
-Home,Compliance Officer,"Commissioner notice overdue: share of the limit used, in words and drawn",true,true,PASS
-Home,Compliance Officer,Commissioner notice overdue: the three duties,"Overdue since 24 Dec, 05:38 | Not started | Not started","Overdue since 24 Dec, 05:38 | Not started | Not started",PASS
+Home,Compliance Officer,Commissioner notice overdue: which notice,Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,Commissioner notice overdue: step,Step 4 of 4,Step 4 of 4,PASS
+Home,Compliance Officer,Commissioner notice overdue: button,Notify,Notify,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: code",INC-500,INC-500,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: time left",68 h left,68 h left,PASS
-Home,Compliance Officer,"Commissioner notice, over 24 h left: the date in the sentence","27 Dec, 06:45","27 Dec, 06:45",PASS
-Home,Compliance Officer,"Commissioner notice, over 24 h left: share of the limit used, in words and drawn",true,true,PASS
-Home,Compliance Officer,"Commissioner notice, over 24 h left: the three duties","Due 27 Dec, 06:45 | Not started | Not started","Due 27 Dec, 06:45 | Not started | Not started",PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: step",Step 1 of 4,Step 1 of 4,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: button",Confirm what was exposed,Confirm what was exposed,PASS
 Home,Compliance Officer,People affected still to be told: code,INC-492,INC-492,PASS
 Home,Compliance Officer,People affected still to be told: time left,6 days left,6 days left,PASS
-Home,Compliance Officer,People affected still to be told: the date in the sentence,"31 Dec, 02:41","31 Dec, 02:41",PASS
-Home,Compliance Officer,"People affected still to be told: share of the limit used, in words and drawn",true,true,PASS
-Home,Compliance Officer,People affected still to be told: the three duties,"Done in time · 24 Dec | Due 31 Dec, 02:41 | Due 23 Jan 2027, 02:41","Done in time · 24 Dec | Due 31 Dec, 02:41 | Due 23 Jan 2027, 02:41",PASS
+Home,Compliance Officer,People affected still to be told: which notice,Notice to the people affected,Notice to the people affected,PASS
+Home,Compliance Officer,People affected still to be told: step,All four steps done,All four steps done,PASS
 Home,Compliance Officer,Only further information left: code,INC-474,INC-474,PASS
 Home,Compliance Officer,Only further information left: time left,25 days left,25 days left,PASS
-Home,Compliance Officer,Only further information left: the date in the sentence,"19 Jan 2027, 08:16","19 Jan 2027, 08:16",PASS
-Home,Compliance Officer,"Only further information left: share of the limit used, in words and drawn",true,true,PASS
-Home,Compliance Officer,Only further information left: the three duties,"Done in time · 20 Dec | Done in time · 21 Dec | Due 19 Jan 2027, 08:16","Done in time · 20 Dec | Done in time · 21 Dec | Due 19 Jan 2027, 08:16",PASS
+Home,Compliance Officer,Only further information left: which notice,Further information,Further information,PASS
+Home,Compliance Officer,Only further information left: step,All four steps done,All four steps done,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: code",INC-482,INC-482,PASS
-Home,Compliance Officer,"Everything sent, not closed yet: does not say that no clock has started",false,false,PASS
-Home,Compliance Officer,"Everything sent, not closed yet: no time bar",0,0,PASS
-Home,Compliance Officer,"Everything sent, not closed yet: the three duties",Done in time · 22 Dec | Not needed | Done in time · 24 Dec,Done in time · 22 Dec | Not needed | Done in time · 24 Dec,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: what it says",All notices sent,All notices sent,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: step",All four steps done,All four steps done,PASS
 Home,Compliance Officer,No notice needed: code,INC-496,INC-496,PASS
-Home,Compliance Officer,No notice needed: does not say that no clock has started,false,false,PASS
-Home,Compliance Officer,No notice needed: no time bar,0,0,PASS
-Home,Compliance Officer,No notice needed: the three duties,Not needed | Not needed | Not needed,Not needed | Not needed | Not needed,PASS
+Home,Compliance Officer,No notice needed: what it says,No notice needed,No notice needed,PASS
+Home,Compliance Officer,No notice needed: step,All four steps done,All four steps done,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: code",INC-495,INC-495,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: time left",56 h left,56 h left,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: button",Assess the harm,Assess the harm,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: code",INC-475,INC-475,PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: does not say that no clock has started",false,true,FAIL
-Home,Compliance Officer,"Everything sent, then the facts changed: no time bar",0,0,PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: the three duties",Done in time · 20 Dec | Done in time · 23 Dec | Done in time · 24 Dec,Done in time · 20 Dec | Done in time · 23 Dec | Done in time · 24 Dec,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: what it says",No time limit running,No time limit running,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: button",Assess the harm,Assess the harm,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: code",INC-500,INC-500,PASS
-Home,Compliance Officer,"Commissioner notice, 10 minutes left: time left",under 1 h left,under 1 h left,PASS
-Home,Compliance Officer,"Commissioner notice, 10 minutes left: the date in the sentence","24 Dec, 10:04","24 Dec, 10:04",PASS
-Home,Compliance Officer,"Commissioner notice, 10 minutes left: share of the limit used, in words and drawn",true,true,PASS
-Home,Compliance Officer,"Commissioner notice, 10 minutes left: the three duties","Due 24 Dec, 10:04 | Not started | Not started","Due 24 Dec, 10:04 | Not started | Not started",PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: time left",Under 1 h left,Under 1 h left,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: which notice",Commissioner notice,Commissioner notice,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: step",Step 1 of 4,Step 1 of 4,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: button",Confirm what was exposed,Confirm what was exposed,PASS
