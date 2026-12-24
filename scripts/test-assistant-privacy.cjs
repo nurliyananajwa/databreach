@@ -74,6 +74,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
 
     // Made-up words that can only come from the chat, so they are easy to look for.
     const QUESTION_WORD = "zebrafishquestion", REPORT_WORD = "Kumquatco", DONE_WORD = "platypusrecall";
+    const chatStart = sent.length;
     await say(`what is the penalty ${QUESTION_WORD}`);
     ok("It answers a question from the checked answers, with the source", /RM250,000/.test(await chat.innerText()) && /Guideline, 2\.2/.test(await chat.innerText()));
     // The models are loaded now. Cut the browser off from every network: the chat must still work.
@@ -92,7 +93,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     await ctx.setOffline(false); await page.waitForTimeout(1500);
 
     const words = [QUESTION_WORD, REPORT_WORD, DONE_WORD, "5678"];
-    const during = sent.slice(before).filter((r) => !r.console);
+    const during = sent.slice(chatStart).filter((r) => !r.console);
     ok("Nothing typed in the chat was sent by the browser", has(sent.filter((r) => !r.console), words).length === 0, JSON.stringify(has(sent, words)).slice(0, 400));
     ok("Nothing typed in the chat was written to the browser's console", has(sent.filter((r) => r.console), words).length === 0);
     ok("Nothing typed in the chat reached the database", has(received.map((r) => ({ ...r, headers: "" })), words).length === 0);
@@ -102,7 +103,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     const hosts = [...new Set(sent.filter((r) => /^(http|ws)/.test(r.url)).map((r) => new URL(r.url).host))];
     ok("The browser contacted only the app and its database", hosts.every((h) => ["localhost:3210", `localhost:${DB}`].includes(h)), hosts.join(", "));
     ok("Nothing was reported before the person pressed Send report", !received.some((r) => r.url.includes("report_incident")));
-    const chatRequests = sent.filter((r) => !r.console).length;
+    const sendStart = sent.length;
 
     // ---- 2. Sending the report: now the reviewed text, and only that, is saved ----
     await page.getByRole("button", { name: "Send report" }).click(); await page.locator(".rep-sent").waitFor(); await page.waitForTimeout(500);
@@ -114,7 +115,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     await page.reload(); await page.waitForLoadState("networkidle");
     ok("After reloading the page the chat is empty", !(await page.locator("body").innerText()).includes(QUESTION_WORD) && await page.locator(".ast-me").count() === 0);
     ok("No errors on the page", errors.length === 0, errors.join("\n"));
-    fs.writeFileSync(`${OUT}/browser-requests.csv`, "time,step,method,type,address,characters sent,contains chat text\n" + sent.filter((r) => !r.console).map((r, i) => [r.time, i < before ? "page and models loading" : i < chatRequests ? "during the chat" : "sending the report and after", r.method, r.type, r.url.split("?")[0], r.body.length, has([r], words).length ? "yes" : "no"].join(",")).join("\n") + "\n");
+    fs.writeFileSync(`${OUT}/browser-requests.csv`, "time,step,method,type,address,characters sent,contains chat text\n" + sent.map((r, i) => ({ ...r, step: i < chatStart ? "page opens" : i < before ? "first question" : i < sendStart ? "chat with the network cut off" : "Send report pressed" })).filter((r) => !r.console).map((r) => [r.time, r.step, r.method, r.type, r.url.split("?")[0], r.body.length, has([r], words).length ? "yes" : "no"].join(",")).join("\n") + "\n");
     fs.writeFileSync(`${OUT}/what-the-database-received.json`, JSON.stringify(received.filter((r) => r.body), null, 2));
     console.log(`      (${during.length} requests while chatting, ${sent.filter((r) => !r.console).length} in all)`);
     await ctx.close();
