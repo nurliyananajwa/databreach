@@ -1,0 +1,153 @@
+// Home for Staff, in the Compliance Officer's Home language and arrangement
+// (najwa's picture): a slim welcome, the one strong block (report a breach,
+// with the AI assistant's "Tell me what happened" bar), then a wide box and a
+// narrower one on top (My reports, After you report) and three across below
+// (What counts as a breach, My tasks, and the "Also for you" slideshow).
+
+import Link from "next/link";
+import type { CurrentUser } from "@/lib/auth";
+import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
+import Pending from "@/components/app/hub/Pending";
+import ClockRing from "@/components/app/hub/ClockRing";
+import Insights, { type Slide } from "@/components/app/Insights";
+import { BREACH_STEPS, stepOf } from "@/lib/steps";
+import { firstName } from "@/lib/names";
+import type { HomeData } from "./page";
+import AskBar from "./AskBar";
+import "./lead.css";
+import "./staff.css";
+
+const kl = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
+const day = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
+const AFTER = [
+  { a: "72 h", b: "The Commissioner is told", l: "If the breach is likely to cause harm" },
+  { a: "7 days", b: "The people affected are told", l: "If significant harm is likely" },
+  { a: "30 days", b: "Any further information", l: "Anything not known at first" },
+];
+const KINDS = [
+  { icon: "mail", tint: "blue", b: "Sent to the wrong person", s: "An email, letter or file went to the wrong place" },
+  { icon: "lock", tint: "violet", b: "Lost or stolen", s: "A laptop, phone, USB stick or paper file" },
+  { icon: "users", tint: "teal", b: "Seen by the wrong people", s: "Left on a printer, shared by mistake" },
+] as const;
+const SHOW = 3;
+
+export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
+  const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
+  const now = Date.now();
+  const mine = d.incidents;
+  const late = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now);
+  const unread = d.unread ?? 0;
+
+  const slides: Slide[] = [
+    { key: "/notifications", href: "/notifications", label: "Notifications", icon: PAGE_ICON["/notifications"] ?? "bell", tint: "violet",
+      big: unread ? `${unread} unread` : "All read", text: unread ? "News about your reports and the tasks given to you." : "News about your reports and your tasks arrives here and on the bell.", cta: "Open notifications" },
+    { key: "early", href: "/report", label: "Report early", icon: "clock", tint: "blue",
+      big: "72 h", text: "The time limit counts from when the business found out. A report that turns out to be nothing is fine.", cta: "Fill in the form" },
+    { key: "/settings", href: "/settings", label: "Settings", icon: PAGE_ICON["/settings"] ?? "gear", tint: "slate",
+      big: "Your profile", text: "Your details and how you sign in.", cta: "Open settings" },
+  ];
+  if (!unread) slides.push(slides.shift()!);
+
+  return (
+    <main id="main" className="dash lh fp sh2">
+      {/* 1  What this is and who it is for */}
+      <section className="dash-panel fp-hello" aria-labelledby="sx-h">
+        <span className="fp-orb" aria-hidden="true"><Icon name="shield" /></span>
+        <div className="fp-says">
+          <p className="fp-hi">Welcome, {firstName(me.fullName)} · Staff</p>
+          <h1 id="sx-h">Report a personal data breach the moment you see it.</h1>
+        </div>
+        <p className="fp-for">Anyone at the business can report. You don&apos;t need to be sure: the Compliance Officer checks every report.</p>
+      </section>
+
+      {/* 2  What to do next: report, with the AI assistant's bar */}
+      <section className={`dash-panel fp-next sh2-next${late.length ? " late" : ""}`} aria-labelledby="sn-h" data-tour="report">
+        <div className="fp-head">
+          <h2 id="sn-h">What to do next</h2>
+          {late.length > 0 && <Link href="/tasks" className="lh-link">{late.length === 1 ? "1 task is overdue" : `${late.length} tasks are overdue`}<Icon name="arrow" /><Pending /></Link>}
+        </div>
+        <div className="fp-what">
+          <small>Something wrong with personal data?</small>
+          <p>Tell us straight away, in your own words, in English or Malay.</p>
+        </div>
+        <AskBar />
+      </section>
+
+      {/* 3  The boxes */}
+      <section className="fp-all" aria-labelledby="sa-h">
+        <h2 id="sa-h">Everything you can do</h2>
+        <ul>
+          <li className="big">
+            <Link href="/my-reports" className="dash-panel fp-box" data-tour="progress">
+              <span className="fp-bh">
+                <i aria-hidden="true" className="indigo"><Icon name={PAGE_ICON["/my-reports"] ?? "inbox"} /></i>
+                <span><b>My reports</b><span>The breaches you reported and where each one is. Only you see this list.</span></span>
+                {!failed.has("incidents") && <p className="fp-num"><b>{mine.length}</b>still open</p>}
+              </span>
+              {failed.has("incidents") ? <p className="lh-quiet">Couldn&apos;t load your reports. Refresh the page to try again.</p> : mine.length ? (
+                <ul className="sh2-reports">
+                  {mine.slice(0, SHOW).map((i) => {
+                    const k = stepOf(i.status, i.noNotice, i.redo);
+                    return (
+                      <li key={i.id} className={k >= 4 ? "done" : undefined}>
+                        <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))} · {k < 4 ? `Step ${k + 1} of 4 · ${BREACH_STEPS[k].short}` : "All four steps done"}</small></span>
+                        <ol className="sh2-track" aria-hidden="true">{BREACH_STEPS.map((s, n) => <li key={s.short} className={n < k ? "done" : n === k ? "now" : undefined}><i />{s.short}</li>)}</ol>
+                      </li>
+                    );
+                  })}
+                  {mine.length > SHOW && <li className="sh2-more">and {mine.length - SHOW} more</li>}
+                </ul>
+              ) : <p className="fp-none">Nothing reported yet. Reports you make show their progress here.</p>}
+              <Pending />
+            </Link>
+          </li>
+          <li className="big">
+            <section className="dash-panel fp-box sh2-after" aria-labelledby="af-h" data-tour="clock">
+              <span className="fp-bh">
+                <i aria-hidden="true" className="sky"><Icon name="clock" /></i>
+                <span><b id="af-h">After you report</b><span>What the law asks of the business, and when.</span></span>
+              </span>
+              <div className="sh2-clock">
+                <ClockRing tone="idle" used={0} big="72 h" small="the legal limit" size={104} label="Breaches must reach the Commissioner within 72 hours" />
+                <dl>
+                  {AFTER.map((r) => <div key={r.a}><dt><span>{r.a}</span>{r.b}</dt><dd>{r.l}</dd></div>)}
+                </dl>
+              </div>
+            </section>
+          </li>
+          <li className="big">
+            <Link href="/report" className="dash-panel fp-box sh2-kinds">
+              <span className="fp-bh">
+                <i aria-hidden="true" className="blue"><Icon name={PAGE_ICON["/report"] ?? "plus"} /></i>
+                <span><b>What counts as a breach</b><span>Report it if you are not sure.</span></span>
+              </span>
+              <ul>
+                {KINDS.map((k) => <li key={k.b}><i aria-hidden="true" className={k.tint}><Icon name={k.icon} /></i><span><b>{k.b}</b><small>{k.s}</small></span></li>)}
+              </ul>
+              <Pending />
+            </Link>
+          </li>
+          <li className="figs">
+            <Link href="/tasks" className="dash-panel fp-box sh2-tasks" data-tour="side">
+              <span className="fp-bh">
+                <i aria-hidden="true" className="teal"><Icon name={PAGE_ICON["/tasks"] ?? "check"} /></i>
+                <span><b>My tasks</b><span>Given to you by the Compliance Officer.</span></span>
+                {!failed.has("tasks") && <p className="fp-num"><b>{d.tasks.length}</b>open{late.length ? <em>{late.length} overdue</em> : null}</p>}
+              </span>
+              {failed.has("tasks") ? <p className="lh-quiet">Couldn&apos;t load your tasks.</p> : d.tasks.length ? (
+                <ul className="sh2-tasklist">
+                  {d.tasks.slice(0, 2).map((t) => {
+                    const isLate = Boolean(t.due_at && new Date(t.due_at).getTime() < now);
+                    return <li key={t.id} className={isLate ? "late" : undefined}><span>{t.title}</span><small><b>{t.incidents?.code}</b>{t.due_at ? <> · <em>{isLate ? "was due" : "due"} {kl.format(new Date(t.due_at))}</em></> : ""}</small></li>;
+                  })}
+                </ul>
+              ) : <p className="fp-none">Nothing has been given to you.</p>}
+              <Pending />
+            </Link>
+          </li>
+          <li className="ins-li"><Insights slides={slides} title="Also for you" /></li>
+        </ul>
+      </section>
+    </main>
+  );
+}

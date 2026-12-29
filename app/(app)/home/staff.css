@@ -1,59 +1,89 @@
-/* Home for staff (see dash.css for panels, pills, the clock bead and rows). */
-.sh { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
-.sh-hero { grid-column: 1 / 9; padding: 24px 26px; }
-.sh-after { grid-column: 9 / 13; }
-.sh-mine { grid-column: 1 / 9; }
-.sh-tasks { grid-column: 9 / 13; }
-.sh-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
-.sh-eyebrow .lamp { width: 8px; height: 8px; border-radius: 50%; background: #15894f; box-shadow: 0 0 0 4px #15894f22; }
-.sh-hero h1 { margin-top: 10px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; }
-.sh-lead { margin-top: 8px; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
-.sh-cta { align-self: flex-start; margin-top: 18px; height: 46px; padding: 0 22px; font-size: 15.5px; }
-.sh-cta svg { width: 17px; height: 17px; }
-.sh-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 20px; }
-.sh-kinds li { display: grid; gap: 4px; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
-.sh-kinds b { margin-top: 6px; font-size: 14.5px; font-weight: 600; }
-.sh-kinds small { font-size: 13px; line-height: 1.45; color: var(--muted); }
-.sh-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff; }
-.sh-ic svg { width: 18px; height: 18px; }
-.sh-ic.a { background: linear-gradient(180deg, #3172f2, #2563eb); }
-.sh-ic.b { background: linear-gradient(180deg, #8650ef, #7c3aed); }
-.sh-ic.c { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
-.sh-clock .sub { font-size: 14px; }
-.sh-reports { display: grid; gap: 8px; }
-.sh-reports a { display: grid; grid-template-columns: 96px minmax(0, 1fr) 250px; align-items: center; gap: 16px; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; transition: transform .2s; }
-.sh-reports a:hover { transform: translateY(-1px); }
-.sh-code { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; }
-.sh-code small { font-family: var(--font-body); font-size: 11.5px; font-weight: 400; }
-.done .sh-code { background: linear-gradient(180deg, #15894f, #14864f); }
-.sh-what { display: grid; gap: 2px; min-width: 0; }
-.sh-what b { font-size: 15px; font-weight: 600; }
-.sh-what small { font-size: 13px; color: var(--muted); }
-.sh-reports .dash-steps { margin: 0; }
-.sh-tasklist { display: grid; gap: 8px; }
-.sh-tasklist a { display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; }
-.sh-tasklist b { font-size: 14.5px; font-weight: 600; }
-.sh-tasklist small { font-size: 13px; color: var(--muted); }
-.sh-tasklist .late a { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; box-shadow: 0 10px 20px -14px #e11d4888; }
-.sh-tasklist .late small { color: #fff; }
-.sh-late { margin-top: auto; padding-top: 10px; font-size: 13.5px; font-weight: 600; color: #c8173f; }
+/* Home for Staff (StaffHome.tsx). It uses Home's classes from lead.css
+   (fp-hello, fp-next, fp-all, fp-box, fp-bh, fp-num) and only adds its own
+   parts here. Also the full activity list (?panel=feed). */
+
+/* the strong block holds the AI assistant's bar instead of a button */
+.lh .sh2-next { grid-template-areas: "head head" "what bar"; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+.sh2-next .ask { grid-area: bar; }
+.ask-bar { display: grid; grid-template-columns: 34px minmax(0, 1fr) 44px; grid-template-areas: "ic l go" "ic in go"; align-items: center; column-gap: 12px; padding: 10px 10px 10px 14px; border-radius: 18px; background: #fffffff2; box-shadow: 0 0 0 1px #ffffff, 0 14px 30px -16px #0a1a5c99; }
+.ask-ic { grid-area: ic; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 34% 28%, #fff 0, #c9d6ff 18%, #6f8ff5 55%, #4b3fd1 100%); }
+.ask-ic svg { width: 16px; height: 16px; }
+.ask-l { grid-area: l; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #3a3f8f; }
+.ask-beta { padding: 1px 7px; border-radius: 999px; background: #4b3fd11a; font-size: 11px; font-weight: 600; color: #4b3fd1; }
+.ask-bar input { grid-area: in; min-width: 0; padding: 4px 0 2px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--ink); outline: none; }
+.ask-bar input::placeholder { color: #6b7385; }
+.ask-bar:focus-within { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ffffff8c, 0 14px 30px -16px #0a1a5c99; }
+.ask-bar button { grid-area: go; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: linear-gradient(160deg, #3768dc, #2250c9); color: #fff; cursor: pointer; }
+.ask-bar button svg { width: 16px; height: 16px; }
+.ask-bar button:focus-visible { outline: 2px solid #2250c9; outline-offset: 2px; }
+.ask-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; color: #ffffffd9; }
+.ask-note > span { display: inline-flex; align-items: center; gap: 6px; }
+.ask-note svg { flex: none; width: 13px; height: 13px; }
+.ask-note a { margin-left: auto; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* My reports: rows between thin lines, each with its steps as a track */
+.sh2-reports { flex: 1; display: flex; flex-direction: column; margin-top: 10px; min-height: 0; }
+.sh2-reports > li { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: center; gap: 18px; padding: 10px 0; border-top: 1px solid #7a84a31f; }
+.sh2-reports > li:first-child { border-top: 0; }
+.sh2-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sh2-what > span { overflow: hidden; font-size: 14.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+.sh2-what small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.sh2-what small b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.sh2-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; font-size: 11.5px; color: var(--muted); }
+.sh2-track li { display: grid; gap: 5px; }
+.sh2-track i { height: 6px; border-radius: 99px; background: #7a84a32e; }
+.sh2-track .done i { background: #7fa2fb; }
+.sh2-track .now { color: var(--ink); font-weight: 600; }
+.sh2-track .now i { background: #2f63de; }
+.sh2-reports > .sh2-more { display: block; margin-top: auto; padding-top: 6px; border: 0; font-size: 13px; font-weight: 500; color: #2357d6; }
+
+/* After you report: the ring beside the three time limits */
+.sh2-after { cursor: default; }
+.sh2-after:hover { transform: none; }
+.sh2-clock { flex: 1; display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+.sh2-clock dl { flex: 1; display: grid; min-width: 0; }
+.sh2-clock dl > div { padding: 7px 0; border-top: 1px solid #7a84a31f; }
+.sh2-clock dl > div:first-child { border-top: 0; }
+.sh2-clock dt { display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.sh2-clock dt span { flex: none; width: 52px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); }
+.sh2-clock dd { margin: 1px 0 0 60px; font-size: 12.5px; color: var(--muted); }
+
+/* What counts as a breach: three rows with a tinted icon */
+.sh2-kinds ul { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-top: 4px; min-height: 0; }
+.sh2-kinds ul li { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.sh2-kinds ul li > i { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(160deg, #e3eaff, #c9d6ff); color: #2357d6; }
+.sh2-kinds ul li > i.violet { background: linear-gradient(160deg, #f1e6ff, #dcc7fb); color: #7a32d6; }
+.sh2-kinds ul li > i.teal { background: linear-gradient(160deg, #dcf5f1, #b3e6dd); color: #0b776a; }
+.sh2-kinds ul li > i svg { width: 15px; height: 15px; }
+.sh2-kinds ul li > span { display: grid; min-width: 0; }
+.sh2-kinds ul b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sh2-kinds ul small { overflow: hidden; font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+
+/* My tasks: the first two, the overdue one in rose words */
+.lh .sh2-tasks { flex: 1; height: 100%; }
+.sh2-tasklist { flex: 1; display: flex; flex-direction: column; margin-top: 8px; }
+.sh2-tasklist li { display: grid; gap: 1px; padding: 8px 0; border-top: 1px solid #7a84a31f; }
+.sh2-tasklist li:first-child { border-top: 0; }
+.sh2-tasklist span { overflow: hidden; font-size: 14px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
+.sh2-tasklist small { font-size: 12.5px; color: var(--muted); }
+.sh2-tasklist small b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.sh2-tasklist em { font-style: normal; }
+.sh2-tasklist .late em { font-weight: 600; color: #c8173f; }
+
+@media (max-width: 1180px) {
+  .lh .sh2-next { grid-template-columns: 1fr; grid-template-areas: "head" "what" "bar"; }
+  .sh2-next .ask { margin-top: 12px; }
+}
+@media (max-width: 760px) {
+  .sh2-reports > li { grid-template-columns: 1fr; gap: 8px; }
+  .sh2-clock { flex-direction: column; align-items: stretch; }
+  .ask-note a { margin-left: 0; }
+}
+
+/* ---- the full activity list (?panel=feed) ---- */
 .sh-quiet { font-size: 14px; color: var(--muted); }
-.sh-empty { display: grid; justify-items: center; gap: 6px; padding: 24px; text-align: center; }
-.sh-empty p { font-size: 14px; color: var(--muted); }
 .sh-feedpage { grid-template-rows: none; height: auto; min-height: max(640px, calc(100svh - 106px)); }
 .sh-feedpage > .dash-panel { grid-column: 1 / -1; }
 .sh-feed li { grid-template-columns: auto minmax(0, 1fr) auto; }
 .sh-feed .dot { width: 8px; height: 8px; margin: 0 11px; border-radius: 50%; background: #c3cad8; }
 .sh-feed .urgent .dot { background: #e11d48; box-shadow: 0 0 0 4px #e11d4822; }
-@media (max-width: 1180px) {
-  .sh { height: auto; grid-template-rows: none; }
-  .sh-hero, .sh-after, .sh-mine, .sh-tasks { grid-column: 1 / -1; }
-}
-@media (max-width: 760px) {
-  .sh-kinds { grid-template-columns: 1fr; }
-  .sh-reports a { grid-template-columns: 1fr; }
-  .sh-hero h1 { font-size: 32px; }
-}
-.sh-clock { display: flex; align-items: center; gap: 16px; }
-.sh-clock .sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-.sh-code { padding: 7px 10px; }

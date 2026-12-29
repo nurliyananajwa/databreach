@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import { HELLO, NEW_CHAT, hidePersonalData, reply, type Bot, type Chat, type Draft, type Say } from "@/lib/assistant/conversation";
 import { loadUnderstand } from "@/lib/assistant/understand";
+import { takeOver } from "@/lib/assistant/handoff";
 import "./assistant.css";
 
 type Line = { from: "me"; text: string } | ({ from: "bot" } & Bot);
@@ -22,6 +23,10 @@ export default function Assistant({ sets, form, onFill, closed }: {
   const log = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight, behavior: "smooth" }); }, [lines, busy]);
+
+  // What was typed in the bar on Home, handed over in memory (taken once).
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { const t = takeOver(); if (t) send({ kind: "text", text: t }, t); }, []);
 
   const send = async (say: Say, shown: string) => {
     if (busy || closed) return;
