@@ -3,29 +3,30 @@
    page this role can open, each in its own rounded glass box.
    The frame and glass it sits on are in shell.css, for every page. */
 
-/* ---- layout: hello + next on top, then every page as boxes ---- */
-.fp { grid-template-rows: auto auto minmax(0, 1fr); height: max(760px, calc(100svh - 106px)); }
+/* ---- layout, as najwa's picture: one set of three equal columns so every
+   edge lines up. A plain page title (no box); What to do next two columns
+   wide beside the Breach register; Incidents, Reports and the slideshow
+   below, the slideshow under the gauge. Five boxes. ---- */
+.fp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); height: max(760px, calc(100svh - 106px)); }
+.fp-title { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; padding: 2px 6px 0; }
+.fp-title h1 { margin: 0; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
+.fp-title p { font-size: 14.5px; color: var(--ink-2); }
+.fp-title p b { font-weight: 600; color: var(--ink); }
+.lh .fp-next { grid-column: 1 / 3; grid-row: 2; }
+.fp-all { display: contents; }
+.fp-side { grid-column: 3; grid-row: 2; }
+.fp-b1 { grid-column: 1; grid-row: 3; }
+.fp-b2 { grid-column: 2; grid-row: 3; }
+.fp-ins { grid-column: 3; grid-row: 3; min-height: 0; }
 .lh-quiet { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .lh-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .lh-link svg { width: 14px; height: 14px; }
 .lh-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---- 1  what it is and who it is for: one slim strip with a glass orb ---- */
-.lh .fp-hello { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; padding: 12px 24px;
-  background: radial-gradient(circle 200px at 60px 50%, #ffffffd9 0, #d6e0ff66 55%, #a9bdff00 100%), linear-gradient(110deg, #ffffffcc 0%, #ffffff80 60%, #dfe7ffa6 100%); }
-.fp-orb { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff;
-  background: radial-gradient(circle at 34% 28%, #ffffff 0, #d9e4ff 14%, #7fa2fb 52%, #2f63de 100%);
-  box-shadow: inset -5px -8px 14px #1f48b866, inset 3px 5px 8px #ffffffa6, 0 12px 24px -10px #2f63de8c, 0 0 0 5px #ffffff59; }
-.fp-orb svg { width: 25px; height: 25px; filter: drop-shadow(0 1px 2px #1f48b866); }
-.fp-says { flex: 1; min-width: 0; }
-.fp-hi { font-size: 13.5px; color: var(--muted); }
-.fp-hello h1 { margin: 3px 0 0; font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
-.fp-for { flex: 0 1 430px; padding-left: 20px; border-left: 1px solid #7a84a333; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-
 /* ---- 2  what to do next: the one strong block on the page ----
    blue while there is time (or none running), rose once a limit has passed,
    deep amber under 24 hours; white text stays at 4.5:1 on every stop */
-.lh .fp-next { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head head" "what row"; column-gap: 40px; padding: 16px 28px 18px; color: #fff;
+.lh .fp-next { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); grid-template-areas: "head" "what" "row" "lim"; column-gap: 40px; padding: 20px 28px 22px; color: #fff;
   --tone-a: #2250c9; --tone-b: #3768dc;
   background: radial-gradient(120% 90% at 0% 0%, #ffffff2e 0, #ffffff00 55%), linear-gradient(130deg, var(--tone-a), var(--tone-b));
   box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #1a3fa333, 0 24px 44px -22px var(--tone-a); }
@@ -39,36 +40,33 @@
 .fp-what { grid-area: what; margin-top: 8px; }
 .fp-what small { font-size: 13.5px; color: #ffffffd9; }
 .fp-what small b { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; }
-.fp-what p { margin-top: 4px; font-size: 20px; font-weight: 500; line-height: 1.35; color: #fff; }
+.fp-what p { margin-top: 6px; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
 /* the four steps: done = solid, current = ringed, still to come = faint */
-.fp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.fp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
 .fp-steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #ffffffb3; }
 .fp-steps li i { height: 7px; border-radius: 99px; background: #ffffff38; }
 .fp-steps li.done i { background: #fff; }
 .fp-steps li.now { color: #fff; font-weight: 600; }
 .fp-steps li.now i { background: linear-gradient(90deg, #fff 0 40%, #ffffff59 40%); box-shadow: 0 0 0 2px #ffffff8c; }
-.fp-row { grid-area: row; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; padding-top: 14px; }
+.fp-row { grid-area: row; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding-top: 18px; }
 .fp-time b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
 .fp-time small { display: block; margin-top: 3px; font-size: 13px; color: #ffffffd9; }
+/* the focus breach's three time limits, along the foot of the block */
+.fp-limits { grid-area: lim; align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff38; }
+.fp-limits dt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: #ffffffcc; }
+.fp-limits dt span { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #ffffffa6; }
+.fp-limits dd { margin-top: 4px; }
+.fp-limits dd b { display: block; font-size: 17px; font-weight: 600; color: #fff; }
+.fp-limits dd small { font-size: 12.5px; color: #ffffffbf; }
+.fp-limits .late dd small { font-weight: 600; color: #fff; }
 .fp-calm { max-width: 460px; font-size: 14px; line-height: 1.5; color: #ffffffe6; }
 .lh .fp-next .dash-cta { flex: none; border-radius: 999px; padding-inline: 22px; background: #fff; color: var(--tone-a); box-shadow: 0 8px 20px -8px #0a1a4d80; }
 .lh .fp-next .dash-cta:hover { background: #f1f4ff; }
 .lh .fp-next :is(.dash-cta, .lh-link):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* ---- 3  every page, each in its own box: three with a chart, then the rest ---- */
-.fp-all { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+/* ---- 3  the boxes ---- */
 /* the heading is for screen readers: the boxes say it on screen */
 .fp-all h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* arranged as najwa's picture: a wide box and a narrower one on top (Incidents,
-   Breach register), three across below (Reports, two small figure boxes
-   stacked, and the slideshow card) */
-.fp-all > ul { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; }
-.fp-all > ul > li { min-width: 0; min-height: 0; }
-.fp-all > ul > li.big:nth-child(1) { grid-column: span 12; }
-.fp-all > ul > li.big:nth-child(2) { grid-column: span 8; }
-.fp-all > ul > li.big:nth-child(3) { grid-column: span 7; }
-.fp-all > ul > li.figs { grid-column: span 6; display: flex; flex-direction: column; gap: 14px; }
-.fp-all > ul > li.ins-li { grid-column: span 7; }
 .lh .fp-box { position: relative; height: 100%; padding: 16px 18px; border-radius: var(--r-tile); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .fp-box:hover { transform: translateY(-2px); }
 .lh .fp-box:hover { box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px #ffffffb3, 0 0 0 1px #2f63de40, 0 18px 36px -20px #1a224080; }
@@ -82,14 +80,6 @@
 :is(.fp-box, .fp-bh) > i.slate { background: linear-gradient(160deg, #eef0f4, #d9dde5); color: #4a5263; }
 :is(.fp-box, .fp-bh > span) > b { font-size: 16px; font-weight: 600; color: var(--ink); }
 :is(.fp-box, .fp-bh > span) > span { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
-
-/* the two small boxes: heading, then one figure and the part that needs action */
-.lh .fp-fig { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; height: auto; min-height: 0; padding: 14px 18px; }
-.fp-fig .fp-bh > span > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.fp-fig-n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 7px; font-size: 14px; color: var(--ink-2); }
-.fp-fig-n b { font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
-.fp-fig-n em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 600; color: #2357d6; }
-.fp-fig-n em.late { color: #c8173f; }
 
 /* big boxes: heading row, one figure, the chart filling the rest */
 .fp-bh { display: flex; align-items: flex-start; gap: 12px; }
@@ -113,28 +103,22 @@
 /* narrower screens: below 1331 px the headings wrap, so the page grows with
    its content instead of fitting the window (charts.css matches this width) */
 @media (max-width: 1330px) {
-  .fp { height: auto; }
-  .fp-all > ul { grid-template-rows: none; grid-auto-rows: auto; }
-  .fp-all > ul > li.big .fp-box { min-height: 300px; }
-  .fp-all > ul > li.ins-li .ins { min-height: 260px; }
+  .fp { height: auto; grid-template-rows: none; }
+  .fp-all > .fp-box { min-height: 320px; }
+  .fp-ins .ins { min-height: 280px; }
 }
 @media (max-width: 1180px) {
-  .lh .fp-next { grid-template-columns: 1fr; grid-template-areas: "head" "what" "row"; }
-  .fp-row { justify-content: space-between; }
-  .lh .fp-hello { flex-wrap: wrap; }
-  .fp-for { flex-basis: 100%; padding-left: 0; border-left: 0; }
-  .fp-all > ul > li, .fp-all > ul > li:is(.big, .figs, .ins-li):nth-child(n) { grid-column: span 10; }
-  .fp-all > ul > li.big:nth-child(1) { grid-column: 1 / -1; }
+  .fp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lh .fp-next { grid-column: 1 / -1; grid-row: auto; }
+  .fp-side, .fp-b1, .fp-b2, .fp-ins { grid-column: auto; grid-row: auto; }
 }
 @media (max-width: 760px) {
-  .lh .fp-hello { padding: 18px 20px; align-items: flex-start; }
-  .fp-orb { width: 46px; height: 46px; }
-  .fp-orb svg { width: 21px; height: 21px; }
-  .fp-hello h1 { font-size: 21px; }
+  .fp { grid-template-columns: minmax(0, 1fr); }
+  .fp-title h1 { font-size: 28px; }
   .lh .fp-next { padding: 18px 20px; }
   .fp-row { flex-direction: column; align-items: stretch; gap: 14px; }
   .fp-next .dash-cta { justify-content: center; }
-  .fp-all > ul > li, .fp-all > ul > li:is(.big, .figs, .ins-li):nth-child(n) { grid-column: 1 / -1; }
+  .fp-limits { grid-template-columns: 1fr; }
 }
 
 /* inside the chart boxes */

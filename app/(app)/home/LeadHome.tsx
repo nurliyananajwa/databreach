@@ -8,7 +8,7 @@ import Insights, { type Slide } from "@/components/app/Insights";
 import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
-import { lowerFirst, ringOf, timeLeft } from "@/lib/incidents";
+import { ringOf, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
 import type { HomeData } from "./page";
@@ -25,6 +25,7 @@ const H = 3.6e6;
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
 const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const day = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
+const dayTime = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 type Inc = HomeData["incidents"][number];
@@ -46,11 +47,11 @@ const ABOUT: Record<string, string> = {
 // A soft icon tint per page, so the boxes are told apart at a glance (never
 // red: rose means late).
 const TINT: Record<string, string> = { "/report": "blue", "/incidents": "indigo", "/inventory": "violet", "/tasks": "teal", "/register": "sky", "/reports": "blue", "/notifications": "violet", "/settings": "slate" };
-// The pages that get a bigger box with a chart, in this order; then two small
-// boxes with one figure each; the rest are slides in one card (as najwa's
-// picture: a wide box and a tall one on top, three across below).
+// The pages that get a box with a chart; every other page is a slide in the
+// "Also for you" card. All on three equal columns (najwa's picture).
 const CHARTED = ["/incidents", "/register", "/reports"];
-const FIGURED = ["/tasks", "/inventory"];
+// where each chart box sits: the gauge beside the next step, the others below
+const PLACE: Record<string, string> = { "/register": "fp-side", "/incidents": "fp-b1", "/reports": "fp-b2" };
 
 export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const now = Date.now();
@@ -87,31 +88,31 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const lateOpen = open.filter((i) => toneOf(i) === "late").length;
   const features = MENU.filter((m) => m.href !== "/home" && m.roles.includes(me.role));
   const charted = CHARTED.map((h) => features.find((f) => f.href === h)).filter((f): f is (typeof features)[number] => !!f);
-  const figured = FIGURED.map((h) => features.find((f) => f.href === h)).filter((f): f is (typeof features)[number] => !!f);
-  const plain = features.filter((f) => !CHARTED.includes(f.href) && !FIGURED.includes(f.href));
-  // The figure of each small box: a number, what it counts, and the part that needs action.
-  const FIGURE: Record<string, { n: string; of: string; note: string | null; late?: boolean }> = {
-    "/tasks": broke("tasks") ? { n: "–", of: "couldn't load", note: null } : { n: String(tasksOpen), of: tasksOpen === 1 ? "open task" : "open tasks", note: tasksLate ? `${tasksLate} overdue` : tasksOpen ? "none overdue" : null, late: tasksLate > 0 },
-    "/inventory": broke("sets") ? { n: "–", of: "couldn't load", note: null } : { n: String(d.sets), of: d.sets === 1 ? "data set" : "data sets", note: d.noOwner ? `${d.noOwner} with no owner` : d.fieldSensitive ? `${d.fieldSensitive} sensitive fields` : null, late: d.noOwner > 0 },
-  };
-  // One slide per remaining page; the one that needs action comes first.
-  const SLIDE: Record<string, Omit<Slide, "key" | "href" | "label" | "icon" | "tint">> = {
+  const plain = features.filter((f) => !CHARTED.includes(f.href));
+  // One slide per remaining page; what needs action comes first: overdue
+  // tasks, then unread notifications, then data sets with no owner.
+  const SLIDE: Record<string, Omit<Slide, "key" | "href" | "label" | "icon" | "tint"> & { urgent?: number }> = {
+    "/tasks": broke("tasks") ? { big: "–", text: "Couldn't load the tasks.", cta: "Open tasks" }
+      : { big: tasksLate ? `${tasksLate} overdue` : tasksOpen ? `${tasksOpen} open` : "None open", late: tasksLate > 0, urgent: tasksLate > 0 ? 3 : 0,
+          text: tasksOpen ? `${plural(tasksOpen, "follow-up task")} for the open breaches${tasksLate ? ", some past their due date" : ""}.` : "Jobs for each breach, and when they are due, appear here.", cta: "Open tasks" },
+    "/inventory": broke("sets") ? { big: "–", text: "Couldn't load the data sets.", cta: "Open the data inventory" }
+      : { big: d.noOwner ? `${d.noOwner} with no owner` : plural(d.sets, "data set"), late: d.noOwner > 0, urgent: d.noOwner > 0 ? 1 : 0,
+          text: d.noOwner ? `Of ${plural(d.sets, "data set")}, ${d.noOwner === 1 ? "one has" : `${d.noOwner} have`} nobody responsible for it. Give each one an owner.` : `Where personal data is kept, and who owns it. ${d.fieldSensitive} sensitive ${d.fieldSensitive === 1 ? "field" : "fields"} listed.`, cta: "Open the data inventory" },
+    "/notifications": { big: unread ? `${unread} unread` : "All read", urgent: (unread ?? 0) > 0 ? 2 : 0, text: unread ? "Reminders before each deadline and things that need you." : "Reminders before each deadline arrive here and on the bell.", cta: "Open notifications" },
     "/report": { big: "72 h", text: "Tell us the moment a breach happens. Anyone can report, and the Commissioner must hear within 72 hours.", cta: "Report a breach" },
-    "/notifications": { big: unread ? `${unread} unread` : "All read", text: unread ? "Reminders before each deadline and things that need you." : "Reminders before each deadline arrive here and on the bell.", cta: "Open notifications" },
     "/settings": { big: "Your profile", text: "Your details and how you sign in. Every change is written to the activity log.", cta: "Open settings" },
   };
   const slides: Slide[] = plain.filter((f) => SLIDE[f.href])
     .map((f) => ({ key: f.href, href: f.href, label: f.label, icon: PAGE_ICON[f.href] ?? "home", tint: TINT[f.href], ...SLIDE[f.href] }))
-    .sort((a, b) => Number(b.key === "/notifications" && (unread ?? 0) > 0) - Number(a.key === "/notifications" && (unread ?? 0) > 0));
-
+    .sort((a, b) => (SLIDE[b.key].urgent ?? 0) - (SLIDE[a.key].urgent ?? 0));
   // the figures behind the three charts
   const rowOf = (i: Inc): BreachRow => {
     const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo), t = toneOf(i);
     const ring = r ? ringOf(r, now) : { share: 0, short: k >= 4 ? "✓" : "–" };
     const time = r ? timeLeft(r.due_at, now).text : i.noNotice ? "no notice needed" : k >= 4 ? "all notices sent" : "no time limit running";
-    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} of 4: ${BREACH_STEPS[k].label}` : r ? `All four steps done, ${KIND[r.type].startsWith("Commissioner") ? KIND[r.type] : lowerFirst(KIND[r.type])} due` : "All four steps done", tone: t,
-      share: ring.share, short: ring.short, time: time.charAt(0).toUpperCase() + time.slice(1), at: Math.min(k, 4),
-      detail: `reported by ${i.reporter ?? "a former user"}, ${day.format(new Date(i.reportedAt))}` };
+    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,
+      share: ring.share, short: ring.short, time: time.charAt(0).toUpperCase() + time.slice(1),
+      detail: `by ${firstName(i.reporter ?? "") || "a former user"}, ${day.format(new Date(i.reportedAt))}` };
   };
   const SHOW = 4;
   // the breach in What to do next is not listed again (unless it is the only one)
@@ -143,19 +144,29 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     </>;
   };
 
+  // The focus breach's three time limits, for the wide next-step block.
+  const LIMITS = [["commissioner_72h", "72 h", "Commissioner"], ["subjects_7d", "7 days", "People affected"], ["followup_30d", "30 days", "Further information"]] as const;
+  const limitOf = (type: string) => {
+    const x = focus?.deadlines.find((y) => y.type === type);
+    if (!x) return { state: "None", note: "Not set" };
+    if (x.status === "met") return { state: "Sent", note: x.met_at ? day.format(new Date(x.met_at)) : "" };
+    if (x.status === "missed") return { state: "Sent late", note: x.met_at ? day.format(new Date(x.met_at)) : "" };
+    if (x.status === "not_required") return { state: "Not needed", note: "By the decision" };
+    if (x.provisional) return { state: "Not started", note: "Starts when the Commissioner is told" };
+    // the running one's time left is already the big figure above: say its date
+    const t = timeLeft(x.due_at, now);
+    return { state: `Due ${dayTime.format(new Date(x.due_at))}`, note: t.overdue ? "Overdue" : "Running now", late: t.overdue };
+  };
+
   return (
     <main id="main" className="dash lh fp">
-      {/* 1  What this is and who it is for */}
-      <section className="dash-panel fp-hello" aria-labelledby="fx-h">
-        <span className="fp-orb" aria-hidden="true"><Icon name="shield" /></span>
-        <div className="fp-says">
-          <p className="fp-hi">Welcome, {firstName(me.fullName)} · Compliance Officer</p>
-          <h1 id="fx-h">Handle personal data breaches within the PDPA time limits.</h1>
-        </div>
-        <p className="fp-for">For Malaysian small businesses: know where personal data is kept, report a breach fast and tell the Commissioner within 72 hours.</p>
-      </section>
+      {/* 1  What this is and who it is for: a plain page title, no box */}
+      <header className="fp-title">
+        <h1 id="fx-h">Welcome, {firstName(me.fullName)}</h1>
+        <p><b>Compliance Officer</b> · Handle personal data breaches within the PDPA time limits: know where personal data is kept, and tell the Commissioner within 72 hours.</p>
+      </header>
 
-      {/* 2  What to do next */}
+      {/* 2  What to do next: two columns wide, the one strong block */}
       <section className={`dash-panel fp-next ${tone}`} aria-labelledby="nx-h" data-tour="clock">
         <div className="fp-head">
           <h2 id="nx-h">What to do next</h2>
@@ -173,6 +184,11 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <div className={`fp-time ${tone}`}><b>{time.charAt(0).toUpperCase() + time.slice(1)}</b><small>{timeSub}</small></div>
             <Link href={`/incidents/${focus.id}`} className="dash-cta" data-tour="progress">{step < 4 ? BREACH_STEPS[step].label : `Open ${focus.code}`}<Icon name="chev" /><Pending /></Link>
           </div>
+          <dl className="fp-limits" aria-label={`The time limits of ${focus.code}`}>
+            {LIMITS.map(([type, span, name]) => { const l = limitOf(type); return (
+              <div key={type} className={"late" in l && l.late ? "late" : undefined}><dt><span>{span}</span>{name}</dt><dd><b>{l.state}</b><small>{l.note}</small></dd></div>
+            ); })}
+          </dl>
         </> : <>
           <div className="fp-what"><small>No open breach</small><p>Nothing needs you right now.</p></div>
           <div className="fp-row">
@@ -182,39 +198,21 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         </>}
       </section>
 
-      {/* 3  Everything this role can do: each page in its own box */}
+      {/* 3  Everything this role can do: three boxes with a chart, and the rest as slides */}
       <section className="fp-all" aria-labelledby="all-h" data-tour="features">
         <h2 id="all-h">Everything you can do</h2>
-        <ul>
-          {charted.map((f) => (
-            <li key={f.href} className="big">
-              <Link href={f.href} className="dash-panel fp-box">
-                <span className="fp-bh">
-                  <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
-                  <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
-                  {figOf(f.href) ?? <em aria-hidden="true"><Icon name="arrow" /></em>}
-                </span>
-                {chartOf(f.href)}
-                <Pending />
-              </Link>
-            </li>
-          ))}
-          {figured.length > 0 && (
-            <li className="figs">
-              {figured.map((f) => { const g = FIGURE[f.href]; return (
-                <Link key={f.href} href={f.href} className="dash-panel fp-box fp-fig" data-tour={f.href === "/inventory" ? "inventory" : undefined}>
-                  <span className="fp-bh">
-                    <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
-                    <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
-                  </span>
-                  <span className="fp-fig-n"><b>{g.n}</b>{g.of}{g.note && <em className={g.late ? "late" : undefined}>{g.note}</em>}</span>
-                  <Pending />
-                </Link>
-              ); })}
-            </li>
-          )}
-          {slides.length > 0 && <li className="ins-li"><Insights slides={slides} title="Also for you" /></li>}
-        </ul>
+        {charted.map((f) => (
+          <Link key={f.href} href={f.href} className={`dash-panel fp-box ${PLACE[f.href]}`}>
+            <span className="fp-bh">
+              <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
+              <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
+              {figOf(f.href) ?? <em aria-hidden="true"><Icon name="arrow" /></em>}
+            </span>
+            {chartOf(f.href)}
+            <Pending />
+          </Link>
+        ))}
+        {slides.length > 0 && <div className="fp-ins"><Insights slides={slides} title="Also for you" /></div>}
       </section>
     </main>
   );
