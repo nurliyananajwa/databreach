@@ -202,7 +202,6 @@ export default async function Page({ params, searchParams }: {
   // ---- who is involved, for the faces in the header
   const reporter = name(incident.reported_by);
   const taskPeople = [...new Set(openTasks.map((t) => t.assignee_name).filter((n): n is string => Boolean(n)))];
-  const lateClock = Boolean(c72Left?.overdue);
   const statusTone = closed ? "calm" : clock.tone === "idle" ? "run" : clock.tone;
   const action = next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
     : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
@@ -408,20 +407,24 @@ export default async function Page({ params, searchParams }: {
           {decision && <li><Avatar name={name(decision.decided_by)} /><span><small>Decided by</small><b>{name(decision.decided_by)}</b><small>{decisionText(decision)}</small></span></li>}
           {taskPeople.length > 0 && <li><span className="dash-stack">{taskPeople.slice(0, 3).map((n) => <Avatar key={n} name={n} />)}</span><span><small>Open tasks with</small><b>{taskPeople.length === 1 ? taskPeople[0] : `${taskPeople.length} people`}</b><small>{openTasks.length} open{lateTasks.length ? `, ${lateTasks.length} overdue` : ""}</small></span></li>}
         </ul>
-        {!closed && (
-          <ol className="ip-steps" aria-label="Where this incident is">
-            {steps.map((st, n) => (
-              <li key={st.label} className={st.done ? "done" : n === stepAt ? `now${lateClock ? " late" : ""}` : undefined} aria-current={n === stepAt ? "step" : undefined}>
-                <span className="ip-step-n">{st.done ? <Icon name="check" /> : n + 1}</span>
-                <b>{st.label}</b>
-                <small>{st.done ? "Done" : n === stepAt ? (canEdit ? "Your turn" : "In progress") : "Waiting"}</small>
-              </li>
-            ))}
-          </ol>
-        )}
-        <div className="ip-next">
-          <p><b>{closed ? "Closed." : guide.title}</b> {closed ? "Nothing more to do. The register keeps this record for two years." : guide.body}</p>
-          {action && <Link href={action.href} className={`dash-cta${lateClock ? " late" : ""}`}>{action.label}<Icon name="chev" /><Pending /></Link>}
+        {/* The one strong block of the page, as on Home: what to do next,
+            the four steps as a track, and the button. Its colour is the
+            clock's: blue running, amber under 24 hours, rose late. */}
+        <div className={`ip-go ${closed || stepAt === -1 ? "calm" : statusTone}`}>
+          <div className="ip-go-what">
+            <small>{closed ? "Closed" : stepAt === -1 ? "All four steps done" : `What to do next · Step ${stepAt + 1} of 4`}</small>
+            <p><b>{closed ? "Nothing more to do." : guide.title}</b> {closed ? "The register keeps this record for two years." : guide.body}</p>
+            {!closed && (
+              <ol className="ip-track" aria-label="Where this incident is">
+                {steps.map((st, n) => (
+                  <li key={st.label} className={st.done ? "done" : n === stepAt ? "now" : undefined} aria-current={n === stepAt ? "step" : undefined}>
+                    <i aria-hidden="true" />{BREACH_STEPS[n].short}<span className="sr">: {st.label}{st.done ? " (done)" : n === stepAt ? (canEdit ? " (your turn)" : " (in progress)") : " (waiting)"}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+          {action && <Link href={action.href} className="ip-go-cta">{action.label}<Icon name="chev" /><Pending /></Link>}
         </div>
       </section>
 
