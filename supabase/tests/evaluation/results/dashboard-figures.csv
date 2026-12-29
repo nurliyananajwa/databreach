@@ -536,7 +536,7 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 93 open (pixels to scrol
 Home,Compliance Officer,1440 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1440 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,1366 wide with 93 open: anything outside its box or overlapping,none,none,PASS
-Home,Compliance Officer,1366 wide with 93 open: slides with text cut off or covered,none,Tasks: the picture touches text or the pause button; Report a breach: the picture touches text or the pause button,FAIL
+Home,Compliance Officer,1366 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,"93 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
 Home,Compliance Officer,"93 open, 1366 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
 Home,Compliance Officer,"93 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
@@ -996,8 +996,8 @@ Home,Staff,"3 open reports, 2 tasks, 1440 wide: anything outside its box or over
 Home,Staff,"3 open reports, 2 tasks, 1440 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks, 1440 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks: no sideways scrolling at 1366 wide",0,0,PASS
-Home,Staff,"3 open reports, 2 tasks, 1366 wide: anything outside its box or overlapping",none,My reports: 1 outside,FAIL
-Home,Staff,"3 open reports, 2 tasks, 1366 wide: rows cut off or overlapping",none,and 1 more,FAIL
+Home,Staff,"3 open reports, 2 tasks, 1366 wide: anything outside its box or overlapping",none,none,PASS
+Home,Staff,"3 open reports, 2 tasks, 1366 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks, 1366 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks: no sideways scrolling at 1280 wide",0,0,PASS
 Home,Staff,"3 open reports, 2 tasks, 1280 wide: anything outside its box or overlapping",none,none,PASS
