@@ -7,7 +7,7 @@
    edge lines up. A plain page title (no box); What to do next two columns
    wide beside the Breach register; Incidents, Reports and the slideshow
    below, the slideshow under the gauge. Five boxes. ---- */
-.fp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); height: max(760px, calc(100svh - 106px)); }
+.fp { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(min-content, 1fr) minmax(0, 1fr); height: max(760px, calc(100svh - 106px)); }
 .fp-title { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; padding: 2px 6px 0; }
 .fp-title h1 { margin: 0; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
 .fp-title p { font-size: 14.5px; color: var(--ink-2); }
