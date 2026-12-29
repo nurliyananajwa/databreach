@@ -55,10 +55,10 @@ async function load(me: CurrentUser) {
     lead ? db.from("incident_data_sets").select("incident_id, data_set_id, incidents!inner(status)").neq("incidents.status", "closed") : Promise.resolve({ data: [] }),
     // For the small chart: when each breach of the last six months began (closed ones too).
     lead ? db.from("incidents").select("aware_at, incident_type").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
-    // For the Notifications box or slide (Compliance Officer, Staff): unread alerts by the bell's rule (lib/unread.ts).
-    me.role !== "manager" ? countUnread(db, me.role === "staff") : Promise.resolve(0),
+    // For the Notifications slide: unread alerts by the bell's rule (lib/unread.ts).
+    countUnread(db, me.role === "staff"),
     // For the Breach register box: every Commissioner deadline, to count notices sent on time, late, or overdue now.
-    me.role === "dp_lead" ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
+    lead ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and

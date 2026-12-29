@@ -11,15 +11,17 @@ import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { ringOf, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
+import { describeChange } from "@/lib/activity";
 import type { HomeData } from "./page";
 import "./lead.css";
 
-// Home for the Compliance Officer: a simple front page to the system. In five
+// Home for the Compliance Officer and the Manager: a simple front page to the system. In five
 // seconds it answers what the system does and who it is for, what to do next
 // (the breach that needs them first, or Report a breach), and shows every
 // page this role can open, each in its own rounded box. The three pages with
 // figures behind them (Incidents, Breach register, Reports) get bigger boxes
-// with one familiar chart each; the whole box still opens the page.
+// with one familiar chart each; the whole box still opens the page. For the
+// Manager, What to do next leads with a notice waiting for approval.
 
 const H = 3.6e6;
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
@@ -43,10 +45,13 @@ const ABOUT: Record<string, string> = {
   "/reports": "Breaches by month, type and status, ready to print.",
   "/notifications": "Reminders before each deadline.",
   "/settings": "Your details and how you sign in.",
+  "/approvals": "Commissioner notices and reports waiting for you.",
+  "/users": "Who can sign in, and their role.",
+  "/audit": "Every change anyone makes. It can never be edited.",
 };
 // A soft icon tint per page, so the boxes are told apart at a glance (never
 // red: rose means late).
-const TINT: Record<string, string> = { "/report": "blue", "/incidents": "indigo", "/inventory": "violet", "/tasks": "teal", "/register": "sky", "/reports": "blue", "/notifications": "violet", "/settings": "slate" };
+const TINT: Record<string, string> = { "/report": "blue", "/incidents": "indigo", "/inventory": "violet", "/tasks": "teal", "/register": "sky", "/reports": "blue", "/notifications": "violet", "/settings": "slate", "/approvals": "blue", "/users": "teal", "/audit": "slate" };
 // The pages that get a box with a chart; every other page is a slide in the
 // "Also for you" card. All on three equal columns (najwa's picture).
 const CHARTED = ["/incidents", "/register", "/reports"];
@@ -58,6 +63,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
   const broke = (...k: string[]) => k.some((x) => failed.has(x));
   const open = d.incidents;
+  const manager = me.role === "manager";
 
   const toneOf = (i: Inc): Tone => {
     const r = runningDeadline(i.deadlines);
@@ -71,7 +77,9 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 
   // What to do next: the breach with the Commissioner deadline due first (the
   // legal hard limit); with none running, the most pressing unfinished one.
-  const focusId = d.deadline?.incidents?.id ?? ranked[0]?.id ?? null;
+  // For the Manager, a notice waiting for approval comes first.
+  const approving = manager && d.approvals > 0 && open.some((i) => i.id === d.approvalIncident);
+  const focusId = (approving ? d.approvalIncident : null) ?? d.deadline?.incidents?.id ?? ranked[0]?.id ?? null;
   const focus = open.find((i) => i.id === focusId) ?? null;
   const others = open.length - (focus ? 1 : 0);
   const run = focus ? (focus.deadlines.find((x) => x.type === "commissioner_72h" && x.status === "open" && !x.provisional) ?? runningDeadline(focus.deadlines)) : undefined;
@@ -101,8 +109,17 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     "/notifications": { big: unread ? `${unread} unread` : "All read", urgent: (unread ?? 0) > 0 ? 2 : 0, text: unread ? "Reminders before each deadline and things that need you." : "Reminders before each deadline arrive here and on the bell.", cta: "Open notifications" },
     "/report": { big: "72 h", text: "Tell us the moment a breach happens. Anyone can report, and the Commissioner must hear within 72 hours.", cta: "Report a breach" },
     "/settings": { big: "Your profile", text: "Your details and how you sign in. Every change is written to the activity log.", cta: "Open settings" },
+    "/approvals": { big: d.approvals ? `${d.approvals} waiting` : "Nothing waiting", urgent: d.approvals ? 3 : 0, late: d.approvals > 0,
+      text: d.approvals ? "Commissioner notices or reports waiting for your approval." : "Commissioner notices and reports that need your approval arrive here.", cta: "Open approvals" },
+    "/users": broke("people") ? { big: "–", text: "Couldn't load the users.", cta: "Open users" }
+      : d.leads === 0 ? { big: "No Compliance Officer", late: true, urgent: 4, text: "Nobody can handle a breach until a Compliance Officer is invited.", cta: "Invite one" }
+      : { big: plural(d.people, "person", "people"), text: d.invites ? `Active now, and ${plural(d.invites, "invitation")} not yet accepted.` : "Active now. Invite someone or change a role here.", cta: "Open users" },
+    "/audit": broke("audit") ? { big: "–", text: "Couldn't load the audit log.", cta: "Open the audit log" }
+      : d.audit[0] ? { big: `${d.audit[0].actor}`, text: `${describeChange(d.audit[0].table_name, d.audit[0].action)}, ${dayTime.format(new Date(d.audit[0].created_at))}. The latest of every change, locked.`, cta: "Open the audit log" }
+      : { big: "Quiet", text: "Every change anyone makes is listed here and can never be edited.", cta: "Open the audit log" },
   };
-  const slides: Slide[] = plain.filter((f) => SLIDE[f.href])
+  // the notice already leading What to do next is not repeated as a slide
+  const slides: Slide[] = plain.filter((f) => SLIDE[f.href] && !(approving && f.href === "/approvals"))
     .map((f) => ({ key: f.href, href: f.href, label: f.label, icon: PAGE_ICON[f.href] ?? "home", tint: TINT[f.href], ...SLIDE[f.href] }))
     .sort((a, b) => (SLIDE[b.key].urgent ?? 0) - (SLIDE[a.key].urgent ?? 0));
   // the figures behind the three charts
@@ -146,6 +163,12 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 
   // The focus breach's three time limits, for the wide next-step block.
   const LIMITS = [["commissioner_72h", "72 h", "Commissioner"], ["subjects_7d", "7 days", "People affected"], ["followup_30d", "30 days", "Further information"]] as const;
+  // With no open breach, the same row says what the law asks of any breach.
+  const RULES = [
+    { span: "72 h", name: "Commissioner", what: "Tell the Commissioner", when: "From when the business becomes aware" },
+    { span: "7 days", name: "People affected", what: "Tell the people affected", when: "If significant harm is likely" },
+    { span: "30 days", name: "Further information", what: "Send what was missing", when: "After the Commissioner's notice" },
+  ];
   const limitOf = (type: string) => {
     const x = focus?.deadlines.find((y) => y.type === type);
     if (!x) return { state: "None", note: "Not set" };
@@ -163,18 +186,21 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       {/* 1  What this is and who it is for: a plain page title, no box */}
       <header className="fp-title">
         <h1 id="fx-h">Welcome, {firstName(me.fullName)}</h1>
-        <p><b>Compliance Officer</b> · Handle personal data breaches within the PDPA time limits: know where personal data is kept, and tell the Commissioner within 72 hours.</p>
+        {manager
+          ? <p><b>Manager</b> · Approve Commissioner notices and reports, and see that every breach is handled within the PDPA time limits.</p>
+          : <p><b>Compliance Officer</b> · Handle personal data breaches within the PDPA time limits: know where personal data is kept, and tell the Commissioner within 72 hours.</p>}
       </header>
 
       {/* 2  What to do next: two columns wide, the one strong block */}
       <section className={`dash-panel fp-next ${tone}`} aria-labelledby="nx-h" data-tour="clock">
         <div className="fp-head">
           <h2 id="nx-h">What to do next</h2>
-          {focus && others > 0 && <Link href="/incidents" className="lh-link">{plural(others, "more open breach", "more open breaches")}<Icon name="arrow" /><Pending /></Link>}
+          {approving && d.approvals > 1 ? <Link href="/approvals" className="lh-link">{d.approvals - 1} more waiting<Icon name="arrow" /><Pending /></Link>
+          : focus && others > 0 && <Link href="/incidents" className="lh-link">{plural(others, "more open breach", "more open breaches")}<Icon name="arrow" /><Pending /></Link>}
         </div>
         {broke("incidents", "deadlines") ? <p className="lh-quiet">Couldn&apos;t load the open breaches. Refresh the page to try again.</p> : focus ? <>
           <div className="fp-what">
-            <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : run ? `All four steps done · ${KIND[run.type]} still due` : "All four steps done"}</small>
+            <small><b>{focus.code}</b> · {approving ? "A notice is waiting for your approval" : step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : run ? `All four steps done · ${KIND[run.type]} still due` : "All four steps done"}</small>
             <p>{focus.title}</p>
             <ol className="fp-steps" aria-label="The four steps">
               {BREACH_STEPS.map((x, k) => <li key={x.short} className={k < step ? "done" : k === step ? "now" : undefined}><i aria-hidden="true" />{x.short}<span className="sr-only">{k < step ? ", done" : k === step ? ", current step" : ""}</span></li>)}
@@ -182,7 +208,8 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           </div>
           <div className="fp-row">
             <div className={`fp-time ${tone}`}><b>{time.charAt(0).toUpperCase() + time.slice(1)}</b><small>{timeSub}</small></div>
-            <Link href={`/incidents/${focus.id}`} className="dash-cta" data-tour="progress">{step < 4 ? BREACH_STEPS[step].label : `Open ${focus.code}`}<Icon name="chev" /><Pending /></Link>
+            {approving ? <Link href="/approvals" className="dash-cta" data-tour="progress">Review the notice<Icon name="chev" /><Pending /></Link>
+              : <Link href={`/incidents/${focus.id}`} className="dash-cta" data-tour="progress">{step < 4 && !manager ? BREACH_STEPS[step].label : `Open ${focus.code}`}<Icon name="chev" /><Pending /></Link>}
           </div>
           <dl className="fp-limits" aria-label={`The time limits of ${focus.code}`}>
             {LIMITS.map(([type, span, name]) => { const l = limitOf(type); return (
@@ -195,6 +222,9 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <p className="fp-calm">If something goes wrong with personal data, report it straight away: the 72 hours start when the business finds out.</p>
             <Link href="/report" className="dash-cta">Report a breach<Icon name="chev" /><Pending /></Link>
           </div>
+          <dl className="fp-limits" aria-label="The time limits for every breach">
+            {RULES.map((r) => <div key={r.span}><dt><span>{r.span}</span>{r.name}</dt><dd><b>{r.what}</b><small>{r.when}</small></dd></div>)}
+          </dl>
         </>}
       </section>
 

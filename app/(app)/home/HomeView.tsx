@@ -5,12 +5,11 @@ import Avatar from "@/components/app/Avatar";
 import { describeChange } from "@/lib/activity";
 import type { HomeData } from "./page";
 import { alertLabel } from "@/lib/incidents";
-import Dashboard from "./Dashboard";
 import LeadHome from "./LeadHome";
 import StaffHome from "./StaffHome";
 import "./staff.css";
 
-// Home. The Compliance Officer and the Manager get the dashboard; ?panel=feed
+// Home. The Compliance Officer and the Manager get LeadHome; ?panel=feed
 // is their full activity list. Staff get StaffHome: report a breach (with the
 // AI assistant's bar), what happens after, their reports and their tasks.
 
@@ -19,8 +18,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export default function HomeView({ me, d, panel }: { me: CurrentUser; d: HomeData; panel?: string }) {
   const lead = me.role !== "staff";
-  if (me.role === "dp_lead" && panel !== "feed") return <LeadHome me={me} d={d} />;
-  if (lead && panel !== "feed") return <Dashboard me={me} d={d} />;
+  if (lead && panel !== "feed") return <LeadHome me={me} d={d} />;
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
   const now = Date.now();
   if (lead) return <Feed me={me} d={d} failed={failed} />;
