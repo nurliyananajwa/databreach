@@ -102,16 +102,19 @@
 .fp-box .hc-bar { height: 14px; }
 .fp-box .hc-bar i { border-radius: 4px; }
 
-/* narrower screens */
-@media (max-width: 1180px) {
+/* narrower screens: below 1331 px the headings wrap, so the page grows with
+   its content instead of fitting the window (charts.css matches this width) */
+@media (max-width: 1330px) {
   .fp { height: auto; }
+  .fp-all > ul { grid-template-rows: none; grid-auto-rows: auto; }
+  .fp-all > ul > li.big .fp-box { min-height: 300px; }
+}
+@media (max-width: 1180px) {
   .lh .fp-next { grid-template-columns: 1fr; grid-template-areas: "head" "what" "row"; }
   .fp-row { justify-content: space-between; }
   .lh .fp-hello { flex-wrap: wrap; }
   .fp-for { flex-basis: 100%; padding-left: 0; border-left: 0; }
-  .fp-all > ul { grid-template-rows: none; grid-auto-rows: auto; }
   .fp-all > ul > li, .fp-all > ul > li.big:nth-child(n) { grid-column: span 10; }
-  .fp-all > ul > li.big .fp-box { min-height: 290px; }
 }
 @media (max-width: 760px) {
   .lh .fp-hello { padding: 18px 20px; align-items: flex-start; }

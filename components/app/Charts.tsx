@@ -19,7 +19,7 @@ export function MiniRing({ share, tone, text }: { share: number; tone: RingTone;
         <circle className="tr" cx="22" cy="22" r={r} />
         {f > 0 && <circle className="ar" cx="22" cy="22" r={r} strokeDasharray={`${f * c} ${c}`} transform="rotate(-90 22 22)" />}
       </svg>
-      <b>{text}</b>
+      <b className={text.length > 3 ? "long" : undefined}>{text}</b>
     </span>
   );
 }

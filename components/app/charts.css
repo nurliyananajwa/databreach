@@ -14,6 +14,7 @@
 .hc-ring .ar { fill: none; stroke: #2f63de; stroke-width: 4; stroke-linecap: round; }
 .hc-ring.warn .ar { stroke: #c27200; } .hc-ring.late .ar { stroke: #e11d48; } .hc-ring.done .ar { stroke: #7fa2fb; }
 .hc-ring b { position: relative; font-size: 11.5px; font-weight: 700; color: #2357d6; font-variant-numeric: tabular-nums; }
+.hc-ring b.long { font-size: 10px; letter-spacing: -.02em; }
 .hc-ring.warn b { color: #9a5a00; } .hc-ring.late b { color: #c8173f; } .hc-ring.idle b, .hc-ring.done b { color: var(--ink-2); }
 
 /* ---- the open breaches, by name ---- */
@@ -32,15 +33,17 @@
 .hc-l-rest { flex: 1; display: grid; place-items: center; min-height: 40px; border-top: 1px dashed #7a84a333; font-size: 13.5px; color: var(--muted); }
 .hc-l-more { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 500; color: #2357d6; }
 /* "and N more" matches the rows shown: four by default (the box grows with
-   them on narrow screens); on a wide screen the page has a fixed height, so
+   them on narrow screens); on a wide screen (1331 px up, as lead.css) the page has a fixed height, so
    the list is a size container and keeps only the rows that fit. Rows need
    51 px each, the caption 20 px and this line 25 px. */
 .hc-l-more:not([data-shown="4"]) { display: none; }
-@media (min-width: 1181px) {
+/* "Nothing else is open" only when no "more" line shows */
+.hc-list:has(.hc-l-more[data-shown="4"]) .hc-l-rest { display: none; }
+@media (min-width: 1331px) {
   .hc-list { container: hcl / size; }
-  @container hcl (max-height: 247.5px) { .hc-list li:nth-child(n+4) { display: none; } .hc-l-more[data-shown="4"] { display: none; } .hc-l-more[data-shown="3"] { display: block; } }
-  @container hcl (max-height: 196.5px) { .hc-list li:nth-child(n+3) { display: none; } .hc-l-more[data-shown="3"] { display: none; } .hc-l-more[data-shown="2"] { display: block; } }
-  @container hcl (max-height: 145.5px) { .hc-list li:nth-child(n+2) { display: none; } .hc-l-more[data-shown="2"] { display: none; } .hc-l-more[data-shown="1"] { display: block; } }
+  @container hcl (max-height: 247.5px) { .hc-list li:nth-child(n+4) { display: none; } .hc-l-more[data-shown="4"] { display: none; } .hc-l-more[data-shown="3"] { display: block; } .hc-list:has(.hc-l-more[data-shown="3"]) .hc-l-rest { display: none; } }
+  @container hcl (max-height: 196.5px) { .hc-list li:nth-child(n+3) { display: none; } .hc-l-more[data-shown="3"] { display: none; } .hc-l-more[data-shown="2"] { display: block; } .hc-list:has(.hc-l-more[data-shown="2"]) .hc-l-rest { display: none; } }
+  @container hcl (max-height: 145.5px) { .hc-list li:nth-child(n+2) { display: none; } .hc-l-more[data-shown="2"] { display: none; } .hc-l-more[data-shown="1"] { display: block; } .hc-list:has(.hc-l-more[data-shown="1"]) .hc-l-rest { display: none; } }
 }
 
 /* ---- glass half gauge ---- */
