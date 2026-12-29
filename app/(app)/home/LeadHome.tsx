@@ -4,6 +4,7 @@ import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import { MENU } from "@/lib/roles";
 import { BreachList, Gauge, KindColumns, type BreachRow } from "@/components/app/Charts";
+import Insights, { type Slide } from "@/components/app/Insights";
 import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
@@ -44,8 +45,11 @@ const ABOUT: Record<string, string> = {
 // A soft icon tint per page, so the boxes are told apart at a glance (never
 // red: rose means late).
 const TINT: Record<string, string> = { "/report": "blue", "/incidents": "indigo", "/inventory": "violet", "/tasks": "teal", "/register": "sky", "/reports": "blue", "/notifications": "violet", "/settings": "slate" };
-// The pages that get a bigger box with a chart, in this order.
+// The pages that get a bigger box with a chart, in this order; then two small
+// boxes with one figure each; the rest are slides in one card (as najwa's
+// picture: a wide box and a tall one on top, three across below).
 const CHARTED = ["/incidents", "/register", "/reports"];
+const FIGURED = ["/tasks", "/inventory"];
 
 export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const now = Date.now();
@@ -80,15 +84,24 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const tasksLate = Object.values(d.tasksBy).reduce((t, c) => t + c.late, 0);
   const unread = d.unread; // the bell's rule, so the two always agree
   const lateOpen = open.filter((i) => toneOf(i) === "late").length;
-  const COUNT: Record<string, { text: string; late?: boolean } | null> = {
-    "/incidents": broke("incidents") ? null : open.length ? { text: lateOpen ? `${open.length} open · ${lateOpen} overdue` : `${open.length} open`, late: lateOpen > 0 } : { text: "None open" },
-    "/inventory": broke("sets") ? null : { text: d.noOwner ? `${d.noOwner} of ${d.sets} with no owner` : plural(d.sets, "data set"), late: d.noOwner > 0 },
-    "/tasks": broke("tasks") ? null : tasksOpen ? { text: tasksLate ? `${tasksOpen} open · ${tasksLate} overdue` : `${tasksOpen} open`, late: tasksLate > 0 } : { text: "None open" },
-    "/notifications": unread ? { text: `${unread} unread` } : null,
-  };
   const features = MENU.filter((m) => m.href !== "/home" && m.roles.includes(me.role));
   const charted = CHARTED.map((h) => features.find((f) => f.href === h)).filter((f): f is (typeof features)[number] => !!f);
-  const plain = features.filter((f) => !CHARTED.includes(f.href));
+  const figured = FIGURED.map((h) => features.find((f) => f.href === h)).filter((f): f is (typeof features)[number] => !!f);
+  const plain = features.filter((f) => !CHARTED.includes(f.href) && !FIGURED.includes(f.href));
+  // The figure of each small box: a number, what it counts, and the part that needs action.
+  const FIGURE: Record<string, { n: string; of: string; note: string | null; late?: boolean }> = {
+    "/tasks": broke("tasks") ? { n: "–", of: "couldn't load", note: null } : { n: String(tasksOpen), of: tasksOpen === 1 ? "open task" : "open tasks", note: tasksLate ? `${tasksLate} overdue` : tasksOpen ? "none overdue" : null, late: tasksLate > 0 },
+    "/inventory": broke("sets") ? { n: "–", of: "couldn't load", note: null } : { n: String(d.sets), of: d.sets === 1 ? "data set" : "data sets", note: d.noOwner ? `${d.noOwner} with no owner` : d.fieldSensitive ? `${d.fieldSensitive} sensitive fields` : null, late: d.noOwner > 0 },
+  };
+  // One slide per remaining page; the one that needs action comes first.
+  const SLIDE: Record<string, Omit<Slide, "key" | "href" | "label" | "icon" | "tint">> = {
+    "/report": { big: "72 h", text: "Tell us the moment a breach happens. Anyone can report, and the Commissioner must hear within 72 hours.", cta: "Report a breach" },
+    "/notifications": { big: unread ? `${unread} unread` : "All read", text: unread ? "Reminders before each deadline and things that need you." : "Reminders before each deadline arrive here and on the bell.", cta: "Open notifications" },
+    "/settings": { big: "Your profile", text: "Your details and how you sign in. Every change is written to the activity log.", cta: "Open settings" },
+  };
+  const slides: Slide[] = plain.filter((f) => SLIDE[f.href])
+    .map((f) => ({ key: f.href, href: f.href, label: f.label, icon: PAGE_ICON[f.href] ?? "home", tint: TINT[f.href], ...SLIDE[f.href] }))
+    .sort((a, b) => Number(b.key === "/notifications" && (unread ?? 0) > 0) - Number(a.key === "/notifications" && (unread ?? 0) > 0));
 
   // the figures behind the three charts
   const rowOf = (i: Inc): BreachRow => {
@@ -104,9 +117,13 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const notices = d.record.onTime + d.record.late + d.record.overdue;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
 
+  // The big box's one figure, at the right of its heading.
+  const figOf = (href: string) =>
+    href === "/incidents" ? (broke("incidents") ? null : <p className="fp-num"><b>{open.length}</b>open{lateOpen ? <em>{lateOpen} overdue</em> : null}</p>)
+    : href === "/reports" ? (broke("months") ? null : <p className="fp-num"><b>{begun}</b>in 6 months</p>)
+    : null;
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
-      <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open"}</p>
       {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? `Besides ${focus.code}, shown above` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
@@ -118,7 +135,6 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       </dl>
     </>;
     return broke("months") ? <p className="lh-quiet">Couldn&apos;t load the months.</p> : <>
-      <p className="fp-num"><b>{begun}</b>{` ${begun === 1 ? "breach" : "breaches"} in 6 months`}</p>
       <div className={`fp-chart${begun ? "" : " empty"}`} data-empty="None in the last 6 months">
         <KindColumns kinds={[...KIND_GROUPS]} months={d.byMonth.map((m, k) => ({ label: mon.format(new Date(m.month)), now: k === d.byMonth.length - 1, n: m.n, parts: KIND_GROUPS.map((g) => ({ key: g.key, n: m.kinds[g.key] })) }))} />
       </div>
@@ -174,24 +190,28 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
                 <span className="fp-bh">
                   <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
                   <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
-                  <em aria-hidden="true"><Icon name="arrow" /></em>
+                  {figOf(f.href) ?? <em aria-hidden="true"><Icon name="arrow" /></em>}
                 </span>
                 {chartOf(f.href)}
                 <Pending />
               </Link>
             </li>
           ))}
-          {plain.map((f) => { const c = COUNT[f.href]; return (
-            <li key={f.href}>
-              <Link href={f.href} className="dash-panel fp-box" data-tour={f.href === "/inventory" ? "inventory" : undefined}>
-                <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
-                <b>{f.label}</b>
-                <span>{ABOUT[f.href]}</span>
-                {c && <small className={c.late ? "late" : undefined}>{c.text}</small>}
-                <Pending />
-              </Link>
+          {figured.length > 0 && (
+            <li className="figs">
+              {figured.map((f) => { const g = FIGURE[f.href]; return (
+                <Link key={f.href} href={f.href} className="dash-panel fp-box fp-fig" data-tour={f.href === "/inventory" ? "inventory" : undefined}>
+                  <span className="fp-bh">
+                    <i aria-hidden="true" className={TINT[f.href]}><Icon name={PAGE_ICON[f.href] ?? "home"} /></i>
+                    <span><b>{f.label}</b><span>{ABOUT[f.href]}</span></span>
+                  </span>
+                  <span className="fp-fig-n"><b>{g.n}</b>{g.of}{g.note && <em className={g.late ? "late" : undefined}>{g.note}</em>}</span>
+                  <Pending />
+                </Link>
+              ); })}
             </li>
-          ); })}
+          )}
+          {slides.length > 0 && <li className="ins-li"><Insights slides={slides} title="Also for you" /></li>}
         </ul>
       </section>
     </main>

@@ -1,0 +1,45 @@
+/* The slideshow card (Insights.tsx), in the app's own style: glass on a soft
+   periwinkle-to-lilac wash with a faint diagonal line pattern and one glass
+   ring, so it reads as a card of its own without competing with the one
+   strong block (the next step). Dark text: 4.5:1 on every part. */
+.ins { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; padding: 16px 20px 14px; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(140px 140px at 88% 18%, #ffffffb3 0, #ffffff00 70%),
+    repeating-linear-gradient(135deg, #5b6fd60f 0 1px, #5b6fd600 1px 11px),
+    linear-gradient(150deg, #eef1ff 0%, #dfe5ff 48%, #e9ddff 100%); }
+/* one glass ring in the corner, the pattern's only shape (drawn inside the card) */
+.ins::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at calc(100% + 40px) -50px, #ffffff00 96px, #7f8fe62e 97px, #ffffff66 99px 116px, #7f8fe62e 117px, #ffffff00 119px),
+    radial-gradient(circle at calc(100% - 30px) 26px, #ffffffd9 0, #ffffff00 90px); }
+
+.ins-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ins-tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #ffffffa6; box-shadow: inset 0 0 0 1px #ffffffd9; font-size: 12.5px; font-weight: 600; color: #3a3f8f; }
+.ins-tag svg { width: 14px; height: 14px; }
+.ins-pause { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #ffffff8c; color: #3a3f8f; cursor: pointer; }
+.ins-pause svg { width: 13px; height: 13px; }
+.ins-pause:hover { background: #fff; }
+.ins-pause:focus-visible, .ins-bars button:focus-visible, .ins-go:focus-visible { outline: 2px solid #2f63de; outline-offset: 2px; }
+
+.ins-slide { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 0; padding-top: 10px; animation: ins-in .45s ease both; }
+@keyframes ins-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .ins-slide { animation: none; } }
+.ins-page { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.ins-page i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ffffffb3; color: #3a3f8f; }
+.ins-page i svg { width: 14px; height: 14px; }
+.ins-big { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.05; letter-spacing: -.025em; color: #1e2470; }
+.ins-big.long { font-size: 30px; }
+.ins-big.late { color: #c8173f; }
+.ins-slide p { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ins-go { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: #2357d6; text-decoration: none; }
+.ins-go::after { content: ""; position: absolute; inset: -6px -10px; }
+.ins-go:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ins-go svg { width: 13px; height: 13px; }
+
+/* the slide bars: each one picks its slide; the current one fills while it plays */
+.ins-bars { display: flex; gap: 6px; margin-top: 12px; }
+.ins-bars button { flex: 1; height: 16px; padding: 5px 0; border: 0; background: none; cursor: pointer; }
+.ins-bars i { display: block; height: 5px; border-radius: 99px; background: #3a3f8f26; overflow: hidden; }
+.ins-bars .on i { background: #3a3f8f26; }
+.ins-bars .on i::after { content: ""; display: block; height: 100%; width: 100%; border-radius: inherit; background: #3a3f8f; }
+.ins-bars .on.run i::after { animation: ins-fill 7s linear both; }
+@keyframes ins-fill { from { width: 0; } }
