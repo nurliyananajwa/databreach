@@ -78,3 +78,13 @@
 .sh-feed li { grid-template-columns: auto minmax(0, 1fr) auto; }
 .sh-feed .dot { width: 8px; height: 8px; margin: 0 11px; border-radius: 50%; background: #c3cad8; }
 .sh-feed .urgent .dot { background: #e11d48; box-shadow: 0 0 0 4px #e11d4822; }
+
+/* Good to have ready: fills My tasks' place when nothing is given to you */
+.sh2-ready { cursor: default; }
+.sh2-ready:hover { transform: none; }
+.sh2-readylist { flex: 1; align-content: center; }
+.sh2-readylist dt { font-weight: 500; }
+.sh2-ready-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #2357d6; text-decoration: none; }
+.sh2-ready-go:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sh2-ready-go:focus-visible { outline: 2px solid #2f63de; outline-offset: 2px; }
+.sh2-ready-go svg { width: 13px; height: 13px; }

@@ -53,7 +53,8 @@ export default function Insights({ slides, title = "Also for you" }: { slides: S
         )}
       </div>
       <div className="ins-slide" key={s.key} role="group" aria-roledescription="slide" aria-label={`${at + 1} of ${slides.length}: ${s.label}`} aria-live={moving ? "off" : "polite"}>
-        <span className="ins-page"><i aria-hidden="true" className={s.tint}><Icon name={s.icon as IconName} /></i>{s.label}</span>
+        <span className={`ins-art v${at % 3}`} aria-hidden="true"><i><Icon name={s.icon as IconName} /></i></span>
+        <span className="ins-page">{s.label}</span>
         <b className={`ins-big${s.late ? " late" : ""}${s.big.length > 6 ? " long" : ""}`}>{s.big}</b>
         <p>{s.text}</p>
         <Link href={s.href} className="ins-go">{s.cta}<Icon name="chev" /></Link>

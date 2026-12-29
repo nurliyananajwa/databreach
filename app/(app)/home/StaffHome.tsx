@@ -28,6 +28,14 @@ const KINDS = [
   { icon: "lock", b: "Lost or stolen", s: "A laptop, phone, USB stick or paper file" },
   { icon: "users", b: "Seen by the wrong people", s: "Left on a printer, shared by mistake" },
 ] as const;
+// What helps the Compliance Officer most, in the box My tasks leaves free when
+// nothing is given to you (your tasks then move into the slideshow).
+const READY = [
+  { a: "When", b: "When it happened, and when you noticed" },
+  { a: "What", b: "Which personal data: names, IC numbers, bank details…" },
+  { a: "Who", b: "Who may have seen it, and how many people it is about" },
+  { a: "Done", b: "Anything already done, like asking for an email back" },
+];
 const SHOW = 3;
 // What is happening to a report at each step, in plain words.
 const NOW = [
@@ -56,6 +64,10 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       big: "Your profile", text: "Your details and how you sign in.", cta: "Open settings" },
   ];
   if (!unread) slides.push(slides.shift()!);
+  // No tasks: the box below shows what to have ready instead, and tasks get a slide.
+  const noTasks = !failed.has("tasks") && d.tasks.length === 0;
+  if (noTasks) slides.push({ key: "/tasks", href: "/tasks", label: "My tasks", icon: PAGE_ICON["/tasks"] ?? "check", tint: "teal",
+    big: "None", text: "When the Compliance Officer needs your help on a breach, the task shows here with its due date.", cta: "Open tasks" });
 
   return (
     <main id="main" className="dash lh fp sh2">
@@ -120,23 +132,35 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
           <Pending />
         </Link>
 
-        <Link href="/tasks" className="dash-panel fp-box fp-b2 sh2-tasks" data-tour="side">
-          <span className="fp-bh">
-            <i aria-hidden="true" className="teal"><Icon name={PAGE_ICON["/tasks"] ?? "check"} /></i>
-            <span><b>My tasks</b><span>Given to you by the Compliance Officer.</span></span>
-            {!failed.has("tasks") && <p className="fp-num"><b>{d.tasks.length}</b>open{late.length ? <em>{late.length} overdue</em> : null}</p>}
-          </span>
-          {failed.has("tasks") ? <p className="lh-quiet">Couldn&apos;t load your tasks.</p> : d.tasks.length ? (
-            <ul className="sh2-tasklist">
-              {d.tasks.slice(0, 4).map((t) => {
-                const isLate = Boolean(t.due_at && new Date(t.due_at).getTime() < now);
-                return <li key={t.id} className={isLate ? "late" : undefined}><span>{t.title}</span><small><b>{t.incidents?.code}</b>{t.due_at ? <> · <em>{isLate ? "was due" : "due"} {kl.format(new Date(t.due_at))}</em></> : ""}</small></li>;
-              })}
-            </ul>
-          ) : <p className="fp-none">Nothing has been given to you.</p>}
-          <Pending />
-        </Link>
-
+        {noTasks ? (
+          <section className="dash-panel fp-box fp-b2 sh2-ready" aria-labelledby="rd-h">
+            <span className="fp-bh">
+              <i aria-hidden="true" className="teal"><Icon name="check" /></i>
+              <span><b id="rd-h">Good to have ready</b><span>What the Compliance Officer asks first. Leave out what you don&apos;t know.</span></span>
+            </span>
+            <dl className="sh2-rules sh2-readylist">
+              {READY.map((r) => <div key={r.a}><dt><span>{r.a}</span>{r.b}</dt></div>)}
+            </dl>
+            <Link href="/report" className="sh2-ready-go">Report a breach<Icon name="chev" /></Link>
+          </section>
+        ) : (
+          <Link href="/tasks" className="dash-panel fp-box fp-b2 sh2-tasks" data-tour="side">
+            <span className="fp-bh">
+              <i aria-hidden="true" className="teal"><Icon name={PAGE_ICON["/tasks"] ?? "check"} /></i>
+              <span><b>My tasks</b><span>Given to you by the Compliance Officer.</span></span>
+              {!failed.has("tasks") && <p className="fp-num"><b>{d.tasks.length}</b>open{late.length ? <em>{late.length} overdue</em> : null}</p>}
+            </span>
+            {failed.has("tasks") ? <p className="lh-quiet">Couldn&apos;t load your tasks.</p> : d.tasks.length ? (
+              <ul className="sh2-tasklist">
+                {d.tasks.slice(0, 4).map((t) => {
+                  const isLate = Boolean(t.due_at && new Date(t.due_at).getTime() < now);
+                  return <li key={t.id} className={isLate ? "late" : undefined}><span>{t.title}</span><small><b>{t.incidents?.code}</b>{t.due_at ? <> · <em>{isLate ? "was due" : "due"} {kl.format(new Date(t.due_at))}</em></> : ""}</small></li>;
+                })}
+              </ul>
+            ) : <p className="fp-none">Nothing has been given to you.</p>}
+            <Pending />
+          </Link>
+        )}
         <div className="fp-ins"><Insights slides={slides} title="Also for you" /></div>
       </section>
     </main>
