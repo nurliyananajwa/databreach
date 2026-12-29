@@ -115,7 +115,7 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         <Link href="/my-reports" className="dash-panel fp-box fp-b1" data-tour="progress">
           <span className="fp-bh">
             <i aria-hidden="true" className="indigo"><Icon name={PAGE_ICON["/my-reports"] ?? "inbox"} /></i>
-            <span><b>My reports</b><span>Where each one is. Only you see this list.</span></span>
+            <span><b>My reports</b><span>Only you see this list.</span></span>
             {!failed.has("incidents") && <p className="fp-num"><b>{mine.length}</b>still open</p>}
           </span>
           {failed.has("incidents") ? <p className="lh-quiet">Couldn&apos;t load your reports. Refresh the page to try again.</p> : mine.length ? (
