@@ -1,17 +1,20 @@
 page,who,figure,sql,screen,result
-Home,Compliance Officer,"93 open: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),PASS
-Home,Compliance Officer,93 open: step and time left on each line,INC-007 · Step 2 · Assess · 709 days overdue | INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,INC-007 · Step 2 · Assess · 709 days overdue | INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,PASS
-Home,Compliance Officer,93 open: colour and text of each ring,late 709d | late 695d | late 678d | late 673d,late 709d | late 695d | late 678d | late 673d,PASS
+Home,Compliance Officer,"93 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,93 open: line above the list,"Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,93 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"93 open: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),PASS
+Home,Compliance Officer,93 open: step and time left on each line,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,PASS
+Home,Compliance Officer,93 open: colour and text of each ring,late 695d | late 678d | late 673d,late 695d | late 678d | late 673d,PASS
 Home,Compliance Officer,93 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,93 open: line under the list,and 89 more open,and 89 more open,PASS
 Home,Compliance Officer,"Month chart, every breach belongs to one of the four kinds",201,201,PASS
 Home,Compliance Officer,"Month chart, heading",201 breaches in 6 months,201 breaches in 6 months,PASS
-Home,Compliance Officer,"Month chart, month and total above each column","Jul 15, Aug 21, Sep 12, Oct 22, Nov 15, Dec 116","Jul 16, Aug 20, Sep 12, Oct 23, Nov 14, Dec 116",FAIL
-Home,Compliance Officer,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 15 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 4 insider misuse or other); Dec: 116 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 35 insider misuse or other)","Jul: 16 (2 sent or shared by mistake, 8 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 20 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 23 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 8 insider misuse or other); Nov: 14 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 3 insider misuse or other); Dec: 116 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 35 insider misuse or other)",FAIL
+Home,Compliance Officer,"Month chart, month and total above each column","Jul 15, Aug 21, Sep 12, Oct 22, Nov 15, Dec 116","Jul 15, Aug 21, Sep 12, Oct 22, Nov 15, Dec 116",PASS
+Home,Compliance Officer,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 15 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 4 insider misuse or other); Dec: 116 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 35 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 15 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 4 insider misuse or other); Dec: 116 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 35 insider misuse or other)",PASS
 Home,Compliance Officer,"Month chart, the kinds of each month add up to its total",true,true,PASS
 Home,Compliance Officer,"Month chart, column heights (within 1.5% of the box)",true,true,PASS
-Home,Compliance Officer,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,"Jul mistake, Jul lost, Jul other, Aug other, Sep lost, Sep other, Oct lost, Oct attack, Nov lost",FAIL
-Home,Compliance Officer,"Month chart, totals printed over their own column",none,"16, 20, 12, 23, 14",FAIL
+Home,Compliance Officer,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,none wrong,PASS
+Home,Compliance Officer,"Month chart, totals printed over their own column",none,none,PASS
 Home,Compliance Officer,"Month chart, key lists only the kinds that appear","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other",PASS
 Home,Compliance Officer,All notices: register gauge,79% sent within 72 hours,79% sent within 72 hours,PASS
 Home,Compliance Officer,"All notices: register gauge, what a screen reader is told",246 of 309 Commissioner notices sent within 72 hours,246 of 309 Commissioner notices sent within 72 hours,PASS
@@ -35,10 +38,10 @@ Home,Compliance Officer,"Box ""Notifications"" opens its page","/notifications, 
 Home,Compliance Officer,"Box ""Settings"" opens its page","/settings, no error","/settings, no error",PASS
 Home,Manager,Open incidents,93,93,PASS
 Home,Manager,Open incidents at step Confirm,14,14,PASS
-Home,Manager,Open incidents at step Assess,26,26,PASS
+Home,Manager,Open incidents at step Assess,22,22,PASS
 Home,Manager,Open incidents at step Decide,0,0,PASS
 Home,Manager,Open incidents at step Notify,16,16,PASS
-Home,Manager,Open incidents at step Done,37,37,PASS
+Home,Manager,Open incidents at step Done,41,41,PASS
 Home,Manager,Most urgent Commissioner deadline,INC-007,INC-007,PASS
 Home,Manager,Says that a task is overdue,true,true,PASS
 Home,Manager,Notices to approve,14,14,PASS
@@ -47,11 +50,14 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 0 open (pixels to scroll
 Home,Compliance Officer,1440 wide with 0 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 0 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 0 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 0 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 0 open,0,0,PASS
 Home,Compliance Officer,390 wide with 0 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 0 open,0,0,PASS
 Home,Compliance Officer,0 open: the link to the others,none,none,PASS
 Home,Compliance Officer,0 open: Incidents box,0 open,0 open,PASS
 Home,Compliance Officer,"0 open: Notifications box, same number as the bell",no count,no count,PASS
+Home,Compliance Officer,"0 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
 Home,Compliance Officer,"0 open: breaches listed, in order",,,PASS
 Home,Compliance Officer,0 open: step and time left on each line,,,PASS
 Home,Compliance Officer,0 open: colour and text of each ring,,,PASS
@@ -66,12 +72,41 @@ Home,Compliance Officer,0 open: the button,Report a breach,Report a breach,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 1 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,1440 wide with 1 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 1 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"1 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"1 open, 1366 wide: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"1 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"1 open, 1366 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"1 open, 1366 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"1 open, 1366 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"1 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"1 open, 1366 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 1 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 1 open: anything outside its box or overlapping,none,Reports: 2 outside,FAIL
+Home,Compliance Officer,"1 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"1 open, 1280 wide: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"1 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,Nothing else is open.,FAIL
+Home,Compliance Officer,"1 open, 1280 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"1 open, 1280 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"1 open, 1280 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"1 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"1 open, 1280 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 1 open,0,0,PASS
 Home,Compliance Officer,390 wide with 1 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"1 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"1 open, 390 wide: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"1 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"1 open, 390 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"1 open, 390 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"1 open, 390 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"1 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"1 open, 390 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 1 open,0,0,PASS
 Home,Compliance Officer,1 open: the link to the others,none,none,PASS
 Home,Compliance Officer,1 open: Incidents box,1 open,1 open,PASS
 Home,Compliance Officer,"1 open: Notifications box, same number as the bell",1 unread,1 unread,PASS
+Home,Compliance Officer,"1 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,1 open: line above the list,The only open breach,The only open breach,PASS
+Home,Compliance Officer,1 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"1 open: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,1 open: step and time left on each line,INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
 Home,Compliance Officer,1 open: colour and text of each ring,run 2d,run 2d,PASS
@@ -83,16 +118,45 @@ Home,Compliance Officer,"1 open: register gauge, length of the arc (within 1%)",
 Home,Compliance Officer,"1 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 2 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,1440 wide with 2 open: anything outside its box or overlapping,none,none,PASS
-Home,Compliance Officer,1366 wide with 2 open: anything outside its box or overlapping,none,Incidents: 1 outside,FAIL
+Home,Compliance Officer,1366 wide with 2 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"2 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"2 open, 1366 wide: line above the list","Besides INC-499, shown above","Besides INC-499, shown above",PASS
+Home,Compliance Officer,"2 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"2 open, 1366 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"2 open, 1366 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"2 open, 1366 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"2 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"2 open, 1366 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 2 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 2 open: anything outside its box or overlapping,none,Reports: 2 outside,FAIL
+Home,Compliance Officer,"2 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"2 open, 1280 wide: line above the list","Besides INC-499, shown above","Besides INC-499, shown above",PASS
+Home,Compliance Officer,"2 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,Nothing else is open.,FAIL
+Home,Compliance Officer,"2 open, 1280 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"2 open, 1280 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"2 open, 1280 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"2 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"2 open, 1280 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 2 open,0,0,PASS
 Home,Compliance Officer,390 wide with 2 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"2 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"2 open, 390 wide: line above the list","Besides INC-499, shown above","Besides INC-499, shown above",PASS
+Home,Compliance Officer,"2 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"2 open, 390 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"2 open, 390 wide: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"2 open, 390 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"2 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"2 open, 390 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 2 open,0,0,PASS
 Home,Compliance Officer,2 open: the link to the others,1 more open breach,1 more open breach,PASS
 Home,Compliance Officer,2 open: Incidents box,2 open,2 open,PASS
 Home,Compliance Officer,"2 open: Notifications box, same number as the bell",1 unread,1 unread,PASS
-Home,Compliance Officer,"2 open: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,2 open: step and time left on each line,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
-Home,Compliance Officer,2 open: colour and text of each ring,run 2d | run 2d,run 2d | run 2d,PASS
+Home,Compliance Officer,"2 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,2 open: line above the list,"Besides INC-499, shown above","Besides INC-499, shown above",PASS
+Home,Compliance Officer,2 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"2 open: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,2 open: step and time left on each line,INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,2 open: colour and text of each ring,run 2d,run 2d,PASS
 Home,Compliance Officer,2 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,2 open: line under the list,Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,2 open: register gauge,93% sent within 72 hours,93% sent within 72 hours,PASS
@@ -101,34 +165,92 @@ Home,Compliance Officer,"2 open: register gauge, length of the arc (within 1%)",
 Home,Compliance Officer,"2 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 3 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,1440 wide with 3 open: anything outside its box or overlapping,none,none,PASS
-Home,Compliance Officer,1366 wide with 3 open: anything outside its box or overlapping,none,Incidents: 7 outside,FAIL
+Home,Compliance Officer,1366 wide with 3 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"3 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"3 open, 1366 wide: line above the list","Besides INC-498, shown above","Besides INC-498, shown above",PASS
+Home,Compliance Officer,"3 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"3 open, 1366 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"3 open, 1366 wide: step and time left on each line",INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"3 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
+Home,Compliance Officer,"3 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"3 open, 1366 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 3 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 3 open: anything outside its box or overlapping,none,Incidents: 1 outside; Reports: 2 outside,FAIL
+Home,Compliance Officer,"3 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,false,FAIL
+Home,Compliance Officer,"3 open, 1280 wide: line above the list","Besides INC-498, shown above","Besides INC-498, shown above",PASS
+Home,Compliance Officer,"3 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,Nothing else is open.,FAIL
+Home,Compliance Officer,"3 open, 1280 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298),INC-499 Unknown sign-in to the system (298),PASS
+Home,Compliance Officer,"3 open, 1280 wide: step and time left on each line",INC-499 · Step 1 · Confirm · 68 h left,INC-499 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"3 open, 1280 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"3 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"3 open, 1280 wide: line under the list",and 1 more open,and 1 more open Nothing else is open.,FAIL
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 3 open,0,0,PASS
 Home,Compliance Officer,390 wide with 3 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"3 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"3 open, 390 wide: line above the list","Besides INC-498, shown above","Besides INC-498, shown above",PASS
+Home,Compliance Officer,"3 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"3 open, 390 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"3 open, 390 wide: step and time left on each line",INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"3 open, 390 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
+Home,Compliance Officer,"3 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"3 open, 390 wide: line under the list",Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 3 open,0,0,PASS
 Home,Compliance Officer,3 open: the link to the others,2 more open breaches,2 more open breaches,PASS
 Home,Compliance Officer,3 open: Incidents box,3 open,3 open,PASS
 Home,Compliance Officer,"3 open: Notifications box, same number as the bell",2 unread,2 unread,PASS
-Home,Compliance Officer,"3 open: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,3 open: step and time left on each line,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
-Home,Compliance Officer,3 open: colour and text of each ring,run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
+Home,Compliance Officer,"3 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,3 open: line above the list,"Besides INC-498, shown above","Besides INC-498, shown above",PASS
+Home,Compliance Officer,3 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"3 open: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,3 open: step and time left on each line,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,3 open: colour and text of each ring,run 2d | run 2d,run 2d | run 2d,PASS
 Home,Compliance Officer,3 open: how full each ring is (within 1%),none wrong,none wrong,PASS
-Home,Compliance Officer,3 open: line under the list,none,none,PASS
+Home,Compliance Officer,3 open: line under the list,Nothing else is open.,Nothing else is open.,PASS
 Home,Compliance Officer,3 open: register gauge,93% sent within 72 hours,93% sent within 72 hours,PASS
 Home,Compliance Officer,"3 open: register gauge, what a screen reader is told",246 of 263 Commissioner notices sent within 72 hours,246 of 263 Commissioner notices sent within 72 hours,PASS
 Home,Compliance Officer,"3 open: register gauge, length of the arc (within 1%)",true,true,PASS
 Home,Compliance Officer,"3 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 4 open (pixels to scroll down, sideways)","0,0","0,0",PASS
-Home,Compliance Officer,1440 wide with 4 open: anything outside its box or overlapping,none,Incidents: 6 outside,FAIL
-Home,Compliance Officer,1366 wide with 4 open: anything outside its box or overlapping,none,Incidents: 15 outside,FAIL
+Home,Compliance Officer,1440 wide with 4 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,1366 wide with 4 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"4 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"4 open, 1366 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"4 open, 1366 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
+Home,Compliance Officer,"4 open, 1366 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"4 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
+Home,Compliance Officer,"4 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"4 open, 1366 wide: line under the list",and 1 more open,and 1 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 4 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 4 open: anything outside its box or overlapping,none,Reports: 2 outside,FAIL
+Home,Compliance Officer,"4 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,false,FAIL
+Home,Compliance Officer,"4 open, 1280 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"4 open, 1280 wide: breaches listed, in order",INC-498 Folder shared with everyone (290),INC-498 Folder shared with everyone (290),PASS
+Home,Compliance Officer,"4 open, 1280 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left,INC-498 · Step 1 · Confirm · 67 h left,PASS
+Home,Compliance Officer,"4 open, 1280 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"4 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"4 open, 1280 wide: line under the list",and 2 more open,and 2 more open,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 4 open,0,0,PASS
 Home,Compliance Officer,390 wide with 4 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"4 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"4 open, 390 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"4 open, 390 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,"4 open, 390 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"4 open, 390 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
+Home,Compliance Officer,"4 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"4 open, 390 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 4 open,0,0,PASS
 Home,Compliance Officer,4 open: the link to the others,3 more open breaches,3 more open breaches,PASS
 Home,Compliance Officer,4 open: Incidents box,4 open,4 open,PASS
 Home,Compliance Officer,"4 open: Notifications box, same number as the bell",3 unread,3 unread,PASS
-Home,Compliance Officer,"4 open: breaches listed, in order",INC-497 Records opened without a reason (468) | INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-497 Records opened without a reason (468) | INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,4 open: step and time left on each line,INC-497 · Step 2 · Assess · 65 h left | INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-497 · Step 2 · Assess · 65 h left | INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
-Home,Compliance Officer,4 open: colour and text of each ring,run 2d | run 2d | run 2d | run 2d,run 2d | run 2d | run 2d | run 2d,PASS
+Home,Compliance Officer,"4 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,4 open: line above the list,"Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,4 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"4 open: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,4 open: step and time left on each line,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,4 open: colour and text of each ring,run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Compliance Officer,4 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,4 open: line under the list,none,none,PASS
 Home,Compliance Officer,4 open: register gauge,93% sent within 72 hours,93% sent within 72 hours,PASS
@@ -136,17 +258,46 @@ Home,Compliance Officer,"4 open: register gauge, what a screen reader is told",2
 Home,Compliance Officer,"4 open: register gauge, length of the arc (within 1%)",true,true,PASS
 Home,Compliance Officer,"4 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 5 open (pixels to scroll down, sideways)","0,0","0,0",PASS
-Home,Compliance Officer,1440 wide with 5 open: anything outside its box or overlapping,none,Incidents: 7 outside,FAIL
-Home,Compliance Officer,1366 wide with 5 open: anything outside its box or overlapping,none,Incidents: 16 outside,FAIL
+Home,Compliance Officer,1440 wide with 5 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,1366 wide with 5 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"5 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"5 open, 1366 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"5 open, 1366 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
+Home,Compliance Officer,"5 open, 1366 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,"5 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
+Home,Compliance Officer,"5 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"5 open, 1366 wide: line under the list",and 2 more open,and 2 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 5 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 5 open: anything outside its box or overlapping,none,Reports: 2 outside,FAIL
+Home,Compliance Officer,"5 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,false,FAIL
+Home,Compliance Officer,"5 open, 1280 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"5 open, 1280 wide: breaches listed, in order",INC-498 Folder shared with everyone (290),INC-498 Folder shared with everyone (290),PASS
+Home,Compliance Officer,"5 open, 1280 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left,INC-498 · Step 1 · Confirm · 67 h left,PASS
+Home,Compliance Officer,"5 open, 1280 wide: colour and text of each ring",run 2d,run 2d,PASS
+Home,Compliance Officer,"5 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"5 open, 1280 wide: line under the list",and 3 more open,and 3 more open,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 5 open,0,0,PASS
 Home,Compliance Officer,390 wide with 5 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"5 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"5 open, 390 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"5 open, 390 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),PASS
+Home,Compliance Officer,"5 open, 390 wide: step and time left on each line",INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left | INC-496 · All steps done · No notice needed,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left | INC-496 · All steps done · No notice needed,PASS
+Home,Compliance Officer,"5 open, 390 wide: colour and text of each ring",run 2d | run 2d | run 2d | done ✓,run 2d | run 2d | run 2d | done ✓,PASS
+Home,Compliance Officer,"5 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"5 open, 390 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 5 open,0,0,PASS
 Home,Compliance Officer,5 open: the link to the others,4 more open breaches,4 more open breaches,PASS
 Home,Compliance Officer,5 open: Incidents box,5 open,5 open,PASS
 Home,Compliance Officer,"5 open: Notifications box, same number as the bell",4 unread,4 unread,PASS
-Home,Compliance Officer,"5 open: breaches listed, in order",INC-497 Records opened without a reason (468) | INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-497 Records opened without a reason (468) | INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,5 open: step and time left on each line,INC-497 · Step 2 · Assess · 65 h left | INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-497 · Step 2 · Assess · 65 h left | INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
-Home,Compliance Officer,5 open: colour and text of each ring,run 2d | run 2d | run 2d | run 2d,run 2d | run 2d | run 2d | run 2d,PASS
+Home,Compliance Officer,"5 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,5 open: line above the list,"Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,5 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"5 open: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
+Home,Compliance Officer,5 open: step and time left on each line,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,INC-498 · Step 1 · Confirm · 67 h left | INC-499 · Step 1 · Confirm · 68 h left | INC-500 · Step 1 · Confirm · 68 h left,PASS
+Home,Compliance Officer,5 open: colour and text of each ring,run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Compliance Officer,5 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,5 open: line under the list,and 1 more open,and 1 more open,PASS
 Home,Compliance Officer,5 open: register gauge,93% sent within 72 hours,93% sent within 72 hours,PASS
@@ -154,23 +305,55 @@ Home,Compliance Officer,"5 open: register gauge, what a screen reader is told",2
 Home,Compliance Officer,"5 open: register gauge, length of the arc (within 1%)",true,true,PASS
 Home,Compliance Officer,"5 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 93 open (pixels to scroll down, sideways)","0,0","0,0",PASS
-Home,Compliance Officer,1440 wide with 93 open: anything outside its box or overlapping,none,Incidents: 7 outside,FAIL
-Home,Compliance Officer,1366 wide with 93 open: anything outside its box or overlapping,none,Incidents: 16 outside,FAIL
+Home,Compliance Officer,1440 wide with 93 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,1366 wide with 93 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"93 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"93 open, 1366 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"93 open, 1366 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),PASS
+Home,Compliance Officer,"93 open, 1366 wide: step and time left on each line",INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue,PASS
+Home,Compliance Officer,"93 open, 1366 wide: colour and text of each ring",late 695d | late 678d,late 695d | late 678d,PASS
+Home,Compliance Officer,"93 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"93 open, 1366 wide: line under the list",and 90 more open,and 90 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 93 open,0,0,PASS
+Home,Compliance Officer,1280 wide with 93 open: anything outside its box or overlapping,none,Reports: 2 outside,FAIL
+Home,Compliance Officer,"93 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,false,FAIL
+Home,Compliance Officer,"93 open, 1280 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"93 open, 1280 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114),INC-018 Laptop left in a taxi (114),PASS
+Home,Compliance Officer,"93 open, 1280 wide: step and time left on each line",INC-018 · Step 1 · Confirm · 695 days overdue,INC-018 · Step 1 · Confirm · 695 days overdue,PASS
+Home,Compliance Officer,"93 open, 1280 wide: colour and text of each ring",late 695d,late 695d,PASS
+Home,Compliance Officer,"93 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"93 open, 1280 wide: line under the list",and 91 more open,and 91 more open,PASS
+Home,Compliance Officer,No sideways scrolling at 1280 wide with 93 open,0,0,PASS
 Home,Compliance Officer,390 wide with 93 open: anything outside its box or overlapping,none,none,PASS
+Home,Compliance Officer,"93 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"93 open, 390 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"93 open, 390 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),PASS
+Home,Compliance Officer,"93 open, 390 wide: step and time left on each line",INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue | INC-044 · Step 1 · Confirm · 641 days overdue,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue | INC-044 · Step 1 · Confirm · 641 days overdue,PASS
+Home,Compliance Officer,"93 open, 390 wide: colour and text of each ring",late 695d | late 678d | late 673d | late 641d,late 695d | late 678d | late 673d | late 641d,PASS
+Home,Compliance Officer,"93 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
+Home,Compliance Officer,"93 open, 390 wide: line under the list",and 88 more open,and 88 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 390 wide with 93 open,0,0,PASS
 Home,Compliance Officer,93 open: the link to the others,92 more open breaches,92 more open breaches,PASS
 Home,Compliance Officer,93 open: Incidents box,93 open,93 open,PASS
 Home,Compliance Officer,"93 open: Notifications box, same number as the bell",234 unread,234 unread,PASS
-Home,Compliance Officer,"93 open: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),PASS
-Home,Compliance Officer,93 open: step and time left on each line,INC-007 · Step 2 · Assess · 709 days overdue | INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,INC-007 · Step 2 · Assess · 709 days overdue | INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,PASS
-Home,Compliance Officer,93 open: colour and text of each ring,late 709d | late 695d | late 678d | late 673d,late 709d | late 695d | late 678d | late 673d,PASS
+Home,Compliance Officer,"93 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,93 open: line above the list,"Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,93 open: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"93 open: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1),PASS
+Home,Compliance Officer,93 open: step and time left on each line,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,INC-018 · Step 1 · Confirm · 695 days overdue | INC-030 · Step 1 · Confirm · 678 days overdue | INC-031 · Step 4 · Notify · 673 days overdue,PASS
+Home,Compliance Officer,93 open: colour and text of each ring,late 695d | late 678d | late 673d,late 695d | late 678d | late 673d,PASS
 Home,Compliance Officer,93 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,93 open: line under the list,and 89 more open,and 89 more open,PASS
 Home,Compliance Officer,93 open: register gauge,79% sent within 72 hours,79% sent within 72 hours,PASS
 Home,Compliance Officer,"93 open: register gauge, what a screen reader is told",246 of 309 Commissioner notices sent within 72 hours,246 of 309 Commissioner notices sent within 72 hours,PASS
 Home,Compliance Officer,"93 open: register gauge, length of the arc (within 1%)",true,true,PASS
 Home,Compliance Officer,"93 open: on time, late, overdue now","On time 246, Late 17, Overdue now 46 (red)","On time 246, Late 17, Overdue now 46 (red)",PASS
+Home,Compliance Officer,"Commissioner notice overdue: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,Commissioner notice overdue: line above the list,The only open breach,The only open breach,PASS
+Home,Compliance Officer,Commissioner notice overdue: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"Commissioner notice overdue: breaches listed, in order",INC-480 Folder shared with everyone (240),INC-480 Folder shared with everyone (240),PASS
 Home,Compliance Officer,Commissioner notice overdue: step and time left on each line,INC-480 · Step 4 · Notify · 4 h overdue,INC-480 · Step 4 · Notify · 4 h overdue,PASS
 Home,Compliance Officer,Commissioner notice overdue: colour and text of each ring,late 4h,late 4h,PASS
@@ -182,6 +365,9 @@ Home,Compliance Officer,Commissioner notice overdue: which notice,Commissioner n
 Home,Compliance Officer,Commissioner notice overdue: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, current step","Confirm, done | Assess, done | Decide, done | Notify, current step",PASS
 Home,Compliance Officer,Commissioner notice overdue: step,Step 4 of 4,Step 4 of 4,PASS
 Home,Compliance Officer,Commissioner notice overdue: button,Notify,Notify,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: step and time left on each line",INC-500 · Step 1 · Confirm · 68 h left,INC-500 · Step 1 · Confirm · 68 h left,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: colour and text of each ring",run 2d,run 2d,PASS
@@ -193,8 +379,11 @@ Home,Compliance Officer,"Commissioner notice, over 24 h left: which notice",Comm
 Home,Compliance Officer,"Commissioner notice, over 24 h left: the four steps","Confirm, current step | Assess | Decide | Notify","Confirm, current step | Assess | Decide | Notify",PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: button",Confirm what was exposed,Confirm what was exposed,PASS
+Home,Compliance Officer,"People affected still to be told: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,People affected still to be told: line above the list,The only open breach,The only open breach,PASS
+Home,Compliance Officer,People affected still to be told: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"People affected still to be told: breaches listed, in order",INC-492 Records opened without a reason (295),INC-492 Records opened without a reason (295),PASS
-Home,Compliance Officer,People affected still to be told: step and time left on each line,INC-492 · All steps done · 6 days left,INC-492 · All steps done · 6 days left,PASS
+Home,Compliance Officer,People affected still to be told: step and time left on each line,INC-492 · Notice to the people affected due · 6 days left,INC-492 · Notice to the people affected due · 6 days left,PASS
 Home,Compliance Officer,People affected still to be told: colour and text of each ring,run 6d,run 6d,PASS
 Home,Compliance Officer,People affected still to be told: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,People affected still to be told: line under the list,Nothing else is open.,Nothing else is open.,PASS
@@ -203,27 +392,36 @@ Home,Compliance Officer,People affected still to be told: time left,6 days left,
 Home,Compliance Officer,People affected still to be told: which notice,Notice to the people affected,Notice to the people affected,PASS
 Home,Compliance Officer,People affected still to be told: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,People affected still to be told: step,All four steps done,All four steps done,PASS
-Home,Compliance Officer,"Only further information left: breaches listed, in order",INC-468 Ransom note on an office computer (185),INC-468 Ransom note on an office computer (185),PASS
-Home,Compliance Officer,Only further information left: step and time left on each line,INC-468 · All steps done · 27 days left,INC-468 · All steps done · 27 days left,PASS
-Home,Compliance Officer,Only further information left: colour and text of each ring,run 27d,run 27d,PASS
+Home,Compliance Officer,"Only further information left: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,Only further information left: line above the list,The only open breach,The only open breach,PASS
+Home,Compliance Officer,Only further information left: rows and lines in the list that are cut off or overlap,none,none,PASS
+Home,Compliance Officer,"Only further information left: breaches listed, in order",INC-474 Folder shared with everyone (105),INC-474 Folder shared with everyone (105),PASS
+Home,Compliance Officer,Only further information left: step and time left on each line,INC-474 · Further information due · 25 days left,INC-474 · Further information due · 25 days left,PASS
+Home,Compliance Officer,Only further information left: colour and text of each ring,run 25d,run 25d,PASS
 Home,Compliance Officer,Only further information left: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,Only further information left: line under the list,Nothing else is open.,Nothing else is open.,PASS
-Home,Compliance Officer,Only further information left: code,INC-468,INC-468,PASS
-Home,Compliance Officer,Only further information left: time left,27 days left,27 days left,PASS
+Home,Compliance Officer,Only further information left: code,INC-474,INC-474,PASS
+Home,Compliance Officer,Only further information left: time left,25 days left,25 days left,PASS
 Home,Compliance Officer,Only further information left: which notice,Further information,Further information,PASS
 Home,Compliance Officer,Only further information left: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,Only further information left: step,All four steps done,All four steps done,PASS
-Home,Compliance Officer,"Everything sent, not closed yet: breaches listed, in order",INC-472 Unknown sign-in to the system (450),INC-472 Unknown sign-in to the system (450),PASS
-Home,Compliance Officer,"Everything sent, not closed yet: step and time left on each line",INC-472 · All steps done · All notices sent,INC-472 · All steps done · All notices sent,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: breaches listed, in order",INC-482 Folder shared with everyone (500),INC-482 Folder shared with everyone (500),PASS
+Home,Compliance Officer,"Everything sent, not closed yet: step and time left on each line",INC-482 · All steps done · All notices sent,INC-482 · All steps done · All notices sent,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: colour and text of each ring",done ✓,done ✓,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: line under the list",Nothing else is open.,Nothing else is open.,PASS
-Home,Compliance Officer,"Everything sent, not closed yet: code",INC-472,INC-472,PASS
+Home,Compliance Officer,"Everything sent, not closed yet: code",INC-482,INC-482,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: what it says",All notices sent,All notices sent,PASS
 Home,Compliance Officer,"Everything sent, not closed yet: the four steps","Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,"Everything sent, not closed yet: step",All four steps done,All four steps done,PASS
+Home,Compliance Officer,"No notice needed: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,No notice needed: line above the list,The only open breach,The only open breach,PASS
+Home,Compliance Officer,No notice needed: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"No notice needed: breaches listed, in order",INC-496 Ransom note on an office computer (60),INC-496 Ransom note on an office computer (60),PASS
-Home,Compliance Officer,No notice needed: step and time left on each line,INC-496 · All steps done · No notice needed,INC-496 · All steps done · All notices sent,FAIL
+Home,Compliance Officer,No notice needed: step and time left on each line,INC-496 · All steps done · No notice needed,INC-496 · All steps done · No notice needed,PASS
 Home,Compliance Officer,No notice needed: colour and text of each ring,done ✓,done ✓,PASS
 Home,Compliance Officer,No notice needed: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,No notice needed: line under the list,Nothing else is open.,Nothing else is open.,PASS
@@ -231,27 +429,36 @@ Home,Compliance Officer,No notice needed: code,INC-496,INC-496,PASS
 Home,Compliance Officer,No notice needed: what it says,No notice needed,No notice needed,PASS
 Home,Compliance Officer,No notice needed: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, done","Confirm, done | Assess, done | Decide, done | Notify, done",PASS
 Home,Compliance Officer,No notice needed: step,All four steps done,All four steps done,PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: breaches listed, in order",INC-490 Laptop left in a taxi (260),INC-490 Laptop left in a taxi (260),PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: step and time left on each line",INC-490 · Step 2 · Assess · 29 h left,INC-490 · Step 2 · Assess · 29 h left,PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: colour and text of each ring",run 29h,run 29h,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: breaches listed, in order",INC-495 Records opened without a reason (20),INC-495 Records opened without a reason (20),PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: step and time left on each line",INC-495 · Step 2 · Assess · 56 h left,INC-495 · Step 2 · Assess · 56 h left,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: colour and text of each ring",run 2d,run 2d,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: line under the list",Nothing else is open.,Nothing else is open.,PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: code",INC-490,INC-490,PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: time left",29 h left,29 h left,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: code",INC-495,INC-495,PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: time left",56 h left,56 h left,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: which notice",Commissioner notice,Commissioner notice,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: the four steps","Confirm, done | Assess, current step | Decide | Notify","Confirm, done | Assess, current step | Decide | Notify",PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: button",Assess the harm,Assess the harm,PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: breaches listed, in order",INC-470 Records opened without a reason (50),INC-470 Records opened without a reason (50),PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: step and time left on each line",INC-470 · Step 2 · Assess · No time limit yet,INC-470 · Step 2 · Assess · No time limit yet,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: rows and lines in the list that are cut off or overlap",none,none,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: breaches listed, in order",INC-475 Records opened without a reason (30),INC-475 Records opened without a reason (30),PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: step and time left on each line",INC-475 · Step 2 · Assess · No time limit running,INC-475 · Step 2 · Assess · No time limit running,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: colour and text of each ring",idle –,idle –,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: line under the list",Nothing else is open.,Nothing else is open.,PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: code",INC-470,INC-470,PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: code",INC-475,INC-475,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: what it says",No time limit running,No time limit running,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: the four steps","Confirm, done | Assess, current step | Decide | Notify","Confirm, done | Assess, current step | Decide | Notify",PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: step",Step 2 of 4,Step 2 of 4,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: button",Assess the harm,Assess the harm,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: at least two breaches in the list (or all there are), at most four",true,true,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: line above the list",The only open breach,The only open breach,PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: step and time left on each line",INC-500 · Step 1 · Confirm · Under 1 h left,INC-500 · Step 1 · Confirm · Under 1 h left,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: colour and text of each ring",warn 1h,warn 1h,PASS
@@ -264,7 +471,7 @@ Home,Compliance Officer,"Commissioner notice, 10 minutes left: the four steps","
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: step",Step 1 of 4,Step 1 of 4,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: button",Confirm what was exposed,Confirm what was exposed,PASS
 Home,Compliance Officer,New business: register gauge,"None no notice due yet; 0,0,0","None no notice due yet; 0,0,0",PASS
-Home,Compliance Officer,New business: months,"0 breaches in 6 months; 0,0,0,0,0,0","0 breaches in 6 months; 0,0,0,0,0,0",PASS
+Home,Compliance Officer,New business: months,0 breaches in 6 months; 6 empty columns,0 breaches in 6 months; 6 empty columns,PASS
 Home,Compliance Officer,New business: anything outside its box or overlapping,none,none,PASS
 Bell preview,Staff,"Bell, unread alerts something can still be done about",6,6,PASS
 Bell preview,Staff,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
