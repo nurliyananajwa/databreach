@@ -92,7 +92,8 @@ async function load(me: CurrentUser) {
       // (RLS shows decisions to the Compliance Officer and Manager only; staff get none.)
       noNotice: staffNoNotice.has(i.id) || (() => { const d = newest(i); return !!d && !d.notify_commissioner && !d.notify_subjects; })(),
       // An out-of-date decision sends the incident back a step, as on the incident page.
-      redo: (() => { const d = newest(i); if (!d || !isOutOfDate(d, Math.max(0, ...(i.assessments ?? []).map((a) => a.run_no)), i.needs_reassessment)) return undefined; return i.needs_reassessment ? 1 as const : 2 as const; })(),
+      // Staff can't read decisions, so for them a breach whose facts changed is back at Assess from this flag alone.
+      redo: (() => { if (!lead && i.needs_reassessment) return 1 as const; const d = newest(i); if (!d || !isOutOfDate(d, Math.max(0, ...(i.assessments ?? []).map((a) => a.run_no)), i.needs_reassessment)) return undefined; return i.needs_reassessment ? 1 as const : 2 as const; })(),
     })),
     sets: setRows.length,
     dataSets: setRows.map((r) => ({ id: r.id, code: r.code, name: r.name, place: r.storage_location, records: r.approx_records, owned: !!r.owner?.is_active, fields: (r.data_fields ?? []).length, sensitive: (r.data_fields ?? []).filter((f) => f.is_sensitive).length })),

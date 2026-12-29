@@ -36,7 +36,8 @@ const READY = [
   { a: "Who", b: "Who may have seen it, and how many people it is about" },
   { a: "Done", b: "Anything already done, like asking for an email back" },
 ];
-const SHOW = 3;
+// rows that always fit the box at its smallest (the page is one screen high)
+const SHOW = 2, SHOW_TASKS = 3;
 // What is happening to a report at each step, in plain words.
 const NOW = [
   "The Compliance Officer is checking what was exposed.",
@@ -50,7 +51,9 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
   const now = Date.now();
   const mine = d.incidents;
-  const late = d.tasks.filter((t) => t.due_at && new Date(t.due_at).getTime() < now);
+  // counts from every open task (d.tasks keeps only the first five)
+  const taskCount = Object.values(d.tasksBy).reduce((t, c) => t + c.open, 0);
+  const lateCount = Object.values(d.tasksBy).reduce((t, c) => t + c.late, 0);
   const unread = d.unread ?? 0;
 
   const slides: Slide[] = [
@@ -78,10 +81,10 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       </header>
 
       {/* 2  What to do next: report, with the AI assistant's bar (two columns wide) */}
-      <section className={`dash-panel fp-next sh2-next${late.length ? " late" : ""}`} aria-labelledby="sn-h" data-tour="report">
+      <section className={`dash-panel fp-next sh2-next${lateCount ? " late" : ""}`} aria-labelledby="sn-h" data-tour="report">
         <div className="fp-head">
           <h2 id="sn-h">What to do next</h2>
-          {late.length > 0 && <Link href="/tasks" className="lh-link">{late.length === 1 ? "1 task is overdue" : `${late.length} tasks are overdue`}<Icon name="arrow" /><Pending /></Link>}
+          {lateCount > 0 && <Link href="/tasks" className="lh-link">{lateCount === 1 ? "1 task is overdue" : `${lateCount} tasks are overdue`}<Icon name="arrow" /><Pending /></Link>}
         </div>
         <div className="fp-what">
           <small>Something wrong with personal data?</small>
@@ -148,14 +151,15 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <span className="fp-bh">
               <i aria-hidden="true" className="teal"><Icon name={PAGE_ICON["/tasks"] ?? "check"} /></i>
               <span><b>My tasks</b><span>Given to you by the Compliance Officer.</span></span>
-              {!failed.has("tasks") && <p className="fp-num"><b>{d.tasks.length}</b>open{late.length ? <em>{late.length} overdue</em> : null}</p>}
+              {!failed.has("tasks") && <p className="fp-num"><b>{taskCount}</b>open{lateCount ? <em>{lateCount} overdue</em> : null}</p>}
             </span>
             {failed.has("tasks") ? <p className="lh-quiet">Couldn&apos;t load your tasks.</p> : d.tasks.length ? (
               <ul className="sh2-tasklist">
-                {d.tasks.slice(0, 4).map((t) => {
+                {d.tasks.slice(0, SHOW_TASKS).map((t) => {
                   const isLate = Boolean(t.due_at && new Date(t.due_at).getTime() < now);
                   return <li key={t.id} className={isLate ? "late" : undefined}><span>{t.title}</span><small><b>{t.incidents?.code}</b>{t.due_at ? <> · <em>{isLate ? "was due" : "due"} {kl.format(new Date(t.due_at))}</em></> : ""}</small></li>;
                 })}
+                {taskCount > SHOW_TASKS && <li className="sh2-more">and {taskCount - SHOW_TASKS} more</li>}
               </ul>
             ) : <p className="fp-none">Nothing has been given to you.</p>}
             <Pending />

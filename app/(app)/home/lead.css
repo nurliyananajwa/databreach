@@ -31,7 +31,7 @@
   background: radial-gradient(120% 90% at 0% 0%, #ffffff2e 0, #ffffff00 55%), linear-gradient(130deg, var(--tone-a), var(--tone-b));
   box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #1a3fa333, 0 24px 44px -22px var(--tone-a); }
 .lh .fp-next.late { --tone-a: #b8113a; --tone-b: #d6234c; }
-.lh .fp-next.warn { --tone-a: #8f4a00; --tone-b: #a85a00; }
+.lh .fp-next.warn { --tone-a: #c2410c; --tone-b: #cc4a0e; }
 .fp-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fp-head h2, .fp-all h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .fp-next .fp-head h2 { color: #ffffffcc; }

@@ -41,7 +41,7 @@
   box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #1a3fa333, 0 20px 36px -22px var(--tone-a); }
 .ip-hero > .ip-people + .ip-go, .ip-hero > h1 + .ip-go { margin-top: 20px; }
 .ip-go.late { --tone-a: #b8113a; --tone-b: #d6234c; }
-.ip-go.warn { --tone-a: #8f4a00; --tone-b: #a85a00; }
+.ip-go.warn { --tone-a: #c2410c; --tone-b: #cc4a0e; }
 .ip-go.done { --tone-a: #106c40; --tone-b: #158a51; }
 .ip-go.calm { color: var(--ink); background: var(--tile-glass); box-shadow: var(--tile-edge); }
 .ip-go-what { flex: 1; min-width: 0; }
