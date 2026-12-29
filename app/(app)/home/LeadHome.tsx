@@ -8,7 +8,7 @@ import Insights, { type Slide } from "@/components/app/Insights";
 import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
-import { ringOf, timeLeft } from "@/lib/incidents";
+import { lowerFirst, ringOf, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
 import type { HomeData } from "./page";
@@ -24,6 +24,7 @@ import "./lead.css";
 const H = 3.6e6;
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner notice", subjects_7d: "Notice to the people affected", followup_30d: "Further information" };
 const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
+const day = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
 type Inc = HomeData["incidents"][number];
@@ -108,8 +109,9 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo), t = toneOf(i);
     const ring = r ? ringOf(r, now) : { share: 0, short: k >= 4 ? "✓" : "–" };
     const time = r ? timeLeft(r.due_at, now).text : i.noNotice ? "no notice needed" : k >= 4 ? "all notices sent" : "no time limit running";
-    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,
-      share: ring.share, short: ring.short, time: time.charAt(0).toUpperCase() + time.slice(1) };
+    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} of 4: ${BREACH_STEPS[k].label}` : r ? `All four steps done, ${KIND[r.type].startsWith("Commissioner") ? KIND[r.type] : lowerFirst(KIND[r.type])} due` : "All four steps done", tone: t,
+      share: ring.share, short: ring.short, time: time.charAt(0).toUpperCase() + time.slice(1), at: Math.min(k, 4),
+      detail: `reported by ${i.reporter ?? "a former user"}, ${day.format(new Date(i.reportedAt))}` };
   };
   const SHOW = 4;
   // the breach in What to do next is not listed again (unless it is the only one)
@@ -124,7 +126,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     : null;
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
-      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? `Besides ${focus.code}, shown above` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
+      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? `Besides ${focus.code}, shown above${rest.length <= 2 ? `: ${rest.length === 1 ? "the only other one" : "the only other two"}` : ""}` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
       <Gauge value={notices ? Math.floor((d.record.onTime / notices) * 100) : null} label={notices ? `${d.record.onTime} of ${notices} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"} />

@@ -30,6 +30,14 @@ const KINDS = [
   { icon: "users", tint: "teal", b: "Seen by the wrong people", s: "Left on a printer, shared by mistake" },
 ] as const;
 const SHOW = 3;
+// What is happening to a report at each step, in plain words.
+const NOW = [
+  "The Compliance Officer is checking what was exposed.",
+  "The Compliance Officer is assessing the harm.",
+  "The Compliance Officer is deciding who must be told.",
+  "The Commissioner and, if needed, the people affected are being told.",
+  "Done. Anyone else who must be told has been told.",
+];
 
 export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
@@ -90,7 +98,7 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
                     const k = stepOf(i.status, i.noNotice, i.redo);
                     return (
                       <li key={i.id} className={k >= 4 ? "done" : undefined}>
-                        <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))} · {k < 4 ? `Step ${k + 1} of 4 · ${BREACH_STEPS[k].short}` : "All four steps done"}</small></span>
+                        <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))} · {k < 4 ? `Step ${k + 1} of 4` : "All four steps done"}</small><small className="sh2-now">{k >= 4 && i.noNotice ? "Done. The assessment found no one must be told." : NOW[Math.min(k, 4)]}</small></span>
                         <ol className="sh2-track" aria-hidden="true">{BREACH_STEPS.map((s, n) => <li key={s.short} className={n < k ? "done" : n === k ? "now" : undefined}><i />{s.short}</li>)}</ol>
                       </li>
                     );

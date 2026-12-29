@@ -24,7 +24,11 @@ export function MiniRing({ share, tone, text }: { share: number; tone: RingTone;
   );
 }
 
-export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string };
+export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string;
+  /** a third line: who reported it and what comes next */
+  detail?: string;
+  /** 0 to 3 for the step it is on, 4 when all four are done: drawn as a small track */
+  at?: number };
 /** The open breaches by name, most urgent first, each with its ring and step.
  *  `rows` holds up to four; the box shows as many as fit its height (a
  *  container query in charts.css), and the "and N more" line that matches
@@ -37,12 +41,12 @@ export function BreachList({ rows, total, lead }: { rows: BreachRow[]; total: nu
         {rows.map((r) => (
           <li key={r.id} className={r.tone}>
             <MiniRing share={r.share} tone={r.tone} text={r.short} />
-            <span className="hc-l-what"><span>{r.title}</span><small><b>{r.code}</b> · {r.step} · <em>{r.time}</em></small></span>
+            <span className="hc-l-what"><span>{r.title}</span><small><b>{r.code}</b>{r.detail ? null : <> · {r.step}</>} · <em>{r.time}</em></small>{r.detail && <small className="hc-l-detail">{r.step} · {r.detail}</small>}</span>
+            {r.at !== undefined && <span className="hc-l-track" aria-hidden="true">{[0, 1, 2, 3].map((k) => <i key={k} className={k < r.at! ? "done" : k === r.at ? "now" : undefined} />)}</span>}
           </li>
         ))}
       </ul>
       {rows.map((_, k) => total > k + 1 && <p key={k} className="hc-l-more" data-shown={k + 1}>and {total - k - 1} more open</p>)}
-      {total < 3 && <p className="hc-l-rest">Nothing else is open.</p>}
     </div>
   );
 }
