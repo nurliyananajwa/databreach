@@ -33,7 +33,7 @@ async function load(me: CurrentUser) {
   const klNow = new Date(Date.now() + KL_OFFSET);
   const monthStarts = Array.from({ length: 6 }, (_, k) => new Date(Date.UTC(klNow.getUTCFullYear(), klNow.getUTCMonth() - 5 + k, 1) - KL_OFFSET));
   const since = monthStarts[0];
-  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadCount, notices72] = await Promise.all([
+  const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadCount, notices72, reportsWaiting] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
       : Promise.resolve({ data: [] }),
@@ -59,12 +59,14 @@ async function load(me: CurrentUser) {
     countUnread(db, me.role === "staff"),
     // For the Breach register box: every Commissioner deadline, to count notices sent on time, late, or overdue now.
     lead ? db.from("deadlines").select("status, due_at, provisional").eq("type", "commissioner_72h") : Promise.resolve({ data: [] }),
+    // Saved reports waiting for the Manager's approval, which Approvals lists beside the notices.
+    me.role === "manager" ? db.from("reports").select("id", { count: "exact", head: true }).eq("status", "prepared") : Promise.resolve({ count: 0 }),
   ]);
   const staffNoNotice = noNoticeIds(mySteps);
   // A failed request would otherwise just look like "nothing here": log it, and
   // tell the card, so it says "Couldn't load this" instead of "No alerts".
   const failed: string[] = [];
-  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, notices72 })) {
+  for (const [name, r] of Object.entries({ deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, links, months, notices72, reportsWaiting })) {
     const err = (r as { error?: { message: string } | null }).error;
     if (err) { console.error(`[home] ${name} query failed: ${err.message}`); failed.push(name); }
   }
@@ -120,7 +122,8 @@ async function load(me: CurrentUser) {
     tasks: ((tasks.data ?? []) as { id: string; title: string; due_at: string | null; assignee_id: string | null; incident_code: string; completed_at: string | null }[])
       .filter((t) => !t.completed_at).slice(0, 5)
       .map((t) => ({ id: t.id, title: t.title, due_at: t.due_at, assignee_id: t.assignee_id, assignee: people_.find((p) => p.id === t.assignee_id)?.full_name ?? null, incidents: { code: t.incident_code } })),
-    approvals: approvals.count ?? 0,
+    // notices and saved reports waiting for approval, as the Approvals page lists them
+    approvals: (approvals.count ?? 0) + (reportsWaiting.count ?? 0),
     // the incident of the oldest notice waiting for approval, so Home can name it
     approvalIncident: ((approvals as { data?: { incident_id: string }[] }).data ?? [])[0]?.incident_id ?? null,
     people: (people.data ?? []).length,

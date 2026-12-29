@@ -43,7 +43,7 @@ const NOW = [
   "The Compliance Officer is checking what was exposed.",
   "The Compliance Officer is assessing the harm.",
   "The Compliance Officer is deciding who must be told.",
-  "The Commissioner and, if needed, the people affected are being told.",
+  "The notices are being sent.",
   "Done. Anyone else who must be told has been told.",
 ];
 
