@@ -31,24 +31,23 @@
 .pg-bars i b { display: block; height: 100%; border-radius: inherit; background: var(--ink-2); }
 @media (max-width: 1180px) { .pg-8, .pg-4, .pg-7, .pg-5 { grid-column: 1 / -1; } }
 
-/* figure tiles in a page's main panel: a problem in solid colour */
+/* figure tiles in a page's main panel: glass tiles, as on Home. Colour is in
+   the number and a small dot only (rose = late, amber = under 24 hours or
+   needs a choice, blue = in progress, violet = sensitive, green = done), so
+   the page keeps one strong block at most. */
 .dash .il-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 8px 0 0; }
-.dash .il-stats > div { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 2px 10px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
-.dash .il-stats dt { grid-column: 1 / -1; font-size: 14px; font-weight: 500; color: var(--ink-2); }
-.dash .il-stats dd { font-family: var(--font-display); font-size: 36px; font-weight: 500; line-height: 1; }
+.dash .il-stats > div { --c: var(--ink); display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 2px 10px; padding: 12px 14px; border-radius: 16px; background: var(--tile-glass); box-shadow: var(--tile-edge); }
+.dash .il-stats dt { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: normal; }
+.dash .il-stats :is(.late, .warn, .run, .sens, .done) dt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.dash .il-stats dd { font-family: var(--font-display); font-size: 36px; font-weight: 500; line-height: 1; color: var(--c); }
 .dash .il-stats small { font-size: 12.5px; color: var(--muted); padding-bottom: 3px; }
-.dash .il-stats .late { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; }
-.dash .il-stats .warn { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; }
-.dash .il-stats .late dt, .il-stats .late small { color: #fff; }
-.dash .il-stats .warn dt, .il-stats .warn small { color: #3d2600; }
-.dash .il-stats dt { order: 0; white-space: normal; }
-.dash .il-stats dd { color: inherit; font-size: 36px; font-weight: 500; }
-.dash .il-stats .sens { background: linear-gradient(180deg, #8650ef, #7c3aed); color: #fff; }
-.dash .il-stats .sens dt, .il-stats .sens small { color: #fff; }
+.dash .il-stats .late { --c: #c8173f; }
+.dash .il-stats .warn { --c: #9a5a00; }
+.dash .il-stats .run { --c: #2357d6; }
+.dash .il-stats .sens { --c: #6d28d9; }
+.dash .il-stats .done { --c: #13804b; }
 @media (max-width: 760px) { .dash .il-stats { grid-template-columns: 1fr 1fr; } }
 .dash-cta { white-space: nowrap; flex: none; }
-.dash .il-stats .done { background: linear-gradient(180deg, #15894f, #14864f); color: #fff; }
-.dash .il-stats .done dt, .dash .il-stats .done small { color: #fff; }
 .tsk-who li { flex-wrap: wrap; align-items: center; }
 .tsk-who li > span:not(.dash-av) { flex: 1; }
 .tsk-who li > i { flex-basis: 100%; height: 5px; border-radius: 3px; background: #e3e6ec; overflow: hidden; }
@@ -108,8 +107,6 @@
 .rpt-ref b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
 .rpt-period { font-size: 14.5px; font-weight: 500; }
 .rpt-cards small { font-size: 12.5px; color: var(--muted); }
-.dash .il-stats .run { background: linear-gradient(180deg, #3172f2, #2563eb); color: #fff; }
-.dash .il-stats .run dt, .dash .il-stats .run small { color: #fff; }
 .pg .sh-empty svg { width: 28px; height: 28px; color: var(--muted); }
 .pg .dash-panel > .dash-pill { align-self: flex-start; }
 /* a short list of items with a time-left tag (Approvals, staff Tasks) */

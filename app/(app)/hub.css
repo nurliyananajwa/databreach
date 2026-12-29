@@ -82,12 +82,12 @@
 .hub-cta::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
 /* the page's key figures: small tiles on the right of the header */
 .hub-stats { flex: none; display: flex; gap: 8px; margin: 0; padding: 0; }
-.hub-stats > div { display: grid; gap: 2px; min-width: 112px; padding: 12px 16px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.hub-stats > div { display: grid; gap: 2px; min-width: 112px; padding: 12px 16px; border-radius: 16px; background: var(--tile-glass); box-shadow: var(--tile-edge); }
 .hub-stats dd { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1.1; color: inherit; letter-spacing: -.02em; }
 .hub-stats dd small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .hub-stats dt { order: 2; font-size: 13px; color: var(--muted); white-space: nowrap; }
-.hub-stats .warn { background: linear-gradient(180deg, #ffd660, #f2a516); color: #3d2600; } .hub-stats .warn dt, .hub-stats .warn dd small { color: #3d2600; }
-.hub-stats .hot { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; } .hub-stats .hot dt, .hub-stats .hot dd small { color: #fff; }
+.hub-stats .warn dd { color: #9a5a00; }
+.hub-stats .hot dd { color: #c8173f; }
 /* the 72-hour clock on inner pages: a tile with a row of hour dots */
 .hub-clock { flex: none; width: 260px; padding: 14px 16px; border-radius: 18px; background: var(--sheet); }
 .hub-clock small { display: block; font-size: 12px; color: var(--muted); }
