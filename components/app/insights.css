@@ -14,17 +14,17 @@
   background: linear-gradient(180deg, #3d43d300 30%, #4a3cd0 72%); }
 
 /* the glass disc with the page's icon, and a thin ring round it */
-.ins-art { position: relative; display: grid; place-items: center; width: 104px; height: 104px; margin-bottom: auto; border-radius: 50%;
+.ins-art { position: relative; flex: none; display: grid; place-items: center; width: 84px; height: 84px; margin: 4px 0 auto; border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #ffffff8c 0, #ffffff26 42%, #ffffff0f 70%);
   box-shadow: inset 0 1px 1px #ffffffb3, inset 0 -10px 22px #2a1f9a40, 0 18px 36px -14px #170c6b99;
   backdrop-filter: blur(6px); }
-.ins-art::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px solid #ffffff3d; }
+.ins-art::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 1px solid #ffffff3d; }
 .ins-art i { display: grid; place-items: center; color: #fff; }
-.ins-art svg { width: 40px; height: 40px; filter: drop-shadow(0 4px 8px #1b0f7a66); }
+.ins-art svg { width: 34px; height: 34px; filter: drop-shadow(0 4px 8px #1b0f7a66); }
 .ins-art.v0 { align-self: flex-end; margin-right: 18px; }
 .ins-art.v1 { align-self: center; }
-.ins-art.v2 { align-self: flex-end; width: 88px; height: 88px; margin-right: 52px; }
-.ins-art.v2 svg { width: 34px; height: 34px; }
+.ins-art.v2 { align-self: flex-end; width: 72px; height: 72px; margin-right: 52px; }
+.ins-art.v2 svg { width: 28px; height: 28px; }
 
 .ins-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ins-tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #ffffff24; box-shadow: inset 0 0 0 1px #ffffff40; font-size: 12.5px; font-weight: 600; color: #fff; }
@@ -41,7 +41,7 @@
 .ins-big { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.05; letter-spacing: -.025em; color: #fff; }
 .ins-big.long { font-size: 30px; }
 .ins-big.late { color: #ffd0da; }
-.ins-slide p { font-size: 13.5px; line-height: 1.45; color: #ffffffd9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ins-slide p { font-size: 13.5px; flex-shrink: 0; line-height: 1.45; color: #ffffffd9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ins-go { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: #ffffff66; text-underline-offset: 3px; }
 .ins-go::after { content: ""; position: absolute; inset: -6px -10px; }
 .ins-go:hover { text-decoration-color: #fff; }

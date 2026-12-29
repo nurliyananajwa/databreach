@@ -107,7 +107,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       : { big: d.noOwner ? `${d.noOwner} with no owner` : plural(d.sets, "data set"), late: d.noOwner > 0, urgent: d.noOwner > 0 ? 1 : 0,
           text: d.noOwner ? `Of ${plural(d.sets, "data set")}, ${d.noOwner === 1 ? "one has" : `${d.noOwner} have`} nobody responsible for it. Give each one an owner.` : `Where personal data is kept, and who owns it. ${d.fieldSensitive} sensitive ${d.fieldSensitive === 1 ? "field" : "fields"} listed.`, cta: "Open the data inventory" },
     "/notifications": { big: unread ? `${unread} unread` : "All read", urgent: (unread ?? 0) > 0 ? 2 : 0, text: unread ? "Reminders before each deadline and things that need you." : "Reminders before each deadline arrive here and on the bell.", cta: "Open notifications" },
-    "/report": { big: "72 h", text: "Tell us the moment a breach happens. Anyone can report, and the Commissioner must hear within 72 hours.", cta: "Report a breach" },
+    "/report": { big: "72 h", text: "Anyone can report. The Commissioner must hear within 72 hours.", cta: "Report a breach" },
     "/settings": { big: "Your profile", text: "Your details and how you sign in. Every change is written to the activity log.", cta: "Open settings" },
     "/approvals": { big: d.approvals ? `${d.approvals} waiting` : "Nothing waiting", urgent: d.approvals ? 3 : 0, late: d.approvals > 0,
       text: d.approvals ? "Commissioner notices or reports waiting for your approval." : "Commissioner notices and reports that need your approval arrive here.", cta: "Open approvals" },
