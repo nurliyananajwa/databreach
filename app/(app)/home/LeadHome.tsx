@@ -3,7 +3,8 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import { MENU } from "@/lib/roles";
-import { MonthsArea, StepColumns, Bars } from "./HomeCharts";
+import { BreachList, Gauge, KindColumns, type BreachRow } from "./HomeCharts";
+import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { timeLeft } from "@/lib/incidents";
@@ -90,22 +91,38 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const plain = features.filter((f) => !CHARTED.includes(f.href));
 
   // the figures behind the three charts
-  const byStep = [...BREACH_STEPS.map((x) => x.short), "Done"].map((label, k) => { const at = open.filter((i) => stepOf(i.status, i.noNotice, i.redo) === k); return { label, n: at.length, late: at.filter((i) => toneOf(i) === "late").length }; });
+  const SPAN: Record<string, number> = { commissioner_72h: 72 * H, subjects_7d: 168 * H, followup_30d: 720 * H };
+  const rowOf = (i: Inc): BreachRow => {
+    const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo), t = toneOf(i);
+    const ms = r ? new Date(r.due_at).getTime() - now : 0;
+    const hrs = Math.abs(ms) / H;
+    const short = r ? (hrs >= 48 ? `${Math.floor(hrs / 24)}d` : `${Math.max(1, Math.floor(hrs))}h`) : k >= 4 ? "✓" : "–";
+    const time = r ? timeLeft(r.due_at, now).text : k >= 4 ? "all notices sent" : i.noNotice ? "no notice needed" : "no time limit yet";
+    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : "All steps done", tone: t,
+      share: r ? 1 - ms / (SPAN[r.type] ?? 72 * H) : 0, short, time: time.charAt(0).toUpperCase() + time.slice(1) };
+  };
+  const SHOW = 4;
   const notices = d.record.onTime + d.record.late + d.record.overdue;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
 
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
-      <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open · nothing waiting"}</p>
-      <div className={`fp-chart obs-bystep${open.length ? "" : " empty"}`} data-empty="No open breaches" aria-label="Open incidents by step"><StepColumns steps={byStep} /></div>
+      <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open"}</p>
+      {open.length ? <BreachList rows={ranked.slice(0, SHOW).map(rowOf)} more={open.length - SHOW} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
-      <p className="fp-num"><b>{notices ? `${Math.floor((d.record.onTime / notices) * 100)}%` : "None"}</b>{notices ? ` sent within 72 hours · ${d.record.onTime} of ${notices}` : " due yet"}</p>
-      <Bars rows={[{ key: "ok", label: "Sent on time", n: d.record.onTime }, { key: "late", label: "Sent late", n: d.record.late }, { key: "over", label: "Overdue, not sent", n: d.record.overdue }]} />
+      <Gauge value={notices ? Math.floor((d.record.onTime / notices) * 100) : null} label={notices ? `${d.record.onTime} of ${notices} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"} />
+      <dl className="fp-trio">
+        <div><dt>On time</dt><dd>{d.record.onTime}</dd></div>
+        <div><dt>Late</dt><dd>{d.record.late}</dd></div>
+        <div className={d.record.overdue ? "late" : undefined}><dt>Overdue now</dt><dd>{d.record.overdue}</dd></div>
+      </dl>
     </>;
     return broke("months") ? <p className="lh-quiet">Couldn&apos;t load the months.</p> : <>
       <p className="fp-num"><b>{begun}</b>{` ${begun === 1 ? "breach" : "breaches"} in 6 months`}</p>
-      <div className={`fp-chart${begun ? "" : " empty"}`} data-empty="None in the last 6 months"><MonthsArea months={d.byMonth.map((m) => m.n)} labels={d.byMonth.map((m) => mon.format(new Date(m.month)))} /></div>
+      <div className={`fp-chart${begun ? "" : " empty"}`} data-empty="None in the last 6 months">
+        <KindColumns kinds={[...KIND_GROUPS]} months={d.byMonth.map((m, k) => ({ label: mon.format(new Date(m.month)), now: k === d.byMonth.length - 1, n: m.n, parts: KIND_GROUPS.map((g) => ({ key: g.key, n: m.kinds[g.key] })) }))} />
+      </div>
     </>;
   };
 

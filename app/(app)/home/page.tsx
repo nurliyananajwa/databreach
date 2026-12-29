@@ -1,5 +1,6 @@
 import { noNoticeIds } from "@/lib/steps";
 import { countUnread } from "@/lib/unread";
+import { KIND_GROUP, KIND_GROUPS, type KindGroup } from "@/lib/kinds";
 import { requirePage, type CurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import HomeView from "./HomeView";
@@ -47,7 +48,7 @@ async function load(me: CurrentUser) {
     // ones, so the 1,000-row limit of one request is not reached by old breaches).
     lead ? db.from("incident_data_sets").select("incident_id, data_set_id, incidents!inner(status)").neq("incidents.status", "closed") : Promise.resolve({ data: [] }),
     // For the small chart: when each breach of the last six months began (closed ones too).
-    lead ? db.from("incidents").select("aware_at").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
+    lead ? db.from("incidents").select("aware_at, incident_type").gte("aware_at", since.toISOString()) : Promise.resolve({ data: [] }),
     // For the Compliance Officer's Notifications box: unread alerts by the bell's rule (lib/unread.ts).
     me.role === "dp_lead" ? countUnread(db) : Promise.resolve(0),
     // For the Breach register box: every Commissioner deadline, to count notices sent on time, late, or overdue now.
@@ -66,7 +67,8 @@ async function load(me: CurrentUser) {
   const setRows = (sets.data ?? []) as unknown as { id: string; code: string; name: string; storage_location: string; approx_records: number | null; owner: { is_active: boolean } | null; data_fields: { is_sensitive: boolean }[] | null }[];
   // Breaches begun in each of the last six months, oldest first.
   const monthStarts = Array.from({ length: 6 }, (_, k) => { const m = new Date(since); m.setUTCMonth(since.getUTCMonth() + k); return m; });
-  const awareDates = ((months.data ?? []) as { aware_at: string | null }[]).map((r) => r.aware_at).filter((x): x is string => !!x).map((x) => new Date(x));
+  const begun = ((months.data ?? []) as { aware_at: string | null; incident_type: string | null }[]).filter((r) => !!r.aware_at).map((r) => ({ at: new Date(r.aware_at!), kind: KIND_GROUP[r.incident_type ?? ""] ?? "other" }));
+  const awareDates = begun.map((r) => r.at);
   return {
     failed,
     deadline: ((deadlines.data ?? []) as unknown as Deadline[])[0] ?? null,
@@ -97,7 +99,10 @@ async function load(me: CurrentUser) {
       late: rows.filter((r) => r.status === "missed").length,
       overdue: rows.filter((r) => r.status === "open" && !r.provisional && new Date(r.due_at).getTime() < Date.now()).length,
     }))((notices72.data ?? []) as { status: string; due_at: string; provisional: boolean }[]),
-    byMonth: monthStarts.map((m, k) => ({ month: m.toISOString(), n: awareDates.filter((d) => d >= m && (k === 5 || d < monthStarts[k + 1])).length })),
+    byMonth: monthStarts.map((m, k) => {
+      const inMonth = begun.filter((r) => r.at >= m && (k === 5 || r.at < monthStarts[k + 1]));
+      return { month: m.toISOString(), n: inMonth.length, kinds: Object.fromEntries(KIND_GROUPS.map((g) => [g.key, inMonth.filter((r) => r.kind === g.key).length])) as Record<KindGroup, number> };
+    }),
     // FR19: a data set nobody is responsible for (or whose owner has left).
     noOwner: setRows.filter((r) => !r.owner?.is_active).length,
     fieldTotal: fieldRows.length,

@@ -1,77 +1,90 @@
-// Home's charts: familiar kinds (soft area line, wide columns, horizontal
-// bars), each answering one plain question. One main colour (blue), rose only
-// for what is late. Every value is written on the chart, so there is no
-// y-axis or grid: each chart scales to its own largest value.
+// Home's charts, each saying something specific rather than drawing 1s and
+// 0s: the open breaches themselves with a small time ring each, one glass
+// gauge for notices sent within 72 hours, and breaches per month split by
+// kind. One main colour family; rose only for what is late.
 //
-// The charts fill whatever height their box has: the plot is positioned in
-// percentages, the line and area are an SVG stretched to it (strokes keep
-// their width), and every label and dot is HTML so nothing stretches.
+// Plots are laid out in percentages and every label is HTML, so the charts
+// fill the height of their box and nothing stretches.
 
 import "./home-charts.css";
+import type { RingTone } from "@/components/app/hub/ClockRing";
 
-/** How many breaches began each month: a soft area under a smooth line. */
-export function MonthsArea({ months, labels }: { months: number[]; labels: string[] }) {
-  const top = Math.max(1, ...months);
-  const last = months.length - 1;
-  const x = (k: number) => 5 + (k / Math.max(1, last)) * 90;
-  const y = (n: number) => 96 - (n / top) * 78; // headroom for the value labels
-  const line = months.reduce((p, n, k) => {
-    if (!k) return `M ${x(0)} ${y(n)}`;
-    const mx = (x(k - 1) + x(k)) / 2;
-    return `${p} C ${mx} ${y(months[k - 1])}, ${mx} ${y(n)}, ${x(k)} ${y(n)}`;
-  }, "");
+/** A small time ring: the arc is the share of the time limit used. */
+export function MiniRing({ share, tone, text }: { share: number; tone: RingTone; text: string }) {
+  const r = 17, c = 2 * Math.PI * r;
+  const f = tone === "late" || tone === "done" ? 1 : tone === "idle" ? 0 : Math.max(0.04, Math.min(1, share));
   return (
-    <div className="hc" role="img" aria-label={months.map((n, k) => `${labels[k]}: ${n}`).join(", ")}>
-      <div className="hc-plot">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="hc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#3d72e8" stopOpacity=".5" /><stop offset=".7" stopColor="#7fa2fb" stopOpacity=".16" /><stop offset="1" stopColor="#7fa2fb" stopOpacity="0" /></linearGradient></defs>
-          <path d={`${line} L ${x(last)} 100 L ${x(0)} 100 Z`} fill="url(#hc-area)" />
-          <path d={line} className="hc-line" vectorEffect="non-scaling-stroke" />
-        </svg>
-        {months.map((n, k) => (
-          <span key={k} className={`hc-pt${k === last ? " now" : ""}`} style={{ left: `${x(k)}%`, top: `${y(n)}%` }}>
-            {n > 0 && <b>{n}</b>}
-          </span>
+    <span className={`hc-ring ${tone}`} aria-hidden="true">
+      <svg viewBox="0 0 44 44">
+        <circle className="tr" cx="22" cy="22" r={r} />
+        {f > 0 && <circle className="ar" cx="22" cy="22" r={r} strokeDasharray={`${f * c} ${c}`} transform="rotate(-90 22 22)" />}
+      </svg>
+      <b>{text}</b>
+    </span>
+  );
+}
+
+export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string };
+/** The open breaches by name, most urgent first, each with its ring and step. */
+export function BreachList({ rows, more }: { rows: BreachRow[]; more: number }) {
+  return (
+    <div className="hc-list">
+      <ul>
+        {rows.map((r) => (
+          <li key={r.id} className={r.tone}>
+            <MiniRing share={r.share} tone={r.tone} text={r.short} />
+            <span className="hc-l-what"><span>{r.title}</span><small><b>{r.code}</b> · {r.step} · <em>{r.time}</em></small></span>
+          </li>
         ))}
-      </div>
-      <div className="hc-x">{labels.map((l, k) => <small key={k} className={k === last ? "now" : undefined} style={{ left: `${x(k)}%` }}>{l}</small>)}</div>
+      </ul>
+      {more > 0 ? <p className="hc-l-more">and {more} more open</p> : rows.length < 3 && <p className="hc-l-rest">Nothing else is open.</p>}
     </div>
   );
 }
 
-/** Where the open breaches are: a wide rounded column per step on a soft
- *  full-height track, rose for the late ones. */
-export function StepColumns({ steps }: { steps: { label: string; n: number; late: number }[] }) {
-  const top = Math.max(1, ...steps.map((s) => s.n));
+/** One glass half gauge: the share of notices sent within 72 hours. */
+export function Gauge({ value, label }: { value: number | null; label: string }) {
+  // a 180-degree arc from left to right, drawn as one path
+  const R = 80, cx = 100, cy = 96, len = Math.PI * R;
+  const arc = `M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`;
+  const f = value == null ? 0 : Math.max(0, Math.min(1, value / 100));
+  const a = Math.PI * (1 - f), tip = { x: cx + R * Math.cos(a), y: cy - R * Math.sin(a) };
   return (
-    <div className="hc hc-cols" role="img" aria-label={steps.map((s) => `${s.label}: ${s.n}${s.late ? `, ${s.late} late` : ""}`).join(", ")}>
+    <div className="hc-gauge" role="img" aria-label={label}>
+      <svg viewBox="0 0 200 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg-arc" x1="0" x2="1"><stop offset="0" stopColor="#7fa2fb" /><stop offset="1" stopColor="#2250c9" /></linearGradient>
+          <linearGradient id="hg-shine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".7" /><stop offset=".5" stopColor="#fff" stopOpacity="0" /></linearGradient>
+        </defs>
+        <path d={arc} className="hg-track" />
+        {f > 0 && <path d={arc} className="hg-arc" strokeDasharray={`${f * len} ${len}`} />}
+        <path d={arc} className="hg-shine" />
+        {f > 0 && <circle cx={tip.x} cy={tip.y} r="7.5" className="hg-tip" />}
+      </svg>
+      <span className="hc-g-c"><b>{value == null ? "None" : `${value}%`}</b><small>{value == null ? "no notice due yet" : "sent within 72 hours"}</small></span>
+    </div>
+  );
+}
+
+export type KindMonth = { label: string; now: boolean; n: number; parts: { key: string; n: number }[] };
+/** Breaches begun each month, each column split by kind. */
+export function KindColumns({ months, kinds }: { months: KindMonth[]; kinds: { key: string; label: string }[] }) {
+  const top = Math.max(1, ...months.map((m) => m.n));
+  const shown = kinds.filter((k) => months.some((m) => m.parts.some((p) => p.key === k.key && p.n > 0)));
+  return (
+    <div className="hc hc-kinds" role="img" aria-label={months.map((m) => `${m.label}: ${m.n}${m.n ? ` (${m.parts.filter((p) => p.n).map((p) => `${p.n} ${kinds.find((k) => k.key === p.key)?.label.toLowerCase()}`).join(", ")})` : ""}`).join("; ")}>
       <div className="hc-plot">
-        {steps.map((s) => (
-          <span key={s.label} className="hc-track">
-            <span className="hc-fill" style={{ height: s.n ? `${Math.max(14, (s.n / top) * 86)}%` : 0 }}>
-              <b className={s.n ? undefined : "zero"}>{s.n}</b>
-              {s.late > 0 && <i className="late" style={{ flexGrow: s.late }} />}
-              {s.n - s.late > 0 && <i className="ok" style={{ flexGrow: s.n - s.late }} />}
+        {months.map((m) => (
+          <span key={m.label} className="hc-k-col">
+            <span className={`hc-k-stack${m.n ? "" : " zero"}`} style={{ height: m.n ? `${(m.n / top) * 84}%` : 0 }}>
+              <b>{m.n}</b>
+              {m.parts.filter((p) => p.n > 0).map((p) => <i key={p.key} className={p.key} style={{ flexGrow: p.n }} />)}
             </span>
           </span>
         ))}
       </div>
-      <div className="hc-xs">{steps.map((s) => <small key={s.label}>{s.label}</small>)}</div>
+      <div className="hc-xs">{months.map((m) => <small key={m.label} className={m.now ? "now" : undefined}>{m.label}</small>)}</div>
+      {shown.length > 0 && <ul className="hc-k-key">{shown.map((k) => <li key={k.key}><i className={k.key} />{k.label}</li>)}</ul>}
     </div>
-  );
-}
-
-/** A few horizontal bars, one per row, longest = the largest value. */
-export function Bars({ rows }: { rows: { key: string; label: string; n: number }[] }) {
-  const max = Math.max(1, ...rows.map((r) => r.n));
-  return (
-    <ul className="hc-bars" role="img" aria-label={rows.map((r) => `${r.label}: ${r.n}`).join(", ")}>
-      {rows.map((r) => (
-        <li key={r.key}>
-          <span><small>{r.label}</small><b className={r.key === "over" && r.n ? "late" : undefined}>{r.n}</b></span>
-          <i aria-hidden="true"><i className={r.key} style={{ width: `${(r.n / max) * 100}%` }} /></i>
-        </li>
-      ))}
-    </ul>
   );
 }
