@@ -3,10 +3,11 @@ import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { stepOf } from "@/lib/steps";
 import {
-  decisionText, isOutOfDate, runningDeadline, timeLeft, STATUS_LABEL,
+  decisionText, isOutOfDate, ringOf, runningDeadline, timeLeft, STATUS_LABEL,
   type Deadline, type Decision, type IncidentType,
 } from "@/lib/incidents";
 import IncidentList, { type Row } from "./IncidentList";
+import { KIND_GROUP, KIND_GROUPS } from "@/lib/kinds";
 import "./list.css";
 
 export const generateMetadata = titleFor("/incidents", "Incidents");
@@ -56,11 +57,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       : { text: closed ? "Closed" : "No deadline", hot: false };
     const soon = Boolean(left && !left.overdue && new Date(running!.due_at).getTime() - now < 24 * 3.6e6);
     const tone: Row["tone"] = closed ? "calm" : left?.overdue || outOfDate ? "late" : soon ? "warn" : left ? "run" : decision ? "done" : "calm";
+    const step = stepOf(i.status, Boolean(decision && !decision.notify_commissioner), outOfDate ? (i.needs_reassessment ? 1 : 2) : undefined);
+    const ring = running ? ringOf(running, now) : { share: 0, short: closed || step >= 4 ? "✓" : "–" };
     return {
       row: {
         id: i.id, code: i.code, title: i.title, type: i.incident_type, status: STATUS_LABEL[i.status] ?? i.status,
-        by: who.get(i.reported_by) ?? "A former user", chip, tone,
-        step: stepOf(i.status, Boolean(decision && !decision.notify_commissioner), outOfDate ? (i.needs_reassessment ? 1 : 2) : undefined), reported: i.reported_at,
+        by: who.get(i.reported_by) ?? "A former user", chip, tone, ring,
+        step, reported: i.reported_at,
       } satisfies Row,
       closed, stage: i.status, overdue: Boolean(left?.overdue),
       sort: rank ? new Date(rank.due_at).getTime() : Number.MAX_SAFE_INTEGER,
@@ -77,10 +80,19 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     decided: open.filter((x) => ["decided", "notified", "follow_up"].includes(x.stage)).length,
   };
 
-  // Reported per month, last 6 months (open and closed), for the foot of the list.
-  const perMonth = all.reduce((m, x) => { const k = MONTH_KEY.format(new Date(x.row.reported)); return m.set(k, (m.get(k) ?? 0) + 1); }, new Map<string, number>());
-  const months = Array.from({ length: 6 }, (_, k) => { const d = new Date(now); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - 5 + k); return d; })
-    .map((d) => ({ label: MONTH_LABEL.format(d), n: perMonth.get(MONTH_KEY.format(d)) ?? 0 }));
+  // Reported per month, last 6 months (open and closed), split by kind, for the foot of the list.
+  const perMonth = new Map<string, Map<string, number>>();
+  for (const x of all) {
+    const k = MONTH_KEY.format(new Date(x.row.reported)), g = KIND_GROUP[x.row.type] ?? "other";
+    const m = perMonth.get(k) ?? new Map<string, number>(); m.set(g, (m.get(g) ?? 0) + 1); perMonth.set(k, m);
+  }
+  // Counted from the Malaysian date (UTC+8), so the newest column is this month in Kuala Lumpur.
+  const months = Array.from({ length: 6 }, (_, k) => { const d = new Date(now + 8 * 3.6e6); d.setUTCDate(15); d.setUTCMonth(d.getUTCMonth() - 5 + k); return d; })
+    .map((d, k) => {
+      const m = perMonth.get(MONTH_KEY.format(d));
+      const parts = KIND_GROUPS.map((g) => ({ key: g.key, n: m?.get(g.key) ?? 0 }));
+      return { label: MONTH_LABEL.format(d), now: k === 5, n: parts.reduce((a, p) => a + p.n, 0), parts };
+    });
 
   return (
     <main id="main" className="dash il">

@@ -57,6 +57,15 @@ export function timeLeft(dueAt: string, now: number) {
   return { overdue: ms < 0, text: ms < 0 ? `${span} overdue` : `${span} left` };
 }
 
+const H_MS = 3.6e6;
+const SPAN: Record<string, number> = { commissioner_72h: 72 * H_MS, subjects_7d: 168 * H_MS, followup_30d: 720 * H_MS };
+/** For a small time ring: the share of the time limit used (above 1 when
+ *  overdue), and a short label such as "21h" or "3d". */
+export function ringOf(d: { type: string; due_at: string }, now: number) {
+  const ms = new Date(d.due_at).getTime() - now, hrs = Math.abs(ms) / H_MS;
+  return { share: 1 - ms / (SPAN[d.type] ?? 72 * H_MS), short: hrs >= 48 ? `${Math.floor(hrs / 24)}d` : `${Math.max(1, Math.floor(hrs))}h` };
+}
+
 /** The open deadline that is due first. Provisional ones have not started. */
 export function runningDeadline<T extends Deadline>(deadlines: T[]): T | undefined {
   return deadlines.filter((d) => d.status === "open" && !d.provisional).sort((a, b) => a.due_at.localeCompare(b.due_at))[0];

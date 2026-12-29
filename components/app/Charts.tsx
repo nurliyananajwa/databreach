@@ -1,4 +1,4 @@
-// Home's charts, each saying something specific rather than drawing 1s and
+// The app's charts (Home first, then Incidents), each saying something specific rather than drawing 1s and
 // 0s: the open breaches themselves with a small time ring each, one glass
 // gauge for notices sent within 72 hours, and breaches per month split by
 // kind. One main colour family; rose only for what is late.
@@ -6,7 +6,7 @@
 // Plots are laid out in percentages and every label is HTML, so the charts
 // fill the height of their box and nothing stretches.
 
-import "./home-charts.css";
+import "./charts.css";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 
 /** A small time ring: the arc is the share of the time limit used. */
@@ -27,7 +27,7 @@ export function MiniRing({ share, tone, text }: { share: number; tone: RingTone;
 export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string };
 /** The open breaches by name, most urgent first, each with its ring and step.
  *  `rows` holds up to four; the box shows as many as fit its height (a
- *  container query in home-charts.css), and the "and N more" line that matches
+ *  container query in charts.css), and the "and N more" line that matches
  *  that number, so no row is ever cut off. */
 export function BreachList({ rows, total, lead }: { rows: BreachRow[]; total: number; lead?: string }) {
   return (

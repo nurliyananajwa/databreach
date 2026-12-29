@@ -7,26 +7,30 @@ import Pending from "@/components/app/hub/Pending";
 import Avatar from "@/components/app/Avatar";
 import { BREACH_STEPS } from "@/lib/steps";
 import { INCIDENT_TYPES, TYPE_LABEL, klDateTime, type IncidentType } from "@/lib/incidents";
+import { KindColumns, MiniRing, type KindMonth } from "@/components/app/Charts";
+import { KIND_GROUPS } from "@/lib/kinds";
 
 export type Row = {
   id: string; code: string; title: string; type: IncidentType; status: string; by: string;
   chip: { text: string; hot: boolean };
   /** the colour of the row: late, under a day, running, notified or decided, nothing running */
   tone: "late" | "warn" | "run" | "done" | "calm";
+  /** the small time ring: share of the running time limit used, and its short label */
+  ring: { share: number; short: string };
   /** 0 to 3, or 4 when all four steps are done */
   step: number; reported: string;
 };
 
-// The list as its own panel (urgent rows in solid colour), and beside it the
-// count of each type, which filters the list (the supervisor asked to see
+// The list as its own panel, in Home's language: each breach with a small time
+// ring, its step and its time left in colour (no coloured blocks). Beside it
+// the count of each type, which filters the list (the supervisor asked to see
 // incidents "by type and status"), and where the open ones are in the steps.
-export default function IncidentList({ rows, closedView, head, months }: { rows: Row[]; closedView: boolean; head: React.ReactNode; months: { label: string; n: number }[] }) {
+export default function IncidentList({ rows, closedView, head, months }: { rows: Row[]; closedView: boolean; head: React.ReactNode; months: KindMonth[] }) {
   const [type, setType] = useState<IncidentType | "">("");
   const shown = type ? rows.filter((r) => r.type === type) : rows;
   const counts = INCIDENT_TYPES.map((t) => ({ t, n: rows.filter((r) => r.type === t).length })).filter((c) => c.n > 0);
   const total = Math.max(1, rows.length);
   const bySteps = [...BREACH_STEPS.map((s) => s.short), "Done"].map((label, k) => ({ label, n: rows.filter((r) => Math.min(r.step, 4) === k).length }));
-  const stepMost = Math.max(1, ...bySteps.map((s) => s.n));
 
   return (
     <>
@@ -45,28 +49,24 @@ export default function IncidentList({ rows, closedView, head, months }: { rows:
             {shown.map((r) => (
               <li key={r.id} className={r.tone}>
                 <Link href={`/incidents/${r.id}`}>
-                  <span className="il-when"><b>{r.chip.text}</b><small>{r.code}</small></span>
+                  <MiniRing share={r.ring.share} tone={r.tone === "calm" ? (r.ring.short === "✓" ? "done" : "idle") : r.tone} text={r.ring.short} />
                   <span className="what">
                     <b>{r.title}</b>
-                    <small>{TYPE_LABEL[r.type]} · {r.status}</small>
+                    <small><code>{r.code}</code> · {TYPE_LABEL[r.type]} · {r.status}</small>
                   </span>
-                  <ol className="il-steps" aria-label={r.step >= 4 ? "All four steps done" : `Step ${r.step + 1} of 4: ${BREACH_STEPS[r.step].label}`}>
-                    {BREACH_STEPS.map((s, k) => <li key={s.short} className={k < r.step ? "done" : k === r.step ? "now" : undefined} title={s.label} />)}
-                  </ol>
-                  <span className="il-by"><Avatar name={r.by} /><span><small>Reported by</small>{r.by}<small>{klDateTime.format(new Date(r.reported))}</small></span></span>
+                  <span className="il-step">
+                    <ol className="il-steps" aria-hidden="true">
+                      {BREACH_STEPS.map((s, k) => <li key={s.short} className={k < r.step ? "done" : k === r.step ? "now" : undefined} />)}
+                    </ol>
+                    <small>{r.step >= 4 ? "All four steps done" : `Step ${r.step + 1} · ${BREACH_STEPS[r.step].short}`}</small>
+                  </span>
+                  <span className="il-time"><em>{r.chip.text}</em><small><Avatar name={r.by} />{r.by} · {klDateTime.format(new Date(r.reported))}</small></span>
                   <Pending />
                 </Link>
               </li>
             ))}
           </ul>
         )}
-        <div className="il-months" aria-label={`Reported in the last 6 months: ${months.map((m) => `${m.label} ${m.n}`).join(", ")}`}>
-          <p><b>{months.reduce((a, m) => a + m.n, 0)}</b> reported in the last 6 months, open and closed</p>
-          <ol>{months.map((m) => {
-            const top = Math.max(1, ...months.map((x) => x.n));
-            return <li key={m.label} className={m.n ? "on" : undefined}><span>{m.n || ""}</span><i style={{ height: `${6 + (m.n / top) * 44}px` }} /><small>{m.label}</small></li>;
-          })}</ol>
-        </div>
       </section>
 
       <div className="il-side">
@@ -86,13 +86,18 @@ export default function IncidentList({ rows, closedView, head, months }: { rows:
         {!closedView && (
           <section className="dash-panel" aria-labelledby="stp-h">
             <div className="dash-ph"><div><h2 id="stp-h">By step</h2><p>Where the open incidents are</p></div></div>
-            <div className="il-bars" aria-label={bySteps.map((s) => `${s.label}: ${s.n}`).join(", ")}>
+            <ol className="il-track" aria-label={bySteps.map((s) => `${s.label}: ${s.n}`).join(", ")}>
               {bySteps.map((s) => (
-                <div key={s.label} className={s.n ? "on" : undefined}><b>{s.n}</b><i style={{ height: `${8 + (s.n / stepMost) * 62}%` }} /><small>{s.label}</small></div>
+                <li key={s.label} className={s.n ? "on" : undefined}><b>{s.n}</b><i /><small>{s.label}</small></li>
               ))}
-            </div>
+            </ol>
           </section>
         )}
+        <section className="dash-panel il-months" aria-labelledby="mon-h">
+          <div className="dash-ph"><div><h2 id="mon-h">Reported</h2><p>Breaches reported each month, open and closed, by kind</p></div></div>
+          <p className="fp-num"><b>{months.reduce((a, m) => a + m.n, 0)}</b> in the last 6 months</p>
+          <KindColumns months={months} kinds={[...KIND_GROUPS]} />
+        </section>
       </div>
     </>
   );

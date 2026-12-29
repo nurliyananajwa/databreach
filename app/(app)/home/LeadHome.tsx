@@ -3,11 +3,11 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import type { RingTone } from "@/components/app/hub/ClockRing";
 import { MENU } from "@/lib/roles";
-import { BreachList, Gauge, KindColumns, type BreachRow } from "./HomeCharts";
+import { BreachList, Gauge, KindColumns, type BreachRow } from "@/components/app/Charts";
 import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
-import { timeLeft } from "@/lib/incidents";
+import { ringOf, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
 import type { HomeData } from "./page";
@@ -91,15 +91,12 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const plain = features.filter((f) => !CHARTED.includes(f.href));
 
   // the figures behind the three charts
-  const SPAN: Record<string, number> = { commissioner_72h: 72 * H, subjects_7d: 168 * H, followup_30d: 720 * H };
   const rowOf = (i: Inc): BreachRow => {
     const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo), t = toneOf(i);
-    const ms = r ? new Date(r.due_at).getTime() - now : 0;
-    const hrs = Math.abs(ms) / H;
-    const short = r ? (hrs >= 48 ? `${Math.floor(hrs / 24)}d` : `${Math.max(1, Math.floor(hrs))}h`) : k >= 4 ? "✓" : "–";
+    const ring = r ? ringOf(r, now) : { share: 0, short: k >= 4 ? "✓" : "–" };
     const time = r ? timeLeft(r.due_at, now).text : i.noNotice ? "no notice needed" : k >= 4 ? "all notices sent" : "no time limit running";
     return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,
-      share: r ? 1 - ms / (SPAN[r.type] ?? 72 * H) : 0, short, time: time.charAt(0).toUpperCase() + time.slice(1) };
+      share: ring.share, short: ring.short, time: time.charAt(0).toUpperCase() + time.slice(1) };
   };
   const SHOW = 4;
   // the breach in What to do next is not listed again (unless it is the only one)
