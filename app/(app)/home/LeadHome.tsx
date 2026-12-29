@@ -98,17 +98,19 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     const hrs = Math.abs(ms) / H;
     const short = r ? (hrs >= 48 ? `${Math.floor(hrs / 24)}d` : `${Math.max(1, Math.floor(hrs))}h`) : k >= 4 ? "✓" : "–";
     const time = r ? timeLeft(r.due_at, now).text : k >= 4 ? "all notices sent" : i.noNotice ? "no notice needed" : "no time limit yet";
-    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : "All steps done", tone: t,
+    return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,
       share: r ? 1 - ms / (SPAN[r.type] ?? 72 * H) : 0, short, time: time.charAt(0).toUpperCase() + time.slice(1) };
   };
   const SHOW = 4;
+  // the breach in What to do next is not listed again (unless it is the only one)
+  const rest = ranked.filter((i) => i.id !== focus?.id);
   const notices = d.record.onTime + d.record.late + d.record.overdue;
   const begun = d.byMonth.reduce((t, m) => t + m.n, 0);
 
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
       <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open"}</p>
-      {open.length ? <BreachList rows={ranked.slice(0, SHOW).map(rowOf)} more={open.length - SHOW} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
+      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} more={rest.length - SHOW} lead={focus && rest.length ? `Besides ${focus.code}, shown above` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
       <Gauge value={notices ? Math.floor((d.record.onTime / notices) * 100) : null} label={notices ? `${d.record.onTime} of ${notices} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"} />
@@ -131,8 +133,10 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
       {/* 1  What this is and who it is for */}
       <section className="dash-panel fp-hello" aria-labelledby="fx-h">
         <span className="fp-orb" aria-hidden="true"><Icon name="shield" /></span>
-        <p className="fp-hi">Welcome, {firstName(me.fullName)} · Compliance Officer</p>
-        <h1 id="fx-h">Handle personal data breaches within the PDPA time limits.</h1>
+        <div className="fp-says">
+          <p className="fp-hi">Welcome, {firstName(me.fullName)} · Compliance Officer</p>
+          <h1 id="fx-h">Handle personal data breaches within the PDPA time limits.</h1>
+        </div>
         <p className="fp-for">For Malaysian small businesses: know where personal data is kept, report a breach fast and tell the Commissioner within 72 hours.</p>
       </section>
 
@@ -144,7 +148,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
         </div>
         {broke("incidents", "deadlines") ? <p className="lh-quiet">Couldn&apos;t load the open breaches. Refresh the page to try again.</p> : focus ? <>
           <div className="fp-what">
-            <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : "All four steps done"}</small>
+            <small><b>{focus.code}</b> · {step < 4 ? `Step ${step + 1} of 4 · ${BREACH_STEPS[step].short}` : run ? `All four steps done · ${KIND[run.type]} still due` : "All four steps done"}</small>
             <p>{focus.title}</p>
             <ol className="fp-steps" aria-label="The four steps">
               {BREACH_STEPS.map((x, k) => <li key={x.short} className={k < step ? "done" : k === step ? "now" : undefined}><i aria-hidden="true" />{x.short}<span className="sr-only">{k < step ? ", done" : k === step ? ", current step" : ""}</span></li>)}

@@ -36,38 +36,39 @@
 .hub:has(main.lh) .dash-cta { border-radius: var(--r-ctl); }
 
 /* ---- layout: hello + next on top, then every page as boxes ---- */
-.fp { grid-template-rows: auto minmax(0, 1fr); height: max(720px, calc(100svh - 106px)); }
+.fp { grid-template-rows: auto auto minmax(0, 1fr); height: max(720px, calc(100svh - 106px)); }
 .lh-quiet { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .lh-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 500; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .lh-link svg { width: 14px; height: 14px; }
 .lh-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---- 1  what it is and who it is for, beside a glass orb ---- */
-.hub:has(main.lh) .fp-hello { grid-column: 1 / 6; position: relative; justify-content: center; padding: 26px 30px;
-  background: radial-gradient(circle 220px at calc(100% - 40px) 0, #ffffffd9 0, #d6e0ff80 55%, #a9bdff00 100%), linear-gradient(140deg, #ffffffcc 0%, #ffffff80 60%, #dfe7ffa6 100%); }
-.fp-orb { position: absolute; top: 24px; right: 26px; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; color: #fff;
+/* ---- 1  what it is and who it is for: one slim strip with a glass orb ---- */
+.hub:has(main.lh) .fp-hello { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; padding: 16px 26px;
+  background: radial-gradient(circle 200px at 60px 50%, #ffffffd9 0, #d6e0ff66 55%, #a9bdff00 100%), linear-gradient(110deg, #ffffffcc 0%, #ffffff80 60%, #dfe7ffa6 100%); }
+.fp-orb { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff;
   background: radial-gradient(circle at 34% 28%, #ffffff 0, #d9e4ff 14%, #7fa2fb 52%, #2f63de 100%);
-  box-shadow: inset -6px -10px 18px #1f48b866, inset 4px 6px 10px #ffffffa6, 0 16px 30px -10px #2f63de8c, 0 0 0 6px #ffffff59; }
-.fp-orb svg { width: 32px; height: 32px; filter: drop-shadow(0 1px 2px #1f48b866); }
-.fp-hi { font-size: 14px; color: var(--muted); }
-.fp-hello h1 { max-width: calc(100% - 96px); margin: 8px 0 0; font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
-.fp-for { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  box-shadow: inset -5px -8px 14px #1f48b866, inset 3px 5px 8px #ffffffa6, 0 12px 24px -10px #2f63de8c, 0 0 0 5px #ffffff59; }
+.fp-orb svg { width: 25px; height: 25px; filter: drop-shadow(0 1px 2px #1f48b866); }
+.fp-says { flex: 1; min-width: 0; }
+.fp-hi { font-size: 13.5px; color: var(--muted); }
+.fp-hello h1 { margin: 3px 0 0; font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
+.fp-for { flex: 0 1 430px; padding-left: 20px; border-left: 1px solid #7a84a333; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 
 /* ---- 2  what to do next: the one strong block on the page ----
    blue while there is time (or none running), rose once a limit has passed,
    deep amber under 24 hours; white text stays at 4.5:1 on every stop */
-.hub:has(main.lh) .fp-next { grid-column: 6 / -1; padding: 20px 26px 22px; color: #fff;
+.hub:has(main.lh) .fp-next { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head head" "what row"; column-gap: 40px; padding: 18px 28px 22px; color: #fff;
   --tone-a: #2250c9; --tone-b: #3768dc;
   background: radial-gradient(120% 90% at 0% 0%, #ffffff2e 0, #ffffff00 55%), linear-gradient(130deg, var(--tone-a), var(--tone-b));
   box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #1a3fa333, 0 24px 44px -22px var(--tone-a); }
 .hub:has(main.lh) .fp-next.late { --tone-a: #b8113a; --tone-b: #d6234c; }
 .hub:has(main.lh) .fp-next.warn { --tone-a: #8f4a00; --tone-b: #a85a00; }
-.fp-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.fp-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fp-head h2, .fp-all h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .fp-next .fp-head h2 { color: #ffffffcc; }
 .fp-next .lh-link { color: #fff; }
 .fp-next .lh-quiet { color: #ffffffd9; }
-.fp-what { margin-top: 10px; }
+.fp-what { grid-area: what; margin-top: 8px; }
 .fp-what small { font-size: 13.5px; color: #ffffffd9; }
 .fp-what small b { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; }
 .fp-what p { margin-top: 4px; font-size: 20px; font-weight: 500; line-height: 1.35; color: #fff; }
@@ -78,7 +79,7 @@
 .fp-steps li.done i { background: #fff; }
 .fp-steps li.now { color: #fff; font-weight: 600; }
 .fp-steps li.now i { background: linear-gradient(90deg, #fff 0 40%, #ffffff59 40%); box-shadow: 0 0 0 2px #ffffff8c; }
-.fp-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 14px; }
+.fp-row { grid-area: row; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; padding-top: 14px; }
 .fp-time b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
 .fp-time small { display: block; margin-top: 3px; font-size: 13px; color: #ffffffd9; }
 .fp-calm { max-width: 460px; font-size: 14px; line-height: 1.5; color: #ffffffe6; }
@@ -136,16 +137,19 @@
 /* narrower screens */
 @media (max-width: 1180px) {
   .fp { height: auto; }
-  .hub:has(main.lh) :is(.fp-hello, .fp-next) { grid-column: 1 / -1; }
+  .hub:has(main.lh) .fp-next { grid-template-columns: 1fr; grid-template-areas: "head" "what" "row"; }
+  .fp-row { justify-content: space-between; }
+  .hub:has(main.lh) .fp-hello { flex-wrap: wrap; }
+  .fp-for { flex-basis: 100%; padding-left: 0; border-left: 0; }
   .fp-all > ul { grid-template-rows: none; grid-auto-rows: auto; }
   .fp-all > ul > li, .fp-all > ul > li.big:nth-child(n) { grid-column: span 10; }
   .fp-all > ul > li.big .fp-box { min-height: 290px; }
 }
 @media (max-width: 760px) {
-  .hub:has(main.lh) .fp-hello { padding: 22px 20px; }
-  .fp-orb { width: 56px; height: 56px; top: 18px; right: 18px; }
-  .fp-orb svg { width: 24px; height: 24px; }
-  .fp-hello h1 { font-size: 23px; max-width: calc(100% - 66px); }
+  .hub:has(main.lh) .fp-hello { padding: 18px 20px; align-items: flex-start; }
+  .fp-orb { width: 46px; height: 46px; }
+  .fp-orb svg { width: 21px; height: 21px; }
+  .fp-hello h1 { font-size: 21px; }
   .hub:has(main.lh) .fp-next { padding: 18px 20px; }
   .fp-row { flex-direction: column; align-items: stretch; gap: 14px; }
   .fp-next .dash-cta { justify-content: center; }

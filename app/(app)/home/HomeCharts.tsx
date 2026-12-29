@@ -26,9 +26,10 @@ export function MiniRing({ share, tone, text }: { share: number; tone: RingTone;
 
 export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string };
 /** The open breaches by name, most urgent first, each with its ring and step. */
-export function BreachList({ rows, more }: { rows: BreachRow[]; more: number }) {
+export function BreachList({ rows, more, lead }: { rows: BreachRow[]; more: number; lead?: string }) {
   return (
     <div className="hc-list">
+      {lead && <p className="hc-l-cap">{lead}</p>}
       <ul>
         {rows.map((r) => (
           <li key={r.id} className={r.tone}>
@@ -75,9 +76,9 @@ export function KindColumns({ months, kinds }: { months: KindMonth[]; kinds: { k
     <div className="hc hc-kinds" role="img" aria-label={months.map((m) => `${m.label}: ${m.n}${m.n ? ` (${m.parts.filter((p) => p.n).map((p) => `${p.n} ${kinds.find((k) => k.key === p.key)?.label.toLowerCase()}`).join(", ")})` : ""}`).join("; ")}>
       <div className="hc-plot">
         {months.map((m) => (
-          <span key={m.label} className="hc-k-col">
+          <span key={m.label} className={`hc-k-col${m.n ? "" : " zero"}`}>
             <span className={`hc-k-stack${m.n ? "" : " zero"}`} style={{ height: m.n ? `${(m.n / top) * 84}%` : 0 }}>
-              <b>{m.n}</b>
+              {m.n > 0 && <b>{m.n}</b>}
               {m.parts.filter((p) => p.n > 0).map((p) => <i key={p.key} className={p.key} style={{ flexGrow: p.n }} />)}
             </span>
           </span>

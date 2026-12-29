@@ -28,6 +28,7 @@
 .hc-l-what em { font-style: normal; font-weight: 600; color: #2357d6; }
 .hc-list li.warn em { color: #9a5a00; } .hc-list li.late em { color: #c8173f; }
 .hc-list li:is(.idle, .done) em { color: var(--muted); font-weight: 500; }
+.hc-l-cap { font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
 .hc-l-rest { flex: 1; display: grid; place-items: center; min-height: 40px; border-top: 1px dashed #7a84a333; font-size: 13.5px; color: var(--muted); }
 .hc-l-more { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: #2357d6; }
 
@@ -52,7 +53,8 @@
 .hc-k-stack i:last-of-type { border-radius: 7px 7px 0 0; }
 .hc-k-stack i:first-of-type { border-radius: 0 0 3px 3px; }
 .hc-k-stack i:only-of-type { border-radius: 7px 7px 3px 3px; }
-.hc-k-stack.zero b { bottom: 4px; color: var(--muted); font-weight: 500; }
+/* a month with none: just a short faint mark on the baseline */
+.hc-k-col.zero::before { inset: auto auto 0 50%; height: 4px; width: 18px; border-radius: 2px; background: #7a84a333; }
 .hc-k-stack b { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .hc-kinds i.mistake { background: linear-gradient(180deg, #6f97f7, #2f63de); }
 .hc-kinds i.lost { background: linear-gradient(180deg, #b48cf5, #7a32d6); }
