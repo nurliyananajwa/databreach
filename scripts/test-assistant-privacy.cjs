@@ -120,6 +120,28 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
     console.log(`      (${during.length} requests while chatting, ${sent.filter((r) => !r.console).length} in all)`);
     await ctx.close();
 
+    // ---- 2b. The "Tell me what happened" bar on Home: handed to the assistant in this tab's memory only ----
+    {
+      const BAR_WORD = "Rambutanbhd", TYPED_ONLY = "axolotldraft", { ctx: c, page: p, sent: s, errors: e } = await person("staff"), n = received.length, bar = p.getByLabel(/Tell the AI assistant what happened/);
+      await p.goto(`${APP}/home`); await p.waitForLoadState("networkidle"); const tour = p.getByText("Skip tour"); await tour.waitFor({ timeout: 3000 }).then(() => tour.click()).catch(() => {}); const from = s.length;
+      // typed and then left: the ordinary link to the form must not carry it either
+      await bar.fill(`draft ${TYPED_ONLY}`); await p.getByRole("link", { name: "Or fill in the form yourself" }).click(); await p.waitForURL("**/report"); await p.waitForTimeout(800);
+      ok("Home bar: text typed but not sent goes nowhere", await p.locator(".ast-me").count() === 0);
+      await p.goto(`${APP}/home`); await p.waitForLoadState("networkidle");
+      await bar.pressSequentially(`I sent the payroll records to the wrong client at ${BAR_WORD}`); await bar.press("Enter"); await p.waitForURL("**/report"); await p.locator(".ast-me").first().waitFor(); await p.locator(".ast-wait").waitFor({ state: "detached" }); await p.waitForTimeout(1500);
+      const talk = await p.getByRole("region", { name: /AI assistant/ }).innerText();
+      ok("Home bar: the assistant gets the text, once, and answers it", talk.split(BAR_WORD).length === 2 && await p.locator(".ast-me").count() === 1 && /Sent to the wrong person/.test(talk), talk);
+      const w = [BAR_WORD, TYPED_ONLY]; await p.screenshot({ path: `${OUT}/2b-from-home.png` });
+      ok("Home bar: the browser sent none of it", s.length > from && has(s, w).length === 0, JSON.stringify(has(s, w)).slice(0, 400));
+      ok("Home bar: none of it reached the database or the app's server log", has(received.slice(n).map((r) => ({ ...r, headers: "" })), w).length === 0 && !w.some((x) => appLog.includes(x)));
+      const k = await stored(c, p); ok("Home bar: none of it is kept in the browser (storage, databases, cache, cookies, address, history)", !w.some((x) => k.includes(x)), k.slice(0, 400));
+      await p.goBack(); await p.waitForURL("**/home"); await p.waitForTimeout(500); const again = await bar.inputValue(); await p.goForward(); await p.waitForURL("**/report"); await p.waitForTimeout(800);
+      ok("Home bar: going back and forward does not send it again", again === "" && await p.locator(".ast-me").count() === 0, `bar: "${again}", messages: ${await p.locator(".ast-me").count()}`);
+      await p.goto(`${APP}/home`); await bar.fill(`again ${BAR_WORD}`); await bar.press("Enter"); await p.waitForURL("**/report"); await p.locator(".ast-me").first().waitFor(); await p.reload(); await p.waitForLoadState("networkidle"); await p.waitForTimeout(500);
+      ok("Home bar: after a reload it is gone", !(await p.locator("body").innerText()).includes(BAR_WORD));
+      ok("Home bar: no errors on the page", e.length === 0, e.join("\n")); await c.close();
+    }
+
     // ---- 3. The other roles: the same form, by hand, without the assistant ----
     for (const role of ["dp_lead", "manager"]) {
       const { ctx: c, page: p, sent: s, errors: e } = await person(role), n = received.length;
