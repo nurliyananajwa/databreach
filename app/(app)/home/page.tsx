@@ -19,6 +19,8 @@ type RawIncident = {
 const newest = (i: RawIncident) => [...(i.decisions ?? [])].sort((a, b) => b.decided_at.localeCompare(a.decided_at))[0];
 const earliest = (xs?: (string | null)[]) => (xs ?? []).filter((x): x is string => !!x).sort()[0] ?? null;
 
+const KL_OFFSET = 8 * 3600 * 1000;
+
 type Deadline = { due_at: string; incidents: { id: string; code: string; title: string; status: string; aware_at: string; deadlines: ClockDeadline[] } | null };
 
 async function load(me: CurrentUser) {
@@ -26,7 +28,11 @@ async function load(me: CurrentUser) {
   const lead = me.role !== "staff";
   // Names, for the initials beside what each person did (RLS: lead roles only).
   const names = me.role !== "staff" ? db.from("profiles").select("id, full_name") : Promise.resolve({ data: [] });
-  const since = new Date(); since.setUTCMonth(since.getUTCMonth() - 5, 1); since.setUTCHours(0, 0, 0, 0);
+  // The last six months by Malaysian time (UTC+8, no daylight saving), as
+  // Reports counts them: each month starts at 00:00 on the 1st in Kuala Lumpur.
+  const klNow = new Date(Date.now() + KL_OFFSET);
+  const monthStarts = Array.from({ length: 6 }, (_, k) => new Date(Date.UTC(klNow.getUTCFullYear(), klNow.getUTCMonth() - 5 + k, 1) - KL_OFFSET));
+  const since = monthStarts[0];
   const [deadlines, incidents, sets, fields, tasks, approvals, people, invites, alerts, audit, mySteps, links, months, unreadCount, notices72] = await Promise.all([
     lead
       ? db.from("deadlines").select("due_at, incidents(id, code, title, status, aware_at, deadlines(type, due_at, status, provisional, met_at))").eq("type", "commissioner_72h").eq("status", "open").order("due_at").limit(1)
@@ -66,7 +72,6 @@ async function load(me: CurrentUser) {
   const fieldRows = (fields.data ?? []) as { is_sensitive: boolean }[];
   const setRows = (sets.data ?? []) as unknown as { id: string; code: string; name: string; storage_location: string; approx_records: number | null; owner: { is_active: boolean } | null; data_fields: { is_sensitive: boolean }[] | null }[];
   // Breaches begun in each of the last six months, oldest first.
-  const monthStarts = Array.from({ length: 6 }, (_, k) => { const m = new Date(since); m.setUTCMonth(since.getUTCMonth() + k); return m; });
   const begun = ((months.data ?? []) as { aware_at: string | null; incident_type: string | null }[]).filter((r) => !!r.aware_at).map((r) => ({ at: new Date(r.aware_at!), kind: KIND_GROUP[r.incident_type ?? ""] ?? "other" }));
   const awareDates = begun.map((r) => r.at);
   return {

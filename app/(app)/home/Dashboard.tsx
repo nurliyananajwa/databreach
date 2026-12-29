@@ -21,7 +21,7 @@ import type { HomeData } from "./page";
 const H = 3.6e6;
 const kl = new Intl.DateTimeFormat("en-MY", { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
 const nf = new Intl.NumberFormat("en-MY");
-const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "UTC" });
+const mon = new Intl.DateTimeFormat("en-MY", { month: "short", timeZone: "Asia/Kuala_Lumpur" });
 const KIND: Record<string, string> = { commissioner_72h: "Commissioner", subjects_7d: "People affected", followup_30d: "Further information" };
 const RULES = [
   { a: "72 h", b: "Tell the Commissioner", l: "From when the business becomes aware" },

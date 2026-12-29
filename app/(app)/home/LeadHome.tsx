@@ -97,7 +97,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     const ms = r ? new Date(r.due_at).getTime() - now : 0;
     const hrs = Math.abs(ms) / H;
     const short = r ? (hrs >= 48 ? `${Math.floor(hrs / 24)}d` : `${Math.max(1, Math.floor(hrs))}h`) : k >= 4 ? "✓" : "–";
-    const time = r ? timeLeft(r.due_at, now).text : k >= 4 ? "all notices sent" : i.noNotice ? "no notice needed" : "no time limit yet";
+    const time = r ? timeLeft(r.due_at, now).text : i.noNotice ? "no notice needed" : k >= 4 ? "all notices sent" : "no time limit running";
     return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,
       share: r ? 1 - ms / (SPAN[r.type] ?? 72 * H) : 0, short, time: time.charAt(0).toUpperCase() + time.slice(1) };
   };
@@ -110,7 +110,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
       <p className="fp-num"><b>{open.length}</b>{open.length ? <> open{lateOpen ? <> · <em>{lateOpen} overdue</em></> : null}</> : " open"}</p>
-      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} more={rest.length - SHOW} lead={focus && rest.length ? `Besides ${focus.code}, shown above` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
+      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? `Besides ${focus.code}, shown above` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
       <Gauge value={notices ? Math.floor((d.record.onTime / notices) * 100) : null} label={notices ? `${d.record.onTime} of ${notices} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"} />

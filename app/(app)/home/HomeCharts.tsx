@@ -25,8 +25,11 @@ export function MiniRing({ share, tone, text }: { share: number; tone: RingTone;
 }
 
 export type BreachRow = { id: string; code: string; title: string; step: string; tone: RingTone; share: number; short: string; time: string };
-/** The open breaches by name, most urgent first, each with its ring and step. */
-export function BreachList({ rows, more, lead }: { rows: BreachRow[]; more: number; lead?: string }) {
+/** The open breaches by name, most urgent first, each with its ring and step.
+ *  `rows` holds up to four; the box shows as many as fit its height (a
+ *  container query in home-charts.css), and the "and N more" line that matches
+ *  that number, so no row is ever cut off. */
+export function BreachList({ rows, total, lead }: { rows: BreachRow[]; total: number; lead?: string }) {
   return (
     <div className="hc-list">
       {lead && <p className="hc-l-cap">{lead}</p>}
@@ -38,7 +41,8 @@ export function BreachList({ rows, more, lead }: { rows: BreachRow[]; more: numb
           </li>
         ))}
       </ul>
-      {more > 0 ? <p className="hc-l-more">and {more} more open</p> : rows.length < 3 && <p className="hc-l-rest">Nothing else is open.</p>}
+      {rows.map((_, k) => total > k + 1 && <p key={k} className="hc-l-more" data-shown={k + 1}>and {total - k - 1} more open</p>)}
+      {total < 3 && <p className="hc-l-rest">Nothing else is open.</p>}
     </div>
   );
 }

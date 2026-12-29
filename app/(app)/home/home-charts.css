@@ -7,30 +7,41 @@
 .hc-xs small.now { color: var(--ink); font-weight: 600; }
 
 /* ---- small time ring ---- */
-.hc-ring { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+.hc-ring { position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #eef2fb 70%); box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px #1a224066; }
 .hc-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hc-ring .tr { fill: none; stroke: #7a84a32b; stroke-width: 4; }
 .hc-ring .ar { fill: none; stroke: #2f63de; stroke-width: 4; stroke-linecap: round; }
 .hc-ring.warn .ar { stroke: #c27200; } .hc-ring.late .ar { stroke: #e11d48; } .hc-ring.done .ar { stroke: #7fa2fb; }
-.hc-ring b { position: relative; font-size: 12px; font-weight: 700; color: #2357d6; font-variant-numeric: tabular-nums; }
+.hc-ring b { position: relative; font-size: 11.5px; font-weight: 700; color: #2357d6; font-variant-numeric: tabular-nums; }
 .hc-ring.warn b { color: #9a5a00; } .hc-ring.late b { color: #c8173f; } .hc-ring.idle b, .hc-ring.done b { color: var(--ink-2); }
 
 /* ---- the open breaches, by name ---- */
 .hc-list { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 10px; }
 .hc-list ul { display: flex; flex-direction: column; }
-.hc-list li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid #7a84a31f; }
+.hc-list li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #7a84a31f; }
 .hc-list li:first-child { border-top: 0; }
 .hc-l-what { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.hc-l-what small { font-size: 12.5px; color: var(--muted); }
+.hc-l-what small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
 .hc-l-what small b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
-.hc-l-what > span { overflow: hidden; font-size: 14.5px; font-weight: 500; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
+.hc-l-what > span { overflow: hidden; font-size: 14.5px; line-height: 1.3; font-weight: 500; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
 .hc-l-what em { font-style: normal; font-weight: 600; color: #2357d6; }
 .hc-list li.warn em { color: #9a5a00; } .hc-list li.late em { color: #c8173f; }
 .hc-list li:is(.idle, .done) em { color: var(--muted); font-weight: 500; }
 .hc-l-cap { font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
 .hc-l-rest { flex: 1; display: grid; place-items: center; min-height: 40px; border-top: 1px dashed #7a84a333; font-size: 13.5px; color: var(--muted); }
-.hc-l-more { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 500; color: #2357d6; }
+.hc-l-more { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 500; color: #2357d6; }
+/* "and N more" matches the rows shown: four by default (the box grows with
+   them on narrow screens); on a wide screen the page has a fixed height, so
+   the list is a size container and keeps only the rows that fit. Rows need
+   51 px each, the caption 20 px and this line 25 px. */
+.hc-l-more:not([data-shown="4"]) { display: none; }
+@media (min-width: 1181px) {
+  .hc-list { container: hcl / size; }
+  @container hcl (max-height: 247.5px) { .hc-list li:nth-child(n+4) { display: none; } .hc-l-more[data-shown="4"] { display: none; } .hc-l-more[data-shown="3"] { display: block; } }
+  @container hcl (max-height: 196.5px) { .hc-list li:nth-child(n+3) { display: none; } .hc-l-more[data-shown="3"] { display: none; } .hc-l-more[data-shown="2"] { display: block; } }
+  @container hcl (max-height: 145.5px) { .hc-list li:nth-child(n+2) { display: none; } .hc-l-more[data-shown="2"] { display: none; } .hc-l-more[data-shown="1"] { display: block; } }
+}
 
 /* ---- glass half gauge ---- */
 .hc-gauge { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; margin-top: 8px; }
@@ -48,8 +59,12 @@
 .hc-k-col { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
 /* a soft full-height track behind each month, so quiet months still read */
 .hc-k-col::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 34px; max-width: 100%; transform: translateX(-50%); border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #7a84a308, #7a84a31c); }
-.hc-k-stack { position: relative; display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 34px; }
-.hc-k-stack i { min-height: 5px; }
+/* Each kind's share of the column is exact: no gaps or minimum heights (they
+   made small months equal stripes); a thin light line on top of each part
+   separates it from the one above without taking space. */
+.hc-k-stack { position: relative; display: flex; flex-direction: column-reverse; width: 100%; max-width: 34px; min-height: 4px; }
+.hc-k-stack i { flex-basis: 0; min-height: 0; }
+.hc-k-stack i + i { box-shadow: inset 0 -1.5px 0 #ffffffd9; }
 .hc-k-stack i:last-of-type { border-radius: 7px 7px 0 0; }
 .hc-k-stack i:first-of-type { border-radius: 0 0 3px 3px; }
 .hc-k-stack i:only-of-type { border-radius: 7px 7px 3px 3px; }
