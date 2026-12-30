@@ -20,6 +20,7 @@
 
   /* accent: links, buttons, the current item (white text on it: 4.6:1) */
   --accent: #2f6bff;
+  --accent-ink: #2357d6;        /* accent as text: 4.5:1 on tinted glass too */
   --accent-hover: #1f55e6;
   --accent-light: #8fb0ff;
   --accent-line: #c7d6ff;       /* underlines, faint outlines */

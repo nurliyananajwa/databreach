@@ -24,7 +24,7 @@
 .auth-input input { width: 100%; min-width: 0; min-height: 46px; background: transparent; outline: none; font-size: 16px; color: var(--ink); }
 .auth-input input::placeholder { color: #9aa0ab; }
 .auth-input + label { margin-top: 14px; }
-.auth-reveal { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); }
+.auth-reveal { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-ink); }
 .auth-secondary { margin-top: 0; width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); font-weight: 600; cursor: pointer; transition: background .2s; }
 .auth-secondary:hover { background: #e8eaef; }
 .auth-deck { display: grid; align-items: center; width: min(100%, 400px); position: relative; }
