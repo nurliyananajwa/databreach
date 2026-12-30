@@ -1,5 +1,6 @@
 // Reports (Sprint 5): incidents by type, stage and month for a chosen period.
 // Built from breach_register(), so the numbers always match the register.
+import { KIND_GROUP, KIND_GROUPS, type KindGroup } from "./kinds";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL, type IncidentType } from "./incidents";
 import { isUndecided, toldLate, type RegisterRow } from "./register";
 
@@ -60,6 +61,8 @@ export function impactEstimate(rows: RegisterRow[]) {
 export function summarise(rows: RegisterRow[], f: ReportFilters) {
   const ms = months(f.from, f.to);
   const byMonth = ms.map((k) => rows.filter((r) => klMonth(r.aware_at) === k).length);
+  // each month split by kind of breach, for the same columns as Home
+  const byMonthKind = ms.map((k) => { const inM = rows.filter((r) => klMonth(r.aware_at) === k); return Object.fromEntries(KIND_GROUPS.map((g) => [g.key, inM.filter((r) => (KIND_GROUP[r.incident_type] ?? "other") === g.key).length])) as Record<KindGroup, number>; });
   const byType = INCIDENT_TYPES.map((t) => ({ type: t, label: TYPE_LABEL[t], n: rows.filter((r) => r.incident_type === t).length }));
   const byStage = STAGES.map((s) => ({ stage: s, label: STATUS_LABEL[s], n: rows.filter((r) => r.status === s).length }));
   // the "type and status" table the supervisor asked for
@@ -68,7 +71,7 @@ export function summarise(rows: RegisterRow[], f: ReportFilters) {
   const needed = rows.filter((r) => r.decision_current && r.decision !== "Register only");
   const told = rows.filter((r) => r.commissioner_sent_at);
   return {
-    months: ms, byMonth, byType, byStage, matrix,
+    months: ms, byMonth, byMonthKind, byType, byStage, matrix,
     total: rows.length,
     open: rows.filter((r) => r.status !== "closed").length,
     ...impactEstimate(rows),

@@ -1,4 +1,4 @@
-import { BREACH_STEPS, noNoticeIds, stepOf } from "@/lib/steps";
+import { BREACH_STEPS, noNoticeIds, staffNow, stepOf } from "@/lib/steps";
 import Link from "next/link";
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -9,25 +9,17 @@ import { TYPE_LABEL, type IncidentType } from "@/lib/incidents";
 export const generateMetadata = titleFor("/my-reports", "My reports");
 
 const kl = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kuala_Lumpur" });
-// What each stage means for the person who reported it.
-// What the reporter is told at each status (the steps themselves come from lib/steps).
-const NOW: Record<string, string> = {
-  reported: "The Compliance Officer is confirming what data was exposed",
-  assessing: "The Compliance Officer is assessing the harm",
-  decided: "A decision is recorded. Anyone who must be told is being notified",
-  notified: "The Commissioner has been told. Anyone else who must be told comes next",
-  follow_up: "Everyone who had to be told has been told",
-  closed: "Closed. Nothing more to do",
-};
-
-type Row = { id: string; code: string; title: string; status: string; incident_type: IncidentType; reported_at: string };
+// What the reporter is told comes from lib/steps (staffNow), the same sentence as on Home.
+type Row = { id: string; code: string; title: string; status: string; incident_type: IncidentType; reported_at: string; needs_reassessment: boolean };
+// Staff can't read decisions: a breach whose facts changed is back at Assess (as on Home).
+const stepFor = (r: Row, noNotice: Set<string>) => stepOf(r.status, noNotice.has(r.id), r.needs_reassessment ? 1 : undefined);
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const db = await createClient();
   const [me, sp] = await Promise.all([requirePage("/my-reports"), searchParams]);
   // Only your own reports (RLS also allows nothing else for Staff).
   const [{ data }, steps] = await Promise.all([
-    db.from("incidents").select("id, code, title, status, incident_type, reported_at")
+    db.from("incidents").select("id, code, title, status, incident_type, reported_at, needs_reassessment")
       .eq("reported_by", me.id).order("reported_at", { ascending: false }),
     db.rpc("my_report_steps"),
   ]);
@@ -38,8 +30,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
   const closed = rows.filter((r) => r.status === "closed");
   const shown = closedView ? closed : open;
 
-  const byStep = BREACH_STEPS.map((st, k) => ({ ...st, n: open.filter((r) => stepOf(r.status, noNotice.has(r.id)) === k).length }));
-  const last = rows[0];
+  // the four steps, and a fifth row for reports past Notify that are still being finished
+  const byStep = [...BREACH_STEPS.map((st, k) => ({ short: `${k + 1}. ${st.short}`, label: st.label as string, n: open.filter((r) => stepFor(r, noNotice) === k).length })),
+    { short: "Finishing", label: "Notices sent or not needed; closing soon", n: open.filter((r) => stepFor(r, noNotice) >= 4).length }];
+  // the newest report, whatever order the rows came in
+  const last = rows.reduce<Row | undefined>((m, r) => (!m || r.reported_at > m.reported_at ? r : m), undefined);
 
   return (
     <main id="main" className="dash pg mr-pg">
@@ -64,7 +59,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
         ) : (
           <ul className="mr-list">
             {shown.map((r) => {
-              const at = stepOf(r.status, noNotice.has(r.id));
+              const at = stepFor(r, noNotice);
               return (
                 <li key={r.id}>
                   <div className="mr-head">
@@ -75,7 +70,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
                   <ol className="dash-steps" aria-label={at < 4 ? `Step ${at + 1} of 4: ${BREACH_STEPS[at].label}` : "All four steps done"}>
                     {BREACH_STEPS.map((s, i) => <li key={s.short} className={i < at ? "done" : i === at ? "now" : undefined}><i />{s.short}</li>)}
                   </ol>
-                  <p className="mr-now">{r.status === "decided" && noNotice.has(r.id) ? "Decided: nobody needs to be told" : NOW[r.status] ?? NOW.reported}.</p>
+                  <p className="mr-now">{staffNow(at, r.status === "closed", noNotice.has(r.id))}</p>
                   <small>Reported {kl.format(new Date(r.reported_at))}</small>
                 </li>
               );
@@ -87,7 +82,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
         <section className="dash-panel" aria-labelledby="st-h">
           <div className="dash-ph"><div><h2 id="st-h">Where they are</h2><p>Your reports in progress, by step</p></div></div>
           <ol className="mr-steps-side">
-            {byStep.map((st, k) => <li key={st.short} className={st.n ? "on" : undefined}><b>{st.n}</b><span><b>{k + 1}. {st.short}</b><small>{st.label}</small></span></li>)}
+            {byStep.map((st) => <li key={st.short} className={st.n ? "on" : undefined}><b>{st.n}</b><span><b>{st.short}</b><small>{st.label}</small></span></li>)}
           </ol>
         </section>
         <section className="dash-panel" aria-labelledby="mr-why">

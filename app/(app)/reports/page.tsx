@@ -5,7 +5,8 @@ import SaveReport from "./SaveReport";
 import { REPORT_STATUS, periodLong, type SavedReport } from "@/lib/saved-reports";
 import { createClient } from "@/lib/supabase/server";
 import Icon from "@/components/app/hub/icons";
-import BarChart from "@/components/app/BarChart";
+import { KindColumns } from "@/components/app/Charts";
+import { KIND_GROUPS } from "@/lib/kinds";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
 import { decisionShort, isUndecided, toldLate, type RegisterRow } from "@/lib/register";
 import { STAGES, filterText, inReport, monthLabel, readReportFilters, reportQuery, summarise } from "@/lib/reports";
@@ -73,9 +74,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           {s.total === 0 ? (
             <div className="sh-empty"><Icon name="chart" /><b>No incidents in this report</b><p>Choose a longer period, or another type or stage.</p></div>
           ) : <>
-            <section className="rpt-tile" aria-labelledby="m-h">
-              <h2 id="m-h">Incidents by month<small>by the month the business became aware</small></h2>
-              <BarChart title="Incidents by month" labels={s.months.map((m) => monthLabel(m, many))} values={s.byMonth} height={200} />
+            <section className="rpt-tile rpt-months" aria-labelledby="m-h">
+              <h2 id="m-h">Incidents by month<small>by the month the business became aware, split by kind</small></h2>
+              <div className="rpt-kinds">
+                <KindColumns kinds={[...KIND_GROUPS]} months={s.months.map((m, k) => ({ label: monthLabel(m, many), now: k === s.months.length - 1, n: s.byMonth[k], parts: KIND_GROUPS.map((g) => ({ key: g.key, n: s.byMonthKind[k][g.key] })) }))} />
+              </div>
             </section>
 
             <div className="rpt-two">

@@ -9,6 +9,7 @@
   --frame: #eceef2;
   --panel: #f6f7f9; /* solid: for rings and edges drawn in the panel colour */
   --tile: #ffffffc4;
+  --bar: linear-gradient(90deg, #7fa2fb, #2f63de); /* every progress bar's fill */
   --edge: #d9dce1;
   --ink: #15171c;
   --ink-2: #4a505c;
