@@ -19,8 +19,9 @@
 
 /* ---- the open breaches, by name ---- */
 .hc-list { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 10px; }
-.hc-list ul { display: flex; flex-direction: column; }
-.hc-list li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #7a84a31f; }
+.hc-list ul { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.hc-list li { flex: 1 1 auto; max-height: 104px; display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #7a84a31f; }
+/* with few rows each one takes a share of the box, so the box is never a quarter empty */
 .hc-list li:first-child { border-top: 0; }
 .hc-l-what { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .hc-l-what small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
@@ -83,4 +84,7 @@
 .hc-kinds i.other { background: linear-gradient(180deg, #a3abbb, #6b7385); }
 .hc-k-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
 .hc-k-key li { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.hc-k-key li b { font-weight: 600; color: var(--ink); }
+/* a month with none still says 0, so a quiet half year reads as a figure, not a gap */
+.hc-k-col.zero > small { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .hc-k-key li i { width: 10px; height: 10px; border-radius: 3px; }
