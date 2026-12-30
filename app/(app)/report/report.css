@@ -36,8 +36,9 @@
 .rep-sent p { margin: 0; max-width: 56ch; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
 .rep-sent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .rep-side { position: sticky; top: 92px; align-self: start; }
-.rep-next { display: grid; gap: 8px; }
-.rep-next li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.rep-next { display: grid; }
+.rep-next li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid #7a84a31f; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.rep-next li:first-child { border-top: 0; padding-top: 2px; }
 .rep-next b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eaf0ff; color: #1d4fd7; font-size: 13px; }
 .rep-calm .dash-ph { margin: 0; }
 @media (max-width: 1180px) { .rep-side { position: static; } }

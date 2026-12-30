@@ -82,7 +82,7 @@
 .hub-cta::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
 /* the page's key figures: small tiles on the right of the header */
 .hub-stats { flex: none; display: flex; gap: 8px; margin: 0; padding: 0; }
-.hub-stats > div { display: grid; gap: 2px; min-width: 112px; padding: 12px 16px; border-radius: 16px; background: var(--tile-glass); box-shadow: var(--tile-edge); }
+.hub-stats > div { display: grid; gap: 2px; min-width: 112px; padding: 12px 16px; }
 .hub-stats dd { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; line-height: 1.1; color: inherit; letter-spacing: -.02em; }
 .hub-stats dd small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .hub-stats dt { order: 2; font-size: 13px; color: var(--muted); white-space: nowrap; }
@@ -463,7 +463,7 @@
 .inc-hot { color: var(--coral-text); font-weight: 600; }
 .inc-good { color: #1c6b3a; font-weight: 600; }
 .inc-chip { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.5; border-radius: 20px; padding: 3px 11px; white-space: nowrap; background: var(--sheet); color: var(--ink-2); }
-.inc-chip.hot { background: linear-gradient(180deg, #e3294d, #e11d48); color: #fff; }
+.inc-chip.hot { background: #fde8ed; color: #b3123a; }
 .inc-filter { margin-top: 14px; }
 .inc-types { margin: 8px 0 0; }
 .inc-types div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
@@ -544,7 +544,7 @@
 .inc-log small, .inc-run summary small { font-size: 12px; color: var(--muted); }
 .inc-run { border-top: 1px solid var(--line); padding: 10px 0; }
 .inc-run summary { cursor: pointer; font-size: 14px; }
-.inc-chip.good { background: linear-gradient(180deg, #15894f, #14864f); color: #fff; }
+.inc-chip.good { background: #e3f5ea; color: #11713f; }
 .inc-chip.blue { background: var(--accent-soft); color: var(--accent-hover); }
 
 /* Breach register (Sprint 4) */
@@ -666,9 +666,9 @@
 .tsk-msg { grid-column: 1 / -1; }
 .tsk-msg:empty { display: none; }
 .tsk-edit { margin: 0; flex: 1; }
-.tsk-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
-.tsk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
-.tsk-list li.is-late { box-shadow: var(--tile-shadow), inset 3px 0 0 #e11d48; }
+.tsk-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.tsk-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #7a84a31f; }
+.tsk-list li:first-child { border-top: 0; }
 .tsk-list li.is-done .tsk-text { opacity: .6; }
 .tsk-list li.is-done .tsk-text b { text-decoration: line-through; }
 .tsk-text { flex: 1; min-width: 0; display: grid; gap: 2px; }

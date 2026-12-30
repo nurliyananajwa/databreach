@@ -144,7 +144,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     : null;
   const chartOf = (href: string) => {
     if (href === "/incidents") return broke("incidents") ? <p className="lh-quiet">Couldn&apos;t load the open breaches.</p> : <>
-      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? `Besides ${focus.code}, shown above${rest.length <= 2 ? `: ${rest.length === 1 ? "the only other one" : "the only other two"}` : ""}` : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
+      {open.length ? <BreachList rows={(rest.length ? rest : ranked).slice(0, SHOW).map(rowOf)} total={(rest.length ? rest : ranked).length} lead={focus && rest.length ? "Other open breaches" : "The only open breach"} /> : <p className="fp-none">No open breaches. Nothing is waiting.</p>}
     </>;
     if (href === "/register") return broke("notices72") ? <p className="lh-quiet">Couldn&apos;t load the notices.</p> : <>
       <Gauge value={notices ? Math.floor((d.record.onTime / notices) * 100) : null} label={notices ? `${d.record.onTime} of ${notices} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"} />

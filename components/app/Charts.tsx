@@ -89,11 +89,12 @@ export function KindColumns({ months, kinds }: { months: KindMonth[]; kinds: { k
               {m.n > 0 && <b>{m.n}</b>}
               {m.parts.filter((p) => p.n > 0).map((p) => <i key={p.key} className={p.key} style={{ flexGrow: p.n }} />)}
             </span>
+            {m.n === 0 && <small aria-hidden="true">0</small>}
           </span>
         ))}
       </div>
       <div className="hc-xs">{months.map((m) => <small key={m.label} className={m.now ? "now" : undefined}>{m.label}</small>)}</div>
-      {shown.length > 0 && <ul className="hc-k-key">{shown.map((k) => <li key={k.key}><i className={k.key} />{k.label}</li>)}</ul>}
+      {shown.length > 0 && <ul className="hc-k-key">{shown.map((k) => <li key={k.key}><i className={k.key} />{k.label}<b>{months.reduce((t, m) => t + (m.parts.find((p) => p.key === k.key)?.n ?? 0), 0)}</b></li>)}</ul>}
     </div>
   );
 }

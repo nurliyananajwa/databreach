@@ -31,7 +31,7 @@
 
 /* My reports: rows between thin lines, each with its steps as a track */
 .sh2-reports { flex: 1; display: flex; flex-direction: column; margin-top: 10px; min-height: 0; }
-.sh2-reports > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 0; border-top: 1px solid #7a84a31f; }
+.sh2-reports > li { flex: 1 1 auto; max-height: 132px; align-content: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 0; border-top: 1px solid #7a84a31f; }
 .sh2-reports > li:first-child { border-top: 0; }
 .sh2-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .sh2-what > span { overflow: hidden; font-size: 14.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); }
@@ -52,12 +52,12 @@
 /* After you report: the ring, then the three time limits */
 .sh2-after { cursor: default; }
 .sh2-after:hover { transform: none; }
-.sh2-clock { flex: 1; display: grid; place-items: center; min-height: 0; }
-.sh2-rules { display: grid; margin-top: 6px; }
-.sh2-rules > div { display: grid; gap: 1px; padding: 7px 0; border-top: 1px solid #7a84a31f; }
-.sh2-rules dt { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.sh2-rules dt span { flex: none; width: 56px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); }
-.sh2-rules dd { margin-left: 64px; font-size: 12.5px; color: var(--muted); }
+.sh2-rules { flex: 1; display: flex; flex-direction: column; margin-top: 10px; }
+.sh2-rules > div { flex: 1 1 auto; max-height: 96px; display: grid; align-content: center; gap: 2px; padding: 8px 0; border-top: 1px solid #7a84a31f; }
+.sh2-rules > div:first-child { border-top: 0; }
+.sh2-rules dt { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.sh2-rules dt span { flex: none; width: 72px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: #2250c9; }
+.sh2-rules dd { margin-left: 80px; font-size: 12.5px; color: var(--muted); }
 
 /* My tasks: the first two, the overdue one in rose words */
 .sh2-tasklist { flex: 1; display: flex; flex-direction: column; margin-top: 8px; }
@@ -87,6 +87,7 @@
 .sh2-ready:hover { transform: none; }
 .sh2-readylist { flex: 1; align-content: center; }
 .sh2-readylist dt { font-weight: 500; }
+.sh2-readylist dt span { width: 56px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .sh2-ready-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #2357d6; text-decoration: none; }
 .sh2-ready-go:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sh2-ready-go:focus-visible { outline: 2px solid #2f63de; outline-offset: 2px; }

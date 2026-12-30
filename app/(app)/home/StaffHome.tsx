@@ -7,7 +7,6 @@ import Link from "next/link";
 import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import Pending from "@/components/app/hub/Pending";
-import ClockRing from "@/components/app/hub/ClockRing";
 import Insights, { type Slide } from "@/components/app/Insights";
 import { BREACH_STEPS, stepOf } from "@/lib/steps";
 import { firstName } from "@/lib/names";
@@ -44,7 +43,7 @@ const NOW = [
   "The Compliance Officer is assessing the harm.",
   "The Compliance Officer is deciding who must be told.",
   "The notices are being sent.",
-  "Done. Anyone else who must be told has been told.",
+  "Notices sent. The Compliance Officer is finishing the follow-up.",
 ];
 
 export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
@@ -104,9 +103,6 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
             <i aria-hidden="true" className="sky"><Icon name="clock" /></i>
             <span><b id="af-h">After you report</b><span>What the law asks of the business, and when.</span></span>
           </span>
-          <div className="sh2-clock">
-            <ClockRing tone="idle" used={0} big="72 h" small="the legal limit" size={112} label="Breaches must reach the Commissioner within 72 hours" />
-          </div>
           <dl className="sh2-rules">
             {AFTER.map((r) => <div key={r.a}><dt><span>{r.a}</span>{r.b}</dt><dd>{r.l}</dd></div>)}
           </dl>
@@ -124,7 +120,7 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
                 const k = stepOf(i.status, i.noNotice, i.redo);
                 return (
                   <li key={i.id} className={k >= 4 ? "done" : undefined}>
-                    <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))}</small><small className="sh2-now">{k >= 4 && i.noNotice ? "Done. The assessment found no one must be told." : NOW[Math.min(k, 4)]}</small></span>
+                    <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))}</small><small className="sh2-now">{k >= 4 && i.noNotice ? "No one must be told. The Compliance Officer will close it." : NOW[Math.min(k, 4)]}</small></span>
                     <ol className="sh2-track" aria-hidden="true">{BREACH_STEPS.map((st, n) => <li key={st.short} className={n < k ? "done" : n === k ? "now" : undefined}><i />{st.short}</li>)}</ol>
                   </li>
                 );
