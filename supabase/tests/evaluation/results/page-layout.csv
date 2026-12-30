@@ -1,10 +1,10 @@
 page,who,check,expected,actual,result
 Layout,Staff,"/home at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,/home: text too faint on its background,none,"h2. ""What to do next"" 4.10; small. ""An email, letter or file went to the wro"" 4.10; small. ""A laptop, phone, USB stick or paper file"" 4.10; small. ""Left on a printer, shared by mistake"" 4.10",FAIL
+Layout,Staff,/home: text too faint on its background,none,none,PASS
 Layout,Compliance Officer,"/home at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Compliance Officer,/home: text too faint on its background,none,"h2. ""What to do next"" 4.10; li.done ""Confirm, done"" 3.42; li. ""Decide"" 3.42; li. ""Notify"" 3.42; dt. ""72 hCommissioner"" 4.10",FAIL
+Layout,Compliance Officer,/home: text too faint on its background,none,"small. ""Starts when the Commissioner is told"" 3.75",FAIL
 Layout,Manager,"/home at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,/home: text too faint on its background,none,"h2. ""What to do next"" 4.10; li.done ""Confirm, done"" 3.42; li.done ""Assess, done"" 3.42; li.done ""Decide, done"" 3.42; dt. ""72 hCommissioner"" 4.10",FAIL
+Layout,Manager,/home: text too faint on its background,none,"small. ""Starts when the Commissioner is told"" 3.75",FAIL
 Layout,Staff,"/home at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/home at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/home at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
@@ -23,21 +23,21 @@ Layout,Staff,"/report at 1366 wide: sideways scroll, text cut off","0, none","0,
 Layout,Staff,"/report at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/incidents: text too faint on its background,none,none,PASS
-Layout,Staff,"/report at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents: text too faint on its background,none,none,PASS
+Layout,Staff,"/report at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/report at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Compliance Officer,"/incidents at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Compliance Officer,"/incidents at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,/my-reports: text too faint on its background,none,none,PASS
 Layout,Compliance Officer,"/incidents at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/my-reports at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/my-reports at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
@@ -53,9 +53,9 @@ Layout,Staff,"/my-reports?view=closed at 1366 wide: sideways scroll, text cut of
 Layout,Compliance Officer,"/incidents?view=closed at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents?view=closed at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports?view=closed at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Compliance Officer,"/incidents?view=closed at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports?view=closed at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents?view=closed at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents?view=closed at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/my-reports?view=closed at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents?view=closed at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents?view=closed at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
@@ -70,93 +70,93 @@ Layout,Compliance Officer,"/incidents/(notified) at 1280 wide: sideways scroll, 
 Layout,Staff,"/tasks at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/tasks at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents/(notified) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified) at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents/(notified): text too faint on its background,none,none,PASS
-Layout,Compliance Officer,"/incidents/(notified) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified) at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/notifications at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,/notifications: text too faint on its background,none,none,PASS
+Layout,Manager,"/incidents/(notified) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/incidents/(notified)?tab=notices: text too faint on its background,none,none,PASS
+Layout,Manager,"/incidents/(notified) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/notifications at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/notifications at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/notifications at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/notifications at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/notifications at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/notifications at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/notifications at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=notices at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents/(notified)?tab=notices: text too faint on its background,none,none,PASS
-Layout,Compliance Officer,"/incidents/(notified)?tab=notices at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=notices at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=notices at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/settings at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,/settings: text too faint on its background,none,none,PASS
-Layout,Manager,"/incidents/(notified)?tab=notices at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/settings at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=notices at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=notices at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/incidents/(notified)?tab=tasks: text too faint on its background,none,none,PASS
+Layout,Staff,"/settings at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=notices at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Staff,"/settings at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/settings at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Staff,"/settings at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=notices at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/settings at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Staff,"/settings at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=tasks at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents/(notified)?tab=tasks: text too faint on its background,none,none,PASS
-Layout,Compliance Officer,"/incidents/(notified)?tab=tasks at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=tasks at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=tasks at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=tasks at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=tasks at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=history at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/incidents/(notified)?tab=history: text too faint on its background,none,none,PASS
+Layout,Manager,"/incidents/(notified)?tab=tasks at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=history at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=tasks at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=history at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(notified)?tab=history at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents/(notified)?tab=history at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=history at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents/(notified)?tab=history: text too faint on its background,none,none,PASS
-Layout,Compliance Officer,"/incidents/(notified)?tab=history at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(notified)?tab=history at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=history at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=history at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(notified)?tab=history at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(new) at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/incidents/(new): text too faint on its background,none,"b. ""INC-018"" 4.23",FAIL
+Layout,Manager,"/incidents/(notified)?tab=history at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=history at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(new) at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(notified)?tab=history at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(new) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/incidents/(new) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/incidents/(new) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(new) at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/incidents/(new): text too faint on its background,none,"b. ""INC-018"" 4.23",FAIL
-Layout,Compliance Officer,"/incidents/(new) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(new) at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/incidents/(new) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(new) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/incidents/(new) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/inventory: text too faint on its background,none,none,PASS
+Layout,Manager,"/incidents/(new) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/incidents/(new) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/inventory at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,/inventory: text too faint on its background,none,none,PASS
 Layout,Compliance Officer,"/inventory at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/inventory at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,/inventory: text too faint on its background,none,none,PASS
 Layout,Manager,"/inventory at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/inventory at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/inventory at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/inventory at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory/(data set) at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/inventory/(data set): text too faint on its background,none,"summary. ""What do the categories mean?"" 4.44",FAIL
+Layout,Manager,"/inventory at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/inventory at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory/(data set) at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/inventory at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory/(data set) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/inventory/(data set) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/inventory/(data set) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/inventory/(data set) at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/inventory/(data set): text too faint on its background,none,none,PASS
-Layout,Compliance Officer,"/inventory/(data set) at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/inventory/(data set) at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/inventory/(data set) at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/inventory/(data set) at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
@@ -169,8 +169,8 @@ Layout,Compliance Officer,"/register at 1366 wide: sideways scroll, text cut off
 Layout,Manager,"/register at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/register at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/register at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/register at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/register at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Manager,"/register at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/register at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/register at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/reports at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
@@ -192,11 +192,23 @@ Layout,Manager,"/reports?from=2024-01&to=2026-12 at 1280 wide: sideways scroll, 
 Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,/reports?from=2024-01&to=2026-12: text too faint on its background,none,none,PASS
 Layout,Manager,"/reports?from=2024-01&to=2026-12 at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Manager,"/reports?from=2024-01&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","368, none",FAIL
+Layout,Manager,"/reports?from=2024-01&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","0, ""19"" runs into ""15""; ""15"" runs into ""13""; ""13"" runs into ""14""; ""14"" runs into ""21""; ""21"" runs into ""18""",FAIL
 Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 1280 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 1190 wide: sideways scroll, text cut off","0, none","0, none",PASS
-Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","368, none",FAIL
+Layout,Compliance Officer,"/reports?from=2024-01&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","0, ""19"" runs into ""15""; ""15"" runs into ""13""; ""13"" runs into ""14""; ""14"" runs into ""21""; ""21"" runs into ""18""",FAIL
+Layout,Manager,"/reports?from=2025-06&to=2026-12 at 1440 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Manager,/reports?from=2025-06&to=2026-12: text too faint on its background,none,none,PASS
+Layout,Compliance Officer,"/reports?from=2025-06&to=2026-12 at 1440 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Compliance Officer,/reports?from=2025-06&to=2026-12: text too faint on its background,none,none,PASS
+Layout,Manager,"/reports?from=2025-06&to=2026-12 at 1366 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Manager,"/reports?from=2025-06&to=2026-12 at 1280 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Manager,"/reports?from=2025-06&to=2026-12 at 1190 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Manager,"/reports?from=2025-06&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
+Layout,Compliance Officer,"/reports?from=2025-06&to=2026-12 at 1366 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Compliance Officer,"/reports?from=2025-06&to=2026-12 at 1280 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Compliance Officer,"/reports?from=2025-06&to=2026-12 at 1190 wide: sideways scroll, text cut off","0, none","0, ""Dec 2025"" runs into ""Jan 2026""",FAIL
+Layout,Compliance Officer,"/reports?from=2025-06&to=2026-12 at 390 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,"/tasks at 1440 wide: sideways scroll, text cut off","0, none","0, none",PASS
 Layout,Manager,/tasks: text too faint on its background,none,none,PASS
 Layout,Manager,"/tasks at 1366 wide: sideways scroll, text cut off","0, none","0, none",PASS
