@@ -4,7 +4,7 @@ export const BREACH_STEPS = [
   { short: "Confirm", label: "Confirm what was exposed" },
   { short: "Assess", label: "Assess the harm" },
   { short: "Decide", label: "Record the decision" },
-  { short: "Notify", label: "Notify" },
+  { short: "Notify", label: "Send the notices" },
 ] as const;
 
 // Which step an incident is on, from its status: 0 to 3, or 4 when all four are done.
@@ -34,5 +34,19 @@ function baseStep(status: string, noNotice: boolean): number {
     case "assessing": return 1;
     case "decided": return noNotice ? 4 : 3;
     default: return 4; // notified, follow_up, closed
+  }
+}
+
+// What the person who reported a breach is told about it, in plain words: one
+// sentence for Staff Home and My reports, from the step it is on (stepOf, with
+// noNotice and redo already applied) and whether it is closed.
+export function staffNow(step: number, closed: boolean, noNotice: boolean): string {
+  if (closed) return "Closed. Nothing more to do.";
+  switch (step) {
+    case 0: return "The Compliance Officer is checking what was exposed.";
+    case 1: return "The Compliance Officer is assessing the harm.";
+    case 2: return "The Compliance Officer is deciding who must be told.";
+    case 3: return "The notices are being sent.";
+    default: return noNotice ? "No one must be told. The Compliance Officer will close it." : "Notices sent. The Compliance Officer is finishing the follow-up.";
   }
 }

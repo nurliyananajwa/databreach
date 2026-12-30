@@ -1,28 +1,30 @@
 /* Reports: filters, figures and charts in the main panel; saved reports and
-   how each incident was decided beside it. Each chart sits on a white tile. */
+   how each incident was decided beside it. The parts of the main panel are
+   divided by thin lines, as on Home (no tiles inside the panel); the
+   filters stay a white form. */
 .rpt-pg .dash-ph > .dash-pill { flex: none; }
 .rpt-pg .rpt-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 16px 0 0; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
 .rpt-pg .rpt-filters .inv-field { flex: 1 1 150px; width: auto; }
 .rpt-pg .rpt-filters .hub-btn { margin-top: 0; }
 .rpt-pg .reg-note { margin: 8px 2px 14px; }
-.rpt-tile { margin-top: 12px; padding: 16px 18px 18px; border-radius: 16px; background: var(--tile); box-shadow: var(--tile-shadow); min-width: 0; }
+.rpt-tile { margin-top: 18px; padding-top: 16px; border-top: 1px solid #7a84a326; min-width: 0; }
+/* the monthly columns, as on Home: by kind, a 0 on quiet months */
+.rpt-kinds { display: flex; height: 240px; margin-top: 14px; }
+.rpt-kinds .hc { flex: 1; }
 .rpt-tile h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 18px; font-weight: 500; }
 .rpt-tile h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
-.rpt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.rpt-two > .rpt-tile { margin-top: 12px; }
+.rpt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.rpt-two > .rpt-tile { margin-top: 18px; }
 .rpt-bars { display: grid; gap: 12px; margin-top: 14px; }
 .rpt-bars > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; font-size: 14px; }
 .rpt-bars dd { font-weight: 600; white-space: nowrap; }
-.rpt-bars i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: #e9ecf1; overflow: hidden; }
-.rpt-bars i b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2563eb, #6f9bff); }
+.rpt-bars i { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: #7a84a326; overflow: hidden; }
+.rpt-bars i b { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
 .rpt-stages { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
 .rpt-stages li { display: grid; grid-template-columns: 82px 1fr 24px; align-items: center; gap: 10px; }
 .rpt-stages b { text-align: right; font-weight: 600; }
-.rpt-track { height: 10px; border-radius: 5px; background: #e9ecf1; overflow: hidden; }
-.rpt-track i { display: block; height: 100%; border-radius: inherit; background: #c4cad6; }
-.rpt-stages .wait i { background: linear-gradient(90deg, #f2a516, #ffd660); }
-.rpt-stages .run i { background: linear-gradient(90deg, #2563eb, #6f9bff); }
-.rpt-stages .done i { background: linear-gradient(90deg, #14864f, #4fc58a); }
+.rpt-track { height: 6px; border-radius: 99px; background: #7a84a326; overflow: hidden; }
+.rpt-track i { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
 .rpt-stages .zero { color: var(--muted); }
 .rpt-scroll { overflow-x: auto; margin-top: 10px; }
 .rpt-matrix { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -44,7 +46,7 @@
 .rpt-told .pg-tag { height: 20px; margin-top: 2px; }
 .rpt-empty { margin-top: 12px; }
 
-.rpt-saved .rpt-save { margin: 0 0 12px; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
+.rpt-saved .rpt-save { margin: 0 0 12px; padding: 0 0 12px; border-bottom: 1px solid #7a84a326; }
 .rpt-saved > .hub-btn { display: inline-flex; width: auto; margin: 0 0 12px; }
 .rpt-ppl { margin-top: 2px; }
 

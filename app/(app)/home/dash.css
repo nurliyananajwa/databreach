@@ -42,7 +42,7 @@
 .dash-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
 .dash-steps li { display: grid; gap: 6px; }
 .dash-steps i { height: 5px; border-radius: 3px; background: #e1e4ea; }
-.dash-steps .done i { background: var(--ink-2); }
+.dash-steps .done i { background: #7fa2fb; }
 .dash-steps .now { color: var(--ink); font-weight: 600; }
 .dash-steps .now i { background: var(--accent); box-shadow: 0 0 0 3px #2f6bff26; }
 

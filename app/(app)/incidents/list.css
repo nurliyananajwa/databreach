@@ -59,7 +59,7 @@
 .il .inc-types dd { font-weight: 600; }
 .il .inc-types dd small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .il .inc-types i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #7a84a32e; overflow: hidden; }
-.il .inc-types i b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7fa2fb, #2f63de); }
+.il .inc-types i b { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
 .il .inc-types .on button { font-weight: 600; }
 
 /* side: where the open ones are, as the four steps in a row (like Home's next step) */

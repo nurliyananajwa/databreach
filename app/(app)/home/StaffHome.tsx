@@ -8,7 +8,7 @@ import type { CurrentUser } from "@/lib/auth";
 import Icon, { PAGE_ICON } from "@/components/app/hub/icons";
 import Pending from "@/components/app/hub/Pending";
 import Insights, { type Slide } from "@/components/app/Insights";
-import { BREACH_STEPS, stepOf } from "@/lib/steps";
+import { BREACH_STEPS, staffNow, stepOf } from "@/lib/steps";
 import { firstName } from "@/lib/names";
 import type { HomeData } from "./page";
 import AskBar from "./AskBar";
@@ -37,14 +37,6 @@ const READY = [
 ];
 // rows that always fit the box at its smallest (the page is one screen high)
 const SHOW = 2, SHOW_TASKS = 3;
-// What is happening to a report at each step, in plain words.
-const NOW = [
-  "The Compliance Officer is checking what was exposed.",
-  "The Compliance Officer is assessing the harm.",
-  "The Compliance Officer is deciding who must be told.",
-  "The notices are being sent.",
-  "Notices sent. The Compliance Officer is finishing the follow-up.",
-];
 
 export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const failed = new Set<string>((d as { failed?: string[] }).failed ?? []);
@@ -120,7 +112,7 @@ export default function StaffHome({ me, d }: { me: CurrentUser; d: HomeData }) {
                 const k = stepOf(i.status, i.noNotice, i.redo);
                 return (
                   <li key={i.id} className={k >= 4 ? "done" : undefined}>
-                    <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))}</small><small className="sh2-now">{k >= 4 && i.noNotice ? "No one must be told. The Compliance Officer will close it." : NOW[Math.min(k, 4)]}</small></span>
+                    <span className="sh2-what"><span>{i.title}</span><small><b>{i.code}</b> · reported {day.format(new Date(i.reportedAt))}</small><small className="sh2-now">{staffNow(k, false, i.noNotice)}</small></span>
                     <ol className="sh2-track" aria-hidden="true">{BREACH_STEPS.map((st, n) => <li key={st.short} className={n < k ? "done" : n === k ? "now" : undefined}><i />{st.short}</li>)}</ol>
                   </li>
                 );
