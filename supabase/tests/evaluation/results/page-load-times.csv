@@ -1,33 +1,33 @@
 page,who,database_delay_ms,visit,loads,median_ms,slowest_ms,main_content_median_ms,main_content_slowest_ms,under_2_s
-/home,Compliance Officer,0,first,10,263,325,216,264,yes
-/home,Compliance Officer,0,return,10,346,380,176,216,yes
-/incidents,Compliance Officer,0,first,10,732,830,792,896,yes
-/incidents,Compliance Officer,0,return,10,841,1034,916,1088,yes
-/register,Compliance Officer,0,first,10,503,572,916,1080,yes
-/register,Compliance Officer,0,return,10,522,573,152,984,yes
-/reports,Compliance Officer,0,first,10,436,492,416,460,yes
-/reports,Compliance Officer,0,return,10,414,476,460,500,yes
-/home,Manager,0,first,10,298,392,212,240,yes
-/home,Manager,0,return,10,303,440,184,240,yes
-/incidents,Manager,0,first,10,927,1241,992,1252,yes
-/incidents,Manager,0,return,10,928,1097,984,1144,yes
-/register,Manager,0,first,10,467,530,844,1016,yes
-/register,Manager,0,return,10,505,582,168,1084,yes
-/reports,Manager,0,first,10,547,657,460,532,yes
-/reports,Manager,0,return,10,434,470,460,496,yes
-/home,Compliance Officer,60,first,10,574,1209,516,1080,yes
-/home,Compliance Officer,60,return,10,566,628,468,484,yes
-/incidents,Compliance Officer,60,first,10,849,1077,872,1136,yes
-/incidents,Compliance Officer,60,return,10,892,1084,936,1116,yes
-/register,Compliance Officer,60,first,10,633,701,576,640,yes
-/register,Compliance Officer,60,return,10,614,639,556,588,yes
-/reports,Compliance Officer,60,first,10,734,1027,736,956,yes
-/reports,Compliance Officer,60,return,10,724,858,752,872,yes
-/home,Manager,60,first,10,582,726,508,524,yes
-/home,Manager,60,return,10,614,677,484,512,yes
-/incidents,Manager,60,first,10,1027,1381,1044,1400,yes
-/incidents,Manager,60,return,10,964,1147,1020,1216,yes
-/register,Manager,60,first,10,639,743,584,656,yes
-/register,Manager,60,return,10,591,659,556,604,yes
-/reports,Manager,60,first,10,754,852,756,804,yes
-/reports,Manager,60,return,10,816,1215,776,1300,yes
+/home,Compliance Officer,0,first,10,273,311,976,1080,yes
+/home,Compliance Officer,0,return,10,259,271,896,968,yes
+/incidents,Compliance Officer,0,first,10,768,787,808,972,yes
+/incidents,Compliance Officer,0,return,10,753,780,832,944,yes
+/register,Compliance Officer,0,first,10,463,795,876,1300,yes
+/register,Compliance Officer,0,return,10,415,735,1176,1316,yes
+/reports,Compliance Officer,0,first,10,512,570,1200,1268,yes
+/reports,Compliance Officer,0,return,10,531,550,1248,1328,yes
+/home,Manager,0,first,10,315,337,1024,1068,yes
+/home,Manager,0,return,10,307,340,968,1004,yes
+/incidents,Manager,0,first,10,973,1003,896,1044,yes
+/incidents,Manager,0,return,10,938,964,840,928,yes
+/register,Manager,0,first,10,442,544,832,1180,yes
+/register,Manager,0,return,10,408,676,1108,1236,yes
+/reports,Manager,0,first,10,508,550,1320,1364,yes
+/reports,Manager,0,return,10,485,494,1296,1364,yes
+/home,Compliance Officer,60,first,10,580,592,1124,1232,yes
+/home,Compliance Officer,60,return,10,556,581,1120,1192,yes
+/incidents,Compliance Officer,60,first,10,829,860,1092,1140,yes
+/incidents,Compliance Officer,60,return,10,821,916,1052,1120,yes
+/register,Compliance Officer,60,first,10,671,748,1520,1560,yes
+/register,Compliance Officer,60,return,10,608,627,1440,1556,yes
+/reports,Compliance Officer,60,first,10,840,847,1508,1656,yes
+/reports,Compliance Officer,60,return,10,806,1142,1436,1808,yes
+/home,Manager,60,first,10,631,686,1140,1220,yes
+/home,Manager,60,return,10,603,628,1052,1164,yes
+/incidents,Manager,60,first,10,1005,1033,1080,1212,yes
+/incidents,Manager,60,return,10,991,1067,1080,1160,yes
+/register,Manager,60,first,10,613,657,1412,1512,yes
+/register,Manager,60,return,10,560,633,1372,1600,yes
+/reports,Manager,60,first,10,842,883,1544,1564,yes
+/reports,Manager,60,return,10,808,886,1524,1680,yes

@@ -1,21 +1,64 @@
 page,who,figure,sql,screen,result
+Bell preview,Staff,"Bell, unread alerts something can still be done about",6,6,PASS
+Bell preview,Staff,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Staff,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Staff,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Staff,"Times of the rows, newest first","1798544934.820,1797866803.190,1785699087.324,1785698727.321,1780557097.219,1768139724.145","1798544934.820,1797866803.190,1785699087.324,1785698727.321,1780557097.219,1768139724.145",PASS
+Bell preview,Staff,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Staff,Line under the rows,none,none,PASS
+Bell preview,Staff,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Staff,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Staff,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Staff,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Staff,Rows whose page does not open,none,none,PASS
+Bell preview,Staff,View all notifications,Notifications,Notifications,PASS
+Bell preview,Staff,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Bell preview,Compliance Officer,"Bell, unread alerts something can still be done about",234,234,PASS
+Bell preview,Compliance Officer,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Compliance Officer,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Compliance Officer,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Compliance Officer,"Times of the rows, newest first","1798610615.126,1798606766.096,1798597174.046,1798587536.016,1798584106.985,1798582380.970","1798610615.126,1798606766.096,1798597174.046,1798587536.016,1798584106.985,1798582380.970",PASS
+Bell preview,Compliance Officer,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Compliance Officer,Line under the rows,Showing the newest 6 of 234 unread,Showing the newest 6 of 234 unread,PASS
+Bell preview,Compliance Officer,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Compliance Officer,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Compliance Officer,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Compliance Officer,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Compliance Officer,Rows whose page does not open,none,none,PASS
+Bell preview,Compliance Officer,View all notifications,Notifications,Notifications,PASS
+Bell preview,Compliance Officer,Rows that lead somewhere else than on the Notifications page,0,0,PASS
+Bell preview,Manager,"Bell, unread alerts something can still be done about",129,129,PASS
+Bell preview,Manager,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
+Bell preview,Manager,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
+Bell preview,Manager,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
+Bell preview,Manager,"Times of the rows, newest first","1798609239.119,1798597174.046,1798583386.978,1798574643.947,1798553213.832,1798541949.784","1798609239.119,1798597174.046,1798583386.978,1798574643.947,1798553213.832,1798541949.784",PASS
+Bell preview,Manager,Rows that are this person's own live alerts,6,6,PASS
+Bell preview,Manager,Line under the rows,Showing the newest 6 of 129 unread,Showing the newest 6 of 129 unread,PASS
+Bell preview,Manager,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
+Bell preview,Manager,Clicking elsewhere closes it,0,0,PASS
+Bell preview,Manager,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
+Bell preview,Manager,Opening it marked nothing as read,1913,1913,PASS
+Bell preview,Manager,Rows whose page does not open,none,none,PASS
+Bell preview,Manager,View all notifications,Notifications,Notifications,PASS
+Bell preview,Manager,Rows that lead somewhere else than on the Notifications page,0,0,PASS
 Home,Compliance Officer,"93 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,93 open: line above the list,"Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,93 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,93 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"93 open: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),PASS
-Home,Compliance Officer,93 open: step and time left on each line,"INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb",PASS
+Home,Compliance Officer,93 open: step and time left on each line,"INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb",PASS
 Home,Compliance Officer,93 open: colour and text of each ring,late 695d | late 678d,late 695d | late 678d,PASS
 Home,Compliance Officer,93 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,93 open: line under the list,and 90 more open,and 90 more open,PASS
 Home,Compliance Officer,"Month chart, every breach belongs to one of the four kinds",201,201,PASS
-Home,Compliance Officer,"Month chart, heading",201in6months,201in6months,PASS
-Home,Compliance Officer,"Month chart, month and total above each column","Jul 15, Aug 21, Sep 12, Oct 22, Nov 14, Dec 117","Jul 15, Aug 21, Sep 12, Oct 22, Nov 14, Dec 117",PASS
-Home,Compliance Officer,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 14 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 3 insider misuse or other); Dec: 117 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 36 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 14 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 3 insider misuse or other); Dec: 117 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 36 insider misuse or other)",PASS
+Home,Compliance Officer,"Month chart, heading",201,201,PASS
+Home,Compliance Officer,"Month chart, month and total above each column","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118",PASS
+Home,Compliance Officer,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)",PASS
 Home,Compliance Officer,"Month chart, the kinds of each month add up to its total",true,true,PASS
 Home,Compliance Officer,"Month chart, column heights (within 1.5 pixels, never under 4)",true,true,PASS
 Home,Compliance Officer,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,none wrong,PASS
 Home,Compliance Officer,"Month chart, totals printed over their own column",none,none,PASS
-Home,Compliance Officer,"Month chart, key lists only the kinds that appear","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other",PASS
+Home,Compliance Officer,"Month chart, key lists only the kinds that appear, each with its total","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61",PASS
+Home,Compliance Officer,"Month chart, months with none say 0",0,0,PASS
 Home,Compliance Officer,All notices: register gauge,79% sent within 72 hours,79% sent within 72 hours,PASS
 Home,Compliance Officer,"All notices: register gauge, what a screen reader is told",246 of 309 Commissioner notices sent within 72 hours,246 of 309 Commissioner notices sent within 72 hours,PASS
 Home,Compliance Officer,"All notices: register gauge, length of the arc (within 1%)",true,true,PASS
@@ -36,23 +79,204 @@ Home,Compliance Officer,"Slide ""Data inventory"" opens its page",no error,no er
 Home,Compliance Officer,"Box ""Incidents"" opens its page","/incidents, no error","/incidents, no error",PASS
 Home,Compliance Officer,"Box ""Breach register"" opens its page","/register, no error","/register, no error",PASS
 Home,Compliance Officer,"Box ""Reports"" opens its page","/reports, no error","/reports, no error",PASS
+Incidents,Compliance Officer,Open,93,93,PASS
+Incidents,Compliance Officer,Overdue,46,46,PASS
+Incidents,Compliance Officer,Not assessed,14,14,PASS
+Incidents,Compliance Officer,Decided,69,69,PASS
+Home,Compliance Officer,"Time on the most urgent breach, same as on the Incidents page",709 days overdue,709 days overdue,PASS
+Incidents,Compliance Officer,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
+Incidents,Compliance Officer,"Rows that say ""No deadline""",0,0,PASS
+Incidents,Compliance Officer,"Open, Hacking or unauthorised access",12,12,PASS
+Incidents,Compliance Officer,"Open, Lost or stolen device or paper",17,17,PASS
+Incidents,Compliance Officer,"Open, Sent to the wrong person",7,7,PASS
+Incidents,Compliance Officer,"Open, Accidentally shared or published",15,15,PASS
+Incidents,Compliance Officer,"Open, Ransomware or malware",18,18,PASS
+Incidents,Compliance Officer,"Open, Misuse by an insider",14,14,PASS
+Incidents,Compliance Officer,"Open, Other",10,10,PASS
+Incidents,Compliance Officer,Open list: number of rows,93,93,PASS
+Incidents,Compliance Officer,Open list: rows out of order,none,none,PASS
+Incidents,Compliance Officer,"Open list: rows with a wrong title, type or status",none,none,PASS
+Incidents,Compliance Officer,Open list: rows with the wrong step,none,none,PASS
+Incidents,Compliance Officer,Open list: rows with the wrong time left or outcome,none,none,PASS
+Incidents,Compliance Officer,Open list: rows with the wrong colour or ring,none,none,PASS
+Incidents,Compliance Officer,Open list: rows with the wrong reporter or time reported,none,none,PASS
+Incidents,Compliance Officer,By step,"14,22,0,16,41","14,22,0,16,41",PASS
+Incidents,Compliance Officer,"By step, what a screen reader is told","Confirm: 14, Assess: 22, Decide: 0, Notify: 16, Done: 41","Confirm: 14, Assess: 22, Decide: 0, Notify: 16, Done: 41",PASS
+Incidents,Compliance Officer,Filter by Hacking or unauthorised access,"12 rows, 12 of 93, 0 others","12 rows, 12 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Hacking or unauthorised access: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Hacking or unauthorised access: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Lost or stolen device or paper,"17 rows, 17 of 93, 0 others","17 rows, 17 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Lost or stolen device or paper: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Lost or stolen device or paper: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Sent to the wrong person,"7 rows, 7 of 93, 0 others","7 rows, 7 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Sent to the wrong person: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Sent to the wrong person: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Accidentally shared or published,"15 rows, 15 of 93, 0 others","15 rows, 15 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Accidentally shared or published: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Accidentally shared or published: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Ransomware or malware,"18 rows, 18 of 93, 0 others","18 rows, 18 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Ransomware or malware: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Ransomware or malware: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Misuse by an insider,"14 rows, 14 of 93, 0 others","14 rows, 14 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Misuse by an insider: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Misuse by an insider: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,Filter by Other,"10 rows, 10 of 93, 0 others","10 rows, 10 of 93, 0 others",PASS
+Incidents,Compliance Officer,Filter by Other: length of the bar (within 1%),true,true,PASS
+Incidents,Compliance Officer,Filter by Other: taking it off shows all again,93,93,PASS
+Incidents,Compliance Officer,"Month chart, every breach belongs to one of the four kinds",201,201,PASS
+Incidents,Compliance Officer,"Month chart, heading",201,201,PASS
+Incidents,Compliance Officer,"Month chart, month and total above each column","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118",PASS
+Incidents,Compliance Officer,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)",PASS
+Incidents,Compliance Officer,"Month chart, the kinds of each month add up to its total",true,true,PASS
+Incidents,Compliance Officer,"Month chart, column heights (within 1.5 pixels, never under 4)",true,true,PASS
+Incidents,Compliance Officer,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,none wrong,PASS
+Incidents,Compliance Officer,"Month chart, totals printed over their own column",none,none,PASS
+Incidents,Compliance Officer,"Month chart, key lists only the kinds that appear, each with its total","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61",PASS
+Incidents,Compliance Officer,"Month chart, months with none say 0",0,0,PASS
+Incidents,Compliance Officer,Closed list: number of rows,407,407,PASS
+Incidents,Compliance Officer,Closed list: rows out of order,none,none,PASS
+Incidents,Compliance Officer,"Closed list: rows with a wrong title, type or status",none,none,PASS
+Incidents,Compliance Officer,Closed list: rows with the wrong step,none,none,PASS
+Incidents,Compliance Officer,Closed list: rows with the wrong time left or outcome,none,none,PASS
+Incidents,Compliance Officer,Closed list: rows with the wrong colour or ring,none,none,PASS
+Incidents,Compliance Officer,Closed list: rows with the wrong reporter or time reported,none,none,PASS
+Incident page,Compliance Officer,"Confirm, late: title",INC-381 Laptop left in a taxi (77),INC-381 Laptop left in a taxi (77),PASS
+Incident page,Compliance Officer,"Confirm, late: What to do next",What to do next · Step 1 of 4,What to do next · Step 1 of 4,PASS
+Incident page,Compliance Officer,"Confirm, late: colour of the block",late,late,PASS
+Incident page,Compliance Officer,"Confirm, late: the track","now,-,-,-","now,-,-,-",PASS
+Incident page,Compliance Officer,"Confirm, late: the button",true,true,PASS
+Incident page,Compliance Officer,"Confirm, run: title",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Incident page,Compliance Officer,"Confirm, run: What to do next",What to do next · Step 1 of 4,What to do next · Step 1 of 4,PASS
+Incident page,Compliance Officer,"Confirm, run: colour of the block",run,run,PASS
+Incident page,Compliance Officer,"Confirm, run: the track","now,-,-,-","now,-,-,-",PASS
+Incident page,Compliance Officer,"Confirm, run: the button",true,true,PASS
+Incident page,Compliance Officer,"Assess, late: title",INC-477 Ransom note on an office computer (130),INC-477 Ransom note on an office computer (130),PASS
+Incident page,Compliance Officer,"Assess, late: What to do next",What to do next · Step 2 of 4,What to do next · Step 2 of 4,PASS
+Incident page,Compliance Officer,"Assess, late: colour of the block",late,late,PASS
+Incident page,Compliance Officer,"Assess, late: the track","done,now,-,-","done,now,-,-",PASS
+Incident page,Compliance Officer,"Assess, late: the button",true,true,PASS
+Incident page,Compliance Officer,"Assess, run: title",INC-497 Records opened without a reason (468),INC-497 Records opened without a reason (468),PASS
+Incident page,Compliance Officer,"Assess, run: What to do next",What to do next · Step 2 of 4,What to do next · Step 2 of 4,PASS
+Incident page,Compliance Officer,"Assess, run: colour of the block",run,run,PASS
+Incident page,Compliance Officer,"Assess, run: the track","done,now,-,-","done,now,-,-",PASS
+Incident page,Compliance Officer,"Assess, run: the button",true,true,PASS
+Incident page,Compliance Officer,"Notify, late: title",INC-480 Folder shared with everyone (240),INC-480 Folder shared with everyone (240),PASS
+Incident page,Compliance Officer,"Notify, late: What to do next",What to do next · Step 4 of 4,What to do next · Step 4 of 4,PASS
+Incident page,Compliance Officer,"Notify, late: colour of the block",late,late,PASS
+Incident page,Compliance Officer,"Notify, late: the track","done,done,done,now","done,done,done,now",PASS
+Incident page,Compliance Officer,"Notify, late: the button",true,true,PASS
+Incident page,Compliance Officer,"Notify, run: title",INC-493 Ransom note on an office computer (305),INC-493 Ransom note on an office computer (305),PASS
+Incident page,Compliance Officer,"Notify, run: What to do next",What to do next · Step 4 of 4,What to do next · Step 4 of 4,PASS
+Incident page,Compliance Officer,"Notify, run: colour of the block",run,run,PASS
+Incident page,Compliance Officer,"Notify, run: the track","done,done,done,now","done,done,done,now",PASS
+Incident page,Compliance Officer,"Notify, run: the button",true,true,PASS
+Incident page,Compliance Officer,"all done, calm: title",INC-496 Ransom note on an office computer (60),INC-496 Ransom note on an office computer (60),PASS
+Incident page,Compliance Officer,"all done, calm: What to do next",All four steps done,All four steps done,PASS
+Incident page,Compliance Officer,"all done, calm: colour of the block",calm,calm,PASS
+Incident page,Compliance Officer,"all done, calm: the track","done,done,done,done","done,done,done,done",PASS
+Incident page,Compliance Officer,"all done, calm: the button",true,true,PASS
+Incidents,Compliance Officer,Closed,407,407,PASS
+Register,Compliance Officer,Breaches recorded,500,500,PASS
+Register,Compliance Officer,Rows in the register,500,500,PASS
+Register,Compliance Officer,Told in time,246,246,PASS
+Register,Compliance Officer,"Told in time, out of",279,279,PASS
+Register,Compliance Officer,Notified (view),263,263,PASS
+Register,Compliance Officer,Register only (view),185,185,PASS
+Tasks,Compliance Officer,Open tasks,19,19,PASS
+Tasks,Compliance Officer,Overdue tasks,12,12,PASS
+Tasks,Compliance Officer,Finished tasks,468,468,PASS
+"Reports, this year",Compliance Officer,Incidents,291,291,PASS
+"Reports, this year",Compliance Officer,Open,71,71,PASS
+"Reports, this year",Compliance Officer,Closed,220,220,PASS
+"Reports, this year",Compliance Officer,Commissioner told in time,144,144,PASS
+"Reports, this year",Compliance Officer,Commissioner notice required,160,160,PASS
+"Reports, this year",Compliance Officer,Told late,4,4,PASS
+"Reports, this year",Compliance Officer,Not told yet,12,12,PASS
+"Reports, this year",Compliance Officer,Decision pending or out of date,21,21,PASS
+"Reports, this year",Compliance Officer,Register only,110,110,PASS
+"Reports, this year",Compliance Officer,People affected,336517,336517,PASS
+"Reports, this year",Compliance Officer,Sensitive data,38,38,PASS
+"Reports, this year",Compliance Officer,Every month in the chart,"12,20,15,13,23,7,15,19,14,22,13,118","12,20,15,13,23,7,15,19,14,22,13,118",PASS
+"Reports, this year",Compliance Officer,Each kind in every month of the chart (what a screen reader is told),"3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37","3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37",PASS
+"Reports, this year",Compliance Officer,Total of each kind under the chart,"72,45,92,82","72,45,92,82",PASS
+"Reports, this year",Compliance Officer,Month names or numbers under and over the chart that overlap,none,none,PASS
+"Reports, this year",Compliance Officer,Type: Hacking or unauthorised access,49,49,PASS
+"Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,45,45,PASS
+"Reports, this year",Compliance Officer,Type: Sent to the wrong person,39,39,PASS
+"Reports, this year",Compliance Officer,Type: Accidentally shared or published,33,33,PASS
+"Reports, this year",Compliance Officer,Type: Ransomware or malware,43,43,PASS
+"Reports, this year",Compliance Officer,Type: Misuse by an insider,48,48,PASS
+"Reports, this year",Compliance Officer,Type: Other,34,34,PASS
+"Reports, this year",Compliance Officer,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,5,2,3,21,33","2,0,5,2,3,21,33",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
+"Reports, this year",Compliance Officer,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
+"Reports, this year",Compliance Officer,Stage: Reported,5,5,PASS
+"Reports, this year",Compliance Officer,Stage: Assessing,6,6,PASS
+"Reports, this year",Compliance Officer,Stage: Decided,44,44,PASS
+"Reports, this year",Compliance Officer,Stage: Notified,6,6,PASS
+"Reports, this year",Compliance Officer,Stage: Follow-up,10,10,PASS
+"Reports, this year",Compliance Officer,Stage: Closed,220,220,PASS
+"Reports, three years",Compliance Officer,Incidents,500,500,PASS
+"Reports, three years",Compliance Officer,Open,93,93,PASS
+"Reports, three years",Compliance Officer,Closed,407,407,PASS
+"Reports, three years",Compliance Officer,Commissioner told in time,246,246,PASS
+"Reports, three years",Compliance Officer,Commissioner notice required,279,279,PASS
+"Reports, three years",Compliance Officer,Told late,17,17,PASS
+"Reports, three years",Compliance Officer,Not told yet,16,16,PASS
+"Reports, three years",Compliance Officer,Decision pending or out of date,36,36,PASS
+"Reports, three years",Compliance Officer,Register only,185,185,PASS
+"Reports, three years",Compliance Officer,People affected,556598,556598,PASS
+"Reports, three years",Compliance Officer,Sensitive data,63,63,PASS
+"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,19,15,13,14,21,18,14,18,18,22,21,16,12,20,15,13,23,7,15,19,14,22,13,118","0,0,0,0,0,0,0,0,0,0,0,0,19,15,13,14,21,18,14,18,18,22,21,16,12,20,15,13,23,7,15,19,14,22,13,118",PASS
+"Reports, three years",Compliance Officer,Each kind in every month of the chart (what a screen reader is told),"0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,5/5/7/2,5/2/3/5,5/1/5/2,7/1/2/4,5/3/5/8,1/2/6/9,5/3/4/2,3/5/5/5,5/5/5/3,5/2/7/8,9/4/4/4,2/2/4/8,3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37","0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,5/5/7/2,5/2/3/5,5/1/5/2,7/1/2/4,5/3/5/8,1/2/6/9,5/3/4/2,3/5/5/5,5/5/5/3,5/2/7/8,9/4/4/4,2/2/4/8,3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37",PASS
+"Reports, three years",Compliance Officer,Total of each kind under the chart,"129,80,149,142","129,80,149,142",PASS
+"Reports, three years",Compliance Officer,Month names or numbers under and over the chart that overlap,none,none,PASS
+"Reports, three years",Compliance Officer,Type: Hacking or unauthorised access,76,76,PASS
+"Reports, three years",Compliance Officer,Type: Lost or stolen device or paper,80,80,PASS
+"Reports, three years",Compliance Officer,Type: Sent to the wrong person,68,68,PASS
+"Reports, three years",Compliance Officer,Type: Accidentally shared or published,61,61,PASS
+"Reports, three years",Compliance Officer,Type: Ransomware or malware,73,73,PASS
+"Reports, three years",Compliance Officer,Type: Misuse by an insider,86,86,PASS
+"Reports, three years",Compliance Officer,Type: Other,56,56,PASS
+"Reports, three years",Compliance Officer,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
+"Reports, three years",Compliance Officer,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
+"Reports, three years",Compliance Officer,Stage: Reported,14,14,PASS
+"Reports, three years",Compliance Officer,Stage: Assessing,10,10,PASS
+"Reports, three years",Compliance Officer,Stage: Decided,53,53,PASS
+"Reports, three years",Compliance Officer,Stage: Notified,6,6,PASS
+"Reports, three years",Compliance Officer,Stage: Follow-up,10,10,PASS
+"Reports, three years",Compliance Officer,Stage: Closed,407,407,PASS
+Inventory,Compliance Officer,Active data sets,8,8,PASS
+Inventory,Compliance Officer,With sensitive data,2,2,PASS
+Inventory,Compliance Officer,Without an owner,2,2,PASS
+Inventory,Compliance Officer,Fields listed,23,23,PASS
 Home,Manager,"93 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,93 open: line above the list,"Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,93 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Manager,93 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Manager,"93 open: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),PASS
-Home,Manager,93 open: step and time left on each line,"INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan",PASS
+Home,Manager,93 open: step and time left on each line,"INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan",PASS
 Home,Manager,93 open: colour and text of each ring,late 709d | late 695d,late 709d | late 695d,PASS
 Home,Manager,93 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Manager,93 open: line under the list,and 90 more open,and 90 more open,PASS
 Home,Manager,"Month chart, every breach belongs to one of the four kinds",201,201,PASS
-Home,Manager,"Month chart, heading",201in6months,201in6months,PASS
-Home,Manager,"Month chart, month and total above each column","Jul 15, Aug 21, Sep 12, Oct 22, Nov 14, Dec 117","Jul 15, Aug 21, Sep 12, Oct 22, Nov 14, Dec 117",PASS
-Home,Manager,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 14 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 3 insider misuse or other); Dec: 117 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 36 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 21 (4 sent or shared by mistake, 4 lost or stolen, 4 hacking or malware, 9 insider misuse or other); Sep: 12 (4 sent or shared by mistake, 1 lost or stolen, 2 hacking or malware, 5 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 14 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 3 insider misuse or other); Dec: 117 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 36 insider misuse or other)",PASS
+Home,Manager,"Month chart, heading",201,201,PASS
+Home,Manager,"Month chart, month and total above each column","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118",PASS
+Home,Manager,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)",PASS
 Home,Manager,"Month chart, the kinds of each month add up to its total",true,true,PASS
 Home,Manager,"Month chart, column heights (within 1.5 pixels, never under 4)",true,true,PASS
 Home,Manager,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,none wrong,PASS
 Home,Manager,"Month chart, totals printed over their own column",none,none,PASS
-Home,Manager,"Month chart, key lists only the kinds that appear","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other","Sent or shared by mistake, Lost or stolen, Hacking or malware, Insider misuse or other",PASS
+Home,Manager,"Month chart, key lists only the kinds that appear, each with its total","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61",PASS
+Home,Manager,"Month chart, months with none say 0",0,0,PASS
 Home,Manager,All notices: register gauge,79% sent within 72 hours,79% sent within 72 hours,PASS
 Home,Manager,"All notices: register gauge, what a screen reader is told",246 of 309 Commissioner notices sent within 72 hours,246 of 309 Commissioner notices sent within 72 hours,PASS
 Home,Manager,"All notices: register gauge, length of the arc (within 1%)",true,true,PASS
@@ -79,7 +303,189 @@ Home,Manager,"Box ""Incidents"" opens its page","/incidents, no error","/inciden
 Home,Manager,"Box ""Breach register"" opens its page","/register, no error","/register, no error",PASS
 Home,Manager,"Box ""Reports"" opens its page","/reports, no error","/reports, no error",PASS
 Home,Manager,"Users slide, active members",4 people,4 people,PASS
-Home,Manager,"Audit log slide, who made the latest change and when","Najwa, 30 Dec, 00:59","Najwa, 30 Dec, 00:59",PASS
+Home,Manager,"Audit log slide, who made the latest change and when","Najwa, 30 Dec, 14:04","Najwa, 30 Dec, 14:04",PASS
+Incidents,Manager,Open,93,93,PASS
+Incidents,Manager,Overdue,46,46,PASS
+Incidents,Manager,Not assessed,14,14,PASS
+Incidents,Manager,Decided,69,69,PASS
+Incidents,Manager,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
+Incidents,Manager,"Rows that say ""No deadline""",0,0,PASS
+Incidents,Manager,"Open, Hacking or unauthorised access",12,12,PASS
+Incidents,Manager,"Open, Lost or stolen device or paper",17,17,PASS
+Incidents,Manager,"Open, Sent to the wrong person",7,7,PASS
+Incidents,Manager,"Open, Accidentally shared or published",15,15,PASS
+Incidents,Manager,"Open, Ransomware or malware",18,18,PASS
+Incidents,Manager,"Open, Misuse by an insider",14,14,PASS
+Incidents,Manager,"Open, Other",10,10,PASS
+Incidents,Manager,Open list: number of rows,93,93,PASS
+Incidents,Manager,Open list: rows out of order,none,none,PASS
+Incidents,Manager,"Open list: rows with a wrong title, type or status",none,none,PASS
+Incidents,Manager,Open list: rows with the wrong step,none,none,PASS
+Incidents,Manager,Open list: rows with the wrong time left or outcome,none,none,PASS
+Incidents,Manager,Open list: rows with the wrong colour or ring,none,none,PASS
+Incidents,Manager,Open list: rows with the wrong reporter or time reported,none,none,PASS
+Incidents,Manager,By step,"14,22,0,16,41","14,22,0,16,41",PASS
+Incidents,Manager,"By step, what a screen reader is told","Confirm: 14, Assess: 22, Decide: 0, Notify: 16, Done: 41","Confirm: 14, Assess: 22, Decide: 0, Notify: 16, Done: 41",PASS
+Incidents,Manager,Filter by Hacking or unauthorised access,"12 rows, 12 of 93, 0 others","12 rows, 12 of 93, 0 others",PASS
+Incidents,Manager,Filter by Hacking or unauthorised access: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Hacking or unauthorised access: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Lost or stolen device or paper,"17 rows, 17 of 93, 0 others","17 rows, 17 of 93, 0 others",PASS
+Incidents,Manager,Filter by Lost or stolen device or paper: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Lost or stolen device or paper: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Sent to the wrong person,"7 rows, 7 of 93, 0 others","7 rows, 7 of 93, 0 others",PASS
+Incidents,Manager,Filter by Sent to the wrong person: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Sent to the wrong person: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Accidentally shared or published,"15 rows, 15 of 93, 0 others","15 rows, 15 of 93, 0 others",PASS
+Incidents,Manager,Filter by Accidentally shared or published: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Accidentally shared or published: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Ransomware or malware,"18 rows, 18 of 93, 0 others","18 rows, 18 of 93, 0 others",PASS
+Incidents,Manager,Filter by Ransomware or malware: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Ransomware or malware: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Misuse by an insider,"14 rows, 14 of 93, 0 others","14 rows, 14 of 93, 0 others",PASS
+Incidents,Manager,Filter by Misuse by an insider: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Misuse by an insider: taking it off shows all again,93,93,PASS
+Incidents,Manager,Filter by Other,"10 rows, 10 of 93, 0 others","10 rows, 10 of 93, 0 others",PASS
+Incidents,Manager,Filter by Other: length of the bar (within 1%),true,true,PASS
+Incidents,Manager,Filter by Other: taking it off shows all again,93,93,PASS
+Incidents,Manager,"Month chart, every breach belongs to one of the four kinds",201,201,PASS
+Incidents,Manager,"Month chart, heading",201,201,PASS
+Incidents,Manager,"Month chart, month and total above each column","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118","Jul 15, Aug 19, Sep 14, Oct 22, Nov 13, Dec 118",PASS
+Incidents,Manager,"Month chart, breaches of each kind in each month (what a screen reader is told)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)","Jul: 15 (2 sent or shared by mistake, 7 lost or stolen, 5 hacking or malware, 1 insider misuse or other); Aug: 19 (4 sent or shared by mistake, 3 lost or stolen, 4 hacking or malware, 8 insider misuse or other); Sep: 14 (4 sent or shared by mistake, 2 lost or stolen, 2 hacking or malware, 6 insider misuse or other); Oct: 22 (6 sent or shared by mistake, 1 lost or stolen, 8 hacking or malware, 7 insider misuse or other); Nov: 13 (5 sent or shared by mistake, 2 lost or stolen, 4 hacking or malware, 2 insider misuse or other); Dec: 118 (27 sent or shared by mistake, 18 lost or stolen, 36 hacking or malware, 37 insider misuse or other)",PASS
+Incidents,Manager,"Month chart, the kinds of each month add up to its total",true,true,PASS
+Incidents,Manager,"Month chart, column heights (within 1.5 pixels, never under 4)",true,true,PASS
+Incidents,Manager,"Month chart, height of each kind in its column (within 2 pixels)",none wrong,none wrong,PASS
+Incidents,Manager,"Month chart, totals printed over their own column",none,none,PASS
+Incidents,Manager,"Month chart, key lists only the kinds that appear, each with its total","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61","Sent or shared by mistake 48, Lost or stolen 33, Hacking or malware 59, Insider misuse or other 61",PASS
+Incidents,Manager,"Month chart, months with none say 0",0,0,PASS
+Incidents,Manager,Closed list: number of rows,407,407,PASS
+Incidents,Manager,Closed list: rows out of order,none,none,PASS
+Incidents,Manager,"Closed list: rows with a wrong title, type or status",none,none,PASS
+Incidents,Manager,Closed list: rows with the wrong step,none,none,PASS
+Incidents,Manager,Closed list: rows with the wrong time left or outcome,none,none,PASS
+Incidents,Manager,Closed list: rows with the wrong colour or ring,none,none,PASS
+Incidents,Manager,Closed list: rows with the wrong reporter or time reported,none,none,PASS
+Incident page,Manager,"Confirm, late: title",INC-381 Laptop left in a taxi (77),INC-381 Laptop left in a taxi (77),PASS
+Incident page,Manager,"Confirm, late: What to do next",What to do next · Step 1 of 4,What to do next · Step 1 of 4,PASS
+Incident page,Manager,"Confirm, late: colour of the block",late,late,PASS
+Incident page,Manager,"Confirm, late: the track","now,-,-,-","now,-,-,-",PASS
+Incident page,Manager,"Confirm, late: the button",true,true,PASS
+Incident page,Manager,"Confirm, run: title",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
+Incident page,Manager,"Confirm, run: What to do next",What to do next · Step 1 of 4,What to do next · Step 1 of 4,PASS
+Incident page,Manager,"Confirm, run: colour of the block",run,run,PASS
+Incident page,Manager,"Confirm, run: the track","now,-,-,-","now,-,-,-",PASS
+Incident page,Manager,"Confirm, run: the button",true,true,PASS
+Incident page,Manager,"Assess, late: title",INC-477 Ransom note on an office computer (130),INC-477 Ransom note on an office computer (130),PASS
+Incident page,Manager,"Assess, late: What to do next",What to do next · Step 2 of 4,What to do next · Step 2 of 4,PASS
+Incident page,Manager,"Assess, late: colour of the block",late,late,PASS
+Incident page,Manager,"Assess, late: the track","done,now,-,-","done,now,-,-",PASS
+Incident page,Manager,"Assess, late: the button",true,true,PASS
+Incident page,Manager,"Assess, run: title",INC-497 Records opened without a reason (468),INC-497 Records opened without a reason (468),PASS
+Incident page,Manager,"Assess, run: What to do next",What to do next · Step 2 of 4,What to do next · Step 2 of 4,PASS
+Incident page,Manager,"Assess, run: colour of the block",run,run,PASS
+Incident page,Manager,"Assess, run: the track","done,now,-,-","done,now,-,-",PASS
+Incident page,Manager,"Assess, run: the button",true,true,PASS
+Incident page,Manager,"Notify, late: title",INC-480 Folder shared with everyone (240),INC-480 Folder shared with everyone (240),PASS
+Incident page,Manager,"Notify, late: What to do next",What to do next · Step 4 of 4,What to do next · Step 4 of 4,PASS
+Incident page,Manager,"Notify, late: colour of the block",late,late,PASS
+Incident page,Manager,"Notify, late: the track","done,done,done,now","done,done,done,now",PASS
+Incident page,Manager,"Notify, late: the button",true,true,PASS
+Incident page,Manager,"Notify, run: title",INC-493 Ransom note on an office computer (305),INC-493 Ransom note on an office computer (305),PASS
+Incident page,Manager,"Notify, run: What to do next",What to do next · Step 4 of 4,What to do next · Step 4 of 4,PASS
+Incident page,Manager,"Notify, run: colour of the block",run,run,PASS
+Incident page,Manager,"Notify, run: the track","done,done,done,now","done,done,done,now",PASS
+Incident page,Manager,"Notify, run: the button",true,true,PASS
+Incident page,Manager,"all done, calm: title",INC-496 Ransom note on an office computer (60),INC-496 Ransom note on an office computer (60),PASS
+Incident page,Manager,"all done, calm: What to do next",All four steps done,All four steps done,PASS
+Incident page,Manager,"all done, calm: colour of the block",calm,calm,PASS
+Incident page,Manager,"all done, calm: the track","done,done,done,done","done,done,done,done",PASS
+Incident page,Manager,"all done, calm: the button",true,true,PASS
+Incidents,Manager,Closed,407,407,PASS
+Register,Manager,Breaches recorded,500,500,PASS
+Register,Manager,Rows in the register,500,500,PASS
+Register,Manager,Told in time,246,246,PASS
+Register,Manager,"Told in time, out of",279,279,PASS
+Register,Manager,Notified (view),263,263,PASS
+Register,Manager,Register only (view),185,185,PASS
+Audit log,Manager,Changes in the last 30 days,2456,2456,PASS
+Audit log,Manager,People who made changes in the last 30 days,4,4,PASS
+Audit log,Manager,Changes in the last 24 hours,162,162,PASS
+Tasks,Manager,Open tasks,19,19,PASS
+Tasks,Manager,Overdue tasks,12,12,PASS
+Tasks,Manager,Finished tasks,468,468,PASS
+"Reports, this year",Manager,Incidents,291,291,PASS
+"Reports, this year",Manager,Open,71,71,PASS
+"Reports, this year",Manager,Closed,220,220,PASS
+"Reports, this year",Manager,Commissioner told in time,144,144,PASS
+"Reports, this year",Manager,Commissioner notice required,160,160,PASS
+"Reports, this year",Manager,Told late,4,4,PASS
+"Reports, this year",Manager,Not told yet,12,12,PASS
+"Reports, this year",Manager,Decision pending or out of date,21,21,PASS
+"Reports, this year",Manager,Register only,110,110,PASS
+"Reports, this year",Manager,People affected,336517,336517,PASS
+"Reports, this year",Manager,Sensitive data,38,38,PASS
+"Reports, this year",Manager,Every month in the chart,"12,20,15,13,23,7,15,19,14,22,13,118","12,20,15,13,23,7,15,19,14,22,13,118",PASS
+"Reports, this year",Manager,Each kind in every month of the chart (what a screen reader is told),"3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37","3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37",PASS
+"Reports, this year",Manager,Total of each kind under the chart,"72,45,92,82","72,45,92,82",PASS
+"Reports, this year",Manager,Month names or numbers under and over the chart that overlap,none,none,PASS
+"Reports, this year",Manager,Type: Hacking or unauthorised access,49,49,PASS
+"Reports, this year",Manager,Type: Lost or stolen device or paper,45,45,PASS
+"Reports, this year",Manager,Type: Sent to the wrong person,39,39,PASS
+"Reports, this year",Manager,Type: Accidentally shared or published,33,33,PASS
+"Reports, this year",Manager,Type: Ransomware or malware,43,43,PASS
+"Reports, this year",Manager,Type: Misuse by an insider,48,48,PASS
+"Reports, this year",Manager,Type: Other,34,34,PASS
+"Reports, this year",Manager,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
+"Reports, this year",Manager,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
+"Reports, this year",Manager,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
+"Reports, this year",Manager,Type and stage row: Accidentally shared or published,"2,0,5,2,3,21,33","2,0,5,2,3,21,33",PASS
+"Reports, this year",Manager,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
+"Reports, this year",Manager,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
+"Reports, this year",Manager,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
+"Reports, this year",Manager,Stage: Reported,5,5,PASS
+"Reports, this year",Manager,Stage: Assessing,6,6,PASS
+"Reports, this year",Manager,Stage: Decided,44,44,PASS
+"Reports, this year",Manager,Stage: Notified,6,6,PASS
+"Reports, this year",Manager,Stage: Follow-up,10,10,PASS
+"Reports, this year",Manager,Stage: Closed,220,220,PASS
+"Reports, three years",Manager,Incidents,500,500,PASS
+"Reports, three years",Manager,Open,93,93,PASS
+"Reports, three years",Manager,Closed,407,407,PASS
+"Reports, three years",Manager,Commissioner told in time,246,246,PASS
+"Reports, three years",Manager,Commissioner notice required,279,279,PASS
+"Reports, three years",Manager,Told late,17,17,PASS
+"Reports, three years",Manager,Not told yet,16,16,PASS
+"Reports, three years",Manager,Decision pending or out of date,36,36,PASS
+"Reports, three years",Manager,Register only,185,185,PASS
+"Reports, three years",Manager,People affected,556598,556598,PASS
+"Reports, three years",Manager,Sensitive data,63,63,PASS
+"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,19,15,13,14,21,18,14,18,18,22,21,16,12,20,15,13,23,7,15,19,14,22,13,118","0,0,0,0,0,0,0,0,0,0,0,0,19,15,13,14,21,18,14,18,18,22,21,16,12,20,15,13,23,7,15,19,14,22,13,118",PASS
+"Reports, three years",Manager,Each kind in every month of the chart (what a screen reader is told),"0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,5/5/7/2,5/2/3/5,5/1/5/2,7/1/2/4,5/3/5/8,1/2/6/9,5/3/4/2,3/5/5/5,5/5/5/3,5/2/7/8,9/4/4/4,2/2/4/8,3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37","0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,0/0/0/0,5/5/7/2,5/2/3/5,5/1/5/2,7/1/2/4,5/3/5/8,1/2/6/9,5/3/4/2,3/5/5/5,5/5/5/3,5/2/7/8,9/4/4/4,2/2/4/8,3/2/4/3,6/1/10/3,4/3/2/6,5/2/4/2,4/2/11/6,2/2/2/1,2/7/5/1,4/3/4/8,4/2/2/6,6/1/8/7,5/2/4/2,27/18/36/37",PASS
+"Reports, three years",Manager,Total of each kind under the chart,"129,80,149,142","129,80,149,142",PASS
+"Reports, three years",Manager,Month names or numbers under and over the chart that overlap,none,none,PASS
+"Reports, three years",Manager,Type: Hacking or unauthorised access,76,76,PASS
+"Reports, three years",Manager,Type: Lost or stolen device or paper,80,80,PASS
+"Reports, three years",Manager,Type: Sent to the wrong person,68,68,PASS
+"Reports, three years",Manager,Type: Accidentally shared or published,61,61,PASS
+"Reports, three years",Manager,Type: Ransomware or malware,73,73,PASS
+"Reports, three years",Manager,Type: Misuse by an insider,86,86,PASS
+"Reports, three years",Manager,Type: Other,56,56,PASS
+"Reports, three years",Manager,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
+"Reports, three years",Manager,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
+"Reports, three years",Manager,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
+"Reports, three years",Manager,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
+"Reports, three years",Manager,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
+"Reports, three years",Manager,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
+"Reports, three years",Manager,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
+"Reports, three years",Manager,Stage: Reported,14,14,PASS
+"Reports, three years",Manager,Stage: Assessing,10,10,PASS
+"Reports, three years",Manager,Stage: Decided,53,53,PASS
+"Reports, three years",Manager,Stage: Notified,6,6,PASS
+"Reports, three years",Manager,Stage: Follow-up,10,10,PASS
+"Reports, three years",Manager,Stage: Closed,407,407,PASS
+Inventory,Manager,Active data sets,8,8,PASS
+Inventory,Manager,With sensitive data,2,2,PASS
+Inventory,Manager,Without an owner,2,2,PASS
+Inventory,Manager,Fields listed,23,23,PASS
 Home,Compliance Officer,"Fits a 1440 by 900 screen with 0 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Compliance Officer,1440 wide with 0 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1440 wide with 0 open: slides with text cut off or covered,none,none,PASS
@@ -204,7 +610,7 @@ Home,Manager,"1 open: register gauge, length of the arc (within 1%)",true,true,P
 Home,Manager,"1 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Manager,"1 open: What to do next, which breach",INC-500,INC-500,PASS
 Home,Manager,1 open: says that a notice waits for approval,false,false,PASS
-Home,Manager,1 open: button,"Open INC-500, /incidents/afbfa4af-7376-4b4d-86fe-decc31c5c2b0","Open INC-500, /incidents/afbfa4af-7376-4b4d-86fe-decc31c5c2b0",PASS
+Home,Manager,1 open: button,"Open INC-500, /incidents/001d094c-3b8b-42d2-8f27-77f282959ea8","Open INC-500, /incidents/001d094c-3b8b-42d2-8f27-77f282959ea8",PASS
 Home,Manager,1 open: link at the top,none,none,PASS
 Home,Manager,No sideways scrolling at 1366 wide with 1 open,0,0,PASS
 Home,Manager,1366 wide with 1 open: anything outside its box or overlapping,none,none,PASS
@@ -250,7 +656,7 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 2 open (pixels to scroll
 Home,Compliance Officer,1440 wide with 2 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 2 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"2 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"2 open, 1366 wide: line above the list","Besides INC-499, shown above: the only other one","Besides INC-499, shown above: the only other one",PASS
+Home,Compliance Officer,"2 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"2 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"2 open, 1366 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"2 open, 1366 wide: step and time left on each line","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -260,7 +666,7 @@ Home,Compliance Officer,"2 open, 1366 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 2 open,0,0,PASS
 Home,Compliance Officer,1280 wide with 2 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"2 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"2 open, 1280 wide: line above the list","Besides INC-499, shown above: the only other one","Besides INC-499, shown above: the only other one",PASS
+Home,Compliance Officer,"2 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"2 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"2 open, 1280 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"2 open, 1280 wide: step and time left on each line","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -270,7 +676,7 @@ Home,Compliance Officer,"2 open, 1280 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1280 wide with 2 open,0,0,PASS
 Home,Compliance Officer,1190 wide with 2 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"2 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"2 open, 1190 wide: line above the list","Besides INC-499, shown above: the only other one","Besides INC-499, shown above: the only other one",PASS
+Home,Compliance Officer,"2 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"2 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"2 open, 1190 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"2 open, 1190 wide: step and time left on each line","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -280,7 +686,7 @@ Home,Compliance Officer,"2 open, 1190 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1190 wide with 2 open,0,0,PASS
 Home,Compliance Officer,390 wide with 2 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"2 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"2 open, 390 wide: line above the list","Besides INC-499, shown above: the only other one","Besides INC-499, shown above: the only other one",PASS
+Home,Compliance Officer,"2 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"2 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"2 open, 390 wide: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"2 open, 390 wide: step and time left on each line","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -292,7 +698,7 @@ Home,Compliance Officer,2 open: the link to the others,1 more open breach,1 more
 Home,Compliance Officer,2 open: Incidents box,2open,2open,PASS
 Home,Compliance Officer,"2 open: Notifications slide, same number as the bell",1 unread,1 unread,PASS
 Home,Compliance Officer,"2 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,2 open: line above the list,"Besides INC-499, shown above: the only other one","Besides INC-499, shown above: the only other one",PASS
+Home,Compliance Officer,2 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,2 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"2 open: breaches listed, in order",INC-500 Folder shared with everyone (160),INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,2 open: step and time left on each line,"INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -307,7 +713,7 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 3 open (pixels to scroll
 Home,Compliance Officer,1440 wide with 3 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 3 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"3 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"3 open, 1366 wide: line above the list","Besides INC-498, shown above: the only other two","Besides INC-498, shown above: the only other two",PASS
+Home,Compliance Officer,"3 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"3 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"3 open, 1366 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"3 open, 1366 wide: step and time left on each line","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -317,7 +723,7 @@ Home,Compliance Officer,"3 open, 1366 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 3 open,0,0,PASS
 Home,Compliance Officer,1280 wide with 3 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"3 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"3 open, 1280 wide: line above the list","Besides INC-498, shown above: the only other two","Besides INC-498, shown above: the only other two",PASS
+Home,Compliance Officer,"3 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"3 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"3 open, 1280 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"3 open, 1280 wide: step and time left on each line","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -327,7 +733,7 @@ Home,Compliance Officer,"3 open, 1280 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1280 wide with 3 open,0,0,PASS
 Home,Compliance Officer,1190 wide with 3 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"3 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"3 open, 1190 wide: line above the list","Besides INC-498, shown above: the only other two","Besides INC-498, shown above: the only other two",PASS
+Home,Compliance Officer,"3 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"3 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"3 open, 1190 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"3 open, 1190 wide: step and time left on each line","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -337,7 +743,7 @@ Home,Compliance Officer,"3 open, 1190 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1190 wide with 3 open,0,0,PASS
 Home,Compliance Officer,390 wide with 3 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"3 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"3 open, 390 wide: line above the list","Besides INC-498, shown above: the only other two","Besides INC-498, shown above: the only other two",PASS
+Home,Compliance Officer,"3 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"3 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"3 open, 390 wide: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,"3 open, 390 wide: step and time left on each line","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -349,7 +755,7 @@ Home,Compliance Officer,3 open: the link to the others,2 more open breaches,2 mo
 Home,Compliance Officer,3 open: Incidents box,3open,3open,PASS
 Home,Compliance Officer,"3 open: Notifications slide, same number as the bell",2 unread,2 unread,PASS
 Home,Compliance Officer,"3 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,3 open: line above the list,"Besides INC-498, shown above: the only other two","Besides INC-498, shown above: the only other two",PASS
+Home,Compliance Officer,3 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,3 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"3 open: breaches listed, in order",INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
 Home,Compliance Officer,3 open: step and time left on each line,"INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
@@ -364,40 +770,40 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 4 open (pixels to scroll
 Home,Compliance Officer,1440 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"4 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"4 open, 1366 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"4 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"4 open, 1366 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Compliance Officer,"4 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Compliance Officer,"4 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Compliance Officer,"4 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
 Home,Compliance Officer,"4 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"4 open, 1366 wide: line under the list",and 1 more open,and 1 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 4 open,0,0,PASS
 Home,Compliance Officer,1280 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"4 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"4 open, 1280 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"4 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"4 open, 1280 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,"4 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Compliance Officer,"4 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"4 open, 1280 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Compliance Officer,"4 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"4 open, 1280 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1280 wide with 4 open,0,0,PASS
 Home,Compliance Officer,1190 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"4 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"4 open, 1190 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"4 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"4 open, 1190 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,"4 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Compliance Officer,"4 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"4 open, 1190 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Compliance Officer,"4 open, 1190 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"4 open, 1190 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1190 wide with 4 open,0,0,PASS
 Home,Compliance Officer,390 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"4 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"4 open, 390 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"4 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"4 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"4 open, 390 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Compliance Officer,"4 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Compliance Officer,"4 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"4 open, 390 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Compliance Officer,"4 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"4 open, 390 wide: line under the list",none,none,PASS
@@ -406,10 +812,10 @@ Home,Compliance Officer,4 open: the link to the others,3 more open breaches,3 mo
 Home,Compliance Officer,4 open: Incidents box,4open,4open,PASS
 Home,Compliance Officer,"4 open: Notifications slide, same number as the bell",3 unread,3 unread,PASS
 Home,Compliance Officer,"4 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,4 open: line above the list,"Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,4 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,4 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"4 open: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Compliance Officer,4 open: step and time left on each line,"INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Compliance Officer,4 open: step and time left on each line,"INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Compliance Officer,4 open: colour and text of each ring,run 2d | run 2d,run 2d | run 2d,PASS
 Home,Compliance Officer,4 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,4 open: line under the list,and 1 more open,and 1 more open,PASS
@@ -420,10 +826,10 @@ Home,Compliance Officer,"4 open: on time, late, overdue now","On time 246, Late 
 Home,Manager,"Fits a 1440 by 900 screen with 4 open (pixels to scroll down, sideways)","0,0","0,0",PASS
 Home,Manager,1440 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"4 open, 1440 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"4 open, 1440 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Manager,"4 open, 1440 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"4 open, 1440 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"4 open, 1440 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Manager,"4 open, 1440 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Manager,"4 open, 1440 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Manager,"4 open, 1440 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
 Home,Manager,"4 open, 1440 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"4 open, 1440 wide: line under the list",and 1 more open,and 1 more open,PASS
@@ -433,45 +839,45 @@ Home,Manager,"4 open: register gauge, length of the arc (within 1%)",true,true,P
 Home,Manager,"4 open: on time, late, overdue now","On time 246, Late 17, Overdue now 0","On time 246, Late 17, Overdue now 0",PASS
 Home,Manager,"4 open: What to do next, which breach",INC-497,INC-497,PASS
 Home,Manager,4 open: says that a notice waits for approval,false,false,PASS
-Home,Manager,4 open: button,"Open INC-497, /incidents/4003627d-fb06-40eb-9d9e-1a18caa6c2da","Open INC-497, /incidents/4003627d-fb06-40eb-9d9e-1a18caa6c2da",PASS
+Home,Manager,4 open: button,"Open INC-497, /incidents/053a86d9-706a-4697-935a-e651cff3fc02","Open INC-497, /incidents/053a86d9-706a-4697-935a-e651cff3fc02",PASS
 Home,Manager,4 open: link at the top,3 more open breaches,3 more open breaches,PASS
 Home,Manager,No sideways scrolling at 1366 wide with 4 open,0,0,PASS
 Home,Manager,1366 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"4 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"4 open, 1366 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Manager,"4 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"4 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"4 open, 1366 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Manager,"4 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Manager,"4 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Manager,"4 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
 Home,Manager,"4 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"4 open, 1366 wide: line under the list",and 1 more open,and 1 more open,PASS
 Home,Manager,No sideways scrolling at 1280 wide with 4 open,0,0,PASS
 Home,Manager,1280 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"4 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"4 open, 1280 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Manager,"4 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"4 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"4 open, 1280 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Manager,"4 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Manager,"4 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Manager,"4 open, 1280 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Manager,"4 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"4 open, 1280 wide: line under the list",none,none,PASS
 Home,Manager,No sideways scrolling at 1190 wide with 4 open,0,0,PASS
 Home,Manager,1190 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"4 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"4 open, 1190 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Manager,"4 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"4 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"4 open, 1190 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Manager,"4 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Manager,"4 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Manager,"4 open, 1190 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Manager,"4 open, 1190 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"4 open, 1190 wide: line under the list",none,none,PASS
 Home,Manager,No sideways scrolling at 390 wide with 4 open,0,0,PASS
 Home,Manager,390 wide with 4 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"4 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"4 open, 390 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Manager,"4 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"4 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"4 open, 390 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160),PASS
-Home,Manager,"4 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
+Home,Manager,"4 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec",PASS
 Home,Manager,"4 open, 390 wide: colour and text of each ring",run 2d | run 2d | run 2d,run 2d | run 2d | run 2d,PASS
 Home,Manager,"4 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"4 open, 390 wide: line under the list",none,none,PASS
@@ -479,40 +885,40 @@ Home,Compliance Officer,"Fits a 1440 by 900 screen with 5 open (pixels to scroll
 Home,Compliance Officer,1440 wide with 5 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 5 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"5 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"5 open, 1366 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"5 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"5 open, 1366 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Compliance Officer,"5 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Compliance Officer,"5 open, 1366 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Compliance Officer,"5 open, 1366 wide: colour and text of each ring",run 2d | run 2d,run 2d | run 2d,PASS
 Home,Compliance Officer,"5 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"5 open, 1366 wide: line under the list",and 2 more open,and 2 more open,PASS
 Home,Compliance Officer,No sideways scrolling at 1366 wide with 5 open,0,0,PASS
 Home,Compliance Officer,1280 wide with 5 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"5 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"5 open, 1280 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"5 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"5 open, 1280 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),PASS
-Home,Compliance Officer,"5 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec",PASS
+Home,Compliance Officer,"5 open, 1280 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"5 open, 1280 wide: colour and text of each ring",run 2d | run 2d | run 2d | done ✓,run 2d | run 2d | run 2d | done ✓,PASS
 Home,Compliance Officer,"5 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"5 open, 1280 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1280 wide with 5 open,0,0,PASS
 Home,Compliance Officer,1190 wide with 5 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"5 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"5 open, 1190 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"5 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"5 open, 1190 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),PASS
-Home,Compliance Officer,"5 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec",PASS
+Home,Compliance Officer,"5 open, 1190 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"5 open, 1190 wide: colour and text of each ring",run 2d | run 2d | run 2d | done ✓,run 2d | run 2d | run 2d | done ✓,PASS
 Home,Compliance Officer,"5 open, 1190 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"5 open, 1190 wide: line under the list",none,none,PASS
 Home,Compliance Officer,No sideways scrolling at 1190 wide with 5 open,0,0,PASS
 Home,Compliance Officer,390 wide with 5 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,"5 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"5 open, 390 wide: line above the list","Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,"5 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"5 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"5 open, 390 wide: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298) | INC-500 Folder shared with everyone (160) | INC-496 Ransom note on an office computer (60),PASS
-Home,Compliance Officer,"5 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 29 Dec",PASS
+Home,Compliance Officer,"5 open, 390 wide: step and time left on each line","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec | INC-500 · 68 h left / Step 1 · Confirm · by Siti, 30 Dec | INC-496 · No notice needed / All steps done · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"5 open, 390 wide: colour and text of each ring",run 2d | run 2d | run 2d | done ✓,run 2d | run 2d | run 2d | done ✓,PASS
 Home,Compliance Officer,"5 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"5 open, 390 wide: line under the list",none,none,PASS
@@ -521,10 +927,10 @@ Home,Compliance Officer,5 open: the link to the others,4 more open breaches,4 mo
 Home,Compliance Officer,5 open: Incidents box,5open,5open,PASS
 Home,Compliance Officer,"5 open: Notifications slide, same number as the bell",4 unread,4 unread,PASS
 Home,Compliance Officer,"5 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,5 open: line above the list,"Besides INC-497, shown above","Besides INC-497, shown above",PASS
+Home,Compliance Officer,5 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,5 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"5 open: breaches listed, in order",INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),INC-498 Folder shared with everyone (290) | INC-499 Unknown sign-in to the system (298),PASS
-Home,Compliance Officer,5 open: step and time left on each line,"INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 29 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
+Home,Compliance Officer,5 open: step and time left on each line,"INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec","INC-498 · 67 h left / Step 1 · Confirm · by Ahmad, 30 Dec | INC-499 · 68 h left / Step 1 · Confirm · by Farid, 30 Dec",PASS
 Home,Compliance Officer,5 open: colour and text of each ring,run 2d | run 2d,run 2d | run 2d,PASS
 Home,Compliance Officer,5 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,5 open: line under the list,and 2 more open,and 2 more open,PASS
@@ -538,10 +944,10 @@ Home,Compliance Officer,1440 wide with 93 open: slides with text cut off or cove
 Home,Compliance Officer,1366 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1366 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,"93 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"93 open, 1366 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"93 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"93 open, 1366 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),PASS
-Home,Compliance Officer,"93 open, 1366 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb",PASS
+Home,Compliance Officer,"93 open, 1366 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb",PASS
 Home,Compliance Officer,"93 open, 1366 wide: colour and text of each ring",late 695d | late 678d,late 695d | late 678d,PASS
 Home,Compliance Officer,"93 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"93 open, 1366 wide: line under the list",and 90 more open,and 90 more open,PASS
@@ -549,10 +955,10 @@ Home,Compliance Officer,No sideways scrolling at 1366 wide with 93 open,0,0,PASS
 Home,Compliance Officer,1280 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1280 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,"93 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"93 open, 1280 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"93 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"93 open, 1280 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Compliance Officer,"93 open, 1280 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Compliance Officer,"93 open, 1280 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Compliance Officer,"93 open, 1280 wide: colour and text of each ring",late 695d | late 678d | late 673d | late 641d,late 695d | late 678d | late 673d | late 641d,PASS
 Home,Compliance Officer,"93 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"93 open, 1280 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -560,10 +966,10 @@ Home,Compliance Officer,No sideways scrolling at 1280 wide with 93 open,0,0,PASS
 Home,Compliance Officer,1190 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,1190 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,"93 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"93 open, 1190 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"93 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"93 open, 1190 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Compliance Officer,"93 open, 1190 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Compliance Officer,"93 open, 1190 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Compliance Officer,"93 open, 1190 wide: colour and text of each ring",late 695d | late 678d | late 673d | late 641d,late 695d | late 678d | late 673d | late 641d,PASS
 Home,Compliance Officer,"93 open, 1190 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"93 open, 1190 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -571,10 +977,10 @@ Home,Compliance Officer,No sideways scrolling at 1190 wide with 93 open,0,0,PASS
 Home,Compliance Officer,390 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Compliance Officer,390 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Compliance Officer,"93 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,"93 open, 390 wide: line above the list","Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,"93 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,"93 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"93 open, 390 wide: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-031 Papers found in the bin (1) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Compliance Officer,"93 open, 390 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 21 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Compliance Officer,"93 open, 390 wide: step and time left on each line","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-031 · 673 days overdue / Step 4 · Notify · by Ahmad, 22 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Compliance Officer,"93 open, 390 wide: colour and text of each ring",late 695d | late 678d | late 673d | late 641d,late 695d | late 678d | late 673d | late 641d,PASS
 Home,Compliance Officer,"93 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"93 open, 390 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -583,10 +989,10 @@ Home,Compliance Officer,93 open: the link to the others,92 more open breaches,92
 Home,Compliance Officer,93 open: Incidents box,93open,93open,PASS
 Home,Compliance Officer,"93 open: Notifications slide, same number as the bell",234 unread,234 unread,PASS
 Home,Compliance Officer,"93 open: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Compliance Officer,93 open: line above the list,"Besides INC-007, shown above","Besides INC-007, shown above",PASS
+Home,Compliance Officer,93 open: line above the list,Other open breaches,Other open breaches,PASS
 Home,Compliance Officer,93 open: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"93 open: breaches listed, in order",INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276),PASS
-Home,Compliance Officer,93 open: step and time left on each line,"INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb",PASS
+Home,Compliance Officer,93 open: step and time left on each line,"INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb","INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb",PASS
 Home,Compliance Officer,93 open: colour and text of each ring,late 695d | late 678d,late 695d | late 678d,PASS
 Home,Compliance Officer,93 open: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,93 open: line under the list,and 90 more open,and 90 more open,PASS
@@ -598,10 +1004,10 @@ Home,Manager,"Fits a 1440 by 900 screen with 93 open (pixels to scroll down, sid
 Home,Manager,1440 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,1440 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Manager,"93 open, 1440 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"93 open, 1440 wide: line above the list","Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,"93 open, 1440 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"93 open, 1440 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"93 open, 1440 wide: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),PASS
-Home,Manager,"93 open, 1440 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan",PASS
+Home,Manager,"93 open, 1440 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan",PASS
 Home,Manager,"93 open, 1440 wide: colour and text of each ring",late 709d | late 695d,late 709d | late 695d,PASS
 Home,Manager,"93 open, 1440 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"93 open, 1440 wide: line under the list",and 90 more open,and 90 more open,PASS
@@ -617,10 +1023,10 @@ Home,Manager,No sideways scrolling at 1366 wide with 93 open,0,0,PASS
 Home,Manager,1366 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,1366 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Manager,"93 open, 1366 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"93 open, 1366 wide: line above the list","Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,"93 open, 1366 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"93 open, 1366 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"93 open, 1366 wide: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114),PASS
-Home,Manager,"93 open, 1366 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan",PASS
+Home,Manager,"93 open, 1366 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan",PASS
 Home,Manager,"93 open, 1366 wide: colour and text of each ring",late 709d | late 695d,late 709d | late 695d,PASS
 Home,Manager,"93 open, 1366 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"93 open, 1366 wide: line under the list",and 90 more open,and 90 more open,PASS
@@ -628,10 +1034,10 @@ Home,Manager,No sideways scrolling at 1280 wide with 93 open,0,0,PASS
 Home,Manager,1280 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,1280 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Manager,"93 open, 1280 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"93 open, 1280 wide: line above the list","Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,"93 open, 1280 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"93 open, 1280 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"93 open, 1280 wide: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Manager,"93 open, 1280 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Manager,"93 open, 1280 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Manager,"93 open, 1280 wide: colour and text of each ring",late 709d | late 695d | late 678d | late 641d,late 709d | late 695d | late 678d | late 641d,PASS
 Home,Manager,"93 open, 1280 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"93 open, 1280 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -639,10 +1045,10 @@ Home,Manager,No sideways scrolling at 1190 wide with 93 open,0,0,PASS
 Home,Manager,1190 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,1190 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Manager,"93 open, 1190 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"93 open, 1190 wide: line above the list","Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,"93 open, 1190 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"93 open, 1190 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"93 open, 1190 wide: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Manager,"93 open, 1190 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Manager,"93 open, 1190 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Manager,"93 open, 1190 wide: colour and text of each ring",late 709d | late 695d | late 678d | late 641d,late 709d | late 695d | late 678d | late 641d,PASS
 Home,Manager,"93 open, 1190 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"93 open, 1190 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -650,10 +1056,10 @@ Home,Manager,No sideways scrolling at 390 wide with 93 open,0,0,PASS
 Home,Manager,390 wide with 93 open: anything outside its box or overlapping,none,none,PASS
 Home,Manager,390 wide with 93 open: slides with text cut off or covered,none,none,PASS
 Home,Manager,"93 open, 390 wide: at least two breaches in the list (or all there are), at most four",true,true,PASS
-Home,Manager,"93 open, 390 wide: line above the list","Besides INC-031, shown above","Besides INC-031, shown above",PASS
+Home,Manager,"93 open, 390 wide: line above the list",Other open breaches,Other open breaches,PASS
 Home,Manager,"93 open, 390 wide: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Manager,"93 open, 390 wide: breaches listed, in order",INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),INC-007 File emailed to the wrong client (236) | INC-018 Laptop left in a taxi (114) | INC-030 Laptop left in a taxi (276) | INC-044 Unknown sign-in to the system (98),PASS
-Home,Manager,"93 open, 390 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 30 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 16 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
+Home,Manager,"93 open, 390 wide: step and time left on each line","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar","INC-007 · 709 days overdue / Step 2 · Assess · by Ahmad, 16 Jan | INC-018 · 695 days overdue / Step 1 · Confirm · by Farid, 31 Jan | INC-030 · 678 days overdue / Step 1 · Confirm · by Farid, 17 Feb | INC-044 · 641 days overdue / Step 1 · Confirm · by Ahmad, 25 Mar",PASS
 Home,Manager,"93 open, 390 wide: colour and text of each ring",late 709d | late 695d | late 678d | late 641d,late 709d | late 695d | late 678d | late 641d,PASS
 Home,Manager,"93 open, 390 wide: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Manager,"93 open, 390 wide: line under the list",and 88 more open,and 88 more open,PASS
@@ -661,14 +1067,14 @@ Home,Compliance Officer,"Commissioner notice overdue: at least two breaches in t
 Home,Compliance Officer,Commissioner notice overdue: line above the list,The only open breach,The only open breach,PASS
 Home,Compliance Officer,Commissioner notice overdue: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"Commissioner notice overdue: breaches listed, in order",INC-480 Folder shared with everyone (240),INC-480 Folder shared with everyone (240),PASS
-Home,Compliance Officer,Commissioner notice overdue: step and time left on each line,"INC-480 · 4 h overdue / Step 4 · Notify · by Farid, 26 Dec","INC-480 · 4 h overdue / Step 4 · Notify · by Farid, 26 Dec",PASS
+Home,Compliance Officer,Commissioner notice overdue: step and time left on each line,"INC-480 · 4 h overdue / Step 4 · Notify · by Farid, 27 Dec","INC-480 · 4 h overdue / Step 4 · Notify · by Farid, 27 Dec",PASS
 Home,Compliance Officer,Commissioner notice overdue: colour and text of each ring,late 4h,late 4h,PASS
 Home,Compliance Officer,Commissioner notice overdue: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,Commissioner notice overdue: line under the list,none,none,PASS
 Home,Compliance Officer,Commissioner notice overdue: code,INC-480,INC-480,PASS
 Home,Compliance Officer,Commissioner notice overdue: time left,4 h overdue,4 h overdue,PASS
 Home,Compliance Officer,Commissioner notice overdue: which notice,Commissioner notice,Commissioner notice,PASS
-Home,Compliance Officer,Commissioner notice overdue: the three time limits,"Due 29 Dec, 20:46, Overdue (red) | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 29 Dec, 20:46, Overdue (red) | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
+Home,Compliance Officer,Commissioner notice overdue: the three time limits,"Due 30 Dec, 09:51, Overdue (red) | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 30 Dec, 09:51, Overdue (red) | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
 Home,Compliance Officer,"Commissioner notice overdue, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice overdue, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice overdue, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -676,7 +1082,7 @@ Home,Compliance Officer,"Commissioner notice overdue, 1190 wide: anything outsid
 Home,Compliance Officer,"Commissioner notice overdue, 390 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,Commissioner notice overdue: the four steps,"Confirm, done | Assess, done | Decide, done | Notify, current step","Confirm, done | Assess, done | Decide, done | Notify, current step",PASS
 Home,Compliance Officer,Commissioner notice overdue: step,Step 4 of 4,Step 4 of 4,PASS
-Home,Compliance Officer,Commissioner notice overdue: button,Notify,Notify,PASS
+Home,Compliance Officer,Commissioner notice overdue: button,Notify,Send the notices,FAIL
 Home,Compliance Officer,"Commissioner notice, over 24 h left: at least two breaches in the list (or all there are), at most four",true,true,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: line above the list",The only open breach,The only open breach,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: rows and lines in the list that are cut off or overlap",none,none,PASS
@@ -688,7 +1094,7 @@ Home,Compliance Officer,"Commissioner notice, over 24 h left: line under the lis
 Home,Compliance Officer,"Commissioner notice, over 24 h left: code",INC-500,INC-500,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: time left",68 h left,68 h left,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left: which notice",Commissioner notice,Commissioner notice,PASS
-Home,Compliance Officer,"Commissioner notice, over 24 h left: the three time limits","Due 1 Jan, 21:53, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 1 Jan, 21:53, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
+Home,Compliance Officer,"Commissioner notice, over 24 h left: the three time limits","Due 2 Jan, 10:58, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 2 Jan, 10:58, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, over 24 h left, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -708,7 +1114,7 @@ Home,Compliance Officer,People affected still to be told: line under the list,no
 Home,Compliance Officer,People affected still to be told: code,INC-492,INC-492,PASS
 Home,Compliance Officer,People affected still to be told: time left,6 days left,6 days left,PASS
 Home,Compliance Officer,People affected still to be told: which notice,Notice to the people affected,Notice to the people affected,PASS
-Home,Compliance Officer,People affected still to be told: the three time limits,"Sent, 29 Dec | Due 5 Jan, 17:48, Running now | Due 28 Jan, 17:48, Running now","Sent, 29 Dec | Due 5 Jan, 17:48, Running now | Due 28 Jan, 17:48, Running now",PASS
+Home,Compliance Officer,People affected still to be told: the three time limits,"Sent, 30 Dec | Due 6 Jan, 06:53, Running now | Due 29 Jan, 06:53, Running now","Sent, 30 Dec | Due 6 Jan, 06:53, Running now | Due 29 Jan, 06:53, Running now",PASS
 Home,Compliance Officer,"People affected still to be told, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"People affected still to be told, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"People affected still to be told, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -727,7 +1133,7 @@ Home,Compliance Officer,Only further information left: line under the list,none,
 Home,Compliance Officer,Only further information left: code,INC-474,INC-474,PASS
 Home,Compliance Officer,Only further information left: time left,25 days left,25 days left,PASS
 Home,Compliance Officer,Only further information left: which notice,Further information,Further information,PASS
-Home,Compliance Officer,Only further information left: the three time limits,"Sent, 25 Dec | Sent, 27 Dec | Due 24 Jan, 23:24, Running now","Sent, 25 Dec | Sent, 27 Dec | Due 24 Jan, 23:24, Running now",PASS
+Home,Compliance Officer,Only further information left: the three time limits,"Sent, 26 Dec | Sent, 28 Dec | Due 25 Jan, 12:29, Running now","Sent, 26 Dec | Sent, 28 Dec | Due 25 Jan, 12:29, Running now",PASS
 Home,Compliance Officer,"Only further information left, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Only further information left, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Only further information left, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -757,7 +1163,7 @@ Home,Compliance Officer,"No notice needed: at least two breaches in the list (or
 Home,Compliance Officer,No notice needed: line above the list,The only open breach,The only open breach,PASS
 Home,Compliance Officer,No notice needed: rows and lines in the list that are cut off or overlap,none,none,PASS
 Home,Compliance Officer,"No notice needed: breaches listed, in order",INC-496 Ransom note on an office computer (60),INC-496 Ransom note on an office computer (60),PASS
-Home,Compliance Officer,No notice needed: step and time left on each line,"INC-496 · No notice needed / All steps done · by Siti, 29 Dec","INC-496 · No notice needed / All steps done · by Siti, 29 Dec",PASS
+Home,Compliance Officer,No notice needed: step and time left on each line,"INC-496 · No notice needed / All steps done · by Siti, 30 Dec","INC-496 · No notice needed / All steps done · by Siti, 30 Dec",PASS
 Home,Compliance Officer,No notice needed: colour and text of each ring,done ✓,done ✓,PASS
 Home,Compliance Officer,No notice needed: how full each ring is (within 1%),none wrong,none wrong,PASS
 Home,Compliance Officer,No notice needed: line under the list,none,none,PASS
@@ -775,14 +1181,14 @@ Home,Compliance Officer,"No notice needed, then the facts changed: at least two 
 Home,Compliance Officer,"No notice needed, then the facts changed: line above the list",The only open breach,The only open breach,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: breaches listed, in order",INC-495 Records opened without a reason (20),INC-495 Records opened without a reason (20),PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: step and time left on each line","INC-495 · 56 h left / Step 2 · Assess · by Siti, 29 Dec","INC-495 · 56 h left / Step 2 · Assess · by Siti, 29 Dec",PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: step and time left on each line","INC-495 · 56 h left / Step 2 · Assess · by Siti, 30 Dec","INC-495 · 56 h left / Step 2 · Assess · by Siti, 30 Dec",PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: colour and text of each ring",run 2d,run 2d,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: line under the list",none,none,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: code",INC-495,INC-495,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: time left",56 h left,56 h left,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed: which notice",Commissioner notice,Commissioner notice,PASS
-Home,Compliance Officer,"No notice needed, then the facts changed: the three time limits","Due 1 Jan, 09:29, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 1 Jan, 09:29, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
+Home,Compliance Officer,"No notice needed, then the facts changed: the three time limits","Due 1 Jan, 22:34, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 1 Jan, 22:34, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
 Home,Compliance Officer,"No notice needed, then the facts changed, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"No notice needed, then the facts changed, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -795,12 +1201,12 @@ Home,Compliance Officer,"Everything sent, then the facts changed: at least two b
 Home,Compliance Officer,"Everything sent, then the facts changed: line above the list",The only open breach,The only open breach,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: rows and lines in the list that are cut off or overlap",none,none,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: breaches listed, in order",INC-475 Records opened without a reason (30),INC-475 Records opened without a reason (30),PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: step and time left on each line","INC-475 · No time limit running / Step 2 · Assess · by Ahmad, 25 Dec","INC-475 · No time limit running / Step 2 · Assess · by Ahmad, 25 Dec",PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: step and time left on each line","INC-475 · No time limit running / Step 2 · Assess · by Ahmad, 26 Dec","INC-475 · No time limit running / Step 2 · Assess · by Ahmad, 26 Dec",PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: colour and text of each ring",idle –,idle –,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: how full each ring is (within 1%)",none wrong,none wrong,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: line under the list",none,none,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed: code",INC-475,INC-475,PASS
-Home,Compliance Officer,"Everything sent, then the facts changed: the three time limits","Sent, 26 Dec | Sent, 29 Dec | Sent, 30 Dec","Sent, 26 Dec | Sent, 29 Dec | Sent, 30 Dec",PASS
+Home,Compliance Officer,"Everything sent, then the facts changed: the three time limits","Sent, 26 Dec | Sent, 30 Dec | Sent, 30 Dec","Sent, 26 Dec | Sent, 30 Dec | Sent, 30 Dec",PASS
 Home,Compliance Officer,"Everything sent, then the facts changed, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Everything sent, then the facts changed, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -821,7 +1227,7 @@ Home,Compliance Officer,"Commissioner notice, 10 minutes left: line under the li
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: code",INC-500,INC-500,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: time left",Under 1 h left,Under 1 h left,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left: which notice",Commissioner notice,Commissioner notice,PASS
-Home,Compliance Officer,"Commissioner notice, 10 minutes left: the three time limits","Due 30 Dec, 01:14, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 30 Dec, 01:14, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
+Home,Compliance Officer,"Commissioner notice, 10 minutes left: the three time limits","Due 30 Dec, 14:27, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told","Due 30 Dec, 14:27, Running now | Not started, Starts when the Commissioner is told | Not started, Starts when the Commissioner is told",PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left, 1440 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left, 1366 wide: anything outside its box or overlapping",none,none,PASS
 Home,Compliance Officer,"Commissioner notice, 10 minutes left, 1280 wide: anything outside its box or overlapping",none,none,PASS
@@ -835,14 +1241,14 @@ Home,Compliance Officer,New business: months,0in6months; 6 empty columns,0in6mon
 Home,Compliance Officer,New business: anything outside its box or overlapping,none,none,PASS
 Home,Manager,"Nothing to approve: What to do next, which breach",INC-007,INC-007,PASS
 Home,Manager,Nothing to approve: says that a notice waits for approval,false,false,PASS
-Home,Manager,Nothing to approve: button,"Open INC-007, /incidents/5315518d-3764-45ae-8bcb-0bd6f6763cfe","Open INC-007, /incidents/5315518d-3764-45ae-8bcb-0bd6f6763cfe",PASS
+Home,Manager,Nothing to approve: button,"Open INC-007, /incidents/cb33c021-70ac-4f6a-a30a-db45bfaaf07a","Open INC-007, /incidents/cb33c021-70ac-4f6a-a30a-db45bfaaf07a",PASS
 Home,Manager,Nothing to approve: link at the top,92 more open breaches,92 more open breaches,PASS
 Home,Manager,Nothing to approve: Approvals slide,Nothing waiting,Nothing waiting,PASS
 Home,Manager,A saved report waits for approval: shown on the Approvals page,true,true,PASS
 Home,Manager,A saved report waits for approval: Approvals slide,1 waiting,1 waiting,PASS
 Home,Manager,"Only a saved report waits for approval: What to do next, which breach",INC-007,INC-007,PASS
 Home,Manager,Only a saved report waits for approval: says that a notice waits for approval,false,false,PASS
-Home,Manager,Only a saved report waits for approval: button,"Open INC-007, /incidents/5315518d-3764-45ae-8bcb-0bd6f6763cfe","Open INC-007, /incidents/5315518d-3764-45ae-8bcb-0bd6f6763cfe",PASS
+Home,Manager,Only a saved report waits for approval: button,"Open INC-007, /incidents/cb33c021-70ac-4f6a-a30a-db45bfaaf07a","Open INC-007, /incidents/cb33c021-70ac-4f6a-a30a-db45bfaaf07a",PASS
 Home,Manager,Only a saved report waits for approval: link at the top,92 more open breaches,92 more open breaches,PASS
 Home,Manager,"Notices and a saved report wait for approval: What to do next, which breach",INC-031,INC-031,PASS
 Home,Manager,Notices and a saved report wait for approval: says that a notice waits for approval,true,true,PASS
@@ -869,12 +1275,12 @@ Home,Staff,"All reports and tasks, 390 wide: anything outside its box or overlap
 Home,Staff,"All reports and tasks, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"All reports and tasks, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"All reports and tasks: My reports, number still open",24stillopen,24stillopen,PASS
-Home,Staff,"All reports and tasks: My reports, the newest two and their steps",Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 29 Dec Done. The assessment found no one must be told.,Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 29 Dec Done. The assessment found no one must be told.,PASS
+Home,Staff,"All reports and tasks: My reports, the newest two and their steps",Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 30 Dec No one must be told. The Compliance Officer will close it.,Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 30 Dec No one must be told. The Compliance Officer will close it.,PASS
 Home,Staff,"All reports and tasks: My reports, the step track","now,-,-,- | done,done,done,done","now,-,-,- | done,done,done,done",PASS
 Home,Staff,"All reports and tasks: My reports, last line",and 22 more,and 22 more,PASS
 Home,Staff,"All reports and tasks: My tasks, open and overdue",5open4overdue,5open4overdue,PASS
 Home,Staff,All reports and tasks: link in What to do next,4 tasks are overdue,4 tasks are overdue,PASS
-Home,Staff,"All reports and tasks: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 2 more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 2 more",PASS
+Home,Staff,"All reports and tasks: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 2 more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 2 more",PASS
 Home,Staff,"All reports and tasks: Notifications slide, same number as the bell",6 unread,6 unread,PASS
 Home,Staff,All reports and tasks: order of the slides,"Notifications, Report early, Not sure?, Settings","Notifications, Report early, Not sure?, Settings",PASS
 Home,Staff,"4 more tasks: fits a 1440 by 900 screen (pixels to scroll down, sideways)","0,0","0,0",PASS
@@ -898,12 +1304,12 @@ Home,Staff,"4 more tasks, 390 wide: anything outside its box or overlapping",non
 Home,Staff,"4 more tasks, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"4 more tasks, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"4 more tasks: My reports, number still open",24stillopen,24stillopen,PASS
-Home,Staff,"4 more tasks: My reports, the newest two and their steps",Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 29 Dec Done. The assessment found no one must be told.,Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 29 Dec Done. The assessment found no one must be told.,PASS
+Home,Staff,"4 more tasks: My reports, the newest two and their steps",Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 30 Dec No one must be told. The Compliance Officer will close it.,Folder shared with everyone (160) INC-500 · reported 30 Dec The Compliance Officer is checking what was exposed. | Ransom note on an office computer (60) INC-496 · reported 30 Dec No one must be told. The Compliance Officer will close it.,PASS
 Home,Staff,"4 more tasks: My reports, the step track","now,-,-,- | done,done,done,done","now,-,-,- | done,done,done,done",PASS
 Home,Staff,"4 more tasks: My reports, last line",and 22 more,and 22 more,PASS
 Home,Staff,"4 more tasks: My tasks, open and overdue",9open4overdue,9open4overdue,PASS
 Home,Staff,4 more tasks: link in What to do next,4 tasks are overdue,4 tasks are overdue,PASS
-Home,Staff,"4 more tasks: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 6 more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 6 more",PASS
+Home,Staff,"4 more tasks: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 6 more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 6 more",PASS
 Home,Staff,"4 more tasks: Notifications slide, same number as the bell",6 unread,6 unread,PASS
 Home,Staff,4 more tasks: order of the slides,"Notifications, Report early, Not sure?, Settings","Notifications, Report early, Not sure?, Settings",PASS
 Home,Staff,"1 open report, 1 task: fits a 1440 by 900 screen (pixels to scroll down, sideways)","0,0","0,0",PASS
@@ -927,12 +1333,12 @@ Home,Staff,"1 open report, 1 task, 390 wide: anything outside its box or overlap
 Home,Staff,"1 open report, 1 task, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"1 open report, 1 task, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"1 open report, 1 task: My reports, number still open",1stillopen,1stillopen,PASS
-Home,Staff,"1 open report, 1 task: My reports, the newest two and their steps",Papers found in the bin (256) INC-052 · reported 6 Apr The Compliance Officer is checking what was exposed.,Papers found in the bin (256) INC-052 · reported 6 Apr The Compliance Officer is checking what was exposed.,PASS
+Home,Staff,"1 open report, 1 task: My reports, the newest two and their steps",Papers found in the bin (256) INC-052 · reported 7 Apr The Compliance Officer is checking what was exposed.,Papers found in the bin (256) INC-052 · reported 7 Apr The Compliance Officer is checking what was exposed.,PASS
 Home,Staff,"1 open report, 1 task: My reports, the step track","now,-,-,-","now,-,-,-",PASS
 Home,Staff,"1 open report, 1 task: My reports, last line",none,none,PASS
 Home,Staff,"1 open report, 1 task: My tasks, open and overdue",1open,1open,PASS
 Home,Staff,"1 open report, 1 task: link in What to do next",none,none,PASS
-Home,Staff,"1 open report, 1 task: My tasks, the first three and how many more","Follow-up task 1 INC-490 · due 4 Jan, 06:14","Follow-up task 1 INC-490 · due 4 Jan, 06:14",PASS
+Home,Staff,"1 open report, 1 task: My tasks, the first three and how many more","Follow-up task 1 INC-490 · due 4 Jan, 19:19","Follow-up task 1 INC-490 · due 4 Jan, 19:19",PASS
 Home,Staff,"1 open report, 1 task: Notifications slide, same number as the bell",1 unread,1 unread,PASS
 Home,Staff,"1 open report, 1 task: order of the slides","Notifications, Report early, Not sure?, Settings","Notifications, Report early, Not sure?, Settings",PASS
 Home,Staff,"2 open reports, 0 tasks: fits a 1440 by 900 screen (pixels to scroll down, sideways)","0,0","0,0",PASS
@@ -956,7 +1362,7 @@ Home,Staff,"2 open reports, 0 tasks, 390 wide: anything outside its box or overl
 Home,Staff,"2 open reports, 0 tasks, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"2 open reports, 0 tasks, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"2 open reports, 0 tasks: My reports, number still open",2stillopen,2stillopen,PASS
-Home,Staff,"2 open reports, 0 tasks: My reports, the newest two and their steps",Laptop left in a taxi (343) INC-133 · reported 1 Sep The Compliance Officer is checking what was exposed. | Papers found in the bin (256) INC-052 · reported 6 Apr The Compliance Officer is checking what was exposed.,Laptop left in a taxi (343) INC-133 · reported 1 Sep The Compliance Officer is checking what was exposed. | Papers found in the bin (256) INC-052 · reported 6 Apr The Compliance Officer is checking what was exposed.,PASS
+Home,Staff,"2 open reports, 0 tasks: My reports, the newest two and their steps",Laptop left in a taxi (343) INC-133 · reported 2 Sep The Compliance Officer is checking what was exposed. | Papers found in the bin (256) INC-052 · reported 7 Apr The Compliance Officer is checking what was exposed.,Laptop left in a taxi (343) INC-133 · reported 2 Sep The Compliance Officer is checking what was exposed. | Papers found in the bin (256) INC-052 · reported 7 Apr The Compliance Officer is checking what was exposed.,PASS
 Home,Staff,"2 open reports, 0 tasks: My reports, the step track","now,-,-,- | now,-,-,-","now,-,-,- | now,-,-,-",PASS
 Home,Staff,"2 open reports, 0 tasks: My reports, last line",none,none,PASS
 Home,Staff,"2 open reports, 0 tasks: Good to have ready instead of My tasks, and a My tasks slide","Good to have ready, None","Good to have ready, None",PASS
@@ -1012,12 +1418,12 @@ Home,Staff,"3 open reports, 2 tasks, 390 wide: anything outside its box or overl
 Home,Staff,"3 open reports, 2 tasks, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"3 open reports, 2 tasks: My reports, number still open",3stillopen,3stillopen,PASS
-Home,Staff,"3 open reports, 2 tasks: My reports, the newest two and their steps",Ransom note on an office computer (433) INC-153 · reported 5 Oct The notices are being sent. | Laptop left in a taxi (343) INC-133 · reported 1 Sep The Compliance Officer is checking what was exposed.,Ransom note on an office computer (433) INC-153 · reported 5 Oct The notices are being sent. | Laptop left in a taxi (343) INC-133 · reported 1 Sep The Compliance Officer is checking what was exposed.,PASS
+Home,Staff,"3 open reports, 2 tasks: My reports, the newest two and their steps",Ransom note on an office computer (433) INC-153 · reported 5 Oct The notices are being sent. | Laptop left in a taxi (343) INC-133 · reported 2 Sep The Compliance Officer is checking what was exposed.,Ransom note on an office computer (433) INC-153 · reported 5 Oct The notices are being sent. | Laptop left in a taxi (343) INC-133 · reported 2 Sep The Compliance Officer is checking what was exposed.,PASS
 Home,Staff,"3 open reports, 2 tasks: My reports, the step track","done,done,done,now | now,-,-,-","done,done,done,now | now,-,-,-",PASS
 Home,Staff,"3 open reports, 2 tasks: My reports, last line",and 1 more,and 1 more,PASS
 Home,Staff,"3 open reports, 2 tasks: My tasks, open and overdue",2open1overdue,2open1overdue,PASS
 Home,Staff,"3 open reports, 2 tasks: link in What to do next",1 task is overdue,1 task is overdue,PASS
-Home,Staff,"3 open reports, 2 tasks: My tasks, the first three and how many more","Follow-up task 1 INC-448 · was due 26 Dec, 13:47 | Follow-up task 1 INC-490 · due 4 Jan, 06:14","Follow-up task 1 INC-448 · was due 26 Dec, 13:47 | Follow-up task 1 INC-490 · due 4 Jan, 06:14",PASS
+Home,Staff,"3 open reports, 2 tasks: My tasks, the first three and how many more","Follow-up task 1 INC-448 · was due 27 Dec, 02:52 | Follow-up task 1 INC-490 · due 4 Jan, 19:19","Follow-up task 1 INC-448 · was due 27 Dec, 02:52 | Follow-up task 1 INC-490 · due 4 Jan, 19:19",PASS
 Home,Staff,"3 open reports, 2 tasks: Notifications slide, same number as the bell",2 unread,2 unread,PASS
 Home,Staff,"3 open reports, 2 tasks: order of the slides","Notifications, Report early, Not sure?, Settings","Notifications, Report early, Not sure?, Settings",PASS
 Home,Staff,"The facts changed after the decision: fits a 1440 by 900 screen (pixels to scroll down, sideways)","0,0","0,0",PASS
@@ -1041,12 +1447,12 @@ Home,Staff,"The facts changed after the decision, 390 wide: anything outside its
 Home,Staff,"The facts changed after the decision, 390 wide: rows cut off or overlapping",none,none,PASS
 Home,Staff,"The facts changed after the decision, 390 wide: slides with text cut off or covered",none,none,PASS
 Home,Staff,"The facts changed after the decision: My reports, number still open",1stillopen,1stillopen,PASS
-Home,Staff,"The facts changed after the decision: My reports, the newest two and their steps",Ransom note on an office computer (60) INC-496 · reported 29 Dec The Compliance Officer is assessing the harm.,Ransom note on an office computer (60) INC-496 · reported 29 Dec The Compliance Officer is assessing the harm.,PASS
+Home,Staff,"The facts changed after the decision: My reports, the newest two and their steps",Ransom note on an office computer (60) INC-496 · reported 30 Dec The Compliance Officer is assessing the harm.,Ransom note on an office computer (60) INC-496 · reported 30 Dec The Compliance Officer is assessing the harm.,PASS
 Home,Staff,"The facts changed after the decision: My reports, the step track","done,now,-,-","done,now,-,-",PASS
 Home,Staff,"The facts changed after the decision: My reports, last line",none,none,PASS
 Home,Staff,"The facts changed after the decision: My tasks, open and overdue",5open4overdue,5open4overdue,PASS
 Home,Staff,The facts changed after the decision: link in What to do next,4 tasks are overdue,4 tasks are overdue,PASS
-Home,Staff,"The facts changed after the decision: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 2 more","Follow-up task 1 INC-214 · was due 16 Jan, 08:26 | Follow-up task 1 INC-293 · was due 9 Jun, 14:43 | Follow-up task 1 INC-316 · was due 7 Aug, 19:18 | and 2 more",PASS
+Home,Staff,"The facts changed after the decision: My tasks, the first three and how many more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 2 more","Follow-up task 1 INC-214 · was due 16 Jan, 21:31 | Follow-up task 1 INC-293 · was due 10 Jun, 03:48 | Follow-up task 1 INC-316 · was due 8 Aug, 08:22 | and 2 more",PASS
 Home,Staff,"The facts changed after the decision: Notifications slide, same number as the bell",6 unread,6 unread,PASS
 Home,Staff,The facts changed after the decision: order of the slides,"Notifications, Report early, Not sure?, Settings","Notifications, Report early, Not sure?, Settings",PASS
 Home,Staff,Box for /my-reports opens its page,no error,no error,PASS
@@ -1054,241 +1460,23 @@ Home,Staff,Box for /tasks opens its page,no error,no error,PASS
 Home,Staff,AI bar (Enter): what the assistant received,/report: I sent the payroll file to the wrong client,/report: I sent the payroll file to the wrong client,PASS
 Home,Staff,AI bar (button): what the assistant received,/report: I sent the payroll file to the wrong client,/report: I sent the payroll file to the wrong client,PASS
 Home,Staff,"AI bar left empty: opens the report page, nothing asked",0,0,PASS
-Home,Compliance Officer,"Slides: with reduced motion they never move by themselves, and there is no pause button","1 of 5: Tasks, 0","1 of 5: Tasks, 0",PASS
+My reports,Staff,In progress: number of reports,24,24,PASS
+My reports,Staff,In progress: wrong title or time,none,none,PASS
+My reports,Staff,In progress: wrong step,none,none,PASS
+My reports,Staff,In progress: wrong sentence,none,none,PASS
+My reports,Staff,Where they are: reports at each step,"4,4,0,5,11","4,4,0,5,11",PASS
+My reports,Staff,Last reported is the newest report,true,true,PASS
+My reports,Staff,Closed: number of reports,149,149,PASS
+My reports,Staff,Closed: wrong title or time,none,none,PASS
+My reports,Staff,Closed: wrong step,none,none,PASS
+My reports,Staff,Closed: wrong sentence,none,none,PASS
 Home,Compliance Officer,"Slides: the pause button stops them, and becomes Play","1 of 5: Tasks, Play the slides","1 of 5: Tasks, Play the slides",PASS
+Home,Compliance Officer,"Slides: with reduced motion they never move by themselves, and there is no pause button","1 of 5: Tasks, 0","1 of 5: Tasks, 0",PASS
 Home,Compliance Officer,Slides: Play starts them again,true,true,PASS
 Home,Compliance Officer,"Slides: first slide after 5 seconds, then the next every 7 seconds","same, 2 of 5, 3 of 5, 4 of 5","same, 2 of 5, 3 of 5, 4 of 5",PASS
 Home,Compliance Officer,Slides: a slide picked by hand stays,true,true,PASS
 Home,Compliance Officer,Slides: stay while the pointer is on the card,4 of 5: Report a breach,4 of 5: Report a breach,PASS
 Home,Compliance Officer,Slides: go on after the pointer leaves,true,true,PASS
-Bell preview,Staff,"Bell, unread alerts something can still be done about",6,6,PASS
-Bell preview,Staff,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
-Bell preview,Staff,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
-Bell preview,Staff,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
-Bell preview,Staff,"Times of the rows, newest first","1798015933.475,1797337801.594,1785170084.782,1785169724.778,1780028094.525,1767610720.853","1798015933.475,1797337801.594,1785170084.782,1785169724.778,1780028094.525,1767610720.853",PASS
-Bell preview,Staff,Rows that are this person's own live alerts,6,6,PASS
-Bell preview,Staff,Line under the rows,none,none,PASS
-Bell preview,Staff,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
-Bell preview,Staff,Clicking elsewhere closes it,0,0,PASS
-Bell preview,Staff,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
-Bell preview,Staff,Opening it marked nothing as read,1913,1913,PASS
-Bell preview,Staff,Rows whose page does not open,none,none,PASS
-Bell preview,Staff,View all notifications,Notifications,Notifications,PASS
-Bell preview,Staff,Rows that lead somewhere else than on the Notifications page,0,0,PASS
-Bell preview,Compliance Officer,"Bell, unread alerts something can still be done about",234,234,PASS
-Bell preview,Compliance Officer,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
-Bell preview,Compliance Officer,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
-Bell preview,Compliance Officer,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
-Bell preview,Compliance Officer,"Times of the rows, newest first","1798081613.789,1798077764.756,1798068172.707,1798058534.673,1798055105.639,1798053379.624","1798081613.789,1798077764.756,1798068172.707,1798058534.673,1798055105.639,1798053379.624",PASS
-Bell preview,Compliance Officer,Rows that are this person's own live alerts,6,6,PASS
-Bell preview,Compliance Officer,Line under the rows,Showing the newest 6 of 234 unread,Showing the newest 6 of 234 unread,PASS
-Bell preview,Compliance Officer,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
-Bell preview,Compliance Officer,Clicking elsewhere closes it,0,0,PASS
-Bell preview,Compliance Officer,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
-Bell preview,Compliance Officer,Opening it marked nothing as read,1913,1913,PASS
-Bell preview,Compliance Officer,Rows whose page does not open,none,none,PASS
-Bell preview,Compliance Officer,View all notifications,Notifications,Notifications,PASS
-Bell preview,Compliance Officer,Rows that lead somewhere else than on the Notifications page,0,0,PASS
-Bell preview,Manager,"Bell, unread alerts something can still be done about",129,129,PASS
-Bell preview,Manager,Keyboard: Enter opens it and moves to Close,bell-x,bell-x,PASS
-Bell preview,Manager,Keyboard: Tab goes to the first row,bell-row,bell-row,PASS
-Bell preview,Manager,Keyboard: Tab reaches View all notifications after the rows,bell-all,bell-all,PASS
-Bell preview,Manager,"Times of the rows, newest first","1798080237.782,1798068172.707,1798054385.632,1798045642.602,1798024212.486,1798012948.443","1798080237.782,1798068172.707,1798054385.632,1798045642.602,1798024212.486,1798012948.443",PASS
-Bell preview,Manager,Rows that are this person's own live alerts,6,6,PASS
-Bell preview,Manager,Line under the rows,Showing the newest 6 of 129 unread,Showing the newest 6 of 129 unread,PASS
-Bell preview,Manager,Keyboard: Escape closes it and returns to the bell,"hub-bell, closed","hub-bell, closed",PASS
-Bell preview,Manager,Clicking elsewhere closes it,0,0,PASS
-Bell preview,Manager,"Phone, 390 wide: the panel is inside the screen and nothing scrolls sideways","inside, 0","inside, 0",PASS
-Bell preview,Manager,Opening it marked nothing as read,1913,1913,PASS
-Bell preview,Manager,Rows whose page does not open,none,none,PASS
-Bell preview,Manager,View all notifications,Notifications,Notifications,PASS
-Bell preview,Manager,Rows that lead somewhere else than on the Notifications page,0,0,PASS
-Incidents,Compliance Officer,Open,93,93,PASS
-Incidents,Compliance Officer,Overdue,46,46,PASS
-Incidents,Compliance Officer,Not assessed,14,14,PASS
-Incidents,Compliance Officer,Decided,69,69,PASS
-Home,Compliance Officer,"Time on the most urgent breach, same as on the Incidents page",709 days overdue,709 days overdue,PASS
-Incidents,Compliance Officer,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
-Incidents,Compliance Officer,"Rows that say ""No deadline""",0,0,PASS
-Incidents,Compliance Officer,"Open, Hacking or unauthorised access",12,12,PASS
-Incidents,Compliance Officer,"Open, Lost or stolen device or paper",17,17,PASS
-Incidents,Compliance Officer,"Open, Sent to the wrong person",7,7,PASS
-Incidents,Compliance Officer,"Open, Accidentally shared or published",15,15,PASS
-Incidents,Compliance Officer,"Open, Ransomware or malware",18,18,PASS
-Incidents,Compliance Officer,"Open, Misuse by an insider",14,14,PASS
-Incidents,Compliance Officer,"Open, Other",10,10,PASS
-Incidents,Compliance Officer,Closed,407,407,PASS
-Register,Compliance Officer,Breaches recorded,500,500,PASS
-Register,Compliance Officer,Rows in the register,500,500,PASS
-Register,Compliance Officer,Told in time,246,246,PASS
-Register,Compliance Officer,"Told in time, out of",279,279,PASS
-Register,Compliance Officer,Notified (view),263,263,PASS
-Register,Compliance Officer,Register only (view),185,185,PASS
-Tasks,Compliance Officer,Open tasks,19,19,PASS
-Tasks,Compliance Officer,Overdue tasks,12,12,PASS
-Tasks,Compliance Officer,Finished tasks,468,468,PASS
-"Reports, this year",Compliance Officer,Incidents,290,290,PASS
-"Reports, this year",Compliance Officer,Open,71,71,PASS
-"Reports, this year",Compliance Officer,Closed,219,219,PASS
-"Reports, this year",Compliance Officer,Commissioner told in time,143,143,PASS
-"Reports, this year",Compliance Officer,Commissioner notice required,159,159,PASS
-"Reports, this year",Compliance Officer,Told late,4,4,PASS
-"Reports, this year",Compliance Officer,Not told yet,12,12,PASS
-"Reports, this year",Compliance Officer,Decision pending or out of date,21,21,PASS
-"Reports, this year",Compliance Officer,Register only,110,110,PASS
-"Reports, this year",Compliance Officer,People affected,328995,328995,PASS
-"Reports, this year",Compliance Officer,Sensitive data,38,38,PASS
-"Reports, this year",Compliance Officer,Every month in the chart,"18,17,13,15,20,11,18,16,14,22,13,113","18,17,13,15,20,11,18,16,14,22,13,113",PASS
-"Reports, this year",Compliance Officer,Type: Hacking or unauthorised access,49,49,PASS
-"Reports, this year",Compliance Officer,Type: Lost or stolen device or paper,45,45,PASS
-"Reports, this year",Compliance Officer,Type: Sent to the wrong person,39,39,PASS
-"Reports, this year",Compliance Officer,Type: Accidentally shared or published,32,32,PASS
-"Reports, this year",Compliance Officer,Type: Ransomware or malware,43,43,PASS
-"Reports, this year",Compliance Officer,Type: Misuse by an insider,48,48,PASS
-"Reports, this year",Compliance Officer,Type: Other,34,34,PASS
-"Reports, this year",Compliance Officer,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
-"Reports, this year",Compliance Officer,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
-"Reports, this year",Compliance Officer,Stage: Reported,5,5,PASS
-"Reports, this year",Compliance Officer,Stage: Assessing,6,6,PASS
-"Reports, this year",Compliance Officer,Stage: Decided,44,44,PASS
-"Reports, this year",Compliance Officer,Stage: Notified,6,6,PASS
-"Reports, this year",Compliance Officer,Stage: Follow-up,10,10,PASS
-"Reports, this year",Compliance Officer,Stage: Closed,219,219,PASS
-"Reports, three years",Compliance Officer,Incidents,500,500,PASS
-"Reports, three years",Compliance Officer,Open,93,93,PASS
-"Reports, three years",Compliance Officer,Closed,407,407,PASS
-"Reports, three years",Compliance Officer,Commissioner told in time,246,246,PASS
-"Reports, three years",Compliance Officer,Commissioner notice required,279,279,PASS
-"Reports, three years",Compliance Officer,Told late,17,17,PASS
-"Reports, three years",Compliance Officer,Not told yet,16,16,PASS
-"Reports, three years",Compliance Officer,Decision pending or out of date,36,36,PASS
-"Reports, three years",Compliance Officer,Register only,185,185,PASS
-"Reports, three years",Compliance Officer,People affected,556598,556598,PASS
-"Reports, three years",Compliance Officer,Sensitive data,63,63,PASS
-"Reports, three years",Compliance Officer,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113",PASS
-"Reports, three years",Compliance Officer,Type: Hacking or unauthorised access,76,76,PASS
-"Reports, three years",Compliance Officer,Type: Lost or stolen device or paper,80,80,PASS
-"Reports, three years",Compliance Officer,Type: Sent to the wrong person,68,68,PASS
-"Reports, three years",Compliance Officer,Type: Accidentally shared or published,61,61,PASS
-"Reports, three years",Compliance Officer,Type: Ransomware or malware,73,73,PASS
-"Reports, three years",Compliance Officer,Type: Misuse by an insider,86,86,PASS
-"Reports, three years",Compliance Officer,Type: Other,56,56,PASS
-"Reports, three years",Compliance Officer,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
-"Reports, three years",Compliance Officer,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
-"Reports, three years",Compliance Officer,Stage: Reported,14,14,PASS
-"Reports, three years",Compliance Officer,Stage: Assessing,10,10,PASS
-"Reports, three years",Compliance Officer,Stage: Decided,53,53,PASS
-"Reports, three years",Compliance Officer,Stage: Notified,6,6,PASS
-"Reports, three years",Compliance Officer,Stage: Follow-up,10,10,PASS
-"Reports, three years",Compliance Officer,Stage: Closed,407,407,PASS
-Inventory,Compliance Officer,Active data sets,8,8,PASS
-Inventory,Compliance Officer,With sensitive data,2,2,PASS
-Inventory,Compliance Officer,Without an owner,2,2,PASS
-Inventory,Compliance Officer,Fields listed,23,23,PASS
-Incidents,Manager,Open,93,93,PASS
-Incidents,Manager,Overdue,46,46,PASS
-Incidents,Manager,Not assessed,14,14,PASS
-Incidents,Manager,Decided,69,69,PASS
-Incidents,Manager,"Decision out of date (marked in the list, where no deadline has passed)",0,0,PASS
-Incidents,Manager,"Rows that say ""No deadline""",0,0,PASS
-Incidents,Manager,"Open, Hacking or unauthorised access",12,12,PASS
-Incidents,Manager,"Open, Lost or stolen device or paper",17,17,PASS
-Incidents,Manager,"Open, Sent to the wrong person",7,7,PASS
-Incidents,Manager,"Open, Accidentally shared or published",15,15,PASS
-Incidents,Manager,"Open, Ransomware or malware",18,18,PASS
-Incidents,Manager,"Open, Misuse by an insider",14,14,PASS
-Incidents,Manager,"Open, Other",10,10,PASS
-Incidents,Manager,Closed,407,407,PASS
-Register,Manager,Breaches recorded,500,500,PASS
-Register,Manager,Rows in the register,500,500,PASS
-Register,Manager,Told in time,246,246,PASS
-Register,Manager,"Told in time, out of",279,279,PASS
-Register,Manager,Notified (view),263,263,PASS
-Register,Manager,Register only (view),185,185,PASS
-Audit log,Manager,Changes in the last 30 days,2456,2456,PASS
-Audit log,Manager,People who made changes in the last 30 days,4,4,PASS
-Audit log,Manager,Changes in the last 24 hours,162,162,PASS
-Tasks,Manager,Open tasks,19,19,PASS
-Tasks,Manager,Overdue tasks,12,12,PASS
-Tasks,Manager,Finished tasks,468,468,PASS
-"Reports, this year",Manager,Incidents,290,290,PASS
-"Reports, this year",Manager,Open,71,71,PASS
-"Reports, this year",Manager,Closed,219,219,PASS
-"Reports, this year",Manager,Commissioner told in time,143,143,PASS
-"Reports, this year",Manager,Commissioner notice required,159,159,PASS
-"Reports, this year",Manager,Told late,4,4,PASS
-"Reports, this year",Manager,Not told yet,12,12,PASS
-"Reports, this year",Manager,Decision pending or out of date,21,21,PASS
-"Reports, this year",Manager,Register only,110,110,PASS
-"Reports, this year",Manager,People affected,328995,328995,PASS
-"Reports, this year",Manager,Sensitive data,38,38,PASS
-"Reports, this year",Manager,Every month in the chart,"18,17,13,15,20,11,18,16,14,22,13,113","18,17,13,15,20,11,18,16,14,22,13,113",PASS
-"Reports, this year",Manager,Type: Hacking or unauthorised access,49,49,PASS
-"Reports, this year",Manager,Type: Lost or stolen device or paper,45,45,PASS
-"Reports, this year",Manager,Type: Sent to the wrong person,39,39,PASS
-"Reports, this year",Manager,Type: Accidentally shared or published,32,32,PASS
-"Reports, this year",Manager,Type: Ransomware or malware,43,43,PASS
-"Reports, this year",Manager,Type: Misuse by an insider,48,48,PASS
-"Reports, this year",Manager,Type: Other,34,34,PASS
-"Reports, this year",Manager,Type and stage row: Hacking or unauthorised access,"1,1,4,1,3,39,49","1,1,4,1,3,39,49",PASS
-"Reports, this year",Manager,Type and stage row: Lost or stolen device or paper,"1,2,8,0,0,34,45","1,2,8,0,0,34,45",PASS
-"Reports, this year",Manager,Type and stage row: Sent to the wrong person,"0,1,4,0,0,34,39","0,1,4,0,0,34,39",PASS
-"Reports, this year",Manager,Type and stage row: Accidentally shared or published,"2,0,5,2,3,20,32","2,0,5,2,3,20,32",PASS
-"Reports, this year",Manager,Type and stage row: Ransomware or malware,"1,0,8,1,2,31,43","1,0,8,1,2,31,43",PASS
-"Reports, this year",Manager,Type and stage row: Misuse by an insider,"0,2,7,2,2,35,48","0,2,7,2,2,35,48",PASS
-"Reports, this year",Manager,Type and stage row: Other,"0,0,8,0,0,26,34","0,0,8,0,0,26,34",PASS
-"Reports, this year",Manager,Stage: Reported,5,5,PASS
-"Reports, this year",Manager,Stage: Assessing,6,6,PASS
-"Reports, this year",Manager,Stage: Decided,44,44,PASS
-"Reports, this year",Manager,Stage: Notified,6,6,PASS
-"Reports, this year",Manager,Stage: Follow-up,10,10,PASS
-"Reports, this year",Manager,Stage: Closed,219,219,PASS
-"Reports, three years",Manager,Incidents,500,500,PASS
-"Reports, three years",Manager,Open,93,93,PASS
-"Reports, three years",Manager,Closed,407,407,PASS
-"Reports, three years",Manager,Commissioner told in time,246,246,PASS
-"Reports, three years",Manager,Commissioner notice required,279,279,PASS
-"Reports, three years",Manager,Told late,17,17,PASS
-"Reports, three years",Manager,Not told yet,16,16,PASS
-"Reports, three years",Manager,Decision pending or out of date,36,36,PASS
-"Reports, three years",Manager,Register only,185,185,PASS
-"Reports, three years",Manager,People affected,556598,556598,PASS
-"Reports, three years",Manager,Sensitive data,63,63,PASS
-"Reports, three years",Manager,Every month in the chart,"0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113","0,0,0,0,0,0,0,0,0,0,0,0,24,14,14,18,16,15,19,17,16,19,24,14,18,17,13,15,20,11,18,16,14,22,13,113",PASS
-"Reports, three years",Manager,Type: Hacking or unauthorised access,76,76,PASS
-"Reports, three years",Manager,Type: Lost or stolen device or paper,80,80,PASS
-"Reports, three years",Manager,Type: Sent to the wrong person,68,68,PASS
-"Reports, three years",Manager,Type: Accidentally shared or published,61,61,PASS
-"Reports, three years",Manager,Type: Ransomware or malware,73,73,PASS
-"Reports, three years",Manager,Type: Misuse by an insider,86,86,PASS
-"Reports, three years",Manager,Type: Other,56,56,PASS
-"Reports, three years",Manager,Type and stage row: Hacking or unauthorised access,"2,2,4,1,3,64,76","2,2,4,1,3,64,76",PASS
-"Reports, three years",Manager,Type and stage row: Lost or stolen device or paper,"7,2,8,0,0,63,80","7,2,8,0,0,63,80",PASS
-"Reports, three years",Manager,Type and stage row: Sent to the wrong person,"0,2,5,0,0,61,68","0,2,5,0,0,61,68",PASS
-"Reports, three years",Manager,Type and stage row: Accidentally shared or published,"2,0,8,2,3,46,61","2,0,8,2,3,46,61",PASS
-"Reports, three years",Manager,Type and stage row: Ransomware or malware,"2,2,11,1,2,55,73","2,2,11,1,2,55,73",PASS
-"Reports, three years",Manager,Type and stage row: Misuse by an insider,"0,2,8,2,2,72,86","0,2,8,2,2,72,86",PASS
-"Reports, three years",Manager,Type and stage row: Other,"1,0,9,0,0,46,56","1,0,9,0,0,46,56",PASS
-"Reports, three years",Manager,Stage: Reported,14,14,PASS
-"Reports, three years",Manager,Stage: Assessing,10,10,PASS
-"Reports, three years",Manager,Stage: Decided,53,53,PASS
-"Reports, three years",Manager,Stage: Notified,6,6,PASS
-"Reports, three years",Manager,Stage: Follow-up,10,10,PASS
-"Reports, three years",Manager,Stage: Closed,407,407,PASS
-Inventory,Manager,Active data sets,8,8,PASS
-Inventory,Manager,With sensitive data,2,2,PASS
-Inventory,Manager,Without an owner,2,2,PASS
-Inventory,Manager,Fields listed,23,23,PASS
 Home,Compliance Officer,0 unread to act on: Notifications box,no count,no count,PASS
 Home,Compliance Officer,0 unread to act on: the bell,0,0,PASS
 Bell preview,Compliance Officer,"0 unread to act on: rows, newest first",You're all caught up,You're all caught up,PASS
@@ -1316,14 +1504,14 @@ Bell preview,Compliance Officer,"1 unread to act on, after 250 unread about a cl
 Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: Notifications box",30 unread,30 unread,PASS
 Home,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: the bell",30,30,PASS
 Bell preview,Compliance Officer,"30 unread to act on, after 250 unread about a closed incident: rows, newest first",Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,Test alert 1 | Test alert 2 | Test alert 3 | Test alert 4 | Test alert 5 | Test alert 6,PASS
-Home,Manager,A report waits for approval: the bell goes up by one,130,130,PASS
+Home,Manager,A report waits for approval: the bell goes up by one,131,131,PASS
 Home,Compliance Officer,A report was sent back: the bell,1,1,PASS
 Home,Compliance Officer,A report was sent back: Notifications box,1 unread,1 unread,PASS
-Bell preview,Compliance Officer,A report was sent back: the row,/reports/44f95b43-f920-48a0-b36f-1b4536708beb DBR sent back,/reports/44f95b43-f920-48a0-b36f-1b4536708beb DBR sent back,PASS
+Bell preview,Compliance Officer,A report was sent back: the row,/reports/f5fb414a-23fa-4b01-a22a-f8748a9d6b30 DBR sent back,/reports/f5fb414a-23fa-4b01-a22a-f8748a9d6b30 DBR sent back,PASS
 Bell preview,Compliance Officer,A report was sent back: the row opens the report,"opened, preview closed","opened, preview closed",PASS
 Bell preview,Manager,"A new task called ""Check the task done list""",New task,New task,PASS
 Bell preview,Compliance Officer,A task given to someone is finished,Task done,Task done,PASS
 Bell preview,Compliance Officer,An alert from 2 hours ago (0 days back in Malaysia) says when,2 h ago,2 h ago,PASS
 Bell preview,Compliance Officer,An alert from 20 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
 Bell preview,Compliance Officer,An alert from 30 hours ago (1 day back in Malaysia) says when,Yesterday,Yesterday,PASS
-Bell preview,Compliance Officer,An alert from 47 hours ago (2 days back in Malaysia) says when,22 Dec,22 Dec,PASS
+Bell preview,Compliance Officer,An alert from 47 hours ago (2 days back in Malaysia) says when,28 Dec,28 Dec,PASS

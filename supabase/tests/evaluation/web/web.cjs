@@ -76,7 +76,7 @@ async function guard(part, n, f, p) { try { await f(); } catch (e) { check(part,
       const text = await decide(farid, "I agree with the suggestion for this test."); check("A", s.n, "Decision recorded on screen", SUG[s.expected.suggestion].slice(11, -1).toLowerCase(), text.toLowerCase());
       await farid.goto(url); const d = await deadlines(farid); const e = s.expected.suggestion;
       check("A", s.n, "72-hour deadline on screen", e === "register" ? has("Not needed") : has("Due "), d.Commissioner); check("A", s.n, "7-day deadline on screen", e === "both" ? has("Starts when") : has("Not needed"), d["People affected"]);
-      await siti.goto(BASE + "/my-reports"); const row = await siti.locator(".mr-list").innerText(); if (e === "register") check("A", s.n, "Reporter is told nobody needs to be told", has("Decided: nobody needs to be told"), row);
+      await siti.goto(BASE + "/my-reports"); const row = await siti.locator(".mr-list").innerText(); if (e === "register") check("A", s.n, "Reporter is told nobody needs to be told", has("No one must be told"), row);
       if (s.n === 1) { // the whole response, to the end
         await sendCommissioner(farid, najwa, url, code, nowKl()); const p = farid.locator("#notice-data_subjects"); await p.getByRole("button", { name: "Start the draft" }).click(); await p.getByLabel(/What happened/).waitFor();
         for (const l of [/What happened/, /What it could mean/, /What we have done/, /What you can do/, /Who to contact/]) await p.getByLabel(l).fill("Fictional text for this test."); await p.getByRole("button", { name: "Save draft" }).click(); await p.getByText(/saved/i).first().waitFor();
@@ -86,7 +86,7 @@ async function guard(part, n, f, p) { try { await f(); } catch (e) { check(part,
         check("A", 1, "Whole response completed: incident closed", "closed", sql(`select status from public.incidents where code='${code}'`)); }
       if (s.n === 3) { // the facts change after a register-only decision
         await farid.goto(url); await unfold(farid, "exposed"); await farid.locator("#exposed").getByLabel(/People affected/).fill("5000"); await farid.locator("#exposed").getByRole("button", { name: "Save", exact: true }).click(); await farid.getByText(/Decision out of date/).first().waitFor();
-        await siti.goto(BASE + "/my-reports"); const c = await siti.locator(".mr-list").innerText(); check("extra", 3, "Reporter's page after the decision went out of date", (a) => !a.includes("nobody needs to be told"), c.slice(c.indexOf(s.title), c.indexOf(s.title) + 220).replace(/\n/g, " / ")); await siti.screenshot({ path: `${SHOTS}/stale-my-reports.png` }); }
+        await siti.goto(BASE + "/my-reports"); const c = await siti.locator(".mr-list").innerText(); check("extra", 3, "Reporter's page after the decision went out of date", (a) => !a.includes("No one must be told"), c.slice(c.indexOf(s.title), c.indexOf(s.title) + 220).replace(/\n/g, " / ")); await siti.screenshot({ path: `${SHOTS}/stale-my-reports.png` }); }
     }, farid);
     await guard("access", 0, async () => { for (const u of ["/incidents", "/inventory", "/register", "/approvals", "/audit"]) { await siti.goto(BASE + u); check("access", 0, `Staff opening ${u}`, has("not found"), (await siti.locator("body").innerText()).toLowerCase()); }
       const anon = await (await browser.newContext()).newPage(); for (const u of ["/home", "/incidents", "/register"]) { await anon.goto(BASE + u); check("access", 0, `Signed out, opening ${u}`, "/sign-in", new URL(anon.url()).pathname); } }, siti); }
