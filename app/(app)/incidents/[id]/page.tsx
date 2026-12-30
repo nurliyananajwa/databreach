@@ -156,7 +156,12 @@ export default async function Page({ params, searchParams }: {
     note: notice && !needed && notice.status !== "sent" ? "Not needed by the current decision. It stays here for the record." : undefined,
   });
   // The four steps of every breach, and what happens next, for whoever is looking.
-  const noticeDone = sentC || (current !== null && !current.notify_commissioner);
+  // Step 4 ends only when every notice the decision asks for is sent: the
+  // Commissioner's and, when needed, the one to the people affected.
+  const sentS = notices.some((n) => n.recipient === "data_subjects" && n.status === "sent");
+  const peopleDue = current !== null && current.notify_subjects && !sentS;
+  const noticeDone = current !== null && (sentC || !current.notify_commissioner) && !peopleDue;
+  const peopleNext = peopleDue && (sentC || !current.notify_commissioner);
   const steps = [
     { label: BREACH_STEPS[0].label, done: confirmed },
     { label: BREACH_STEPS[1].label, done: Boolean(latestRun) && !stale && (s?.pending_judgements ?? 0) === 0 },
@@ -171,11 +176,12 @@ export default async function Page({ params, searchParams }: {
         body: stepAt === 0 ? "Pick the data sets involved and how many people are affected."
           : stepAt === 1 ? "Answer the harm questions. The system suggests whether to notify."
           : stepAt === 2 ? "Agree or disagree with the suggestion, and say why."
+          : peopleNext ? `${sentC ? "The Commissioner has been told. " : ""}Draft the notice to the people affected in the Notices tab.`
           : "Draft the Commissioner notice in the Notices tab. The Manager approves it before it goes out.",
       }
     : me.role === "manager" ? {
-        title: stepAt === 3 ? "Waiting on the Commissioner notice." : `${officer} is on step ${stepAt + 1}.`,
-        body: stepAt === 3 ? "When it is drafted, it comes to you for approval. You will get an alert." : "Nothing is needed from you yet. You will be alerted when a notice needs your approval.",
+        title: stepAt === 3 ? (peopleNext ? "Waiting on the notice to the people affected." : "Waiting on the Commissioner notice.") : `${officer} is on step ${stepAt + 1}.`,
+        body: stepAt === 3 && !peopleNext ? "When it is drafted, it comes to you for approval. You will get an alert." : peopleNext ? `${sentC ? "The Commissioner has been told. " : ""}Nothing is needed from you for this notice.` : "Nothing is needed from you yet. You will be alerted when a notice needs your approval.",
       }
     : { title: `${officer} is on step ${stepAt + 1}.`, body: "If you remember more about what happened, add it to your report straight away." };
   const latest = (r: Recipient) => notices.filter((n) => n.recipient === r).at(-1) ?? null;
@@ -202,9 +208,10 @@ export default async function Page({ params, searchParams }: {
   // ---- who is involved, for the faces in the header
   const reporter = name(incident.reported_by);
   const taskPeople = [...new Set(openTasks.map((t) => t.assignee_name).filter((n): n is string => Boolean(n)))];
-  const statusTone = closed ? "calm" : clock.tone === "idle" ? "run" : clock.tone;
+  // green means nothing left to send, so a notice still due keeps the block blue
+  const statusTone = closed ? "calm" : clock.tone === "idle" || (peopleDue && clock.tone === "done") ? "run" : clock.tone;
   const action = next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
-    : canEdit && current?.notify_commissioner && !sentC && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
+    : canEdit && ((current?.notify_commissioner && !sentC) || peopleDue) && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
     : null;
   const metCount = rules.filter((r) => r.result === "met").length;
   const sensitiveCount = exposed.filter((e) => e.sensitive_snapshot).length;

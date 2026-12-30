@@ -47,6 +47,6 @@ export function staffNow(step: number, closed: boolean, noNotice: boolean): stri
     case 1: return "The Compliance Officer is assessing the harm.";
     case 2: return "The Compliance Officer is deciding who must be told.";
     case 3: return "The notices are being sent.";
-    default: return noNotice ? "No one must be told. The Compliance Officer will close it." : "Notices sent. The Compliance Officer is finishing the follow-up.";
+    default: return noNotice ? "No one must be told. The Compliance Officer will close it." : "The Commissioner has been told. The Compliance Officer is handling any other notice and the follow-up.";
   }
 }

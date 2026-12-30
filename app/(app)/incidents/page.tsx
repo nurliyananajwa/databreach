@@ -14,7 +14,7 @@ export const generateMetadata = titleFor("/incidents", "Incidents");
 
 type Incident = {
   id: string; code: string; title: string; status: string; incident_type: IncidentType;
-  reported_by: string; reported_at: string; needs_reassessment: boolean;
+  reported_by: string; reported_at: string; aware_at: string; needs_reassessment: boolean;
   deadlines: Deadline[]; decisions: Decision[]; assessments: { run_no: number }[];
 };
 
@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     searchParams,
     // Deadlines, decisions and assessments come inside their incident. Read as separate
     // lists they pass the API's 1,000-row limit at a few hundred incidents and get cut short.
-    db.from("incidents").select(`id, code, title, status, incident_type, reported_by, reported_at, needs_reassessment,
+    db.from("incidents").select(`id, code, title, status, incident_type, reported_by, reported_at, aware_at, needs_reassessment,
       deadlines(type, due_at, provisional, met_at, status),
       decisions(notify_commissioner, notify_subjects, assessment_run, decided_at),
       assessments(run_no)`)
@@ -65,7 +65,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
         by: who.get(i.reported_by) ?? "A former user", chip, tone, ring,
         step, reported: i.reported_at,
       } satisfies Row,
-      closed, stage: i.status, overdue: Boolean(left?.overdue),
+      aware: i.aware_at, closed, stage: i.status, overdue: Boolean(left?.overdue),
       sort: rank ? new Date(rank.due_at).getTime() : Number.MAX_SAFE_INTEGER,
     };
   });
@@ -80,10 +80,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
     decided: open.filter((x) => ["decided", "notified", "follow_up"].includes(x.stage)).length,
   };
 
-  // Reported per month, last 6 months (open and closed), split by kind, for the foot of the list.
+  // Per month by when the business became aware (as on Home and Reports), last 6 months, open and closed, split by kind.
   const perMonth = new Map<string, Map<string, number>>();
   for (const x of all) {
-    const k = MONTH_KEY.format(new Date(x.row.reported)), g = KIND_GROUP[x.row.type] ?? "other";
+    const k = MONTH_KEY.format(new Date(x.aware)), g = KIND_GROUP[x.row.type] ?? "other";
     const m = perMonth.get(k) ?? new Map<string, number>(); m.set(g, (m.get(g) ?? 0) + 1); perMonth.set(k, m);
   }
   // Counted from the Malaysian date (UTC+8), so the newest column is this month in Kuala Lumpur.
