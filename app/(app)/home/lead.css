@@ -34,27 +34,27 @@
 .lh .fp-next.warn { --tone-a: #c2410c; --tone-b: #cc4a0e; }
 .fp-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .fp-head h2, .fp-all h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.fp-next .fp-head h2 { color: #ffffffcc; }
+.fp-next .fp-head h2 { color: #fff; }
 .fp-next .lh-link { color: #fff; }
-.fp-next .lh-quiet { color: #ffffffd9; }
+.fp-next .lh-quiet { color: #fff; }
 .fp-what { grid-area: what; margin-top: 8px; }
-.fp-what small { font-size: 13.5px; color: #ffffffd9; }
+.fp-what small { font-size: 13.5px; color: #fff; }
 .fp-what small b { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: #fff; }
 .fp-what p { margin-top: 6px; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
 /* the four steps: done = solid, current = ringed, still to come = faint */
 .fp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
-.fp-steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #ffffffb3; }
+.fp-steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #fff; }
 .fp-steps li i { height: 7px; border-radius: 99px; background: #ffffff38; }
 .fp-steps li.done i { background: #fff; }
 .fp-steps li.now { color: #fff; font-weight: 600; }
 .fp-steps li.now i { background: linear-gradient(90deg, #fff 0 40%, #ffffff59 40%); box-shadow: 0 0 0 2px #ffffff8c; }
 .fp-row { grid-area: row; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding-top: 18px; }
 .fp-time b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
-.fp-time small { display: block; margin-top: 3px; font-size: 13px; color: #ffffffd9; }
+.fp-time small { display: block; margin-top: 3px; font-size: 13px; color: #fff; }
 /* the focus breach's three time limits, along the foot of the block */
 .fp-limits { grid-area: lim; align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #ffffff38; }
-.fp-limits dt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: #ffffffcc; }
-.fp-limits dt span { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #ffffffa6; }
+.fp-limits dt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: #fff; }
+.fp-limits dt span { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #fff; }
 .fp-limits dd { margin-top: 4px; }
 .fp-limits dd b { display: block; font-size: 17px; font-weight: 600; color: #fff; }
 .fp-limits dd small { font-size: 12.5px; color: #ffffffbf; }

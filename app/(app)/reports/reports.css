@@ -9,8 +9,8 @@
 .rpt-pg .reg-note { margin: 8px 2px 14px; }
 .rpt-tile { margin-top: 18px; padding-top: 16px; border-top: 1px solid #7a84a326; min-width: 0; }
 /* the monthly columns, as on Home: by kind, a 0 on quiet months */
-.rpt-kinds { display: flex; height: 240px; margin-top: 14px; }
-.rpt-kinds .hc { flex: 1; }
+.rpt-kinds { display: flex; min-width: 0; height: 240px; margin-top: 14px; }
+.rpt-kinds .hc { flex: 1; min-width: 0; }
 .rpt-tile h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 18px; font-weight: 500; }
 .rpt-tile h2 small { font-size: 13px; font-weight: 400; color: var(--muted); }
 .rpt-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }

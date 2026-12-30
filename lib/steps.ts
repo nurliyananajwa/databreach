@@ -23,10 +23,17 @@ export function noNoticeIds(r: { data: unknown; error: unknown }): Set<string> {
 // redo: the current decision is out of date (as on the incident page), so the
 // incident is back at Assess (1, the facts changed and it must be assessed
 // again) or Decide (2, a newer assessment has no decision yet).
-export function stepOf(status: string, noNotice = false, redo?: 1 | 2): number {
-  const base = baseStep(status, noNotice);
+/** `peopleDue`: the notice to the people affected is still to send (its
+ *  deadline is open). The status moves on when the Commissioner is told,
+ *  but step 4 lasts until every notice the decision asks for is sent. */
+export function stepOf(status: string, noNotice = false, redo?: 1 | 2, peopleDue = false): number {
+  const base = peopleDue && status !== "closed" ? Math.min(3, baseStep(status, noNotice)) : baseStep(status, noNotice);
   return redo === undefined ? base : Math.min(base, redo);
 }
+
+/** True while the deadline for the notice to the people affected is open. */
+export const peopleNoticeDue = (deadlines: { type: string; status: string }[] | null | undefined) =>
+  Boolean(deadlines?.some((d) => d.type === "subjects_7d" && d.status === "open"));
 
 function baseStep(status: string, noNotice: boolean): number {
   switch (status) {

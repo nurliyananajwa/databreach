@@ -1,7 +1,7 @@
 import { requirePage, titleFor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import { stepOf } from "@/lib/steps";
+import { peopleNoticeDue, stepOf } from "@/lib/steps";
 import {
   decisionText, isOutOfDate, ringOf, runningDeadline, timeLeft, STATUS_LABEL,
   type Deadline, type Decision, type IncidentType,
@@ -57,7 +57,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
       : { text: closed ? "Closed" : "No deadline", hot: false };
     const soon = Boolean(left && !left.overdue && new Date(running!.due_at).getTime() - now < 24 * 3.6e6);
     const tone: Row["tone"] = closed ? "calm" : left?.overdue || outOfDate ? "late" : soon ? "warn" : left ? "run" : decision ? "done" : "calm";
-    const step = stepOf(i.status, Boolean(decision && !decision.notify_commissioner), outOfDate ? (i.needs_reassessment ? 1 : 2) : undefined);
+    const step = stepOf(i.status, Boolean(decision && !decision.notify_commissioner), outOfDate ? (i.needs_reassessment ? 1 : 2) : undefined, peopleNoticeDue(i.deadlines));
     const ring = running ? ringOf(running, now) : { share: 0, short: closed || step >= 4 ? "✓" : "–" };
     return {
       row: {
