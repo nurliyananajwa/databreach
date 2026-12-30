@@ -71,7 +71,7 @@
 .hc-kinds.dense .hc-xs small:last-child { direction: rtl; }
 .hc-kinds.dense .hc-k-stack b, .hc-kinds.dense .hc-k-col.zero > small { font-size: 10.5px; }
 .hc-kinds.dense .hc-k-col.zero > small { display: none; }
-@media (max-width: 760px) { .hc-kinds .hc-plot, .hc-kinds .hc-xs { gap: 4px; } .hc-xs small { font-size: 11px; } .hc-kinds.dense .hc-xs small.q { visibility: hidden; } .hc-kinds.dense .hc-plot, .hc-kinds.dense .hc-xs { gap: 2px; } }
+@media (max-width: 760px) { .hc-kinds .hc-plot, .hc-kinds .hc-xs { gap: 4px; } .hc-xs small { font-size: 11px; } .hc-kinds.dense .hc-xs small.q { visibility: hidden; } .hc-kinds.dense .hc-k-col:not(.peak) .hc-k-stack b { visibility: hidden; } .hc-kinds.dense .hc-plot, .hc-kinds.dense .hc-xs { gap: 2px; } }
 /* a soft full-height track behind each month, so quiet months still read */
 .hc-k-col::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 34px; max-width: 100%; transform: translateX(-50%); border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #7a84a308, #7a84a31c); }
 /* Each kind's share of the column is exact: no gaps or minimum heights (they

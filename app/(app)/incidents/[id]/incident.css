@@ -69,7 +69,7 @@
 /* ---- 2  the clock ---- */
 .ip-clock-top { display: flex; align-items: center; gap: 16px; }
 .ip-clock-top .sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-.ip-clock-top .sub b { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+.ip-clock-top .sub b { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink); margin-bottom: 4px; }
 .ip-clock .dash-dl { margin-top: 14px; }
 
 /* ---- 3  the views ---- */
@@ -164,5 +164,5 @@
 .ip-sum { padding-left: 38px; font-size: 14px; color: var(--muted); }
 .ip-fold#register .ip-sum { padding-left: 28px; }
 .ip-fold:not([open]) { padding-top: 16px; padding-bottom: 16px; }
-.ip-fold:not([open]):hover summary .inv-h { color: var(--accent); }
+.ip-fold:not([open]):hover summary .inv-h { color: var(--accent-ink); }
 .ip-side { position: sticky; top: 14px; }

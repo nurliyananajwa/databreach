@@ -81,12 +81,15 @@ export type KindMonth = { label: string; now: boolean; n: number; parts: { key: 
  *  month and the current one, so up to 36 months fit any width. */
 export function KindColumns({ months, kinds, dense = false }: { months: KindMonth[]; kinds: { key: string; label: string }[]; dense?: boolean }) {
   const top = Math.max(1, ...months.map((m) => m.n));
+  const peak = months.findIndex((m) => m.n === top); // its figure stays when the others are hidden (dense, phone)
+  // dense labels: the ends and each January always; every third month only where there is room (class q)
+  const isJan = (k: number) => k > 2 && k < months.length - 4 && months[k].label.startsWith("Jan");
   const shown = kinds.filter((k) => months.some((m) => m.parts.some((p) => p.key === k.key && p.n > 0)));
   return (
     <div className={`hc hc-kinds${dense ? " dense" : ""}`} role="img" aria-label={months.map((m) => `${m.label}: ${m.n}${m.n ? ` (${m.parts.filter((p) => p.n).map((p) => `${p.n} ${kinds.find((k) => k.key === p.key)?.label.toLowerCase()}`).join(", ")})` : ""}`).join("; ")}>
       <div className="hc-plot">
-        {months.map((m) => (
-          <span key={m.label} className={`hc-k-col${m.n ? "" : " zero"}`}>
+        {months.map((m, k) => (
+          <span key={m.label} className={`hc-k-col${m.n ? "" : " zero"}${k === peak ? " peak" : ""}`}>
             <span className={`hc-k-stack${m.n ? "" : " zero"}`} style={{ height: m.n ? `${(m.n / top) * 84}%` : 0 }}>
               {m.n > 0 && <b>{m.n}</b>}
               {m.parts.filter((p) => p.n > 0).map((p) => <i key={p.key} className={p.key} style={{ flexGrow: p.n }} />)}
@@ -96,10 +99,9 @@ export function KindColumns({ months, kinds, dense = false }: { months: KindMont
         ))}
       </div>
       <div className="hc-xs">{months.map((m, k) => {
-        // dense: the ends and each January always; every third month only where there is room (class q)
         const end = k === 0 || k === months.length - 1;
-        const jan = m.label.startsWith("Jan") && k > 2 && k < months.length - 4;
-        const quarter = k % 3 === 0 && k < months.length - 3;
+        const jan = isJan(k);
+        const quarter = k % 3 === 0 && k < months.length - 3 && !isJan(k - 1) && !isJan(k + 1);
         const label = !dense || end || jan || quarter ? m.label : "";
         const cls = [m.now && "now", dense && quarter && !end && !jan && "q"].filter(Boolean).join(" ");
         return <small key={m.label} className={cls || undefined}>{label}</small>;

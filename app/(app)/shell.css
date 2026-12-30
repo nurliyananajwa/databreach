@@ -35,7 +35,7 @@
 
 /* the rail */
 .rail { position: sticky; top: 14px; height: calc(100svh - 28px); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0; z-index: 6; }
-.rail-logo { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r-ctl); color: var(--accent); }
+.rail-logo { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r-ctl); color: var(--accent-ink); }
 .rail-logo svg { width: 22px; height: 22px; }
 .rail-nav { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
 .rail-nav a, .rail-foot { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r-ctl); color: var(--ink-2); transition: background .2s, color .2s, box-shadow .2s; }
@@ -72,7 +72,7 @@
 .dash-me { display: flex; align-items: center; gap: 8px; }
 .dash-add { display: inline-flex; align-items: center; gap: 7px; padding: 0 16px 0 13px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
 .dash-add svg { width: 15px; height: 15px; }
-.dash-add:hover { color: var(--accent); }
+.dash-add:hover { color: var(--accent-ink); }
 .dash-col > .hub-main, .dash-col > main { padding-bottom: 0; }
 .dash-top .hub-bell[aria-current="page"] { background: #2f63de17; color: #1f4fc4; }
 

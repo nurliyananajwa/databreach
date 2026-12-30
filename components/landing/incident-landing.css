@@ -36,7 +36,7 @@
 .pdpa-landing[data-enhanced="true"] .intro:hover { opacity: 1; }
 .pdpa-landing .eyebrow { margin: 0 0 28px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .pdpa-landing h1 { font-size: clamp(56px, 6.6vw, 100px); line-height: 1.04; }
-.pdpa-landing h1 span { color: var(--accent); }
+.pdpa-landing h1 span { color: var(--accent-ink); }
 .pdpa-landing .description { max-width: 33ch; margin: 30px 0 34px; font-size: 19px; line-height: 1.65; color: var(--ink-2); }
 .pdpa-landing .hero-actions { display: flex; gap: 22px; align-items: center; }
 .pdpa-landing .primary { display: inline-flex; gap: 24px; align-items: center; min-height: 58px; padding: 18px 25px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 14px 30px #6d3fd840; transition: transform .2s, background .2s; }
@@ -68,7 +68,7 @@
 .pdpa-landing .record-note { margin: 0 0 24px; font-size: 12px; color: #6b6e74; }
 .pdpa-landing .record-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .pdpa-landing .record-steps li { display: flex; align-items: center; gap: 12px; min-height: 54px; border-top: 1px solid #eee8fb; font-size: 14px; color: var(--ink); }
-.pdpa-landing .check { display: grid; place-items: center; flex: none; width: 23px; height: 23px; border: 1px solid #6d3fd855; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+.pdpa-landing .check { display: grid; place-items: center; flex: none; width: 23px; height: 23px; border: 1px solid #6d3fd855; border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; }
 
 /* bottom of the hero: scroll hint and motion control */
 .pdpa-landing .hero-bottom { position: absolute; bottom: 28px; left: clamp(24px, 5.3vw, 88px); right: clamp(24px, 5.3vw, 88px); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -84,7 +84,7 @@
 .pdpa-landing .about h2 { font-size: clamp(38px, 4.2vw, 60px); line-height: 1.08; text-wrap: balance; }
 .pdpa-landing .about-copy { max-width: 38ch; }
 .pdpa-landing .about-copy p { margin: 0 0 24px; font-size: 19px; line-height: 1.7; color: var(--ink-2); }
-.pdpa-landing .text-link { display: inline-flex; gap: 20px; align-items: center; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--accent-line); background: none; color: var(--accent); font-size: 15px; }
+.pdpa-landing .text-link { display: inline-flex; gap: 20px; align-items: center; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--accent-line); background: none; color: var(--accent-ink); font-size: 15px; }
 .pdpa-landing .text-link:hover { border-color: var(--accent); }
 
 /* ---------- footer ---------- */
