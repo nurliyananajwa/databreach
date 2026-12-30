@@ -7,7 +7,7 @@ import { BreachList, Gauge, KindColumns, type BreachRow } from "@/components/app
 import Insights, { type Slide } from "@/components/app/Insights";
 import { KIND_GROUPS } from "@/lib/kinds";
 import Pending from "@/components/app/hub/Pending";
-import { BREACH_STEPS, stepOf } from "@/lib/steps";
+import { BREACH_STEPS, peopleNoticeDue, stepOf } from "@/lib/steps";
 import { ringOf, timeLeft } from "@/lib/incidents";
 import type { Deadline } from "@/components/app/hub/ClockExplorer";
 import { firstName } from "@/lib/names";
@@ -67,12 +67,12 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
 
   const toneOf = (i: Inc): Tone => {
     const r = runningDeadline(i.deadlines);
-    if (!r) return stepOf(i.status, i.noNotice, i.redo) >= 4 ? "done" : "idle";
+    if (!r) return stepOf(i.status, i.noNotice, i.redo, peopleNoticeDue(i.deadlines)) >= 4 ? "done" : "idle";
     const ms = new Date(r.due_at).getTime() - now;
     return ms < 0 ? "late" : ms < 24 * H ? "warn" : "run";
   };
   const due = (i: Inc) => { const r = runningDeadline(i.deadlines); return r ? new Date(r.due_at).getTime() : Infinity; };
-  const done = (i: Inc) => stepOf(i.status, i.noNotice, i.redo) >= 4;
+  const done = (i: Inc) => stepOf(i.status, i.noNotice, i.redo, peopleNoticeDue(i.deadlines)) >= 4;
   const ranked = [...open].sort((a, b) => Number(done(a)) - Number(done(b)) || due(a) - due(b) || b.reportedAt.localeCompare(a.reportedAt));
 
   // What to do next: the breach with the Commissioner deadline due first (the
@@ -84,7 +84,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
   const others = open.length - (focus ? 1 : 0);
   const run = focus ? (focus.deadlines.find((x) => x.type === "commissioner_72h" && x.status === "open" && !x.provisional) ?? runningDeadline(focus.deadlines)) : undefined;
   const tone: Tone = focus ? (run ? toneOf({ ...focus, deadlines: [run] }) : toneOf(focus)) : "idle";
-  const step = focus ? stepOf(focus.status, focus.noNotice, focus.redo) : 0;
+  const step = focus ? stepOf(focus.status, focus.noNotice, focus.redo, peopleNoticeDue(focus.deadlines)) : 0;
   // only what is true: a running limit, or why there is none
   const time = run ? timeLeft(run.due_at, now).text : focus?.noNotice ? "No notice needed" : step >= 4 ? "All notices sent" : "No time limit running";
   const timeSub = run ? KIND[run.type] : focus?.noNotice ? "The assessment found no one must be told" : step >= 4 ? "Every notice this breach needs is sent" : "No deadline is open for this breach now";
@@ -124,7 +124,7 @@ export default function LeadHome({ me, d }: { me: CurrentUser; d: HomeData }) {
     .sort((a, b) => (SLIDE[b.key].urgent ?? 0) - (SLIDE[a.key].urgent ?? 0));
   // the figures behind the three charts
   const rowOf = (i: Inc): BreachRow => {
-    const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo), t = toneOf(i);
+    const r = runningDeadline(i.deadlines), k = stepOf(i.status, i.noNotice, i.redo, peopleNoticeDue(i.deadlines)), t = toneOf(i);
     const ring = r ? ringOf(r, now) : { share: 0, short: k >= 4 ? "✓" : "–" };
     const time = r ? timeLeft(r.due_at, now).text : i.noNotice ? "no notice needed" : k >= 4 ? "all notices sent" : "no time limit running";
     return { id: i.id, code: i.code, title: i.title, step: k < 4 ? `Step ${k + 1} · ${BREACH_STEPS[k].short}` : r ? `${KIND[r.type]} due` : "All steps done", tone: t,

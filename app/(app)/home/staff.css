@@ -12,7 +12,7 @@
 .sh2-kinds li > i svg { width: 14px; height: 14px; }
 .sh2-kinds li > span { display: grid; gap: 2px; min-width: 0; }
 .sh2-kinds b { font-size: 14px; font-weight: 600; color: #fff; }
-.sh2-kinds small { font-size: 12.5px; line-height: 1.4; color: #ffffffcc; }
+.sh2-kinds small { font-size: 12.5px; line-height: 1.4; color: #fff; }
 .ask-bar { display: grid; grid-template-columns: 34px minmax(0, 1fr) 44px; grid-template-areas: "ic l go" "ic in go"; align-items: center; column-gap: 12px; padding: 10px 10px 10px 14px; border-radius: 18px; background: #fffffff2; box-shadow: 0 0 0 1px #ffffff, 0 14px 30px -16px #0a1a5c99; }
 .ask-ic { grid-area: ic; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 34% 28%, #fff 0, #c9d6ff 18%, #6f8ff5 55%, #4b3fd1 100%); }
 .ask-ic svg { width: 16px; height: 16px; }

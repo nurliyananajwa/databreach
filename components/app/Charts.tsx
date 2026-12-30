@@ -95,7 +95,15 @@ export function KindColumns({ months, kinds, dense = false }: { months: KindMont
           </span>
         ))}
       </div>
-      <div className="hc-xs">{months.map((m, k) => <small key={m.label} className={m.now ? "now" : undefined}>{!dense || m.now || (k % 3 === 0 && k < months.length - 2) ? m.label : ""}</small>)}</div>
+      <div className="hc-xs">{months.map((m, k) => {
+        // dense: the ends and each January always; every third month only where there is room (class q)
+        const end = k === 0 || k === months.length - 1;
+        const jan = m.label.startsWith("Jan") && k > 2 && k < months.length - 4;
+        const quarter = k % 3 === 0 && k < months.length - 3;
+        const label = !dense || end || jan || quarter ? m.label : "";
+        const cls = [m.now && "now", dense && quarter && !end && !jan && "q"].filter(Boolean).join(" ");
+        return <small key={m.label} className={cls || undefined}>{label}</small>;
+      })}</div>
       {shown.length > 0 && <ul className="hc-k-key">{shown.map((k) => <li key={k.key}><i className={k.key} />{k.label}<b>{months.reduce((t, m) => t + (m.parts.find((p) => p.key === k.key)?.n ?? 0), 0)}</b></li>)}</ul>}
     </div>
   );
