@@ -53,6 +53,10 @@
 .dash .il-stats .done { --c: #13804b; }
 @media (max-width: 760px) {
   .dash .il-stats { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  /* on a phone the note goes under the number, so a long figure never pushes the row wider */
+  .dash .il-stats > div { grid-template-columns: minmax(0, 1fr); }
+  .dash .il-stats dd { font-size: 30px; }
+  .dash .il-stats small { padding: 0; }
   .dash .il-stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
 .dash-cta { white-space: nowrap; flex: none; }

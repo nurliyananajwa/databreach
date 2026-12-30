@@ -77,7 +77,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <section className="rpt-tile rpt-months" aria-labelledby="m-h">
               <h2 id="m-h">Incidents by month<small>by the month the business became aware, split by kind</small></h2>
               <div className="rpt-kinds">
-                <KindColumns kinds={[...KIND_GROUPS]} months={s.months.map((m, k) => ({ label: monthLabel(m, many), now: k === s.months.length - 1, n: s.byMonth[k], parts: KIND_GROUPS.map((g) => ({ key: g.key, n: s.byMonthKind[k][g.key] })) }))} />
+                <KindColumns dense={many} kinds={[...KIND_GROUPS]} months={s.months.map((m, k) => ({ label: monthLabel(m, many), now: k === s.months.length - 1, n: s.byMonth[k], parts: KIND_GROUPS.map((g) => ({ key: g.key, n: s.byMonthKind[k][g.key] })) }))} />
               </div>
             </section>
 
