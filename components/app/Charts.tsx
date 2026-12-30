@@ -77,11 +77,13 @@ export function Gauge({ value, label }: { value: number | null; label: string })
 
 export type KindMonth = { label: string; now: boolean; n: number; parts: { key: string; n: number }[] };
 /** Breaches begun each month, each column split by kind. */
-export function KindColumns({ months, kinds }: { months: KindMonth[]; kinds: { key: string; label: string }[] }) {
+/** `dense` (more than a year of months): thin columns, a label every third
+ *  month and the current one, so up to 36 months fit any width. */
+export function KindColumns({ months, kinds, dense = false }: { months: KindMonth[]; kinds: { key: string; label: string }[]; dense?: boolean }) {
   const top = Math.max(1, ...months.map((m) => m.n));
   const shown = kinds.filter((k) => months.some((m) => m.parts.some((p) => p.key === k.key && p.n > 0)));
   return (
-    <div className="hc hc-kinds" role="img" aria-label={months.map((m) => `${m.label}: ${m.n}${m.n ? ` (${m.parts.filter((p) => p.n).map((p) => `${p.n} ${kinds.find((k) => k.key === p.key)?.label.toLowerCase()}`).join(", ")})` : ""}`).join("; ")}>
+    <div className={`hc hc-kinds${dense ? " dense" : ""}`} role="img" aria-label={months.map((m) => `${m.label}: ${m.n}${m.n ? ` (${m.parts.filter((p) => p.n).map((p) => `${p.n} ${kinds.find((k) => k.key === p.key)?.label.toLowerCase()}`).join(", ")})` : ""}`).join("; ")}>
       <div className="hc-plot">
         {months.map((m) => (
           <span key={m.label} className={`hc-k-col${m.n ? "" : " zero"}`}>
@@ -93,7 +95,7 @@ export function KindColumns({ months, kinds }: { months: KindMonth[]; kinds: { k
           </span>
         ))}
       </div>
-      <div className="hc-xs">{months.map((m) => <small key={m.label} className={m.now ? "now" : undefined}>{m.label}</small>)}</div>
+      <div className="hc-xs">{months.map((m, k) => <small key={m.label} className={m.now ? "now" : undefined}>{!dense || m.now || (k % 3 === 0 && k < months.length - 2) ? m.label : ""}</small>)}</div>
       {shown.length > 0 && <ul className="hc-k-key">{shown.map((k) => <li key={k.key}><i className={k.key} />{k.label}<b>{months.reduce((t, m) => t + (m.parts.find((p) => p.key === k.key)?.n ?? 0), 0)}</b></li>)}</ul>}
     </div>
   );

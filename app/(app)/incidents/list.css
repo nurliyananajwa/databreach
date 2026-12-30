@@ -38,8 +38,8 @@
 .il .warn .il-time em { color: #9a5a00; }
 .il .late .il-time em { color: #c8173f; }
 .il :is(.done, .calm) .il-time em { color: var(--ink-2); font-weight: 500; }
-.il-time small { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
-.il-time small .dash-av { flex: none; width: 20px; height: 20px; font-size: 9px; }
+.il-time small { display: block; min-width: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.il-time small .dash-av { display: inline-grid; width: 20px; height: 20px; margin-right: 6px; font-size: 9px; vertical-align: middle; }
 
 .il-empty { display: grid; justify-items: center; gap: 8px; padding: 40px 20px; text-align: center; }
 .il-empty p, .il-p { font-size: 14px; color: var(--muted); }

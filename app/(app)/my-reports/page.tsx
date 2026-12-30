@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   // the four steps, and a fifth row for reports past Notify that are still being finished
   const byStep = [...BREACH_STEPS.map((st, k) => ({ short: `${k + 1}. ${st.short}`, label: st.label as string, n: open.filter((r) => stepFor(r, noNotice) === k).length })),
-    { short: "Finishing", label: "Notices sent or not needed; closing soon", n: open.filter((r) => stepFor(r, noNotice) >= 4).length }];
+    { short: "Finishing", label: "The Commissioner has been told, or no notice is needed", n: open.filter((r) => stepFor(r, noNotice) >= 4).length }];
   // the newest report, whatever order the rows came in
   const last = rows.reduce<Row | undefined>((m, r) => (!m || r.reported_at > m.reported_at ? r : m), undefined);
 

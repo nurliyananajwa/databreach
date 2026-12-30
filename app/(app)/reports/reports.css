@@ -31,7 +31,7 @@
 .rpt-matrix th, .rpt-matrix td { padding: 9px 8px; border-bottom: 1px solid #eceef2; text-align: right; font-weight: 400; white-space: nowrap; }
 .rpt-matrix th:first-child { text-align: left; white-space: normal; }
 .rpt-matrix thead th { font-size: 12px; font-weight: 600; color: var(--muted); }
-.rpt-matrix td.zero { color: #c4cad6; }
+.rpt-matrix td.zero { color: var(--muted); }
 .rpt-matrix td.has { font-weight: 600; color: #1d4fd7; }
 .rpt-matrix tfoot th, .rpt-matrix tfoot td { border-top: 1px solid var(--ink); border-bottom: 0; }
 .rpt-matrix b { font-weight: 600; }

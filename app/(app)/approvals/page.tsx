@@ -15,7 +15,11 @@ const H = 3.6e6;
 // time left on the 72-hour Commissioner deadline, in the colours used everywhere
 function timeLeft(awareAt: string, now: number) {
   const left = new Date(awareAt).getTime() + 72 * H - now;
-  if (left <= 0) return { tone: "late", text: `${Math.ceil(-left / H)} h overdue` };
+  if (left <= 0) {
+    // as on every other page: hours up to 4 days, then days
+    const late = Math.ceil(-left / H);
+    return { tone: "late", text: late >= 96 ? `${Math.floor(late / 24)} days overdue` : `${late} h overdue` };
+  }
   const h = Math.floor(left / H);
   return { tone: h < 24 ? "warn" : "run", text: h >= 48 ? `${Math.floor(h / 24)} days left` : `${h} h left` };
 }

@@ -12,7 +12,7 @@
 .mr-steps-side { display: grid; }
 .mr-steps-side li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid #7a84a31f; }
 .mr-steps-side li:first-child { border-top: 0; padding-top: 2px; }
-.mr-steps-side li > b { flex: none; min-width: 32px; font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1; color: #9aa1b0; }
+.mr-steps-side li > b { flex: none; min-width: 32px; font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1; color: var(--muted); }
 .mr-steps-side li.on > b { color: #2357d6; }
 .mr-steps-side span { display: grid; gap: 1px; font-size: 14px; }
 .mr-steps-side small { font-size: 12.5px; color: var(--muted); }

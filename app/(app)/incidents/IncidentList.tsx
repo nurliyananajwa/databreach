@@ -94,7 +94,7 @@ export default function IncidentList({ rows, closedView, head, months }: { rows:
           </section>
         )}
         <section className="dash-panel il-months" aria-labelledby="mon-h">
-          <div className="dash-ph"><div><h2 id="mon-h">Reported</h2><p>Breaches reported each month, open and closed, by kind</p></div></div>
+          <div className="dash-ph"><div><h2 id="mon-h">By month</h2><p>Breaches by the month the business became aware, open and closed, by kind</p></div></div>
           <p className="fp-num"><b>{months.reduce((a, m) => a + m.n, 0)}</b> in the last 6 months</p>
           <KindColumns months={months} kinds={[...KIND_GROUPS]} />
         </section>

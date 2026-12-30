@@ -45,13 +45,17 @@
 .ip-go.done { --tone-a: #106c40; --tone-b: #158a51; }
 .ip-go.calm { color: var(--ink); background: var(--tile-glass); box-shadow: var(--tile-edge); }
 .ip-go-what { flex: 1; min-width: 0; }
-.ip-go-what > small { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #ffffffcc; }
+.ip-go-what > small { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
 .ip-go-what p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #ffffffe6; }
 .ip-go-what p b { font-size: 17px; font-weight: 600; color: #fff; }
 .ip-go.calm .ip-go-what > small, .ip-go.calm .ip-go-what p { color: var(--muted); }
 .ip-go.calm .ip-go-what p b { color: var(--ink); }
+/* on the light block the track turns to the page's own colours */
+.ip-go.calm .ip-track li { color: var(--muted); }
+.ip-go.calm .ip-track li i { background: var(--line); }
+.ip-go.calm .ip-track li.done i { background: var(--bar); }
 .ip-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.ip-track li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #ffffffb3; }
+.ip-track li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #fff; }
 .ip-track li i { height: 7px; border-radius: 99px; background: #ffffff38; }
 .ip-track li.done i { background: #fff; }
 .ip-track li.now { color: #fff; font-weight: 600; }
