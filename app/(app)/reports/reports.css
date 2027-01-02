@@ -8,6 +8,7 @@
 .rpt-pg .rpt-filters .hub-btn { margin-top: 0; }
 .rpt-pg .reg-note { margin: 8px 2px 14px; }
 .rpt-tile { margin-top: 18px; padding-top: 16px; border-top: 1px solid #2a3f6826; min-width: 0; }
+.il-stats + .rpt-tile { margin-top: 0; padding-top: 4px; border-top: 0; }
 /* the monthly columns, as on Home: by kind, a 0 on quiet months */
 .rpt-kinds { display: flex; min-width: 0; height: 240px; margin-top: 14px; }
 .rpt-kinds .hc { flex: 1; min-width: 0; }
