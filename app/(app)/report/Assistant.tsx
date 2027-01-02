@@ -22,7 +22,7 @@ export default function Assistant({ sets, form, onFill, closed }: {
   const [busy, setBusy] = useState(false);
   const log = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLInputElement>(null);
-  useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight, behavior: "smooth" }); }, [lines, busy]);
+  useEffect(() => { if (lines.length > 1) log.current?.scrollTo({ top: log.current.scrollHeight, behavior: "smooth" }); }, [lines, busy]);
 
   // What was typed in the bar on Home, handed over in memory (taken once).
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -53,7 +53,8 @@ export default function Assistant({ sets, form, onFill, closed }: {
     <section className="dash-panel pg-5 ast" aria-labelledby="ast-h">
       <div className="dash-ph ast-head">
         <span className="ast-orb"><Icon name="sparkle" /></span>
-        <div><h2 id="ast-h">AI assistant <span className="ast-beta">Beta</span></h2><p>Helps you write the report</p></div>
+        <div><h2 id="ast-h">AI assistant <span className="ast-beta">Beta</span></h2><p>Fills in the form with you</p></div>
+        <a href="#rep-title" className="ast-form">Fill in the form myself</a>
       </div>
       <div className="ast-log" ref={log} role="log" aria-live="polite" aria-label="Chat with the assistant" tabIndex={0}>
         {lines.map((l, i) => l.from === "me" ? <p key={i} className="ast-me">{l.text}</p> : (
@@ -76,7 +77,7 @@ export default function Assistant({ sets, form, onFill, closed }: {
           autoComplete="off" spellCheck={false} disabled={closed} value={text} onChange={(e) => setText(e.target.value)} />
         <button type="submit" aria-label="Send message" disabled={!text.trim() || busy || closed}><Icon name="arrow" /></button>
       </form>
-      <p className="ast-note"><Icon name="lock" />Trial version: it can be wrong, and it isn&apos;t legal advice. This chat stays in your browser and isn&apos;t saved. Only the report you send is. Please don&apos;t type real personal data.</p>
+      <p className="ast-note"><Icon name="lock" /><span>What you type in this chat is not sent or stored by the system. Only the report you send is saved. Please don&apos;t type real personal data. This is a trial version: it can be wrong, and it isn&apos;t legal advice.</span></p>
     </section>
   );
 }

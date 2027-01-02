@@ -17,17 +17,20 @@ export default function ReportDesk({ sets, followHref, assistant, children }: {
   const sent = state.sent && state.sent.id !== seen ? state.sent : null;
   const another = () => { setSeen(state.sent?.id ?? null); setF(EMPTY_DRAFT); };
 
+  const top = (
+    <div className="pg-top">
+      <div><h1 id="rep-top">Report a breach</h1><p>{assistant ? "Report it now, even if you're not sure. Tell the assistant, or fill in the form yourself." : "Describe what happened, even if you are unsure. Four short steps."}</p></div>
+    </div>
+  );
   const form = (
     <section className={`dash-panel ${assistant ? "" : "pg-8"}`} aria-labelledby="rep-top">
-      <div className="dash-ph">
-        <div><h1 id="rep-top">Report a breach</h1><p>{assistant ? "Fill it in yourself, or let the assistant do it with you." : "Describe what happened, even if you are unsure. Four short steps."}</p></div>
-      </div>
       <ReportForm sets={sets} followHref={followHref} f={f} setF={setF} state={state} action={action} pending={pending} sent={sent} onAnother={another} />
     </section>
   );
   if (!assistant) {
     return (
       <main id="main" className="dash pg rep-pg">
+        {top}
         {form}
         <div className="pg-4 pg-col rep-side">{children}</div>
       </main>
@@ -35,6 +38,7 @@ export default function ReportDesk({ sets, followHref, assistant, children }: {
   }
   return (
     <main id="main" className="dash pg rep-pg has-chat">
+      {top}
       <div className="pg-7 pg-col">{form}{children}</div>
       {/* A sent report ends the chat: a new one starts empty. */}
       <Assistant key={seen ?? "first"} sets={sets} form={f} onFill={(part) => setF((now) => ({ ...now, ...part }))} closed={Boolean(sent)} />

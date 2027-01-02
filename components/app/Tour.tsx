@@ -10,18 +10,15 @@ type Step = { target: string; title: string; body: string; roles?: Role[] };
 // with data-tour="...") and explains it in a sentence or two. Steps whose
 // part is not on screen for this role are skipped.
 const STEPS: Step[] = [
-  { target: "nav", title: "The menu", body: "Every page you can use. Hover an icon to see its name. You only see the pages your role is allowed to open." },
-  { target: "search", title: "Search", body: "Press Ctrl + K anywhere to jump to a page or do something, like reporting a breach." },
-  { target: "bell", title: "Notifications", body: "Reminders 24 hours and 6 hours before a deadline, and anything that needs you." },
+  { target: "nav", title: "The menu", body: "Every page you can use, with a number where something is open. You only see the pages your role is allowed to open." },
+  { target: "search", title: "Search", body: "Find a breach, a task or a page. Press Ctrl + K anywhere to open it. It only finds what your role is allowed to see." },
+  { target: "bell", title: "Notifications", body: "Reminders 24 hours and 6 hours before a deadline, and anything that needs you. Press the bell for a quick look first." },
   { target: "report", title: "Report a breach", body: "If something goes wrong with personal data, report it here straight away, even if you are not sure. The Compliance Officer takes it from there.", roles: ["staff"] },
-  { target: "clock", title: "The 72-hour clock", body: "The law gives 72 hours to notify the Commissioner, counted from when the business became aware. Hover the bar to see the times; click it to see every deadline.", roles: ["manager"] },
-  { target: "clock", title: "What to do next", body: "The breach that needs you first, how long is left before its time limit, and the one thing to do now. With no open breach, this is where you report one.", roles: ["dp_lead"] },
+  { target: "clock", title: "What to do next", body: "The breach that needs you first, how long is left before its time limit, and the one thing to do now. With no open breach, this is where you report one.", roles: ["dp_lead", "manager"] },
   { target: "approve", title: "Waiting for you", body: "Notice drafts wait here for your approval. The clock keeps running while they wait.", roles: ["manager"] },
-  { target: "features", title: "Everything you can do", body: "Every page you can open, each with a few words on what it is for and a live count where it helps.", roles: ["dp_lead"] },
+  { target: "features", title: "Also for you", body: "Other things that may need you, like unread notifications and open tasks. Each one opens its page.", roles: ["dp_lead", "manager"] },
   { target: "inventory", title: "Your data inventory", body: "Where personal data is kept. Every incident starts from this list, so keep it up to date.", roles: ["dp_lead"] },
-  { target: "side", title: "Activity log", body: "Every change by anyone, saved and locked so it can never be edited. New entries appear live, no refresh needed.", roles: ["manager"] },
-  { target: "side", title: "Alerts", body: "Reminders meant for you. New ones appear live, no refresh needed.", roles: ["staff"] },
-  { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. Click a step to see what happens and who does it.", roles: ["manager"] },
+  { target: "side", title: "My tasks", body: "Work given to you for a breach, with the date it is due.", roles: ["staff"] },
   { target: "progress", title: "The four steps", body: "Every breach goes Confirm, Assess, Decide, Notify. This button opens the breach at the step it has reached.", roles: ["dp_lead"] },
 ];
 

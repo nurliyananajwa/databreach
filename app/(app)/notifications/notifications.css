@@ -2,24 +2,24 @@
    red and one under 24 hours solid amber, as everywhere else. Read ones keep
    full contrast and only lose their dot. */
 .ntf-list { display: grid; }
-.ntf { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 0 12px 14px; border-top: 1px solid #7a84a31f; }
+.ntf { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 0 12px 14px; border-top: 1px solid #2a3f681f; }
 .ntf:first-child { border-top: 0; }
-.ntf:not(.is-read)::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #2563eb; }
-.ntf-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #eef0f4; color: var(--ink-2); }
+.ntf:not(.is-read)::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #2349b0; }
+.ntf-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e9eff8; color: var(--ink-2); }
 .ntf-ic svg { width: 17px; height: 17px; }
 .ntf-body { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .ntf-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.ntf-meta b { font-size: 14.5px; font-weight: 600; }
-.ntf-meta time { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
-.ntf-msg { font-size: 14px; line-height: 1.45; color: var(--ink-2); overflow-wrap: anywhere; }
-.ntf-go { flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: #eef0f4; color: var(--ink); font-size: 13px; font-weight: 500; text-decoration: none; }
+.ntf-meta b { font-size: 15px; font-weight: 500; }
+.ntf-meta time { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.ntf-msg { font-size: 15px; line-height: 1.45; color: var(--ink-2); overflow-wrap: anywhere; }
+.ntf-go { flex: none; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: #e9eff8; color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none; }
 .ntf-go:hover { background: #e3e7ee; }
 /* late and under 24 hours: the round icon and the title carry the colour */
-.ntf.late .ntf-ic { background: #fde8ed; color: #c8173f; }
-.ntf.warn .ntf-ic { background: #fff0dc; color: #9a5a00; }
-.ntf.late::before { background: #e11d48; }
-.ntf.warn::before { background: #c2410c; }
-.ntf.late .ntf-meta b { color: #b3123a; }
-.ntf.warn .ntf-meta b { color: #8a4600; }
+.ntf.late .ntf-ic { background: #fde9ee; color: #b01c3f; }
+.ntf.warn .ntf-ic { background: #fff1db; color: #8a4b00; }
+.ntf.late::before { background: #d63a61; }
+.ntf.warn::before { background: #9a4d06; }
+.ntf.late .ntf-meta b { color: #b01c3f; }
+.ntf.warn .ntf-meta b { color: #8a4b00; }
 .ntf.is-read .ntf-meta b { font-weight: 500; }
 @media (max-width: 760px) { .ntf { flex-wrap: wrap; } .ntf-body { flex-basis: calc(100% - 52px); } .ntf-go { margin-left: 52px; } }

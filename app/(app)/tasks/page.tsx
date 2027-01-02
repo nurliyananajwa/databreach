@@ -48,11 +48,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <main id="main" className="dash pg tsk-pg">
+      <div className="pg-top">
+        <div><h1 id="tsk-top">Tasks</h1><p>{intro}</p></div>
+        {me.role === "staff" && <Link href="/report" className="dash-cta"><Icon name="plus" />Report a breach<Pending /></Link>}
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="tsk-top">
-        <div className="dash-ph">
-          <div><h1 id="tsk-top">Tasks</h1><p>{intro}</p></div>
-          {me.role === "staff" && <Link href="/report" className="dash-cta"><Icon name="plus" />Report a breach<Pending /></Link>}
-        </div>
         {!tasksQ.error && (
           <dl className="hub-stats il-stats">
             <div><dt>Open</dt><dd>{open.length}</dd><small>{lead || me.role === "manager" ? `${mineOpen} yours` : "to do"}</small></div>

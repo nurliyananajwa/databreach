@@ -57,10 +57,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <main id="main" className="dash pg apv-pg">
+      <div className="pg-top">
+        <div><h1 id="apv-top">Approvals</h1><p>Notices and reports waiting for you. Read each one, then approve it or send it back with a note. Approving does not send it.</p></div>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="apv-top">
-        <div className="dash-ph">
-          <div><h1 id="apv-top">Approvals</h1><p>Notices and reports waiting for you. Read each one, then approve it or send it back with a note. Approving does not send it.</p></div>
-        </div>
         <dl className="hub-stats il-stats">
           <div className={waiting.length ? "run" : undefined}><dt>Notices waiting</dt><dd>{waiting.length}</dd><small>{waiting.length ? "for you" : "none"}</small></div>
           <div className={reports.length ? "run" : undefined}><dt>Reports waiting</dt><dd>{reports.length}</dd><small>{reports.length ? "for you" : "none"}</small></div>

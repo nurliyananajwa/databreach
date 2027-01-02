@@ -87,13 +87,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <main id="main" className="dash pg inv-pg">
+      <div className="pg-top">
+        <div><h1 id="inv-top">Data inventory</h1><p>{lead
+          ? "Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself."
+          : "Every set of personal data your business holds. The Compliance Officer keeps this list up to date; you can view it."}</p></div>
+        {lead && <Link href="/inventory/new" className="dash-cta"><Icon name="plus" />New data set<Pending /></Link>}
+      </div>
       <section className="dash-panel pg-8 inv-main" aria-labelledby="inv-top">
-        <div className="dash-ph">
-          <div><h1 id="inv-top">Data inventory</h1><p>{lead
-            ? "Every set of personal data your business holds: where it is kept, why, and who looks after it. Field names only, never the data itself."
-            : "Every set of personal data your business holds. The Compliance Officer keeps this list up to date; you can view it."}</p></div>
-          {lead && <Link href="/inventory/new" className="dash-cta"><Icon name="plus" />New data set<Pending /></Link>}
-        </div>
         {!error && (
           <dl className="hub-stats il-stats inv-stats">
             <div><dt>Active data sets</dt><dd>{n.active}</dd><small>{records.toLocaleString("en-MY")} records</small></div>

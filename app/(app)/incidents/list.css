@@ -2,77 +2,77 @@
    and month columns: components/app/charts.css). The list is the main panel
    (8 columns); type and step counts sit beside it. Colour is only in the
    ring, the time text and the current step: no coloured blocks. */
-.il { align-items: stretch; grid-template-rows: auto; min-height: max(640px, calc(100svh - 106px)); }
+.il { grid-template-rows: auto; gap: 16px; align-items: start; }
 .il-main { grid-column: 1 / 9; display: flex; flex-direction: column; overflow: visible; padding: 20px 22px 22px; }
-.il-side { grid-column: 9 / 13; display: grid; grid-template-rows: auto auto 1fr; gap: 14px; min-width: 0; }
+.il-side { grid-column: 9 / 13; display: grid; align-content: start; gap: 16px; min-width: 0; }
 
-.il-views .dash-pill b { font-weight: 600; color: var(--muted); }
+.il-views .dash-pill b { font-weight: 500; color: var(--muted); }
 .il-views .dash-pill[aria-current="page"] { background: var(--ink); color: #fff; }
 .il-views .dash-pill[aria-current="page"] b { color: #d5d9e0; }
 
 .il-listh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 4px; }
 .il-listh h2 { font-size: 22px; font-weight: 500; }
-.il-listh h2 span { font-size: 15px; color: var(--muted); margin-left: 6px; }
+.il-listh h2 span { font-size: 16px; color: var(--muted); margin-left: 6px; }
 
 /* each breach is a row between thin lines, like Home's list */
 .il .inc-list { margin: 0; }
-.il .inc-list > li + li { border-top: 1px solid #7a84a31f; }
-.il .inc-list a { grid-template-columns: 38px minmax(0, 1fr) 150px 230px; gap: 16px; padding: 11px 6px; border-radius: 12px; transition: background .2s; }
+.il .inc-list > li + li { border-top: 1px solid #2a3f681f; }
+.il .inc-list a { grid-template-columns: 38px minmax(0, 1fr) 128px 178px; gap: 16px; padding: 14px 8px; border-radius: 20px; transition: background .2s; }
 .il .inc-list a:hover { background: #ffffff8c; }
 .il .inc-list a:hover .what b { color: var(--accent-ink); text-decoration: none; }
-.il .inc-list .what b { font-size: 15.5px; font-weight: 500; }
-.il .inc-list .what small { font-size: 13px; }
-.il .inc-list code { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.il .inc-list .what b { font-size: 16px; font-weight: 500; }
+.il .inc-list .what small { font-size: 14.5px; }
+.il .inc-list code { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink-2); }
 
 .il-step { display: grid; gap: 6px; }
 .il-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
-.il-steps li { height: 6px; border-radius: 3px; background: #7a84a32e; }
-.il-steps .done { background: #7fa2fb; }
-.il-steps .now { background: #2f63de; }
-.il .warn .il-steps .now { background: #c27200; }
-.il .late .il-steps .now { background: #e11d48; }
-.il-step small { font-size: 12.5px; color: var(--ink-2); }
+.il-steps li { height: 6px; border-radius: 3px; background: #2a3f682e; }
+.il-steps .done { background: #7fa0dd; }
+.il-steps .now { background: #2f5cc4; }
+.il .warn .il-steps .now { background: #d98a1c; }
+.il .late .il-steps .now { background: #d63a61; }
+.il-step small { font-size: 14px; color: var(--ink-2); }
 
 .il-time { display: grid; gap: 4px; min-width: 0; }
-.il-time em { font-style: normal; font-size: 14.5px; font-weight: 600; color: #2357d6; }
-.il .warn .il-time em { color: #9a5a00; }
-.il .late .il-time em { color: #c8173f; }
+.il-time em { font-style: normal; font-size: 15px; font-weight: 500; color: #2349b0; }
+.il .warn .il-time em { color: #8a4b00; }
+.il .late .il-time em { color: #b01c3f; }
 .il :is(.done, .calm) .il-time em { color: var(--ink-2); font-weight: 500; }
-.il-time small { display: block; min-width: 0; overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
-.il-time small .dash-av { display: inline-grid; width: 20px; height: 20px; margin-right: 6px; font-size: 9px; vertical-align: middle; }
+.il-time small { display: block; min-width: 0; overflow: hidden; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.il-time small .dash-av { display: inline-grid; width: 20px; height: 20px; margin-right: 6px; font-size: 14px; vertical-align: middle; }
 
 .il-empty { display: grid; justify-items: center; gap: 8px; padding: 40px 20px; text-align: center; }
-.il-empty p, .il-p { font-size: 14px; color: var(--muted); }
+.il-empty p, .il-p { font-size: 15px; color: var(--muted); }
 
 /* side, last: breaches reported per month, split by kind (fills the column) */
 .il-months { display: flex; flex-direction: column; }
-.il-months .fp-num { display: flex; align-items: baseline; margin-top: 12px; font-size: 14px; color: var(--muted); }
-.il-months .fp-num b { margin-right: 6px; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
-.il-months .hc { flex: 1; min-height: 110px; }
+.il-months .fp-num { display: flex; align-items: baseline; margin-top: 12px; font-size: 15px; color: var(--muted); }
+.il-months .fp-num b { margin-right: 6px; font-family: var(--font-display); font-size: 30px; font-weight: 500; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.il-months .hc { flex: 1; min-height: 210px; }
 
 /* side: type counts with bars (each one filters) */
 .il .inc-types { margin-top: 10px; }
-.il .inc-types div { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 8px 0; border-top: 1px solid #7a84a31f; font-size: 14px; }
+.il .inc-types div { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 8px 0; border-top: 1px solid #2a3f681f; font-size: 15px; }
 .il .inc-types div:first-child { border-top: 0; }
 .il .inc-types button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .il .inc-types button:hover { color: var(--accent-ink); }
-.il .inc-types dd { font-weight: 600; }
-.il .inc-types dd small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-.il .inc-types i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #7a84a32e; overflow: hidden; }
+.il .inc-types dd { font-weight: 500; }
+.il .inc-types dd small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.il .inc-types i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #2a3f682e; overflow: hidden; }
 .il .inc-types i b { display: block; height: 100%; border-radius: inherit; background: var(--bar); }
-.il .inc-types .on button { font-weight: 600; }
+.il .inc-types .on button { font-weight: 500; }
 
 /* side: where the open ones are, as the four steps in a row (like Home's next step) */
 .il-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .il-track li { display: grid; gap: 7px; }
-.il-track b { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1; color: var(--muted); }
-.il-track i { height: 7px; border-radius: 99px; background: #7a84a32e; }
-.il-track small { font-size: 12.5px; color: var(--muted); }
+.il-track b { font-family: var(--font-display); font-size: 28px; font-weight: 500; line-height: 1; color: var(--muted); }
+.il-track i { height: 7px; border-radius: 99px; background: #2a3f682e; }
+.il-track small { font-size: 14px; color: var(--muted); }
 .il-track .on b { color: var(--ink); }
-.il-track .on i { background: linear-gradient(90deg, #7fa2fb, #2f63de); }
+.il-track .on i { background: linear-gradient(90deg, #7fa0dd, #2f5cc4); }
 .il-track .on small { color: var(--ink-2); font-weight: 500; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1330px) {
   .il-main, .il-side { grid-column: 1 / -1; }
   .il { min-height: 0; grid-template-rows: none; }
 }

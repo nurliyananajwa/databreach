@@ -1,10 +1,11 @@
-import "@fontsource-variable/outfit/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 import "../sign-in/sign-in.css";
 import { signOut } from "@/app/sign-in/actions";
 
 export default function NotInvitedPage() {
   return (
     <main className="auth-page">
+      <div className="auth-sky" aria-hidden="true" />
       <div className="auth-side auth-solo">
         <div className="auth-card">
         <h1>This account has no access</h1>

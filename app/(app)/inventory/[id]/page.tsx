@@ -62,12 +62,12 @@ export default async function Page({ params, searchParams }: {
 
   return (
     <main id="main" className="dash pg dsp-pg">
+      <p className="pg-crumb"><Link href="/inventory">Data inventory</Link> / <span>{set.code}</span></p>
+      <div className="pg-top">
+        <div><h1 id="ds-top">{set.name}</h1><p>{old ? `You are looking at version ${old.version_no}, saved ${kl.format(new Date(old.changed_at))}. It cannot be changed.` : set.purpose}</p></div>
+        {old && <Link href={`/inventory/${id}`} className="dash-pill">Back to the current version</Link>}
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="ds-top">
-        <p className="pg-crumb"><Link href="/inventory">Data inventory</Link> / <span>{set.code}</span></p>
-        <div className="dash-ph">
-          <div><h1 id="ds-top">{set.name}</h1><p>{old ? `You are looking at version ${old.version_no}, saved ${kl.format(new Date(old.changed_at))}. It cannot be changed.` : set.purpose}</p></div>
-          {old && <Link href={`/inventory/${id}`} className="dash-pill">Back to the current version</Link>}
-        </div>
         {sp.saved === "new" && !old && <p role="status" className="hub-msg-ok inv-banner"><Icon name="check" className="size-4" />Data set created as version 1.</p>}
         {archived && !old && <p className="inv-banner inv-archived"><Icon name="lock" className="size-4" />Archived. Restore it to make changes.</p>}
         <dl className="hub-stats il-stats">

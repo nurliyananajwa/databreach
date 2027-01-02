@@ -60,11 +60,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <main id="main" className="dash pg reg-pg">
+      <div className="pg-top">
+        <div><h1 id="reg-top">Breach register</h1><p>Every breach, notified or not. The law asks you to keep this for at least 2 years.</p></div>
+        <a href={`/register/csv${query(f)}`} className="dash-cta" download title="Includes the reasons for each decision. Keep the file safe."><Icon name="inbox" />Download CSV</a>
+      </div>
       <section className="dash-panel reg-main" aria-labelledby="reg-top">
-        <div className="dash-ph">
-          <div><h1 id="reg-top">Breach register</h1><p>Every breach, notified or not. The law asks you to keep this for at least 2 years.</p></div>
-          <a href={`/register/csv${query(f)}`} className="dash-cta" download title="Includes the reasons for each decision. Keep the file safe."><Icon name="inbox" />Download CSV</a>
-        </div>
         <dl className="hub-stats il-stats">
           <div><dt>Breaches recorded</dt><dd>{all.length}</dd><small>all time</small></div>
           <div className={neededC.length && onTime === neededC.length ? "done" : undefined}><dt>Told in time</dt><dd>{onTime}</dd><small>of {neededC.length} needed</small></div>

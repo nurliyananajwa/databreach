@@ -1,11 +1,10 @@
 import Icon from "@/components/app/hub/icons";
-import ClockRing from "@/components/app/hub/ClockRing";
+import Dial from "@/components/app/hub/Dial";
 import { devLoginEnabled, emailPasswordEnabled, googleEnabled } from "@/lib/dev-login";
 import { googleSignIn } from "./actions";
 import EmailSignIn from "./EmailSignIn";
 import SignInCards from "./SignInCards";
-import "@fontsource-variable/outfit/wght.css";
-import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./sign-in.css";
 
 const ERRORS: Record<string, string> = {
@@ -20,6 +19,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const email = emailPasswordEnabled();
   return (
     <main className="auth-page">
+      <div className="auth-sky" aria-hidden="true" />
       <div className="auth-shell">
       <div className="auth-side">
       <SignInCards demoEnabled={demo} title={email ? "Sign in with email" : "Sign in"}>
@@ -35,8 +35,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <p className="auth-show-k"><Icon name="shield" />Data Breach System</p>
         <h2>Every breach, every deadline, in one place.</h2>
         <div className="auth-clock">
-          <ClockRing used={0} tone="idle" big="72 h" small="the legal limit" label="72 hours to tell the Commissioner" size={150} />
-          <p className="auth-clock-t">The 72 hours count from when the business found out, so a quick report gives the most time.</p>
+          <Dial tone="idle" big="72" unit="hours to act" marks={["24", "48", "72 h"]} label="72 hours to tell the Commissioner" />
         </div>
         <dl className="auth-rules">
           <div className="a"><dt><span>72 h</span>The Commissioner</dt><dd>From when the business becomes aware</dd></div>

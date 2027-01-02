@@ -43,11 +43,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <main id="main" className="dash pg rpt-pg">
+      <div className="pg-top">
+        <div><h1 id="rpt-top">Reports</h1><p>Incidents by type and stage for a period of up to three years. {lead ? "Save one as a report for the Manager to approve, then print it as a PDF." : "Open a saved report to approve it or send it back."}</p></div>
+        <a href={`/reports/csv${q}`} className="dash-pill" download><Icon name="arrow" />Download CSV</a>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="rpt-top">
-        <div className="dash-ph">
-          <div><h1 id="rpt-top">Reports</h1><p>Incidents by type and stage for a period of up to three years. {lead ? "Save one as a report for the Manager to approve, then print it as a PDF." : "Open a saved report to approve it or send it back."}</p></div>
-          <a href={`/reports/csv${q}`} className="dash-pill" download><Icon name="arrow" />Download CSV</a>
-        </div>
 
         <form method="get" className="reg-filters rpt-filters">
           <div className="inv-field"><label htmlFor="from">From</label><input id="from" type="month" name="from" defaultValue={f.from} required /></div>

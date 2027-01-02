@@ -1,0 +1,23 @@
+/* ---------- the glass clock ---------- */
+:is(.hero, .dial, .hc-ring, .hc-row) { --t: #94a7c6; --tx: #2c4470; }
+:is(.hero, .dial, .hc-ring, .hc-row).run { --t: #3f73dd; --tx: #2349b0; }
+:is(.hero, .dial, .hc-ring, .hc-row).warn { --t: #e99a2b; --tx: #8a4b00; }
+:is(.hero, .dial, .hc-ring, .hc-row).late { --t: #e0446a; --tx: #b01c3f; }
+:is(.hero, .dial, .hc-ring, .hc-row).done { --t: #5cc3a2; --tx: #0d674d; }
+.dial { --d: 264px; position: relative; flex: none; width: var(--d); height: var(--d); border-radius: 50%;
+  background: url(/look/ring.webp) center / 100% 100%, radial-gradient(circle at 36% 24%, #fffffff2, #ffffffbd 48%, #ffffff99);
+  box-shadow: 0 34px 50px -24px #182c5880, inset 0 -18px 34px -20px #5a82c873; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.dial.small { --d: 196px; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dial .arc { fill: none; stroke-linecap: round; transition: stroke-dasharray .9s cubic-bezier(.3, .8, .3, 1); }
+.dial text { font-size: 8.8px; fill: #4d5a70; }
+.dial.small text { font-size: 10px; }
+.dial.small text:nth-of-type(1) { transform: translate(-6px, 13px); }
+.dial.small text:nth-of-type(2) { transform: translate(6px, 13px); }
+.dial-mid { position: absolute; inset: 0 14% 7%; display: grid; place-content: center; text-align: center; color: var(--tx); }
+.dial-mid b { font-size: calc(var(--d) * .32); font-weight: 400; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.dial.word .dial-mid b { font-size: calc(var(--d) * .155); letter-spacing: -.03em; line-height: 1.1; }
+.dial-mid small { margin-top: 4px; font-size: 17px; line-height: 1.25; }
+.dial.small .dial-mid small { font-size: 15px; margin-top: 2px; }
+
+@media (max-width: 760px) { .dial:not(.small) { --d: 222px; } .dial:not(.small) .dial-mid small { font-size: 15px; } .dial:not(.small) text { font-size: 9.5px; } .dial:not(.small) text:nth-of-type(-n+2) { transform: translateY(11px); } }

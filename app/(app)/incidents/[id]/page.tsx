@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { BREACH_STEPS } from "@/lib/steps";
 import PageHeader from "@/components/app/PageHeader";
 import Icon from "@/components/app/hub/icons";
-import ClockRing, { type RingTone } from "@/components/app/hub/ClockRing";
+import type { RingTone } from "@/components/app/hub/ClockRing";
+import Dial from "@/components/app/hub/Dial";
+import { dialOf, mainDeadline, type DialFace } from "@/components/app/hub/dial-of";
 import Avatar from "@/components/app/Avatar";
 import Pending from "@/components/app/hub/Pending";
 import { deadlineRows } from "@/components/app/hub/ClockPanel";
@@ -119,20 +121,17 @@ export default async function Page({ params, searchParams }: {
   const find = (t: Deadline["type"]) => deadlines.find((d) => d.type === t);
   const c72 = find("commissioner_72h");
   const c72Left = c72?.status === "open" && !closed ? timeLeft(c72.due_at, now) : null;
-  const hoursUsed = Math.max(0, (now - new Date(incident.aware_at).getTime()) / 3.6e6);
-  const lateH = c72Left?.overdue ? (now - new Date(c72!.due_at).getTime()) / 3.6e6 : 0;
-  const leftH = c72Left && !c72Left.overdue ? (new Date(c72!.due_at).getTime() - now) / 3.6e6 : 0;
-  const clockOf = (tone: RingTone, big: string, small: string) => ({ tone, used: Math.min(72, hoursUsed), big, small, label: `72-hour clock: ${big} ${small}`, title: "Deadlines", rows: deadlineRows(deadlines, now) });
-  const clock = c72Left
-    ? c72Left.overdue
-      ? clockOf("late", lateH >= 24 ? `${Math.floor(lateH / 24)} ${lateH < 48 ? "day" : "days"}` : `${Math.max(1, Math.floor(lateH))} h`, "overdue")
-      : clockOf(leftH < 24 ? "warn" : "run", `${Math.max(1, Math.floor(leftH))} h`, "left of 72")
-    : closed ? clockOf("idle", "Closed", "no clock running")
-    : outOfDate ? clockOf("warn", "Check", "the decision")
-    : c72?.status === "met" ? clockOf("done", "Sent", "in time")
-    : c72?.status === "missed" ? clockOf("late", "Sent", "late")
-    : c72?.status === "not_required" ? clockOf("idle", "Not needed", "no notice")
-    : clockOf("idle", "No clock", "not started");
+  // The glass clock: the running time limit, as on Home; with none running,
+  // how it ended (only what is true).
+  const on = closed ? undefined : mainDeadline(deadlines);
+  const still = (tone: RingTone, big: string, unit: string): DialFace => ({ tone, share: 0, big, unit, marks: [], text: `${big} ${unit}` });
+  const clock = on ? dialOf(on, now)
+    : closed ? still("idle", "Closed", "no clock running")
+    : outOfDate ? still("warn", "Check", "the decision")
+    : c72?.status === "met" ? still("done", "Sent", "in time")
+    : c72?.status === "missed" ? still("idle", "Sent", "after 72 hours")
+    : c72?.status === "not_required" ? still("done", "No notice", "needed")
+    : still("idle", "No clock", "not started");
 
   const next = !canEdit ? null
     : !confirmed ? { anchor: "exposed", label: "Confirm what was exposed" }
@@ -208,8 +207,6 @@ export default async function Page({ params, searchParams }: {
   // ---- who is involved, for the faces in the header
   const reporter = name(incident.reported_by);
   const taskPeople = [...new Set(openTasks.map((t) => t.assignee_name).filter((n): n is string => Boolean(n)))];
-  // green means nothing left to send, so a notice still due keeps the block blue
-  const statusTone = closed ? "calm" : clock.tone === "idle" || (peopleDue && clock.tone === "done") ? "run" : clock.tone;
   const action = next ? { href: `/incidents/${id}#${next.anchor}`, label: next.label }
     : canEdit && ((current?.notify_commissioner && !sentC) || peopleDue) && tab !== "notices" ? { href: `/incidents/${id}?tab=notices`, label: "Go to the notices" }
     : null;
@@ -358,6 +355,18 @@ export default async function Page({ params, searchParams }: {
         </div>
       </section>
       <div className="ip-side">
+        <section className="dash-panel" aria-labelledby="rep-h">
+          <div className="dash-ph"><h2 id="rep-h">The report</h2></div>
+          <dl className="ip-dl">
+            <div><dt>Incident type</dt><dd>{canEdit
+              ? <TypeForm incidentId={id} type={incident.incident_type as IncidentType} />
+              : TYPE_LABEL[incident.incident_type as IncidentType]}</dd></div>
+            <div><dt>Business became aware</dt><dd><AwareForm incidentId={id} awareAt={incident.aware_at} reportedAt={incident.reported_at}
+              shown={kl(incident.aware_at)} reason={incident.aware_change_reason} canChange={canEdit && decisions.length === 0} /></dd></div>
+            <div><dt>What happened</dt><dd className="inc-text">{description ?? "Not recorded"}</dd></div>
+            {containment && <div><dt>Containment</dt><dd className="inc-text">{containment}</dd></div>}
+          </dl>
+        </section>
         <section className="dash-panel ip-figs" aria-label="Figures">
           <div className="dash-tile">
             <span className="dash-tile-h"><Icon name="users" />People affected</span>
@@ -382,17 +391,13 @@ export default async function Page({ params, searchParams }: {
             </> : <span className="ip-none">Not assessed yet</span>}
           </div>
         </section>
-        <section className="dash-panel" aria-labelledby="rep-h">
-          <div className="dash-ph"><h2 id="rep-h">The report</h2></div>
-          <dl className="ip-dl">
-            <div><dt>Incident type</dt><dd>{canEdit
-              ? <TypeForm incidentId={id} type={incident.incident_type as IncidentType} />
-              : TYPE_LABEL[incident.incident_type as IncidentType]}</dd></div>
-            <div><dt>Business became aware</dt><dd><AwareForm incidentId={id} awareAt={incident.aware_at} reportedAt={incident.reported_at}
-              shown={kl(incident.aware_at)} reason={incident.aware_change_reason} canChange={canEdit && decisions.length === 0} /></dd></div>
-            <div><dt>What happened</dt><dd className="inc-text">{description ?? "Not recorded"}</dd></div>
-            {containment && <div><dt>Containment</dt><dd className="inc-text">{containment}</dd></div>}
-          </dl>
+        <section className="dash-panel" aria-labelledby="inv-h">
+          <div className="dash-ph"><h2 id="inv-h">Who is on it</h2></div>
+          <ul className="ip-people">
+          <li><Avatar name={incident.reported_by ? reporter : undefined} /><span><small>Reported by</small><b>{reporter}</b><small>{kl(incident.reported_at)}</small></span></li>
+            {decision && <li><Avatar name={name(decision.decided_by)} /><span><small>Decided by</small><b>{name(decision.decided_by)}</b><small>{decisionText(decision)}</small></span></li>}
+            {taskPeople.length > 0 && <li><span className="dash-stack">{taskPeople.slice(0, 3).map((n) => <Avatar key={n} name={n} />)}</span><span><small>Open tasks with</small><b>{taskPeople.length === 1 ? taskPeople[0] : `${taskPeople.length} people`}</b><small>{openTasks.length} open{lateTasks.length ? `, ${lateTasks.length} overdue` : ""}</small></span></li>}
+          </ul>
         </section>
       </div>
     </>
@@ -400,24 +405,41 @@ export default async function Page({ params, searchParams }: {
 
   return (
     <main id="main" className="dash ip">
-      {/* 1  What this incident is, who is on it, and where it stands */}
-      <section className="dash-panel ip-hero" aria-labelledby="ip-h">
-        <div className="ip-top">
-          <Link href="/incidents" className="dash-pill sm ip-back"><Icon name="chev" />All incidents</Link>
-          <span className="ip-code">{incident.code}</span>
-          <span className={`ip-status ${statusTone}`}>{STATUS_LABEL[incident.status] ?? incident.status}</span>
-          <span className="ip-kind"><Icon name="alert" />{TYPE_LABEL[incident.incident_type as IncidentType]}</span>
+      <p className="pg-crumb"><Link href="/incidents" className="pg-back"><Icon name="chev" />All incidents</Link></p>
+
+      {/* 1  What this incident is, where it stands, its three time limits and the clock */}
+      <section className={`hero ip-hero ${clock.tone}`} aria-labelledby="ip-h">
+        <div className="hue" aria-hidden="true" />
+        <div className="tx">
+          <p className="ip-top"><b className="ip-code">{incident.code}</b><span className="ip-status">{STATUS_LABEL[incident.status] ?? incident.status}</span><span className="ip-kind">{TYPE_LABEL[incident.incident_type as IncidentType]}</span></p>
+          <h1 id="ip-h" className="hero-t">{incident.title}</h1>
+          <p className="ip-sub">{c72Left ? (c72Left.overdue ? "The Commissioner notice is late. Send it as soon as possible." : "The Commissioner must hear within 72 hours of the business becoming aware.")
+            : closed ? "This incident is closed." : c72?.status === "met" ? "The Commissioner was told in time." : c72?.status === "missed" ? "The Commissioner was told after the 72 hours." : c72?.status === "not_required" ? "The decision says no notice is needed." : "No 72-hour clock is running."}</p>
+          <div className="ip-clock obs-deadline">
+            <h2 className="sr">Deadlines</h2>
+            <dl className="dash-dl">
+              {rows.map((r) => (
+                <div key={r.key}><dt><span>{r.span}</span>{r.name}</dt><dd><b className={r.tone ?? ""}>{r.state}</b>{r.line && <small>{r.line}</small>}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
-        <h1 id="ip-h">{incident.title}</h1>
-        <ul className="ip-people">
-          <li><Avatar name={incident.reported_by ? reporter : undefined} /><span><small>Reported by</small><b>{reporter}</b><small>{kl(incident.reported_at)}</small></span></li>
-          {decision && <li><Avatar name={name(decision.decided_by)} /><span><small>Decided by</small><b>{name(decision.decided_by)}</b><small>{decisionText(decision)}</small></span></li>}
-          {taskPeople.length > 0 && <li><span className="dash-stack">{taskPeople.slice(0, 3).map((n) => <Avatar key={n} name={n} />)}</span><span><small>Open tasks with</small><b>{taskPeople.length === 1 ? taskPeople[0] : `${taskPeople.length} people`}</b><small>{openTasks.length} open{lateTasks.length ? `, ${lateTasks.length} overdue` : ""}</small></span></li>}
-        </ul>
-        {/* The one strong block of the page, as on Home: what to do next,
-            the four steps as a track, and the button. Its colour is the
-            clock's: blue running, amber under 24 hours, rose late. */}
-        <div className={`ip-go ${closed || stepAt === -1 ? "calm" : statusTone}`}>
+        <Dial small tone={clock.tone} share={clock.share} big={clock.big} unit={clock.unit} marks={clock.marks} label={`${incident.code}: ${clock.text}`} />
+      </section>
+
+      {/* 2  The views of this incident */}
+      <nav className="ip-tabs" aria-label="Views of this incident">
+        {tabs.map((t) => (
+          <Link key={t.href} href={t.href} aria-current={t.current ? "page" : undefined} className={t.warn ? "warn" : undefined}>
+            <span><b>{t.title}</b><small>{t.sub}</small></span>
+          </Link>
+        ))}
+      </nav>
+
+      {/* 3  The open view, joined to its tab: what to do next along the top,
+          the work on the left and what it is about on the right */}
+      <div className={`ip-sheet ${tab}`}>
+        <div className={"ip-go"}>
           <div className="ip-go-what">
             <small>{closed ? "Closed" : stepAt === -1 ? "All four steps done" : `What to do next · Step ${stepAt + 1} of 4`}</small>
             <p><b>{closed ? "Nothing more to do." : guide.title}</b> {closed ? "The register keeps this record for two years." : guide.body}</p>
@@ -433,33 +455,8 @@ export default async function Page({ params, searchParams }: {
           </div>
           {action && <Link href={action.href} className="ip-go-cta">{action.label}<Icon name="chev" /><Pending /></Link>}
         </div>
-      </section>
-
-      {/* 2  The clock and the three deadlines */}
-      <section className="dash-panel ip-clock obs-deadline" aria-labelledby="ipc-h">
-        <div className="dash-ph"><h2 id="ipc-h">Deadlines</h2></div>
-        <div className="ip-clock-top">
-          <ClockRing tone={clock.tone} used={clock.used} big={clock.big} small={clock.small} label={clock.label} size={128} />
-          <p className="sub">{c72Left ? (c72Left.overdue ? <><b>{incident.code}</b>The Commissioner notice is late. Send it as soon as possible.</> : <><b>{incident.code}</b>The Commissioner must hear within 72 hours of the business becoming aware.</>)
-            : closed ? <>This incident is closed.</> : c72?.status === "met" ? <>The Commissioner was told in time.</> : c72?.status === "missed" ? <>The Commissioner was told after the 72 hours.</> : c72?.status === "not_required" ? <>The decision says no notice is needed.</> : <>No 72-hour clock is running.</>}</p>
-        </div>
-        <dl className="dash-dl">
-          {rows.map((r) => (
-            <div key={r.key}><dt><span>{r.span}</span>{r.name}</dt><dd><b className={r.tone ?? ""}>{r.state}</b>{r.line && <small>{r.line}</small>}</dd></div>
-          ))}
-        </dl>
-      </section>
-
-      {/* 3  The views of this incident */}
-      <nav className="ip-tabs" aria-label="Views of this incident">
-        {tabs.map((t) => (
-          <Link key={t.href} href={t.href} aria-current={t.current ? "page" : undefined} className={t.warn ? "warn" : undefined}>
-            <Icon name={t.icon as "alert"} /><span><b>{t.title}</b><small>{t.sub}</small></span>
-          </Link>
-        ))}
-      </nav>
-
-      {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? historyTab : responseTab}
+        {tab === "notices" ? noticesTab : tab === "tasks" ? tasksTab : history ? historyTab : responseTab}
+      </div>
     </main>
   );
 }

@@ -110,10 +110,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <main id="main" className="dash pg aud-pg">
+      <div className="pg-top">
+        <div><h1 id="aud-top">Audit log</h1><p>Every change in the system, newest first. Entries are locked: nobody can edit or delete them, not even a Manager.</p></div>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="aud-top">
-        <div className="dash-ph">
-          <div><h1 id="aud-top">Audit log</h1><p>Every change in the system, newest first. Entries are locked: nobody can edit or delete them, not even a Manager.</p></div>
-        </div>
         <dl className="hub-stats il-stats">
           <div><dt>Last 24 hours</dt><dd>{todayQ.count ?? 0}</dd><small>changes by people</small></div>
           <div><dt>Last 30 days</dt><dd>{monthCount}</dd><small>changes</small></div>

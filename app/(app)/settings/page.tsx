@@ -13,10 +13,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const look = sp.tab === "appearance";
   return (
     <main id="main" className="dash pg set-pg">
+      <div className="pg-top">
+        <div><h1 id="set-top">Settings</h1><p>Your own details. Every change is written to the activity log.</p></div>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="set-top">
-        <div className="dash-ph">
-          <div><h1 id="set-top">Settings</h1><p>Your own details. Every change is written to the activity log.</p></div>
-        </div>
         <div className="set-id">
           <Avatar name={me.fullName} />
           <span><b>{me.fullName}</b><small>{me.email}</small></span>

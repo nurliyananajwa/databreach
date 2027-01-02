@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import Icon from "@/components/app/hub/icons";
+import { firstName } from "@/lib/names";
 import SignOutButton from "@/components/app/SignOutButton";
 
 // The avatar opens a small panel: who you are, then Settings and Sign out.
@@ -30,6 +31,7 @@ export default function AccountMenu({ name, email, role, signOut }: {
     <div className="hub-acct" ref={box}>
       <button ref={btn} type="button" className="hub-chip" aria-expanded={open} aria-controls={id} aria-label={`Account: ${name}`} onClick={() => setOpen((o) => !o)}>
         <span className="hub-av" aria-hidden="true">{name.charAt(0)}</span>
+        <span className="hub-chip-n">{firstName(name)}</span>
         <Icon name="chev" className="hub-acct-chev" />
       </button>
       <div id={id} className="hub-acct-panel" hidden={!open}>

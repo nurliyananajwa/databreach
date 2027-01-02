@@ -38,11 +38,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <main id="main" className="dash pg mr-pg">
+      <div className="pg-top">
+        <div><h1 id="mr-top">My reports</h1><p>The breaches you reported and where each one is now. Only you see this list.</p></div>
+        <Link href="/report" className="dash-cta"><Icon name="plus" />Report a breach</Link>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="mr-top">
-        <div className="dash-ph">
-          <div><h1 id="mr-top">My reports</h1><p>The breaches you reported and where each one is now. Only you see this list.</p></div>
-          <Link href="/report" className="dash-cta"><Icon name="plus" />Report a breach</Link>
-        </div>
         <dl className="hub-stats il-stats mr-stats">
           <div className={open.length ? "run" : undefined}><dt>In progress</dt><dd>{open.length}</dd><small>being handled</small></div>
           <div className={closed.length ? "done" : undefined}><dt>Closed</dt><dd>{closed.length}</dd><small>finished</small></div>

@@ -9,9 +9,9 @@ export default async function Page() {
   const [, people] = await Promise.all([requireRole("dp_lead"), activePeople()]);
   return (
     <main id="main" className="dash pg">
+      <p className="pg-crumb"><Link href="/inventory">Data inventory</Link> / <span>New</span></p>
+      <div className="pg-top"><div><h1 id="new-top">New data set</h1><p>Describe one place where personal data is kept, then list its fields. You can change everything later.</p></div></div>
       <section className="dash-panel pg-8" aria-labelledby="new-top">
-        <p className="pg-crumb"><Link href="/inventory">Data inventory</Link> / <span>New</span></p>
-        <div className="dash-ph"><div><h1 id="new-top">New data set</h1><p>Describe one place where personal data is kept, then list its fields. You can change everything later.</p></div></div>
         <div className="inv-main">
           <DataSetEditor people={people} values={{ name: "", storage_location: "", access: "", purpose: "", retention: "", owner: "", processor: "", records: "", fields: [] }} />
         </div>

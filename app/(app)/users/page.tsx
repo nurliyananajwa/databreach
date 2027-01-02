@@ -33,11 +33,11 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
 
   return (
     <main id="main" className="dash pg usr-pg">
+      <div className="pg-top">
+        <div><h1 id="usr-top">Users</h1><p>Invite people with their Google account and give each one a role. Only invited accounts can see anything.</p></div>
+        {!inv && <Link href="/users?view=invites#invite-heading" className="dash-cta"><Icon name="plus" />Invite someone</Link>}
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="usr-top">
-        <div className="dash-ph">
-          <div><h1 id="usr-top">Users</h1><p>Invite people with their Google account and give each one a role. Only invited accounts can see anything.</p></div>
-          {!inv && <Link href="/users?view=invites#invite-heading" className="dash-cta"><Icon name="plus" />Invite someone</Link>}
-        </div>
         <dl className="hub-stats il-stats">
           <div><dt>Active</dt><dd>{active.length}</dd><small>{people.length - active.length ? `${people.length - active.length} turned off` : "everyone"}</small></div>
           <div className={count("dp_lead") ? "run" : "warn"}><dt>Compliance Officer</dt><dd>{count("dp_lead")}</dd><small>{count("dp_lead") ? "runs breaches" : "needs one"}</small></div>

@@ -75,6 +75,23 @@ export function Gauge({ value, label }: { value: number | null; label: string })
   );
 }
 
+/** Commissioner notices as a ring: on time, late, and overdue now. */
+export function NoticeRing({ onTime, late, overdue }: { onTime: number; late: number; overdue: number }) {
+  const all = onTime + late + overdue;
+  const parts = [{ k: "ok", n: onTime }, { k: "lt", n: late }, { k: "od", n: overdue }].filter((p) => p.n);
+  const gap = parts.length > 1 ? 5 : 0; // the round ends need a little room
+  return (
+    <svg className="hc-told" viewBox="0 0 100 100" role="img" aria-label={all ? `${onTime} of ${all} Commissioner notices sent within 72 hours` : "No Commissioner notice due yet"}>
+      <circle className="tr" cx="50" cy="50" r="40" />
+      {parts.map((p, i) => {
+        const before = parts.slice(0, i).reduce((t, x) => t + x.n, 0) / all * 100;
+        return <circle key={p.k} className={p.k} cx="50" cy="50" r="40" pathLength="100" strokeDasharray={`${Math.max(0.5, p.n / all * 100 - gap)} 200`} strokeDashoffset={-before - gap / 2} transform="rotate(-90 50 50)" />;
+      })}
+      <text x="50" y="50" textAnchor="middle" dominantBaseline="central">{all ? `${onTime}/${all}` : "0"}</text>
+    </svg>
+  );
+}
+
 export type KindMonth = { label: string; now: boolean; n: number; parts: { key: string; n: number }[] };
 /** Breaches begun each month, each column split by kind. */
 /** `dense` (more than a year of months): thin columns, a label every third

@@ -1,15 +1,15 @@
-/* Breach register: the table is the main panel (9 columns), how breaches were
-   handled and how long they are kept sit beside it. */
-.reg-main { grid-column: 1 / 10; }
-.reg-side { grid-column: 10 / 13; }
+/* Breach register: the table takes the whole width (it has five columns of
+   words); how breaches were handled and how long they are kept sit under it. */
+.reg-main { grid-column: 1 / -1; }
+.reg-side.pg-col { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: stretch; }
 .reg-pg .hub-tabs { margin: 16px 0 0; }
-.reg-pg .reg-attn { margin-top: 14px; padding: 12px 0; border-block: 1px solid #7a84a326; border-radius: 0; background: none; box-shadow: none; }
-.reg-pg .reg-attn a { background: #fff0dc; color: #8a4600; }
-.reg-pg .reg-filters { margin-top: 0; padding: 14px; border-radius: 14px; background: var(--tile); box-shadow: var(--tile-shadow); }
-.reg-pg .reg-table { margin-top: 12px; border-radius: 14px; overflow: hidden; background: var(--tile); box-shadow: var(--tile-shadow); }
-.reg-pg .reg-table thead th { background: #f7f8fa; }
-.reg-pg .reg-title { margin-top: 6px; font-weight: 600; }
-.reg-keep { display: grid; gap: 2px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #7a84a326; }
-.reg-keep small { font-size: 12.5px; color: var(--muted); }
+.reg-pg .reg-attn { margin-top: 14px; padding: 12px 0; border-block: 1px solid #2a3f6826; border-radius: 0; background: none; box-shadow: none; }
+.reg-pg .reg-attn a { background: #fff1db; color: #8a4b00; }
+.reg-pg .reg-filters { margin-top: 0; padding: 0; }
+.reg-pg .reg-table { margin-top: 12px; background: none; }
+.reg-pg .reg-table thead th { background: none; }
+.reg-pg .reg-title { margin-top: 6px; font-weight: 500; }
+.reg-keep { display: grid; gap: 2px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #2a3f6826; }
+.reg-keep small { font-size: 14px; color: var(--muted); }
 .reg-keep b { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
-@media (max-width: 1180px) { .reg-main, .reg-side { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .reg-side.pg-col { grid-template-columns: minmax(0, 1fr); } }

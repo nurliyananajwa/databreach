@@ -28,7 +28,7 @@
 
 
 .ins-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.ins-tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #ffffff24; box-shadow: inset 0 0 0 1px #ffffff40; font-size: 12.5px; font-weight: 600; color: #fff; }
+.ins-tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: #ffffff24; box-shadow: inset 0 0 0 1px #ffffff40; font-size: 14px; font-weight: 500; color: #fff; }
 .ins-tag svg { width: 14px; height: 14px; }
 .ins-pause { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #ffffff24; color: #fff; cursor: pointer; }
 .ins-pause svg { width: 13px; height: 13px; }
@@ -38,12 +38,12 @@
 .ins-slide { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 0; padding-top: 18px; animation: ins-in .45s ease both; }
 @keyframes ins-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ins-slide { animation: none; } }
-.ins-page { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #ffffffe6; }
-.ins-big { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.05; letter-spacing: -.025em; color: #fff; }
+.ins-page { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: #ffffffe6; }
+.ins-big { font-family: var(--font-display); font-size: 40px; font-weight: 500; line-height: 1.05; letter-spacing: -.025em; color: #fff; }
 .ins-big.long { font-size: 30px; }
 .ins-big.late { color: #ffd0da; }
-.ins-slide p { font-size: 13.5px; flex-shrink: 0; line-height: 1.45; color: #ffffffd9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ins-go { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: #ffffff66; text-underline-offset: 3px; }
+.ins-slide p { font-size: 14.5px; flex-shrink: 0; line-height: 1.45; color: #ffffffd9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ins-go { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 14.5px; font-weight: 500; color: #fff; text-decoration: underline; text-decoration-color: #ffffff66; text-underline-offset: 3px; }
 .ins-go::after { content: ""; position: absolute; inset: -6px -10px; }
 .ins-go:hover { text-decoration-color: #fff; }
 .ins-go svg { width: 13px; height: 13px; }

@@ -67,13 +67,13 @@ export default function NotificationsView({ alerts, role }: { alerts: Alert[]; r
 
   return (
     <main id="main" className="dash pg ntf-pg">
+      <div className="pg-top">
+        <div><h1 id="ntf-top">Notifications</h1><p>Deadline reminders and things that need you. Newest first.</p></div>
+        {unread.length > 0 && (
+          <form action={markAllRead}><button type="submit" className="dash-pill">Mark all as read ({unread.length})</button></form>
+        )}
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="ntf-top">
-        <div className="dash-ph">
-          <div><h1 id="ntf-top">Notifications</h1><p>Deadline reminders and things that need you. Newest first.</p></div>
-          {unread.length > 0 && (
-            <form action={markAllRead}><button type="submit" className="dash-pill">Mark all as read ({unread.length})</button></form>
-          )}
-        </div>
         <dl className="hub-stats il-stats">
           <div className={unread.length ? "run" : undefined}><dt>Unread</dt><dd>{unread.length}</dd><small>{unread.length ? "need a look" : "all caught up"}</small></div>
           <div className={late ? "late" : undefined}><dt>Deadline passed</dt><dd>{late}</dd><small>unread</small></div>

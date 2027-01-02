@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import Icon from "@/components/app/hub/icons";
 import Pending from "@/components/app/hub/Pending";
-import Avatar from "@/components/app/Avatar";
 import { BREACH_STEPS } from "@/lib/steps";
-import { INCIDENT_TYPES, TYPE_LABEL, klDateTime, type IncidentType } from "@/lib/incidents";
+import { INCIDENT_TYPES, TYPE_LABEL, type IncidentType } from "@/lib/incidents";
 import { KindColumns, MiniRing, type KindMonth } from "@/components/app/Charts";
 import { KIND_GROUPS } from "@/lib/kinds";
+
+const day = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kuala_Lumpur" });
 
 export type Row = {
   id: string; code: string; title: string; type: IncidentType; status: string; by: string;
@@ -60,7 +61,7 @@ export default function IncidentList({ rows, closedView, head, months }: { rows:
                     </ol>
                     <small>{r.step >= 4 ? "All four steps done" : `Step ${r.step + 1} · ${BREACH_STEPS[r.step].short}`}</small>
                   </span>
-                  <span className="il-time"><em>{r.chip.text}</em><small><Avatar name={r.by} />{r.by} · {klDateTime.format(new Date(r.reported))}</small></span>
+                  <span className="il-time"><em>{r.chip.text}</em><small>{r.by}, {day.format(new Date(r.reported))}</small></span>
                   <Pending />
                 </Link>
               </li>

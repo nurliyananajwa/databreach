@@ -7,27 +7,24 @@ import Pending from "./hub/Pending";
 
 const isAt = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + "/");
 
-// The menu as a slim rail of icons on the left. The current page is the raised
-// one; every icon shows its name on hover or keyboard focus, and the top bar
-// shows the current page's name (PageName).
-export default function Rail({ items }: { items: { href: string; label: string }[] }) {
+// What the number beside a page means, for screen readers.
+const COUNT_WORD: Record<string, string> = { "/incidents": "open", "/tasks": "open", "/approvals": "waiting" };
+
+// The side menu: every page by name, the current one as a raised glass pill,
+// and how many things are open. On a narrower screen only the icons stay, and
+// each shows its name on hover or keyboard focus (shell.css).
+export default function Rail({ items, counts = {} }: { items: { href: string; label: string }[]; counts?: Record<string, number> }) {
   const pathname = usePathname();
   return (
     <nav className="rail-nav" aria-label="App" data-tour="nav">
       {items.map((it) => (
-        <Link key={it.href} href={it.href} aria-current={isAt(pathname, it.href) ? "page" : undefined} aria-label={it.label} data-tip={it.label}>
+        <Link key={it.href} href={it.href} className="rail-i" aria-current={isAt(pathname, it.href) ? "page" : undefined} data-tip={it.label} data-tour={it.href === "/report" ? "report" : undefined}>
           <Icon name={PAGE_ICON[it.href] ?? "home"} />
+          <span className="rail-l">{it.label}</span>
+          {counts[it.href] ? <b>{counts[it.href]}<span className="sr-only"> {COUNT_WORD[it.href]}</span></b> : null}
           <Pending />
         </Link>
       ))}
     </nav>
   );
-}
-
-// The current page's icon and name, at the start of the top bar.
-export function PageName({ items }: { items: { href: string; label: string }[] }) {
-  const pathname = usePathname();
-  const at = items.filter((it) => isAt(pathname, it.href)).sort((a, b) => b.href.length - a.href.length)[0];
-  if (!at) return null;
-  return <span className="dash-page"><Icon name={PAGE_ICON[at.href] ?? "home"} />{at.label}</span>;
 }

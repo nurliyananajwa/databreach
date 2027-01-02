@@ -2,7 +2,7 @@
    deep amber for under 24 hours. Every value is written on the chart. */
 .hc { flex: 1 1 0; min-height: 120px; display: flex; flex-direction: column; margin-top: 10px; }
 .hc-plot { position: relative; flex: 1; }
-.hc-xs { display: flex; gap: 10px; padding-top: 8px; border-top: 1px solid #7a84a326; }
+.hc-xs { display: flex; gap: 10px; padding-top: 8px; border-top: 1px solid #2a3f6826; }
 .hc-xs small { flex: 1; min-width: 0; white-space: nowrap; text-align: center; font-size: 12.5px; color: var(--muted); }
 .hc-xs small.now { color: var(--ink); font-weight: 600; }
 
@@ -10,34 +10,34 @@
 .hc-ring { position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, #eef2fb 70%); box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px #1a224066; }
 .hc-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hc-ring .tr { fill: none; stroke: #7a84a32b; stroke-width: 4; }
-.hc-ring .ar { fill: none; stroke: #2f63de; stroke-width: 4; stroke-linecap: round; }
-.hc-ring.warn .ar { stroke: #c27200; } .hc-ring.late .ar { stroke: #e11d48; } .hc-ring.done .ar { stroke: #7fa2fb; }
-.hc-ring b { position: relative; font-size: 11.5px; font-weight: 700; color: #2357d6; font-variant-numeric: tabular-nums; }
+.hc-ring .tr { fill: none; stroke: #2a3f682b; stroke-width: 4; }
+.hc-ring .ar { fill: none; stroke: #2f5cc4; stroke-width: 4; stroke-linecap: round; }
+.hc-ring.warn .ar { stroke: #d98a1c; } .hc-ring.late .ar { stroke: #d63a61; } .hc-ring.done .ar { stroke: #7fa0dd; }
+.hc-ring b { position: relative; font-size: 11.5px; font-weight: 700; color: #2349b0; font-variant-numeric: tabular-nums; }
 .hc-ring b.long { font-size: 10px; letter-spacing: -.02em; }
-.hc-ring.warn b { color: #9a5a00; } .hc-ring.late b { color: #c8173f; } .hc-ring.idle b, .hc-ring.done b { color: var(--ink-2); }
+.hc-ring.warn b { color: #8a4b00; } .hc-ring.late b { color: #b01c3f; } .hc-ring.idle b, .hc-ring.done b { color: var(--ink-2); }
 
 /* ---- the open breaches, by name ---- */
 .hc-list { flex: 1; display: flex; flex-direction: column; min-height: 0; margin-top: 10px; }
 .hc-list ul { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-.hc-list li { flex: 1 1 auto; max-height: 104px; display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #7a84a31f; }
+.hc-list li { flex: 1 1 auto; max-height: 104px; display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid #2a3f681f; }
 /* with few rows each one takes a share of the box, so the box is never a quarter empty */
 .hc-list li:first-child { border-top: 0; }
 .hc-l-what { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .hc-l-what small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
 .hc-l-what small.hc-l-detail { color: var(--ink-2); }
 .hc-l-track { flex: none; display: grid; grid-template-columns: repeat(4, 22px); gap: 4px; }
-.hc-l-track i { height: 6px; border-radius: 99px; background: #7a84a32e; }
-.hc-l-track .done { background: #7fa2fb; }
-.hc-l-track .now { background: #2f63de; }
-.hc-list li.warn .hc-l-track .now { background: #c27200; } .hc-list li.late .hc-l-track .now { background: #e11d48; }
+.hc-l-track i { height: 6px; border-radius: 99px; background: #2a3f682e; }
+.hc-l-track .done { background: #7fa0dd; }
+.hc-l-track .now { background: #2f5cc4; }
+.hc-list li.warn .hc-l-track .now { background: #d98a1c; } .hc-list li.late .hc-l-track .now { background: #d63a61; }
 .hc-l-what small b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .hc-l-what > span { overflow: hidden; font-size: 14.5px; line-height: 1.3; font-weight: 500; color: var(--ink); white-space: nowrap; text-overflow: ellipsis; }
-.hc-l-what em { font-style: normal; font-weight: 600; color: #2357d6; }
-.hc-list li.warn em { color: #9a5a00; } .hc-list li.late em { color: #c8173f; }
+.hc-l-what em { font-style: normal; font-weight: 600; color: #2349b0; }
+.hc-list li.warn em { color: #8a4b00; } .hc-list li.late em { color: #b01c3f; }
 .hc-list li:is(.idle, .done) em { color: var(--muted); font-weight: 500; }
 .hc-l-cap { font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: var(--muted); }
-.hc-l-more { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 500; color: #2357d6; }
+.hc-l-more { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 500; color: #2349b0; }
 /* "and N more" matches the rows shown: four by default (the box grows with
    them on narrow screens); on a wide screen (1331 px up, as lead.css) the page
    has a fixed height, so the list is a size container and keeps only the rows
@@ -52,11 +52,11 @@
 
 /* ---- glass half gauge ---- */
 .hc-gauge { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; margin-top: 8px; }
-.hc-gauge svg { width: 100%; max-width: 300px; max-height: 100%; overflow: visible; filter: drop-shadow(0 10px 16px #2250c933); }
+.hc-gauge svg { width: 100%; max-width: 300px; max-height: 100%; overflow: visible; filter: drop-shadow(0 10px 16px #2349b033); }
 .hg-track { fill: none; stroke: #e6eaf3; stroke-width: 22; stroke-linecap: round; }
 .hg-arc { fill: none; stroke: url(#hg-arc); stroke-width: 22; stroke-linecap: round; }
 .hg-shine { fill: none; stroke: url(#hg-shine); stroke-width: 6; stroke-linecap: round; opacity: .55; }
-.hg-tip { fill: #fff; stroke: #2250c9; stroke-width: 3; filter: drop-shadow(0 2px 4px #2250c980); }
+.hg-tip { fill: #fff; stroke: #2349b0; stroke-width: 3; filter: drop-shadow(0 2px 4px #2349b080); }
 .hc-g-c { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; flex-direction: column; align-items: center; }
 .hc-g-c b { font-family: var(--font-display); font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
 .hc-g-c small { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
@@ -73,7 +73,7 @@
 .hc-kinds.dense .hc-k-col.zero > small { display: none; }
 @media (max-width: 760px) { .hc-kinds .hc-plot, .hc-kinds .hc-xs { gap: 4px; } .hc-xs small { font-size: 11px; } .hc-kinds.dense .hc-xs small.q { visibility: hidden; } .hc-kinds.dense .hc-k-col:not(.peak) .hc-k-stack b { visibility: hidden; } .hc-kinds.dense .hc-plot, .hc-kinds.dense .hc-xs { gap: 2px; } }
 /* a soft full-height track behind each month, so quiet months still read */
-.hc-k-col::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 34px; max-width: 100%; transform: translateX(-50%); border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #7a84a308, #7a84a31c); }
+.hc-k-col::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 34px; max-width: 100%; transform: translateX(-50%); border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #2a3f6808, #2a3f681c); }
 /* Each kind's share of the column is exact: no gaps or minimum heights (they
    made small months equal stripes); a thin light line on top of each part
    separates it from the one above without taking space. */
@@ -84,15 +84,22 @@
 .hc-k-stack i:first-of-type { border-radius: 0 0 3px 3px; }
 .hc-k-stack i:only-of-type { border-radius: 7px 7px 3px 3px; }
 /* a month with none: just a short faint mark on the baseline */
-.hc-k-col.zero::before { inset: auto auto 0 50%; height: 4px; width: 18px; border-radius: 2px; background: #7a84a333; }
+.hc-k-col.zero::before { inset: auto auto 0 50%; height: 4px; width: 18px; border-radius: 2px; background: #2a3f6833; }
 .hc-k-stack b { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); font-size: 13.5px; font-weight: 600; color: var(--ink); }
-.hc-kinds i.mistake { background: linear-gradient(180deg, #6f97f7, #2f63de); }
-.hc-kinds i.lost { background: linear-gradient(180deg, #b48cf5, #7a32d6); }
-.hc-kinds i.attack { background: linear-gradient(180deg, #4fc4b4, #0b8a7b); }
-.hc-kinds i.other { background: linear-gradient(180deg, #a3abbb, #6b7385); }
+.hc-kinds i.mistake { background: #2349b0; }
+.hc-kinds i.lost { background: #6f97e6; }
+.hc-kinds i.attack { background: #a9c1ee; }
+.hc-kinds i.other { background: #c3cee0; }
 .hc-k-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
 .hc-k-key li { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
 .hc-k-key li b { font-weight: 600; color: var(--ink); }
 /* a month with none still says 0, so a quiet half year reads as a figure, not a gap */
 .hc-k-col.zero > small { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .hc-k-key li i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* ---- Commissioner notices, as a ring ---- */
+.hc-told { flex: none; width: 104px; height: 104px; }
+.hc-told circle { fill: none; stroke-width: 11; stroke-linecap: round; }
+.hc-told .tr { stroke: #46649626; }
+.hc-told .ok { stroke: #2349b0; } .hc-told .lt { stroke: #a9c1ee; } .hc-told .od { stroke: #e0446a; }
+.hc-told text { font-size: 25px; letter-spacing: -.03em; fill: var(--ink); }

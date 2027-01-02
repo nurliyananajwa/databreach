@@ -1,73 +1,69 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Theme: the ONE place for colours and fonts ("response console", 23 Dec 2026).
-   One colour world: navy ink. The console panels are deep navy, the page is
-   a pale tint of the same navy, text is navy-black. Strong colour only where
-   it means something: blue = act, coral = overdue, amber = under a day left,
-   green = sent.
+   Theme: the ONE place for colours and fonts ("sky and glass", Jan 2027).
+   Clear glass over a soft cloud sky. Ink-blue text and one ink-blue accent;
+   strong colour only where it means something: rose = overdue, amber = under
+   a day left, green = sent.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* around the app, the grey frame, and the white panels on it */
-  --page: #e9edf4;
-  --sheet: #f1f4f9;
+  --page: #d3deec;              /* behind the sky picture */
+  --sheet: #f0f4fa;
   --card: #ffffff;
-  --line: #e6eaf1;
-  --navy: #17213b;              /* the console */
-  --navy-2: #202c4b;            /* panels inside the console */
+  --line: #283c641f;
 
-  /* accent: links, buttons, the current item (white text on it: 4.6:1) */
-  --accent: #2f6bff;
-  --accent-ink: #2357d6;        /* accent as text: 4.5:1 on tinted glass too */
-  --accent-hover: #1f55e6;
-  --accent-light: #8fb0ff;
-  --accent-line: #c7d6ff;       /* underlines, faint outlines */
-  --accent-soft: #eef3ff;       /* tinted backgrounds */
+  /* accent: links, buttons, the current item (white text on it: 8:1) */
+  --accent: #2349b0;
+  --accent-ink: #2349b0;
+  --accent-hover: #1b3a92;
+  --accent-light: #7fa0dd;
+  --accent-line: #bcd0f3;
+  --accent-soft: #e8effb;
+  /* the glossy button, and the same in rose */
+  --go: linear-gradient(180deg, #4b76d8, #1f43a3 62%, #3660c2);
+  --go-late: linear-gradient(180deg, #c8385c, #a51b3d 62%, #bd3357);
+  --go-shadow: inset 0 1.5px 1px #ffffffa6, inset 0 -8px 12px -7px #aac8ffbf, 0 16px 26px -14px #1f43a3bf;
 
-  /* text */
-  --ink: #141a2b;               /* main text: navy-black */
-  --ink-2: #47506a;             /* secondary text (8:1) */
-  --muted: #646d82;             /* labels and hints (5:1 on the page) */
+  --ink: #162032;
+  --ink-2: #3a475d;
+  --muted: #4d5a70;
 
   /* deadlines, breaches, errors */
-  --coral: #ff5d4a;
-  --coral-strong: #d23b28;      /* buttons with white text (4.6:1) */
-  --coral-text: #b42318;        /* coral text on light backgrounds */
-  --coral-soft: #ffe9e5;
-  --coral-line: #ffc9bb;
+  --coral: #e0446a;
+  --coral-strong: #b8284c;      /* buttons with white text */
+  --coral-text: #b01c3f;
+  --coral-soft: #fde9ee;
+  --coral-line: #f6c3d0;
 
-  /* the next step (yellow card), done (green) */
-  --next: #ffd84a;
-  --next-ink: #3d340c;
-  --ok: #22b36b;
-  --ok-text: #137a47;
-  --ok-soft: #e5f6ed;
+  --ok: #5cc3a2;
+  --ok-text: #0d674d;
+  --ok-soft: #e2f5ee;
 
   /* warnings that are not deadlines ("no owner") and sensitive data */
-  --warn-text: #7a4b00;
-  --warn-soft: #fff3d6;
-  --sens-text: #5a2fc0;
+  --warn-text: #8a4b00;
+  --warn-soft: #fff1db;
+  --sens-text: #43389a;
 
-  --brand-gradient: linear-gradient(90deg, #eef3ff, #f3f4f7);
-  --font-body: "Outfit Variable", system-ui, sans-serif;
-  --font-display: "Outfit Variable", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;   /* codes, times, figures */
+  --brand-gradient: linear-gradient(90deg, #e8effb, #f0f4fa); /* the landing page, switched off */
+  --font-body: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", system-ui, sans-serif;   /* codes and times: the same letters, even figures */
 }
 
 /* Tailwind colour names (bg-sheet, text-muted, text-met…) for the pages
    built with utility classes: Users and Not invited. */
 @theme {
-  --color-paper: #f3f4f7;
+  --color-paper: #d3deec;
   --color-sheet: #ffffff;
-  --color-ink: #17181c;
-  --color-muted: #646a76;
-  --color-rule: #eceef2;
-  --color-stamp: #b42318; /* errors, deactivated */
-  --color-met: #2f6bff;   /* success, active: same as --accent */
+  --color-ink: #162032;
+  --color-muted: #4d5a70;
+  --color-rule: #dce5f1;
+  --color-stamp: #b01c3f; /* errors, deactivated */
+  --color-met: #2349b0;   /* success, active: same as --accent */
 
-  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {

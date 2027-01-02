@@ -35,12 +35,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <main id="main" className="dash pg rpd-pg">
+      <p className="pg-crumb"><Link href="/reports">Reports</Link> / <span>{rep.ref_no}</span></p>
+      <div className="pg-top">
+        <div><h1 id="rpd-top">Report {rep.ref_no}</h1><p>{periodLong(rep)}</p></div>
+        <a href={`/reports/${rep.id}/print`} target="_blank" rel="noopener" className="dash-pill">Print or save as PDF</a>
+      </div>
       <section className="dash-panel pg-8" aria-labelledby="rpd-top">
-        <p className="pg-crumb"><Link href="/reports">Reports</Link> / <span>{rep.ref_no}</span></p>
-        <div className="dash-ph">
-          <div><h1 id="rpd-top">Report {rep.ref_no}</h1><p>{periodLong(rep)}</p></div>
-          <a href={`/reports/${rep.id}/print`} target="_blank" rel="noopener" className="dash-pill">Print or save as PDF</a>
-        </div>
         <article className="rpt-paper" aria-label={`Report ${rep.ref_no}`}>
           <div className="prt prt-embed"><ReportDocument rep={rep} prep={person(rep.prepared_by)} appr={person(rep.approved_by)} /></div>
         </article>

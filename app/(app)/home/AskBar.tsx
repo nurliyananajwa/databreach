@@ -16,13 +16,12 @@ export default function AskBar() {
     <div className="ask">
       {/* The box has no name, so even without JavaScript its text cannot be submitted. */}
       <form className="ask-bar" onSubmit={(e) => { e.preventDefault(); if (text.trim()) handOver(text.trim()); router.push("/report"); }}>
-        <span className="ask-ic" aria-hidden="true"><Icon name="sparkle" /></span>
-        <label className="ask-l" htmlFor="ask-in">Tell the AI assistant what happened <span className="ask-beta">Beta</span></label>
+        <label className="ask-l" htmlFor="ask-in"><Icon name="sparkle" />Tell the AI assistant what happened <span className="ask-beta">Beta</span></label>
         <input id="ask-in" value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} autoComplete="off"
           placeholder="For example: I sent the payroll file to the wrong client" />
-        <button type="submit"><Icon name="chev" /><span className="sr-only">Start the report</span></button>
+        <button type="submit" className="dash-cta"><span>Start the report</span><Icon name="chev" /></button>
       </form>
-      <p className="ask-note"><span><Icon name="lock" />Stays in your browser and is not saved. Please don&apos;t type real personal data.</span> <Link href="/report">Or fill in the form yourself</Link></p>
+      <p className="ask-note"><span><Icon name="lock" />What you type here is not sent or stored. Please don&apos;t type real personal data.</span> <Link href="/report">Or fill in the form myself</Link></p>
     </div>
   );
 }

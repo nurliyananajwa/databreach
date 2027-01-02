@@ -33,10 +33,10 @@ function Feed({ me, d, failed }: { me: CurrentUser; d: HomeData; failed: Set<str
   const broke = failed.has(manager ? "audit" : "alerts");
   return (
     <main id="main" className="dash sh-feedpage">
+      <div className="pg-top"><div><h1 id="feed-h">{title}</h1><p>{manager ? "Locked: entries can never be edited" : "Deadlines and reminders for you"}</p></div>
+        <div className="dash-pills"><Link href="/home" className="dash-pill sm"><Icon name="home" />Back to Home</Link>
+          {manager && <Link href="/audit" className="dash-pill sm"><Icon name="list" />Full audit log</Link>}</div></div>
       <section className="dash-panel" aria-labelledby="feed-h">
-        <div className="dash-ph"><div><h1 id="feed-h">{title}</h1><p>{manager ? "Locked: entries can never be edited" : "Deadlines and reminders for you"}</p></div>
-          <div className="dash-pills"><Link href="/home" className="dash-pill sm"><Icon name="home" />Back to Home</Link>
-            {manager && <Link href="/audit" className="dash-pill sm"><Icon name="list" />Full audit log</Link>}</div></div>
         {broke ? <p className="sh-quiet">Couldn&apos;t load this. Refresh the page to try again.</p> : (
           <ul className="dash-feedl sh-feed">
             {manager

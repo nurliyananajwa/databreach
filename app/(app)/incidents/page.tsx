@@ -96,18 +96,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ v
 
   return (
     <main id="main" className="dash il">
+      <div className="pg-top">
+        <div><h1 id="inc-h">Incidents</h1><p>Every reported breach and where it is in the response. {closedView ? "Kept for at least two years." : "Most urgent first."}</p></div>
+        <nav className="dash-pills il-views" aria-label="Views of this page">
+          <Link href="/incidents" className="dash-pill" aria-current={!closedView ? "page" : undefined}>Open <b>{open.length}</b></Link>
+          <Link href="/incidents?view=closed" className="dash-pill" aria-current={closedView ? "page" : undefined}>Closed <b>{closed.length}</b></Link>
+        </nav>
+      </div>
       {failed ? (
         <section className="dash-panel il-main"><p role="alert">The incidents could not be loaded. Please refresh the page.</p></section>
       ) : (
         <IncidentList rows={shown.map((x) => x.row)} closedView={closedView} months={months}
           head={<>
-            <div className="dash-ph">
-              <div><h1 id="inc-h">Incidents</h1><p>Every reported breach and where it is in the response. {closedView ? "Kept for at least two years." : "Most urgent first."}</p></div>
-              <nav className="dash-pills il-views" aria-label="Views of this page">
-                <Link href="/incidents" className="dash-pill" aria-current={!closedView ? "page" : undefined}>Open <b>{open.length}</b></Link>
-                <Link href="/incidents?view=closed" className="dash-pill" aria-current={closedView ? "page" : undefined}>Closed <b>{closed.length}</b></Link>
-              </nav>
-            </div>
             <dl className="hub-stats il-stats">
               <div><dt>Open</dt><dd>{open.length}</dd><small>in progress</small></div>
               <div className={n.overdue ? "late" : undefined}><dt>Overdue</dt><dd>{n.overdue}</dd><small>past a deadline</small></div>
