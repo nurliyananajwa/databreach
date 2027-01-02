@@ -50,7 +50,7 @@ export default function Assistant({ sets, form, onFill, closed }: {
   const last = lines.at(-1);
   const choices = !busy && !closed && last?.from === "bot" ? last.choices ?? [] : [];
   return (
-    <section className="dash-panel pg-5 ast" aria-labelledby="ast-h">
+    <section className="dash-panel ast" aria-labelledby="ast-h">
       <div className="dash-ph ast-head">
         <span className="ast-orb"><Icon name="sparkle" /></span>
         <div><h2 id="ast-h">AI assistant <span className="ast-beta">Beta</span></h2><p>Fills in the form with you</p></div>

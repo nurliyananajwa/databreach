@@ -43,3 +43,4 @@
 .rep-calm .dash-ph { margin: 0; }
 @media (max-width: 1330px) { .rep-side { position: static; } }
 
+@media (max-width: 1330px) { .has-chat > .pg-top { order: -2; } }

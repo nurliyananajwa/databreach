@@ -42,8 +42,9 @@
   background: linear-gradient(180deg, #ffffffd9, #ffffff8c); box-shadow: inset 0 1.5px 1px #fff, inset 0 -5px 9px -5px #466eb447, inset 0 0 0 1px #ffffffbf, 0 9px 18px -10px #22386266; }
 .rail-i::after, .rail-logo::after { content: attr(data-tip); display: none; position: absolute; left: calc(100% + 10px); top: 50%; transform: translate(-4px, -50%); padding: 7px 13px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 20; }
 .rail :is(.rail-i, .rail-logo):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dash-team { display: flex; align-items: center; gap: 10px; padding: 8px 15px 10px; }
-.dash-team small { font-size: 14px; color: #3d4a61; white-space: nowrap; }
+/* Settings is the last item, set apart by a thin line */
+.rail-foot { margin-top: 17px; }
+.rail-foot::before { content: ""; position: absolute; top: -9px; left: 15px; right: 15px; height: 1px; background: #2c394f26; }
 .dash-stack { display: flex; }
 .dash-stack .dash-av + .dash-av { margin-left: -7px; }
 
@@ -91,7 +92,6 @@
   .rail { padding-top: 14px; }
   .rail-logo { margin-bottom: 14px; }
   .rail-i { min-height: 40px; }
-  .dash-team { display: none; }
 }
 @media (max-width: 1400px) {
   .dash-shell { padding: 24px; }
@@ -105,7 +105,7 @@
 /* narrower: the side menu keeps only its icons */
 @media (max-width: 1240px) {
   .rail { width: 66px; padding-left: 4px; }
-  .rail-l, .rail-i > b, .dash-team { display: none; }
+  .rail-l, .rail-i > b { display: none; }
   .rail-logo { padding: 0 7px; }
   .rail-i { justify-content: center; padding: 0; }
   .rail-i::after, .rail-logo::after { display: block; }

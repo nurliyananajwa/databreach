@@ -39,9 +39,12 @@ export default function ReportDesk({ sets, followHref, assistant, children }: {
   return (
     <main id="main" className="dash pg rep-pg has-chat">
       {top}
-      <div className="pg-7 pg-col">{form}{children}</div>
+      <div className="pg-7 pg-col">{form}</div>
       {/* A sent report ends the chat: a new one starts empty. */}
-      <Assistant key={seen ?? "first"} sets={sets} form={f} onFill={(part) => setF((now) => ({ ...now, ...part }))} closed={Boolean(sent)} />
+      <div className="pg-5 pg-col rep-help">
+        <Assistant key={seen ?? "first"} sets={sets} form={f} onFill={(part) => setF((now) => ({ ...now, ...part }))} closed={Boolean(sent)} />
+        {children}
+      </div>
     </main>
   );
 }

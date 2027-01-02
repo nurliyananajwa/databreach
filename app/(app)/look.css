@@ -44,6 +44,7 @@
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 480px; margin: 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
 .steps li::before { content: ""; display: block; height: 6px; margin-bottom: 7px; border-radius: 3px; background: #46649640; }
 .steps .done::before { background: #7fa0dd; }
+.steps li { position: relative; } .steps .sr-only { left: 0; }
 .steps .now { color: var(--ink); font-weight: 500; }
 .steps .now::before { background: linear-gradient(90deg, #2349b0, #5b86e4); }
 @media (max-width: 1240px) { .hero { gap: 18px; padding: 26px 28px; } .dial { --d: 216px; } .dial.small { --d: 180px; } }
@@ -138,3 +139,6 @@
 .dash .il-stats dd { font-weight: 400; letter-spacing: -.03em; }
 .pg .inv-listh h2 { font-size: 20px; letter-spacing: -.018em; }
 .hub .pg-card { border-radius: 0; padding: 0; background: none; box-shadow: none; }
+/* short laptop screens: all six rows of the bell's preview still fit */
+@media (min-width: 861px) { .bell-panel { width: 460px; } }
+@media (max-height: 840px) { .bell-row { padding-block: 6px; } }

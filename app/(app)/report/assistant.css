@@ -1,5 +1,5 @@
 /* The AI assistant (beta) beside the report form. Same panel, tile and blue as the page. */
-.ast { position: sticky; top: 14px; align-self: start; display: flex; flex-direction: column; height: min(720px, calc(100svh - 64px)); min-height: 460px; }
+.ast { display: flex; flex-direction: column; height: 690px; }
 .ast-head { justify-content: flex-start; gap: 12px; }
 .ast-orb { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 32% 26%, #ffffffb3, #ffffff00 42%), linear-gradient(160deg, #5b93ff, #2349b0 60%, #2349b0); box-shadow: 0 6px 16px #2349b040, inset 0 0 0 1px #ffffff59; }
 .ast-orb svg { width: 19px; height: 19px; }
@@ -34,5 +34,5 @@
 @keyframes ast-dot { to { opacity: .3; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .ast-bot, .ast-me, .ast-wait i { animation: none; } }
 /* One column: the assistant comes first, then the form. */
-@media (max-width: 1330px) { .ast { position: static; order: -1; height: min(600px, 82svh); } }
-@media (max-width: 760px) { .ast { height: auto; min-height: 0; } .ast-log { max-height: 62svh; } .ast-head { flex-wrap: wrap; } }
+@media (max-width: 1330px) { .rep-help { display: contents; } .rep-help > .dash-panel { grid-column: 1 / -1; order: 1; } .rep-help > .ast { order: -1; height: min(600px, 82svh); } }
+@media (max-width: 760px) { .rep-help > .ast { height: auto; } .ast-log { max-height: 62svh; } .ast-head { flex-wrap: wrap; } }

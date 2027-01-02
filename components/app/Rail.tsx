@@ -18,7 +18,7 @@ export default function Rail({ items, counts = {} }: { items: { href: string; la
   return (
     <nav className="rail-nav" aria-label="App" data-tour="nav">
       {items.map((it) => (
-        <Link key={it.href} href={it.href} className="rail-i" aria-current={isAt(pathname, it.href) ? "page" : undefined} data-tip={it.label} data-tour={it.href === "/report" ? "report" : undefined}>
+        <Link key={it.href} href={it.href} className={it.href === "/settings" ? "rail-i rail-foot" : "rail-i"} aria-current={isAt(pathname, it.href) ? "page" : undefined} data-tip={it.label} data-tour={it.href === "/report" ? "report" : undefined}>
           <Icon name={PAGE_ICON[it.href] ?? "home"} />
           <span className="rail-l">{it.label}</span>
           {counts[it.href] ? <b>{counts[it.href]}<span className="sr-only"> {COUNT_WORD[it.href]}</span></b> : null}

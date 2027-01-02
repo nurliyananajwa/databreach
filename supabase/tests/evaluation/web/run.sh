@@ -22,7 +22,7 @@ for g in ${GROUPS_TO_RUN:-scenarios table25 dashboard}; do
   case $g in
     scenarios) for part in ${PARTS:-A B C}; do node $W/web.cjs $part; done ;;
     table25) node $W/table25.cjs ;;
-    dashboard) node $W/seed-500.cjs && node $W/dashboard.cjs ;;
+    dashboard) node $W/seed-500.cjs && node $W/dashboard.cjs && node $W/dashboard.cjs layout ;;
   esac
   stop
 done

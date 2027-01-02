@@ -107,7 +107,7 @@
 .reg-kinds .run2 b { color: #43389a; }
 .reg-kinds .warn b { color: #8a4b00; }
 .reg-kinds .zero { color: var(--muted); }
-.reg-kinds .zero b { color: #9aa1b0; }
+.reg-kinds .zero b { color: var(--muted); }
 .pg-bars dt { min-width: 0; overflow-wrap: anywhere; }
 .pg-bars .sens i b { background: linear-gradient(90deg, #5a50b4, #a77bff); }
 /* a short list of points, each on a tile with a tick (Notifications, Approvals) */

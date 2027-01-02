@@ -13,7 +13,6 @@ import { MENU, menuFor, ROLE_LABEL } from "@/lib/roles";
 import { signOut } from "@/app/sign-in/actions";
 import PhoneMenu from "@/components/app/PhoneMenu";
 import Rail from "@/components/app/Rail";
-import Avatar from "@/components/app/Avatar";
 import Icon from "@/components/app/hub/icons";
 import AccountMenu from "@/components/app/AccountMenu";
 import SearchButton, { type Action } from "@/components/app/SearchButton";
@@ -36,9 +35,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Unread notifications for the bell (RLS: only this person's own alerts).
   const db = await createClient();
   // Same rule as Home: see lib/unread.ts.
-  // The team, as initials in the middle of the bar (RLS: lead roles may read profiles).
-  const { data: teamRows } = me.role === "staff" ? { data: [] } : await db.from("profiles").select("id, full_name").eq("is_active", true).order("full_name").limit(12);
-  const team = (teamRows ?? []) as { id: string; full_name: string }[];
   // The numbers in the side menu (RLS: Staff see only their own tasks).
   const head = { count: "exact" as const, head: true };
   const [unread, tasks, open, notices, reports] = await Promise.all([
@@ -59,14 +55,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <div className="dash-shell">
         <aside className="rail">
           <Link href="/home" className="rail-logo" data-tip="Data Breach System"><i><Icon name="shield" /></i><span className="rail-l">Data Breach System</span></Link>
-          <Rail items={items} counts={counts} />
-          {team.length > 0 && (
-            <div className="dash-team" aria-label={`Team: ${team.map((t) => t.full_name).join(", ")}`}>
-              <span className="dash-stack">{team.slice(0, 4).map((t) => <Avatar key={t.id} name={t.full_name} />)}{team.length > 4 && <span className="dash-av more">+{team.length - 4}</span>}</span>
-              <small>{team.length} {team.length === 1 ? "person" : "people"}</small>
-            </div>
-          )}
-          <Link href="/settings" className="rail-i rail-foot" data-tip="Settings"><Icon name="gear" /><span className="rail-l">Settings</span></Link>
+          <Rail items={[...items, { href: "/settings", label: "Settings" }]} counts={counts} />
         </aside>
         <div className="dash-col">
           <header className="dash-top">
