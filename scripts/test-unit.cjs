@@ -181,10 +181,18 @@ test("a finished notice from before a part was added is not called unwritten", (
   assert.equal(addedLater({ status: "sent", draft: { ...old, chronology: "" } }, "chronology"), false);
 });
 
-const { readReportFilters, inReport, summarise } = require(path.join(out, "reports.js"));
+const { readReportFilters, namedPeriods, inReport, summarise } = require(path.join(out, "reports.js"));
 const { csvCell, toCsv, readDetails, CSV_COLUMNS } = require(path.join(out, "register.js"));
 const { reportCsv } = require(path.join(out, "report-csv.js"));
 const row = (overrides) => ({ incident_id: "id", code: "INC-TEST", title: "Synthetic payroll event", incident_type: "wrong_recipient", status: "reported", aware_at: "2026-01-31T16:00:00Z", reported_at: "2026-01-31T17:00:00Z", individuals_affected: null, data_types: ["Name", "Salary"], sensitive: false, decision: null, decision_reason: null, decided_at: null, decision_current: false, commissioner_sent_at: null, subjects_sent_at: null, delay_reason: null, closed_at: null, retain_until: null, ...overrides });
+test("reports open on the last 12 months, in Malaysian time, and this year can still be picked", () => {
+  const now = new Date("2026-12-31T16:30:00Z"), months = ({ from, to }) => [from, to]; // already 1 January 2027 in Malaysia
+  assert.deepEqual(months(readReportFilters({}, now)), ["2026-02", "2027-01"]);
+  assert.equal(summarise([], readReportFilters({}, now)).months.length, 12);
+  assert.deepEqual(namedPeriods(now).map((x) => [x.label, x.from, x.to]), [["Last 12 months", "2026-02", "2027-01"], ["This year", "2027-01", "2027-01"]]);
+  assert.deepEqual(months(readReportFilters({ from: "2027-01", to: "2027-01" }, now)), ["2027-01", "2027-01"]);
+  assert.deepEqual(months(readReportFilters({ to: "2025-06" }, now)), ["2024-07", "2025-06"]);
+});
 test("report periods are bounded consistently to 36 months", () => {
   const f = readReportFilters({from: "2020-01", to: "2026-12", type: "constructor"});
   assert.equal(f.rangeLimited, true);

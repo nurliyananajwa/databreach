@@ -9,7 +9,7 @@ import { KindColumns } from "@/components/app/Charts";
 import { KIND_GROUPS } from "@/lib/kinds";
 import { INCIDENT_TYPES, STATUS_LABEL, TYPE_LABEL } from "@/lib/incidents";
 import { decisionShort, isUndecided, toldLate, type RegisterRow } from "@/lib/register";
-import { STAGES, filterText, inReport, monthLabel, readReportFilters, reportQuery, summarise } from "@/lib/reports";
+import { STAGES, filterText, inReport, monthLabel, namedPeriods, readReportFilters, reportQuery, summarise } from "@/lib/reports";
 import "./reports.css";
 
 export const generateMetadata = titleFor("/reports", "Reports");
@@ -30,6 +30,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const rows = inReport((regQ.data ?? []) as RegisterRow[], f);
   const s = summarise(rows, f);
   const q = reportQuery(f);
+  const periods = namedPeriods();
+  const named = periods.find((x) => x.from === f.from && x.to === f.to);
   const many = s.months.length > 12;
   const lead = me.role === "dp_lead";
   // An out-of-date decision no longer stands, so it counts as not decided.
@@ -49,7 +51,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
       <section className="dash-panel pg-8" aria-labelledby="rpt-top">
 
-        <form method="get" className="reg-filters rpt-filters">
+        <nav className="rpt-spans" aria-label="Period">
+          {periods.map((x) => <Link key={x.label} href={`/reports${reportQuery({ ...f, from: x.from, to: x.to })}`} className="dash-pill sm" aria-current={x === named ? "page" : undefined}>{x.label}</Link>)}
+        </nav>
+        {/* keyed, so that picking a period by name also fills in its months */}
+        <form key={q} method="get" className="reg-filters rpt-filters">
           <div className="inv-field"><label htmlFor="from">From</label><input id="from" type="month" name="from" defaultValue={f.from} required /></div>
           <div className="inv-field"><label htmlFor="to">To</label><input id="to" type="month" name="to" defaultValue={f.to} required /></div>
           <div className="inv-field"><label htmlFor="type">Type</label>
@@ -58,7 +64,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <select id="stage" name="stage" defaultValue={f.stage}><option value="">Every stage</option>{STAGES.map((st) => <option key={st} value={st}>{STATUS_LABEL[st]}</option>)}</select></div>
           <button type="submit" className="hub-btn soft">Show</button>
         </form>
-        <p className="reg-note">Showing {filterText(f)}. {f.rangeLimited && "The selected period was shortened to the latest 36 months. "}Incidents count in the month the business became aware of them. Times are Malaysian time.</p>
+        <p className="reg-note">Showing {named && <>{named.label.toLowerCase()}, </>}<b>{filterText(f)}</b>. {f.rangeLimited && "The selected period was shortened to the latest 36 months. "}Incidents count in the month the business became aware of them. Times are Malaysian time.</p>
 
         {regQ.error ? <p role="alert" className="pg-quiet">The report could not be loaded. Please refresh the page.</p> : <>
           <dl className="hub-stats il-stats">

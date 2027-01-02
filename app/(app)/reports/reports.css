@@ -4,6 +4,8 @@
    filters stay a white form. */
 .rpt-pg .dash-ph > .dash-pill { flex: none; }
 .rpt-pg .rpt-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 0; }
+.rpt-spans { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.rpt-pg .reg-note b { font-weight: 500; color: var(--ink); }
 .rpt-pg .rpt-filters .inv-field { flex: 1 1 150px; width: auto; }
 .rpt-pg .rpt-filters .hub-btn { margin-top: 0; }
 .rpt-pg .reg-note { margin: 8px 2px 14px; }

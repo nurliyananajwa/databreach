@@ -14,11 +14,22 @@ const monthIndex = (key: string) => { const [y, m] = key.split("-").map(Number);
 const monthKey = (index: number) => `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, "0")}`;
 const klMonth = (iso: string) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Kuala_Lumpur" }).format(new Date(iso)).slice(0, 7);
 
-/** Default: January to this month, this year (Malaysian time). */
+/** The two periods offered by name on the Reports page (Malaysian time). The
+ *  last 12 months include the current one; they are what the page opens on, so
+ *  it is not nearly empty every January. */
+export function namedPeriods(now = new Date()) {
+  const to = klMonth(now.toISOString());
+  return [
+    { label: "Last 12 months", from: monthKey(monthIndex(to) - 11), to },
+    { label: "This year", from: `${to.slice(0, 4)}-01`, to },
+  ];
+}
+
+/** Default: the last 12 months, or the 12 months up to `to` when only that is given. */
 export function readReportFilters(sp: Record<string, string | undefined>, now = new Date()): ReportFilters {
   const thisMonth = klMonth(now.toISOString());
-  let from = MONTH.test(sp.from ?? "") ? sp.from! : `${thisMonth.slice(0, 4)}-01`;
   let to = MONTH.test(sp.to ?? "") ? sp.to! : thisMonth;
+  let from = MONTH.test(sp.from ?? "") ? sp.from! : monthKey(monthIndex(to) - 11);
   if (from > to) [from, to] = [to, from];
   // Match the saved-report limit; never include rows outside the chart period.
   const rangeLimited = monthIndex(to) - monthIndex(from) >= 36;
