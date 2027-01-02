@@ -125,7 +125,7 @@ const checks = [], ok = (name, good, detail = "") => { checks.push({ name, good,
       const BAR_WORD = "Rambutanbhd", TYPED_ONLY = "axolotldraft", { ctx: c, page: p, sent: s, errors: e } = await person("staff"), n = received.length, bar = p.getByLabel(/Tell the AI assistant what happened/);
       await p.goto(`${APP}/home`); await p.waitForLoadState("networkidle"); const tour = p.getByText("Skip tour"); await tour.waitFor({ timeout: 3000 }).then(() => tour.click()).catch(() => {}); const from = s.length;
       // typed and then left: the ordinary link to the form must not carry it either
-      await bar.fill(`draft ${TYPED_ONLY}`); await p.getByRole("link", { name: "Or fill in the form yourself" }).click(); await p.waitForURL("**/report"); await p.waitForTimeout(800);
+      await bar.fill(`draft ${TYPED_ONLY}`); await p.getByRole("link", { name: "Or fill in the form myself" }).click(); await p.waitForURL("**/report"); await p.waitForTimeout(800);
       ok("Home bar: text typed but not sent goes nowhere", await p.locator(".ast-me").count() === 0);
       await p.goto(`${APP}/home`); await p.waitForLoadState("networkidle");
       await bar.pressSequentially(`I sent the payroll records to the wrong client at ${BAR_WORD}`); await bar.press("Enter"); await p.waitForURL("**/report"); await p.locator(".ast-me").first().waitFor(); await p.locator(".ast-wait").waitFor({ state: "detached" }); await p.waitForTimeout(1500);

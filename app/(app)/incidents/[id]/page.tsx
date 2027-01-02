@@ -419,7 +419,7 @@ export default async function Page({ params, searchParams }: {
             <h2 className="sr">Deadlines</h2>
             <dl className="dash-dl">
               {rows.map((r) => (
-                <div key={r.key}><dt><span>{r.span}</span>{r.name}</dt><dd><b className={r.tone ?? ""}>{r.state}</b>{r.line && <small>{r.line}</small>}</dd></div>
+                <div key={r.key}><dt><span>{r.span}</span>{" "}{r.name}</dt><dd><b className={r.tone ?? ""}>{r.state}</b>{r.line && <small>{r.line}</small>}</dd></div>
               ))}
             </dl>
           </div>
